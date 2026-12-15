@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sales_zone_target_reopen_wizard_form" model="ir.ui.view">
+        <field name="name">sales.zone.target.reopen.wizard.form</field>
+        <field name="model">sales.zone.target.reopen.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reopen Target">
+                <group>
+                    <field name="target_id"/>
+                    <field name="reason" placeholder="Explain why this closed target must be reopened..."/>
+                </group>
+                <footer>
+                    <button name="action_reopen"
+                            string="Reopen"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

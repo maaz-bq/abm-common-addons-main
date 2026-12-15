@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_employee_google_map_view" model="ir.ui.view">
+        <field name="name">view.hr.employee.google_map</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <google_map class="o_res_partner_map" string="Google Map" lat="latitude" lng="longitude" colors="red:latitude!=0;blue:latitude==0;" center="average_latitude,average_longitude" zoom="10">
+                <field name="id"/>
+                <field name="display_name"/>
+                <field name="latitude"/>
+                <field name="longitude"/>
+                <field name="work_email"/>
+                <field name="contact_no"/>
+                <field name="map_address"/>
+                <field name="image_1920"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <t t-if="record.latitude.raw_value">
+                            <div class="oe_kanban_global_click o_kanban_record_has_image_fill o_res_partner_kanban">
+                                <t t-if="record.image_1920.raw_value">
+                                    <div class="o_kanban_image_fill_left o_kanban_image_full"
+                                         t-attf-style="background-image: url(#{kanban_image('hr.employee', 'image_1920', record.id.raw_value, placeholder)})"
+                                         role="img"/>
+                                </t>
+                                <t t-else="" t-set="placeholder" t-value="'/base/static/img/avatar_grey.png'"/>
+                                <div class="oe_kanban_details">
+                                    <strong class="o_kanban_record_title oe_partner_heading">
+                                        <field name="display_name"/>
+                                    </strong>
+                                    <div class="o_kanban_tags_section oe_kanban_partner_categories"/>
+                                    <ul>
+                                        <li t-if="record.work_email.raw_value" >
+                                            <field name="work_email"/>
+                                        </li>
+                                        <li t-if="record.contact_no.raw_value" >
+                                            <field name="contact_no"/>
+                                        </li>
+                                        <li t-if="record.map_address.raw_value" >
+                                            Location: <field name="map_address"/>
+                                        </li>
+                                        <li t-if="record.map_address.raw_value">
+                                            Most recent track time:
+                                            <field name="recent_location_track_time"/>
+                                        </li>
+                                    </ul>
+                                    <div class="oe_kanban_partner_links"/>
+                                </div>
+                            </div>
+                        </t>
+                    </t>
+                </templates>
+
+            </google_map>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_hr_employee_google_map">
+        <field name="name">Technician</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">tree,google_map,form</field>
+        <field name="domain">[('technician', '=', True),('latitude', '!=', False),('longitude', '!=', False)]</field>
+        <field name="search_view_id" ref="hr.view_employee_filter"/>
+    </record>
+
+    <record id="action_technician_google_map_view" model="ir.actions.act_window.view">
+        <field eval="1" name="sequence"/>
+        <field name="view_mode">google_map</field>
+        <field name="view_id" ref="view_hr_employee_google_map_view"/>
+        <field name="act_window_id" ref="action_hr_employee_google_map"/>
+    </record>
+
+    <record id="action_technician_tree_view" model="ir.actions.act_window.view">
+        <field eval="3" name="sequence"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="hr.view_employee_tree"/>
+        <field name="act_window_id" ref="action_hr_employee_google_map"/>
+    </record>
+
+    <record id="action_technician_form_view" model="ir.actions.act_window.view">
+        <field eval="1" name="sequence"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="hr.view_employee_form"/>
+        <field name="act_window_id" ref="action_hr_employee_google_map"/>
+    </record>
+
+    <menuitem action="action_hr_employee_google_map" id="menu_hr_employee_google_map"
+              parent="hr.menu_hr_root"
+              sequence="3"/>
+
+</odoo>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!--form view-->
+        <record id="transfer_promotion_demotion_history_form_view" model="ir.ui.view">
+            <field name="name">transfer.promotion.demotion.history.form.view</field>
+            <field name="model">transfer.promotion.demotion.history</field>
+            <field name="arch" type="xml">
+                <form string="Transfer, Promotion/Demotion Form">
+                    <header>
+						<button name="action_approve" type="object" string="Approve"
+							states="draft" class="oe_highlight" confirm="Are you sure you want to approve?"
+							groups="hr.group_hr_manager" />
+
+						<button name="action_cancel" type="object" states="draft"
+							string="Cancel" confirm="Are you sure you want to cancel?"
+							groups="hr.group_hr_manager" />
+
+						<field name="state" widget="statusbar"
+							statusbar_colors='{"approved":"blue","cancel":"red"}' />
+					</header>
+
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="user_id" options="{'no_open':1,'no_create':1,'no_create_edit':1}" />
+                            </group>
+                            <group>
+                                <field name="effective_date" />
+                                <field name="to_date" readonly="True"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+<!--                                odoo 13 convert-->
+<!--                                <field name="current_loc_id" readonly="True"-->
+<!--                                       options="{'no_open':1,'no_create':1,'no_create_edit':1}" force_save="1"/>-->
+<!--                                <field name="current_dept_id" readonly="True"-->
+<!--                                       options="{'no_open':1,'no_create':1,'no_create_edit':1}" />-->
+<!--                                <field name="current_designation_id" readonly="True"-->
+<!--                                       options="{'no_open':1,'no_create':1,'no_create_edit':1}" />-->
+<!--                                <field name="is_same_loc" invisible="1" />-->
+
+                                <field name="current_loc_id" readonly="True"
+                                       options="{'no_open':1,'no_create':1,'no_create_edit':1}" force_save="1" groups="base.group_multi_company"/>
+                                <field name="current_dept_id" readonly="True"
+                                       options="{'no_open':1,'no_create':1,'no_create_edit':1}" force_save="1"/>
+                                <field name="current_designation_id" readonly="True"
+                                       options="{'no_open':1,'no_create':1,'no_create_edit':1}" force_save="1"/>
+                                <field name="current_work_loc_id" readonly="True"
+                                       options="{'no_open':1,'no_create':1,'no_create_edit':1}" force_save="1"/>
+                                <field name="is_same_loc" invisible="1" />
+                            </group>
+                            <group>
+                                <field name="new_loc_id" options="{'no_open':1,'no_create':1,'no_create_edit':1}" groups="base.group_multi_company"/>
+                                <field name="new_dept_id" options="{'no_open':1,'no_create':1,'no_create_edit':1}" domain="[('company_id','=',new_loc_id)]"/>
+                                <field name="new_designation_id" domain="[('department_id','=', new_dept_id)]"
+                                       options="{'no_open':1,'no_create':1,'no_create_edit':1}" />
+                                <field name="new_work_loc_id" options="{'no_open':1,'no_create':1,'no_create_edit':1}" 
+                                domain="[('company_id','=',new_loc_id),('type','in',['ho','factory','shop','cdc','guarantee','ecommerce','corporate','whole_sale','defective_supp'])]"/>
+                                <field name="transfer_type"
+                                       attrs="{'invisible': [('is_same_loc', '=', False)], 'required': [('is_same_loc', '=', True)]}"/>
+                                <field name="multi_company_permission" />
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--Tree view-->
+        <record id="transfer_promotion_demotion_history_tree_view" model="ir.ui.view">
+            <field name="name">transfer.promotion.demotion.history.tree.view</field>
+            <field name="model">transfer.promotion.demotion.history</field>
+            <field name="arch" type="xml">
+<!--                <tree string="Transfer, Promotion/Demotion Tree" colors="red:state=='canceled';green:state=='approved' ">-->
+                <tree string="Transfer, Promotion/Demotion Tree">
+                    <field name="user_id"/>
+                    <field name="effective_date"/>
+                    <field name="to_date"/>
+                    <field name="current_loc_id" groups="base.group_multi_company"/>
+                    <field name="new_loc_id" groups="base.group_multi_company"/>
+                    <field name="current_dept_id"/>
+                    <field name="new_dept_id"/>
+                    <field name="current_designation_id"/>
+                    <field name="new_designation_id"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--Action View-->
+        <record id="transfer_promotion_demotion_history_list_action" model="ir.actions.act_window">
+			<field name="name">Transfer, Promotion/Demotion</field>
+			<field name="res_model">transfer.promotion.demotion.history</field>
+<!--			<field name="view_type">form</field>-->
+<!--			<field name="view_mode">tree,form</field>-->
+			<field name="search_view_id" ref="transfer_promotion_demotion_history_tree_view" />
+            <field name="context">{'readonly_by_pass':['current_designation_id','current_loc_id', 'current_dept_id', 'to_date']} </field>
+			<field name="help" type="html">
+				<p class="oe_view_nocontent_create">Create Transfer Promotion/Demotion History</p>
+			</field>
+		</record>
+
+        <!--Menu item under point of sale-->
+<!--        <menuitem id="transfer_promotion_demotion_history_menu_pos" name="Transfer, Promotion/Demotion"-->
+<!--			parent="point_of_sale.menu_point_config_product" action="transfer_promotion_demotion_history_list_action"-->
+<!--			sequence="55" groups="base.group_erp_manager" />-->
+
+        <!--Menu item under Employee -->
+<!--        <menuitem id="transfer_promotion_demotion_history_menu_employee" name="Transfer, Promotion/Demotion"-->
+<!--			parent="custom_hr_employee.menu_hr_employee_operations" action="transfer_promotion_demotion_history_list_action"-->
+<!--			sequence="50" groups="hr.group_hr_manager" />-->
+
+    </data>
+</odoo>

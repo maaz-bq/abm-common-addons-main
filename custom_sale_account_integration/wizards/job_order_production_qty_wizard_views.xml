@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_job_order_production_qty_report_wizard_form" model="ir.ui.view">
+            <field name="name">job.order.production.report.wizard.form</field>
+            <field name="model">job.order.production.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Job Order Production Qty">
+                    <group>
+                        <group>
+                            <field name="start_date" required="0"/>
+                        </group>
+                        <group>
+                            <field name="end_date" required="0"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="job_order_production_qty_excel" string="Excel" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_job_order_production_qty_report_wizard" model="ir.actions.act_window">
+            <field name="name">Job Order Production Qty Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">job.order.production.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_job_order_production_qty_report_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Accounting Report Menu: Analytic Reporting > Job Order Production Qty Report -->
+        <menuitem id="menu_job_order_production_qty_report"
+              name="Job Order Production Qty Report"
+              sequence="8"
+              action="action_job_order_production_qty_report_wizard"
+              parent="base_accounting_kit.account_reports_generic_statements"
+
+        />
+
+        <!-- Accounting Report Menu: Reporting > Job Order Production Qty Report -->
+        <menuitem id="menu_job_order_production_qty_report_rep"
+              name="Job Order Production Qty Report"
+              sequence="1"
+              action="action_job_order_production_qty_report_wizard"
+              parent="custom_common_settings.submenu_sales_reporting"
+              groups="account.group_account_manager"
+        />
+
+        <!-- Sale Report Menu: Reporting > Job Order Production Qty Report -->
+        <menuitem id="menu_job_order_production_qty_report_sales"
+              name="Job Order Production Qty Report"
+              sequence="0"
+              action="action_job_order_production_qty_report_wizard"
+              parent="sale.menu_sale_report"
+              groups="sales_team.group_sale_manager"
+        />
+    </data>
+</odoo>

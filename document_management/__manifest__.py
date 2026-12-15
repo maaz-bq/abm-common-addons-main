@@ -1,0 +1,22 @@
+{
+    'name': 'Documents Management',
+    'version': '1.0.0',
+    'category': 'Operations/Documents',
+    'sequence': 1,
+    'summary': 'Documents Management for Odoo v13',
+    'description': """Documents Management for Odoo v13""",
+    'author': 'Ogroni Informatix Limited',
+    'company': 'Ogroni Informatix Limited',
+    'maintainer': 'Ogroni Informatix Limited',
+    'website': 'https://ogroni.net/',
+    'depends': ['custom_purchase_order_lc', 'custom_sale', 'custom_account_day_book'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'views/menu_views.xml',
+        'views/documents_views.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+}

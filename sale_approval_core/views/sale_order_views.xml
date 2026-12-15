@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_form_approval_core_fields" model="ir.ui.view">
+        <field name="name">sale.order.form.approval.core.fields</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="before">
+                <field name="can_rsm_approve" invisible="1"/>
+                <field name="can_agm_approve" invisible="1"/>
+                <field name="current_user_can_edit" invisible="1"/>
+                <field name="rsm_user_id" invisible="1"/>
+                <field name="agm_user_id" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Create SO: lock order lines once quotation leaves draft (matches pre-RSM behaviour). -->
+    <record id="view_order_form_order_line_readonly_create_so" model="ir.ui.view">
+        <field name="name">sale.order.form.order.line.readonly.create.so</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="groups_id" eval="[(6, 0, [ref('sales_security.group_create_so')])]"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='order_lines']/field[@name='order_line']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state', '!=', 'draft')]}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_order_form_unit_price_readonly_rsm" model="ir.ui.view">
+        <field name="name">sale.order.form.unit.price.rsm</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="groups_id" eval="[(6, 0, [ref('sale_approval_core.group_sale_rsm')])]"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page/field[@name='order_line']/tree/field[@name='price_unit']"
+                position="attributes">
+                <attribute name="attrs">{'readonly': [('state', 'not in', ('draft', 'rsm_approved'))]}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_order_form_unit_price_readonly_agm" model="ir.ui.view">
+        <field name="name">sale.order.form.unit.price.agm</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="groups_id" eval="[(6, 0, [ref('sale_approval_core.group_sale_agm')])]"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page/field[@name='order_line']/tree/field[@name='price_unit']"
+                position="attributes">
+                <attribute name="attrs">{'readonly': [('state', 'not in', ('rsm_approved', 'agm_approved'))]}</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

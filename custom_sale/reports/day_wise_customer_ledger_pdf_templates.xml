@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="date_wise_customer_ledger_report">
+
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style type="text/css">
+
+
+                        th{
+                            background: #90ee90;
+                        }
+
+                        tr:nth-child(even) {
+                            background-color: #dddddd;
+                        }
+
+                        h2 {
+                            color:green;
+                            text-align:center !important;
+                        }
+
+                        .total-row{
+                            background-color: #ffffff !important;
+                            text-align: center !important;
+                        }
+                        .align-right{
+                            text-align: right !important;
+                        }
+
+                    </style>
+
+                    <div class="oe_structure"/>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2 class="head_font_color" style="margin-bottom:30px">Customer Ledger Of <t t-esc="cus_name"/>: (From: <t t-esc="from_date"/> To: <t t-esc="to_date"/>)</h2>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:30px">
+
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="align-middle bg_color font_color">Sl.</th>
+                                    <th class="align-left bg_color font_color"><strong>Date</strong></th>
+                                    <th class="align-left bg_color font_color"><strong>Type</strong></th>
+                                    <th class="align-right bg_color font_color"><strong>Debit </strong></th>
+                                    <th class="align-right bg_color font_color"><strong>Credit </strong></th>
+                                    <th class="align-right bg_color font_color"><strong>Balance </strong></th>
+                                    <th class="align-right bg_color font_color"><strong>Closing Balance </strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-set="due_balance" t-value="opening_balance" />
+                                 <tr>
+                                    <td class="text-right margin-auto" style="border: 1px solid #000;" t-att-colspan="7">
+                                        <strong>Opening Balance: <t t-esc="'{0:,.2f}'.format(due_balance)"/> </strong>
+
+                                    </td>
+                                </tr>
+                                <t t-foreach="csr" t-as="o">
+                                    <tr>
+
+                                        <td class="text-center">
+                                            <t t-esc="sl_no" />
+                                        </td>
+
+                                        <td class="text-left">
+                                            <t t-esc="o['date']"/>
+                                        </td>
+                                        <td class="text-left">
+                                            <t t-esc="o['type']"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="o['debit']"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="o['credit']"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="o['balance']"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="o['closing_balance']"/>
+                                        </td>
+                                        <t t-set="sl_no" t-value="sl_no+1"/>
+
+                                    </tr>
+
+                                </t>
+                                <tr class="total-row">
+                                    <td class="text-right" style="border-top:1px solid black !important;" colspan="3"><strong>Total</strong></td>
+                                    <td class="text-right" style="border-top:1px solid black !important;"><t t-esc="total_debit" /></td>
+                                    <td class="text-right" style="border-top:1px solid black !important;"><t t-esc="total_credit" /></td>
+                                    <td class="text-right" style="border-top:1px solid black !important;" colspan="2">Closing Balance = <t t-esc="closing_balance" /></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

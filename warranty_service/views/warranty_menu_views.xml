@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_warranty_policy" model="ir.actions.act_window">
+        <field name="name">Warranty Policies</field>
+        <field name="res_model">warranty.policy</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a warranty policy</p>
+            <p>Select a finished product, set the warranty period, and configure per-component rules loaded from the conversion-standard BoM.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_warranty_service_root"
+        name="Warranty Service"
+        parent="stock.menu_stock_root"
+        sequence="55"/>
+
+    <menuitem id="menu_warranty_service_configuration"
+        name="Configuration"
+        parent="menu_warranty_service_root"
+        sequence="10"/>
+
+    <menuitem id="menu_warranty_service_settings"
+        name="Settings"
+        parent="menu_warranty_service_configuration"
+        action="action_warranty_service_config_settings"
+        groups="stock.group_stock_manager"
+        sequence="5"/>
+
+    <menuitem id="menu_warranty_policy"
+        name="Warranty Policies"
+        parent="menu_warranty_service_configuration"
+        action="action_warranty_policy"
+        sequence="10"/>
+
+    <menuitem id="menu_warranty_push_logs"
+        name="HRMS Push Logs"
+        parent="menu_warranty_service_root"
+        action="action_warranty_push_log"
+        sequence="20"/>
+</odoo>

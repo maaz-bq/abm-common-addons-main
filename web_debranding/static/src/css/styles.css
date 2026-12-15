@@ -1,0 +1,22 @@
+@charset "utf-8";
+/*
+.o_sub_menu {
+    background-color: red;
+}
+*/
+.o_main_navbar{
+    background-color: #db8900 !important;
+}
+
+.o_main_navbar > ul > li > a:hover {
+    background-color: #FAA61A;
+    /*color: #fff !important;*/
+}
+
+.o_main_navbar .show .dropdown-toggle {
+    background-color: #FAA61A;
+}
+
+.o_menu_brand:hover {
+    background-color: #FAA61A !important;
+}

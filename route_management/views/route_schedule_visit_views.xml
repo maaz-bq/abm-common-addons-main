@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_route_schedule_visit_tree" model="ir.ui.view">
+        <field name="name">route.schedule.visit.tree</field>
+        <field name="model">route.schedule.visit</field>
+        <field name="arch" type="xml">
+            <tree string="Route Customer Visit" decoration-muted="state == 'cancelled'"
+                  decoration-success="state == 'completed'"
+                  decoration-info="state == 'in_progress'">
+                <field name="schedule_date"/>
+                <field name="schedule_id"/>
+                <field name="employee_id"/>
+                <field name="route_id"/>
+                <field name="sequence"/>
+                <field name="partner_id"/>
+                <field name="partner_code"/>
+                <field name="partner_phone"/>
+                <field name="mobile_customer_type"/>
+                <field name="is_adhoc_visit" optional="hide"/>
+                <field name="is_new_customer_visit" optional="hide"/>
+                <field name="is_out_of_route_visit" optional="hide"/>
+                <field name="state"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="sale_order_amount" widget="monetary" readonly="1"
+                       options="{'currency_field': 'currency_id'}"/>
+                <field name="customer_payment_amount" widget="monetary" readonly="1"
+                       options="{'currency_field': 'currency_id'}"/>
+                <field name="start_time" widget="float_time"/>
+                <field name="end_time" widget="float_time"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_route_schedule_visit_form" model="ir.ui.view">
+        <field name="name">route.schedule.visit.form</field>
+        <field name="model">route.schedule.visit</field>
+        <field name="arch" type="xml">
+            <form string="Route Customer Visit">
+                <header>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,planned,in_progress,completed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="schedule_line_id" readonly="1"/>
+                            <field name="schedule_id" readonly="1"/>
+                            <field name="schedule_date" readonly="1"/>
+                            <field name="employee_id" readonly="1"/>
+                            <field name="route_id" readonly="1"/>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="partner_code" readonly="1"/>
+                            <field name="partner_phone" readonly="1"/>
+                            <field name="mobile_customer_type" readonly="1"/>
+                            <field name="sequence" readonly="1"/>
+                            <field name="is_adhoc_visit" readonly="1"/>
+                            <field name="is_new_customer_visit" readonly="1"/>
+                            <field name="is_out_of_route_visit" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="expected_latitude" readonly="1"/>
+                            <field name="expected_longitude" readonly="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="sale_order_amount" widget="monetary" readonly="1"/>
+                            <field name="customer_payment_amount" widget="monetary" readonly="1"/>
+                            <field name="start_time" widget="float_time"/>
+                            <field name="end_time" widget="float_time"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Check-in" name="checkin">
+                            <group>
+                                <group string="Start">
+                                    <field name="start_latitude"/>
+                                    <field name="start_longitude"/>
+                                    <field name="start_address" readonly="1"/>
+                                    <field name="start_geocode_state" readonly="1"/>
+                                    <field name="start_image" widget="image"/>
+                                </group>
+                                <group string="End">
+                                    <field name="end_latitude"/>
+                                    <field name="end_longitude"/>
+                                    <field name="end_address" readonly="1"/>
+                                    <field name="end_geocode_state" readonly="1"/>
+                                    <field name="end_image" widget="image"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" nolabel="1" placeholder="Visit notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_route_schedule_visit_search" model="ir.ui.view">
+        <field name="name">route.schedule.visit.search</field>
+        <field name="model">route.schedule.visit</field>
+        <field name="arch" type="xml">
+            <search string="Route Customer Visit">
+                <field name="partner_id"/>
+                <field name="schedule_date"/>
+                <field name="employee_id"/>
+                <field name="route_id"/>
+                <field name="schedule_id"/>
+                <filter name="filter_today" string="Today"
+                        domain="[('schedule_date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="filter_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_planned" string="Planned" domain="[('state', '=', 'planned')]"/>
+                <filter name="filter_in_progress" string="In Progress"
+                        domain="[('state', '=', 'in_progress')]"/>
+                <filter name="filter_completed" string="Completed"
+                        domain="[('state', '=', 'completed')]"/>
+                <separator/>
+                <filter name="filter_adhoc" string="Adhoc Visits"
+                        domain="[('is_adhoc_visit', '=', True)]"/>
+                <filter name="filter_new_customer_adhoc" string="New Customer (Adhoc)"
+                        domain="[('is_new_customer_visit', '=', True)]"/>
+                <filter name="filter_out_of_route" string="Out of Route (Adhoc)"
+                        domain="[('is_out_of_route_visit', '=', True)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_date" string="Date"
+                            context="{'group_by': 'schedule_date'}"/>
+                    <filter name="group_employee" string="Sales Officer"
+                            context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_route" string="Route"
+                            context="{'group_by': 'route_id'}"/>
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_route_schedule_visit" model="ir.actions.act_window">
+        <field name="name">Route Customer Visit</field>
+        <field name="res_model">route.schedule.visit</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_route_schedule_visit_search"/>
+        <field name="context">{'search_default_group_date': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No customer visits yet</p>
+            <p>Visits are created automatically from route points when schedule lines are generated.</p>
+        </field>
+    </record>
+
+</odoo>

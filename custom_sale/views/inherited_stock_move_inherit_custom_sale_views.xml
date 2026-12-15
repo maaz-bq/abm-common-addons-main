@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="inherited_view_picking_inherit_custom_sale_form" model="ir.ui.view">
+        <field name="name">inherited.view.picking.inherit.custom.sale.form</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="sale_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='reserved_availability']" position="before">
+                <field name="act_available_stock" readonly="1" sum="Total" attrs="{'column_invisible': ['|', ('parent.immediate_transfer', '=', True), ('parent.sale_id','=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

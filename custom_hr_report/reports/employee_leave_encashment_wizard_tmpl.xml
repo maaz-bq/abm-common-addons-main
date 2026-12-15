@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+        <record id="paperformat_leave_report" model="report.paperformat">
+            <field name="name">Employee Leave Encashment Paperformat</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+            <field name="orientation">Landscape</field>
+            <field name="margin_top">25</field>
+            <field name="margin_bottom">20</field>
+            <field name="margin_left">5</field>
+            <field name="margin_right">5</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">20</field>
+            <field name="dpi">120</field>
+        </record>
+
+        <report id="employee_leave_encashment_report_tmpl"
+                string="Employee Leave Encashment Report"
+                model="employee.leave.encashment.report.wizard"
+                report_type="qweb-pdf"
+                file="custom_hr_report.employee_leave_encashment_report_view"
+                name="custom_hr_report.employee_leave_encashment_report_view"
+                paperformat="custom_hr_report.paperformat_leave_report"
+        />
+
+        <template id="employee_leave_encashment_report_view">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            th, tr, td{
+                            background: white !important;
+                            border: 1px solid black !important;
+                            }
+                        </style>
+                        <div class="oe_structure"/>
+                        <div>
+                            <h3 class="text-center head_font_color">
+                                <strong>
+                                    <span t-esc="form['company_id'][1]"/>
+                                    <br/>
+                                    Employee Leave Encashment Report
+                                    <t t-set="year"/>
+                                    <br/>
+                                </strong>
+                            </h3>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <p style="color: #000; font-size: 15px;">
+                                    <strong>Work/Job Location:</strong>
+                                    <t t-esc="work_location_name"/>
+                                </p>
+                                <p style="color: #000; font-size: 15px;">
+                                    <strong>Year:</strong>
+                                    <t t-esc="year"/>
+                                </p>
+                            </div>
+                            <div class="col-6 text-right">
+                                <p style="color: #000; font-size: 15px;">
+                                    <strong>Department Name:</strong>
+                                    <t t-esc="dept_name"/>
+                                </p>
+                            </div>
+                        </div>
+                        <br/>
+
+                        <t t-set="sl_no" t-value="1"/>
+
+                        <t t-foreach="csr" t-as="line">
+                            <t t-set="total" t-value="0"/>
+                            <t t-foreach="line" t-as="line2">
+                                <div>
+                                    <h6 class="text-left">
+                                        <strong>
+                                            Branch:
+                                            <span t-esc="line[str(line2)][0]['loc_name']"/>
+                                            <br/>
+                                        </strong>
+                                    </h6>
+                                </div>
+                                <table style="border-collapse: collapse;width: 100%; margin-bottom: 2em;"
+                                       class="table table-condensed">
+                                    <thead>
+                                        <tr>
+                                            <th rowspan="2" class="text-center align-middle bg_color font_color">Sl. No.</th>
+                                            <th rowspan="2" class="text-left align-middle bg_color font_color">Employee Name</th>
+                                            <th rowspan="2" class="text-left align-middle bg_color font_color">Employee ID</th>
+                                            <th rowspan="2" class="text-left align-middle bg_color font_color">Work/Job Location</th>
+                                            <th rowspan="2" class="text-left align-middle bg_color font_color">Department</th>
+                                            <th rowspan="2" class="text-left align-middle bg_color font_color">Designation</th>
+                                            <th rowspan="2" class="text-left align-middle bg_color font_color">Gross Salary</th>
+                                            <t t-foreach="leave_type_list" t-as="l">
+                                                <th colspan="3" class="text-center align-middle bg_color font_color">
+                                                    <span t-esc="l['leave_name']"/>
+                                                </th>
+                                            </t>
+                                            <th colspan="3" class="text-center align-middle bg_color font_color">
+                                                Total
+                                            </th>
+                                            <th rowspan="2" class="text-left align-middle bg_color font_color">Per Day Salary</th>
+                                            <th rowspan="2" class="text-left align-middle bg_color font_color">Leave Encashment</th>
+                                        </tr>
+                                        <tr>
+                                            <t t-foreach="len(leave_type_list) + 1" t-as="l">
+                                                <th class="text-center align-middle bg_color font_color">Allocation</th>
+                                                <th class="text-center align-middle bg_color font_color">Enjoy</th>
+                                                <th class="text-center align-middle bg_color font_color">Remain</th>
+                                            </t>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="consumed_tbody">
+                                        <t t-foreach="line[str(line2)]" t-as="line3">
+                                            <t t-set="total_alloc_count" t-value="0"/>
+                                            <t t-set="total_leave_count" t-value="0"/>
+                                            <t t-set="total_remain" t-value="0"/>
+                                            <tr>
+                                                <td class="text-center align-middle">
+                                                    <span t-esc="sl_no"/>
+                                                </td>
+                                                <td class="text-left align-middle">
+                                                    <span t-esc="line3['emp_name']"/>
+                                                </td>
+                                                <td class="text-left align-middle">
+                                                    <span t-esc="line3['old_emp_id']"/>
+                                                </td>
+                                                <td class="text-left align-middle">
+                                                    <span t-esc="line3['loc_name']"/>
+                                                </td>
+                                                <td class="text-left align-middle">
+                                                    <span t-esc="line3['dept_name']"/>
+                                                </td>
+                                                <td class="text-left align-middle">
+                                                    <span t-esc="line3['job_name']"/>
+                                                </td>
+                                                <td class="text-left align-middle">
+                                                    <span t-esc="line3['gross_salary']"/>
+                                                </td>
+                                                <t t-foreach="line3['leave_types']" t-as="type">
+                                                    <td class="text-center align-middle">
+                                                        <span t-esc="type['alloc_count']"/>
+                                                        <t t-set="total_alloc_count"
+                                                           t-value="total_alloc_count + type['alloc_count']"/>
+                                                    </td>
+                                                    <td class="text-center align-middle">
+                                                        <span t-esc="type['leave_count']"/>
+                                                        <t t-set="total_leave_count"
+                                                           t-value="total_leave_count + type['leave_count']"/>
+                                                    </td>
+                                                    <td class="text-center align-middle">
+                                                        <span t-esc="type['leave_remain']"/>
+                                                        <t t-set="total_remain"
+                                                           t-value="total_remain + type['leave_remain']"/>
+                                                    </td>
+                                                </t>
+                                                <td class="text-center align-middle">
+                                                    <span t-esc="total_alloc_count"/>
+                                                </td>
+                                                <td class="text-center align-middle">
+                                                    <span t-esc="total_leave_count"/>
+                                                </td>
+                                                <td class="text-center align-middle">
+                                                    <span t-esc="total_remain"/>
+                                                </td>
+                                                <td class="text-left align-middle">
+                                                    <span t-esc="'{0:,.2f}'.format(line3['per_day_salary'])"/>
+                                                </td>
+                                                <td class="text-left align-middle">
+                                                    <span t-esc="'{0:,.2f}'.format(line3['per_day_salary'] * total_remain)"/>
+                                                    <t t-set="total" t-value="total + (line3['per_day_salary'] * total_remain)"/>
+                                                </td>
+                                            </tr>
+                                            <t t-set="sl_no" t-value="sl_no + 1"/>
+                                            <t t-set="total_alloc_count" t-value="0"/>
+                                            <t t-set="total_leave_count" t-value="0"/>
+                                            <t t-set="total_remain" t-value="0"/>
+                                        </t>
+                                        <tr>
+                                            <th t-att-colspan="leave_type_list_len + 4" class="text-right align-middle">Total</th>
+                                            <td class="text-center align-middle">
+                                                <span t-esc="'{0:,.2f}'.format(total)"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <t t-set="sl_no" t-value="1"/>
+                            </t>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

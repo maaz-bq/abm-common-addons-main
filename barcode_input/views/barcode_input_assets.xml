@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend" name="barcode_input assets" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/barcode_input/static/src/js/barcode_input_scan_page.js"/>
+            <script type="text/javascript" src="/barcode_input/static/src/js/barcode_input_result_page.js"/>
+            <script type="text/javascript" src="/barcode_input/static/src/js/barcode_input_qc_check_page.js"/>
+        </xpath>
+    </template>
+</odoo>

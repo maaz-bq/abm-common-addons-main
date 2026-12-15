@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="vendor_ledger_form" model="ir.ui.view">
+            <field name="name">vendor.ledger.report.wizard.form</field>
+            <field name="model">vendor.ledger.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Vendor Ledger">
+                    <group>
+                        <group>
+                            <field name="date_range"/>
+                            <field name="financial_year" invisible="1"/>
+                        </group>
+                        <group></group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="start_date" required="1"/>
+                            <field name="partner_id" required="0" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="advance_account_ids" widget="many2many_tags" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'invisible': [('balance_type', '=', 'payable')], 'required': [('balance_type', 'in', ('advance', 'adv_recv'))]}"/>
+                            <field name="payable_account_ids" widget="many2many_tags" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'invisible': [('balance_type', '=', 'advance')], 'required': [('balance_type', 'in', ('payable', 'adv_recv'))]}"/>
+                        </group>
+                        <group>
+                            <field name="end_date" required="1"/>
+                            <field name="balance_type" required="1" widget="radio"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="vendor_ledger_pdf" string="PDF" type="object" class="btn-primary"/>
+                        <button name="vendor_ledger_excel" string="Excel" type="object" class="btn-primary"/>
+                        <button name="vendor_ledger_html" string="View" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="vendor_ledger_report_action" model="ir.actions.act_window">
+            <field name="name">Vendor Ledger</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">vendor.ledger.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="vendor_ledger_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Accounting Report Menu: Analytic Reporting > Vendor Ledger -->
+        <menuitem id="menu_vendor_ledger_report"
+              name="Vendor Ledger"
+              sequence="8"
+              action="vendor_ledger_report_action"
+              parent="base_accounting_kit.account_reports_generic_statements"
+
+        />
+
+        <!-- Accounting Report Menu: Reporting > vendor Ledger -->
+        <menuitem id="menu_vendor_ledger_report_rep"
+              name="Vendor Ledger"
+              sequence="8"
+              action="vendor_ledger_report_action"
+              parent="custom_common_settings.submenu_purchase_reporting"
+              groups="account.group_account_manager"
+        />
+
+        <report
+            id="vendor_ledger_report_tmpl"
+            string="Vendor Ledger Report"
+            model="vendor.ledger.report.wizard"
+            report_type="qweb-pdf"
+            name="custom_purchase_order.vendor_ledger_report"
+            file="custom_purchase_order.vendor_ledger_report"
+            />
+
+        <report
+            id="vendor_ledger_report_tmpl_html"
+            model="vendor.ledger.report.wizard"
+            string="Vendor Ledger Report"
+            report_type="qweb-html"
+            name="custom_purchase_order.vendor_ledger_report"
+            file="custom_purchase_order.vendor_ledger_report"
+        />
+
+    </data>
+</odoo>

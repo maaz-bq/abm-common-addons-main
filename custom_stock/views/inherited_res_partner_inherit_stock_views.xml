@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="inherited_res_partner_inherit_stock_reference_views" model="ir.ui.view">
+            <field name="name">inherit.res.partner.reference</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='website']" position="after">
+<!--                     <field name="reference_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>-->
+                     <field name="is_courier" attrs="{'invisible': [('customer_rank', '>', 0)]}"/>
+                     <field name="customer_rank" invisible="1"/>
+                     <field name="receive_delivery_sms"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

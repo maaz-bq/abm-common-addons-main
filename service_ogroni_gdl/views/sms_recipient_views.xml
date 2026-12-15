@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="view_sms_recipient_filter" model="ir.ui.view">
+            <field name="name">sms.recipient.list.select</field>
+            <field name="model">sms.recipient</field>
+            <field name="priority" eval="15"/>
+            <field name="arch" type="xml">
+                <search string="Search SMS Recipient">
+                    <field name="name" string="Zone" filter_domain="[('name', 'ilike', self)]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_sms_recipient_tree_view" model="ir.ui.view">
+            <field name="name">view.sms.recipient.list.tree</field>
+            <field name="model">sms.recipient</field>
+            <field name="arch" type="xml">
+                <tree string="SMS Recipient" delete="0">
+                    <field name="mobile" readonly="1"/>
+                    <field name="name" readonly="1"/>
+                    <field name="status" readonly="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_sms_recipient_form" model="ir.ui.view">
+            <field name="name">view.sms.recipient.form</field>
+            <field name="model">sms.recipient</field>
+            <field name="arch" type="xml">
+                <form string="SMS Recipient" delete="0">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="mobile"/>
+                                <field name="name"/>
+                            </group>
+                            <group>
+                                <field name="status"/>
+                            </group>
+                        </group>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+
+            </field>
+        </record>
+
+        <record id="sms_recipient_action" model="ir.actions.act_window">
+            <field name="name">SMS Recipient</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,kanban,form,pivot,graph,activity</field>
+            <field name="res_model">sms.recipient</field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="sms_recipient_tree_all">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_sms_recipient_tree_view"/>
+            <field name="act_window_id" ref="sms_recipient_action"/>
+        </record>
+
+    </data>
+</odoo>

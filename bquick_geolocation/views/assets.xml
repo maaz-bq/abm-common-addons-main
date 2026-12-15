@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend" inherit_id="web.assets_backend" name="bquick_geolocation assets">
+        <xpath expr="." position="inside">
+            <!-- Leaflet bundled for Community compatibility -->
+            <link rel="stylesheet" type="text/css" href="/bquick_geolocation/static/lib/leaflet/leaflet.css"/>
+            <script type="text/javascript" src="/bquick_geolocation/static/lib/leaflet/leaflet.js"/>
+            <script type="text/javascript" src="/bquick_geolocation/static/lib/leaflet/leaflet.polylineDecorator.js"/>
+
+            <link rel="stylesheet" type="text/scss" href="/bquick_geolocation/static/src/scss/map.scss"/>
+            <script type="text/javascript" src="/bquick_geolocation/static/src/js/map_provider.js"/>
+            <script type="text/javascript" src="/bquick_geolocation/static/src/js/map_client_action.js"/>
+        </xpath>
+    </template>
+</odoo>

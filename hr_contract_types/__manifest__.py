@@ -1,0 +1,21 @@
+{
+    'name': 'Custom HR Employee Contracts Types',
+    'version': "1.0.0",
+    'category': "Human Resources",
+    'sequence': 1,
+    'summary': "Contract type in contracts for Odoo v13",
+    'description': """Contract type in contracts for Odoo v13""",
+    'author': "Ogroni Informatix Limited",
+    'company': "Ogroni Informatix Limited",
+    'maintainer': "Ogroni Informatix Limited",
+    'website': 'https://ogroni.net/',
+    'depends': ['hr_payroll'],
+    'data': [
+        'security/ir.model.access.csv',
+        'views/contract_view.xml',
+        'data/hr_contract_type_data.xml',
+    ],
+    'installable': True,
+    'auto_install': True,
+    'application': False,
+}

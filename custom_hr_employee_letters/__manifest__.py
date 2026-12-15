@@ -1,0 +1,25 @@
+{
+    'name': 'Custom Employee Letters',
+    'version': "1.0.0",
+    'category': "HR Employee",
+    'sequence': 1,
+    'summary': "Letter format for HR for Odoo v13",
+    'description': """Issued letter format for HR, which send to employee on different purposes for Odoo v13""",
+    'author': "Ogroni Informatix Limited",
+    'company': "Ogroni Informatix Limited",
+    'maintainer': "Ogroni Informatix Limited",
+    'website': 'https://ogroni.net/',
+    'depends': ['custom_hr_employee'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'views/letter_template_views.xml',
+        'views/employee_letters_views.xml',
+        'views/inherited_hr_employee_views.xml',
+        'reports/employee_letter_without_letter_head_report_views.xml',
+        'reports/employee_letter_with_letter_head_report_views.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'auto_install': False
+}

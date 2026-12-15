@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- work_center_table_config Tree View -->
+	<record id="work_center_table_config_view_tree" model="ir.ui.view">
+        <field name="name">work.center.table.config.tree</field>
+        <field name="model">work.center.table.config</field>
+        <field name="arch" type="xml">
+             <tree editable="bottom" string="Work Center Table Config">
+                 <field required="1" name="name" />
+                 <field  name="active" />
+             </tree>
+        </field>
+    </record>
+
+    <record id="work_center_table_config_search_view" model="ir.ui.view">
+        <field name="name">work.center.table.config.search</field>
+        <field name="model">work.center.table.config</field>
+        <field name="arch" type="xml">
+            <search string="Search">
+                <field name="name"/>
+                <field name="active"/>
+                <filter string="Archive List" name="un_archive"
+					domain="[('active', '=', False)]" />
+            </search>
+        </field>
+    </record>
+
+    <!-- work_center_table_config action window -->
+	<record id="work_center_table_config_action" model="ir.actions.act_window">
+        <field name="name">Work Center Table Config</field>
+        <field name="res_model">work.center.table.config</field>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Please Create Work Center Table
+            </p>
+        </field>
+    </record>
+
+    <!-- Mo qc type menu -->
+    <menuitem id="menu_work_center_table_config" name="Work Center Table Configuration" action="work_center_table_config_action" sequence="13"
+                  parent="mrp.menu_mrp_configuration"/>
+
+
+</odoo>

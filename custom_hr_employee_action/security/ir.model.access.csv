@@ -1,0 +1,16 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+
+access_emp_promotion_demotion_history_user,emp.promotion.demotion.history.user,model_hr_employee_promotion_demotion_history,hr.group_hr_user,1,1,1,0
+access_emp_promotion_demotion_history_manager,emp.promotion.demotion.history.manager,model_hr_employee_promotion_demotion_history,hr.group_hr_manager,1,1,1,1
+
+
+access_emp_disciplinary_record_user,emp.disciplinary.record.user,model_hr_employee_disciplinary_record_history,hr.group_hr_user,1,1,1,0
+access_emp_disciplinary_record_manager,emp.disciplinary.record.manager,model_hr_employee_disciplinary_record_history,hr.group_hr_manager,1,1,1,1
+
+access_job_separation_type_user,job.separation.type.user,model_hr_employee_job_separation_type,hr.group_hr_user,1,1,1,0
+access_job_separation_type_manager,job.separation.type.manager,model_hr_employee_job_separation_type,hr.group_hr_manager,1,1,1,1
+
+access_job_separation_user,job.separation.user,model_hr_employee_job_separation,hr.group_hr_user,1,1,1,0
+access_job_separation_manager,job.separation.manager,model_hr_employee_job_separation,hr.group_hr_manager,1,1,1,1
+
+access_transfer_promotion_demotion_history_hr_manager,transfer.promotion.demotion.history.hr_manager,model_transfer_promotion_demotion_history,hr.group_hr_manager,1,1,1,1

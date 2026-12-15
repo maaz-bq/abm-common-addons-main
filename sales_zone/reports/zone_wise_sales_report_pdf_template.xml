@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="zone_wise_sales_report_document">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style type="text/css">
+                        th { background: #D9E1F2; }
+                        h4 { text-align: center !important; }
+                        .zwsr-zone td {
+                            background-color: #D9E1F2 !important;
+                            font-weight: bold;
+                        }
+                        .zwsr-total td {
+                            border-top: 1px solid black !important;
+                            font-weight: bold;
+                            background-color: #ffffff !important;
+                        }
+                        .zwsr-grand td {
+                            border-top: 2px solid black !important;
+                            background-color: #FFE699 !important;
+                            font-weight: bold;
+                        }
+                        .zwsr-num {
+                            text-align: right !important;
+                            white-space: nowrap;
+                        }
+                    </style>
+
+                    <div class="oe_structure"/>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h4><strong>Zone Wise Sales Report (
+                                <t t-if="start_date">From:
+                                    <t t-esc="start_date" t-options='{"widget": "date"}'/>
+                                </t>
+                                <t t-if="end_date">To:
+                                    <t t-esc="end_date" t-options='{"widget": "date"}'/>
+                                </t>
+                            )</strong></h4>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 6px;">
+                        <div class="col-lg-12">
+                            <strong>Zone Level:</strong> <t t-esc="zone_level_label"/>
+                            <t t-if="partner_type_label">
+                                &amp;nbsp;|&amp;nbsp; <strong>Customer Type:</strong> <t t-esc="partner_type_label"/>
+                            </t>
+                            <t t-if="crm_team_name">
+                                &amp;nbsp;|&amp;nbsp; <strong>Sales Team:</strong> <t t-esc="crm_team_name"/>
+                            </t>
+                            <t t-if="salesperson_name">
+                                &amp;nbsp;|&amp;nbsp; <strong>Billing Person:</strong> <t t-esc="salesperson_name"/>
+                            </t>
+                        </div>
+                    </div>
+
+                    <table class="table table-condensed table-bordered">
+                        <thead>
+                            <tr>
+                                <th class="text-left"><strong>Party Name</strong></th>
+                                <th class="text-right"><strong>Opening Balance</strong></th>
+                                <th class="text-right"><strong>Sales</strong></th>
+                                <th class="text-right"><strong>Collection</strong></th>
+                                <th class="text-right"><strong>Sales Return</strong></th>
+                                <th class="text-right"><strong>Bad Debts</strong></th>
+                                <th class="text-right"><strong>Sales Discount</strong></th>
+                                <th class="text-right"><strong>Gift &amp; Donation</strong></th>
+                                <th class="text-right"><strong>Invoice Discount</strong></th>
+                                <th class="text-right"><strong>Net Sales</strong></th>
+                                <th class="text-right"><strong>Net Collection</strong></th>
+                                <th class="text-right"><strong>Closing Balance</strong></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="zones" t-as="zone">
+                                <tr class="zwsr-zone">
+                                    <td colspan="12"><t t-esc="zone['zone_label']"/></td>
+                                </tr>
+                                <t t-foreach="zone['rows']" t-as="line">
+                                    <tr>
+                                        <td class="text-left"><t t-esc="line['partner_name']"/></td>
+                                        <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(line['op_bl'])"/></td>
+                                        <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(line['sales_debit'])"/></td>
+                                        <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(line['coll_credit'])"/></td>
+                                        <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(line['sales_return'])"/></td>
+                                        <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(line['bad_debt_amt'])"/></td>
+                                        <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(line['sales_disc_amt'])"/></td>
+                                        <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(line['gift_donation_amt'])"/></td>
+                                        <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(line['invoice_discount_amt'])"/></td>
+                                        <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(line['net_sales'])"/></td>
+                                        <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(line['net_collection'])"/></td>
+                                        <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(line['closing_bl'])"/></td>
+                                    </tr>
+                                </t>
+                                <tr class="zwsr-total">
+                                    <td class="text-right"><strong>Total</strong></td>
+                                    <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(zone['total']['op_bl'])"/></td>
+                                    <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(zone['total']['sales_debit'])"/></td>
+                                    <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(zone['total']['coll_credit'])"/></td>
+                                    <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(zone['total']['sales_return'])"/></td>
+                                    <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(zone['total']['bad_debt_amt'])"/></td>
+                                    <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(zone['total']['sales_disc_amt'])"/></td>
+                                    <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(zone['total']['gift_donation_amt'])"/></td>
+                                    <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(zone['total']['invoice_discount_amt'])"/></td>
+                                    <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(zone['total']['net_sales'])"/></td>
+                                    <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(zone['total']['net_collection'])"/></td>
+                                    <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(zone['total']['closing_bl'])"/></td>
+                                </tr>
+                            </t>
+
+                            <tr class="zwsr-grand">
+                                <td class="text-right"><strong>Grand Total</strong></td>
+                                <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(grand_total['op_bl'])"/></td>
+                                <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(grand_total['sales_debit'])"/></td>
+                                <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(grand_total['coll_credit'])"/></td>
+                                <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(grand_total['sales_return'])"/></td>
+                                <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(grand_total['bad_debt_amt'])"/></td>
+                                <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(grand_total['sales_disc_amt'])"/></td>
+                                <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(grand_total['gift_donation_amt'])"/></td>
+                                <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(grand_total['invoice_discount_amt'])"/></td>
+                                <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(grand_total['net_sales'])"/></td>
+                                <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(grand_total['net_collection'])"/></td>
+                                <td class="zwsr-num"><t t-esc="'{0:,.2f}'.format(grand_total['closing_bl'])"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

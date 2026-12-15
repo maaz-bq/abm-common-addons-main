@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+        <record id="view_sales_gross_profit_analysis_wizard_form" model="ir.ui.view">
+            <field name="name">sales.gross.profit.analysis.wizard.form</field>
+            <field name="model">sale.gross.profit.analysis.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Sales Gross Profit Analysis Report">
+                    <group>
+                        <group>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="sales_gross_profit_analysis_report_pdf" string="Download (PDF)" type="object" class="btn-primary"/>
+                        <button name="sales_gross_profit_analysis_report_excel" string="Download (Excel)" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="sales_gross_profit_analysis_wizard_action" model="ir.actions.act_window">
+            <field name="name">Sales Gross Profit Analysis</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sale.gross.profit.analysis.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_sales_gross_profit_analysis_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Sales Menu: Reporting > Sales Gross Profit Analysis -->
+<!--        <menuitem id="menu_sales_gross_profit_analysis"-->
+<!--              name="Sales Gross Profit Analysis"-->
+<!--              sequence="1"-->
+<!--              action="sales_gross_profit_analysis_wizard_action"-->
+<!--              parent="sale.menu_sale_report"-->
+<!--              groups="sales_team.group_sale_manager"-->
+<!--        />-->
+
+        <!-- Sales Menu: Accounting > Reporting > Sales Gross Profit Analysis -->
+        <menuitem id="menu_sales_gross_profit_analysis_rep"
+              name="Sales Gross Profit Analysis"
+              sequence="5"
+              action="sales_gross_profit_analysis_wizard_action"
+              parent="custom_common_settings.submenu_sales_reporting"
+              groups="account.group_account_manager"
+        />
+
+<!--        <report
+            id="sale_gross_profit_analysis_xlsx_report_tmpl"
+            string="Sales Gross Profit Analysis Report"
+            model="sale.gross.profit.analysis.wizard"
+            report_type="xlsx"
+            name="custom_sale.sale_gross_profit_analysis_xlsx"
+            file="Sales Gross Profit Analysis Report"
+            attachment_use="False"
+        />-->
+
+    </data>
+</odoo>

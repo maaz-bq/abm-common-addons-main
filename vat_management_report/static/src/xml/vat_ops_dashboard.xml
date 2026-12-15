@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="VatOpsDashboardMain">
+        <div id="bq-vat-dash" class="o_vat_ops_dashboard">
+            <div class="bq-vat-dash-filters clearfix"/>
+            <div class="bq-vat-dash-body"/>
+        </div>
+    </t>
+
+    <t t-name="VatOpsDashboardFilters">
+        <div class="form-inline">
+            <div class="form-group">
+                <label>From</label>
+                <input type="date" class="bq-vat-dash-date-from form-control"
+                       t-att-value="widget.filters.date_from || ''"/>
+            </div>
+            <div class="form-group">
+                <label>To</label>
+                <input type="date" class="bq-vat-dash-date-to form-control"
+                       t-att-value="widget.filters.date_to || ''"/>
+            </div>
+            <button type="button" class="btn btn-primary bq-vat-dash-btn bq-vat-dash-refresh">
+                Refresh
+            </button>
+            <button type="button" class="btn btn-secondary bq-vat-dash-btn bq-vat-dash-clear">
+                Clear
+            </button>
+        </div>
+    </t>
+
+    <t t-name="VatOpsDashboardEmpty">
+        <div class="bq-vat-dash-empty">
+            Set the date range and press <strong>Refresh</strong> to load KPIs.
+        </div>
+    </t>
+
+    <t t-name="VatOpsDashboardLoading">
+        <div class="bq-vat-dash-loading">
+            <i class="fa fa-spinner fa-spin"/> Loading dashboard...
+        </div>
+    </t>
+
+    <t t-name="VatOpsDashboardTiles">
+        <div class="bq-vat-dash-tiles">
+            <t t-foreach="widget.dashboardData.tiles" t-as="tile">
+                <div t-attf-class="bq-vat-dash-tile color-#{tile.color}"
+                     t-att-data-tile-key="tile.key">
+                    <div class="bq-vat-dash-tile-label">
+                        <t t-esc="tile.label"/>
+                    </div>
+                    <div class="bq-vat-dash-tile-value">
+                        <t t-esc="tile.value_display"/>
+                    </div>
+                    <t t-if="tile.count">
+                        <div class="bq-vat-dash-tile-count">
+                            <t t-esc="tile.count"/> pickings
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </div>
+        <t t-if="widget.dashboardData.meta">
+            <div class="bq-vat-dash-meta">
+                Computed at
+                <t t-esc="widget.dashboardData.meta.computed_at"/>
+            </div>
+        </t>
+    </t>
+
+</templates>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="action_generate_category_code" model="ir.actions.server">
+        <field name="name">Generate Category Code</field>
+        <field name="type">ir.actions.server</field>
+        <field name="model_id" ref="model_product_category"/>
+        <field name="binding_model_id" ref="model_product_category"/>
+        <field name="state">code</field>
+        <field name="code">
+            records.action_generate_missing_codes()
+        </field>
+    </record>
+</odoo>

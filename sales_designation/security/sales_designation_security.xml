@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!--
+            Record rules for `sales.designation.assignment`.
+
+            Default policy:
+              * Internal users (`base.group_user`) have read-only access
+                to *all* assignment records so the per-zone designation
+                lists, dashboards and computed employee zones can be
+                rendered without privilege escalation.
+              * Sales Managers (`sales_team.group_sale_manager`) and HR
+                Managers (`hr.group_hr_manager`) can create, edit, and
+                delete assignments. Day-to-day, assignment records are
+                produced automatically by the zone-side write hooks; the
+                manager groups are needed mainly for corrections.
+
+            No restrictive record rule is enforced at this stage. When a
+            stricter "see only my own assignments" policy is required,
+            uncomment the rule below.
+        -->
+
+        <!--
+        <record id="sales_designation_assignment_rule_own" model="ir.rule">
+            <field name="name">Sales Designation Assignment: own employee only</field>
+            <field name="model_id" ref="model_sales_designation_assignment"/>
+            <field name="domain_force">[('employee_id.user_id','=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="0"/>
+            <field name="perm_create" eval="0"/>
+            <field name="perm_unlink" eval="0"/>
+        </record>
+
+        <record id="sales_designation_assignment_rule_managers_all" model="ir.rule">
+            <field name="name">Sales Designation Assignment: managers see all</field>
+            <field name="model_id" ref="model_sales_designation_assignment"/>
+            <field name="domain_force">[(1,'=', 1)]</field>
+            <field name="groups" eval="[(4, ref('sales_team.group_sale_manager')), (4, ref('hr.group_hr_manager'))]"/>
+        </record>
+        -->
+
+    </data>
+</odoo>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_form_multilevel_approval" model="ir.ui.view">
+        <field name="name">sale.order.form.multilevel.approval</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Hide the original confirm button in draft state -->
+            
+            
+            <!-- Add Approve button - visible only to group_confirm_so in draft state -->
+            <xpath expr="//header" position="inside">
+                <button name="action_approve" 
+                        string="Approve" 
+                        type="object" 
+                        class="btn-primary"
+                        groups="sales_security.group_confirm_so"
+                        attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+            </xpath>
+            
+            <!-- Add Validate button - visible only to group_sale_order_accounting_clearance in approve1 state -->
+            <xpath expr="//header" position="inside">
+                <button name="action_validate" 
+                        string="Validate" 
+                        type="object" 
+                        class="btn-primary"
+                        groups="sales_security.group_sale_order_accounting_clearance"
+                        attrs="{'invisible': [('state', '!=', 'approve1')]}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="inherited_sale_order_form_check_availability_update" model="ir.ui.view">
+        <field name="name">sale.order.form.check.availability.update</field>
+        <field name="model">sale.order</field>
+
+        <!-- inherit the view that added the button -->
+        <field name="inherit_id" ref="custom_sale.inherited_sale_order_form"/>
+
+        <field name="arch" type="xml">
+            <xpath expr="//button[@id='action_check_availability']" position="attributes">
+                <attribute name="attrs">
+                    {'invisible': [('state', 'not in', ('draft', 'approve1'))]}
+                </attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

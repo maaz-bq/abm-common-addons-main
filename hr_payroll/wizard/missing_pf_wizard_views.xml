@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+        <record id="view_missing_pf_generate_wizard_form" model="ir.ui.view">
+            <field name="name">missing.pf.wizard.form</field>
+            <field name="model">missing.pf.wizard</field>
+            <field name="arch" type="xml">
+                <form string="CPF/Missing PF Generate">
+                    <group>
+                        <group>
+                            <field name="year"/>
+                            <field name="month"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="missing_pf_generate" string="Add Missing PF" type="object" class="btn-primary" confirm="Are you sure to Add Missing PF?"/>
+                        or
+                        <button name="cpf_generate" string="Set CPF" type="object" class="btn-primary" confirm="Are you sure to Set CPF?"/>
+                        or
+                        <button name="action_pf_done" string="Done/Lock PF" type="object" class="btn-primary" confirm="Are you sure to Done PF?"/>
+
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="missing_pf_generate_wizard_action" model="ir.actions.act_window">
+            <field name="name">Missing PF/CPF Add or Update(On Draft record) or PF Done/Lock</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">missing.pf.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_missing_pf_generate_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_missing_pf_generate_wizard"
+              name="Missing PF/CPF Add"
+              sequence="90"
+              action="missing_pf_generate_wizard_action"
+              parent="hr_payroll.menu_hr_employee_pf_root_sub"
+              groups="hr.group_hr_manager"
+        />
+    </data>
+</odoo>

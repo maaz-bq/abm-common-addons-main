@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="referal_wise_purchase_report_wizard_form" model="ir.ui.view">
+            <field name="name">referal.wise.purchase.report.wizard.form</field>
+            <field name="model">referal.wise.purchase.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Purchase Report">
+                    <group>
+                        <group>
+                            <field name="start_date" required="1"/>
+                            <field name="end_date" required="1"/>
+                        </group>
+                        <group>
+                            <field name="referal_id"
+                                   options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="referal_wise_purchase_report_pdf" string="Download (PDF)" type="object" class="btn-primary"/>
+<!--                        <button name="purchase_report_excel" string="Download (Excel)" type="object" class="btn-primary"/>-->
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="referal_wise_purchase_report_wizard_action" model="ir.actions.act_window">
+            <field name="name">Referal Wise Purchase Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">referal.wise.purchase.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="referal_wise_purchase_report_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!--this report menu will show in purchase management report-->
+        <menuitem id="menu_referal_wise_purchase_report"
+              name="Referal Wise Purchase Report"
+              sequence="7"
+              action="referal_wise_purchase_report_wizard_action"
+              parent="purchase.purchase_report"
+              groups="custom_common_settings.group_purchase_controller"
+        />
+
+        <!--this report menu will show in Accounting report-->
+        <menuitem id="menu_detail_purchase_report"
+              name="Referal Wise Purchase Report"
+              sequence="103"
+              action="referal_wise_purchase_report_wizard_action"
+              parent="custom_common_settings.submenu_purchase_reporting"
+              groups="account.group_account_manager"
+
+        />
+
+
+    </data>
+</odoo>

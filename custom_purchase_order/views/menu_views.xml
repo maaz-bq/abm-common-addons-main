@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+
+        <record model="ir.ui.menu" id="purchase.menu_purchase_root">
+            <field name='name'>Purchase Management</field>
+            <field name="sequence" eval="60" />
+            <field name="groups_id" eval="[(6,0,[ref('custom_common_settings.group_purchase_manage_root_menu')])]"/>
+        </record>
+        <!-- Purchase Menu: Reporting > Chane Price Report -->
+        <menuitem id="menu_change_price_report"
+              name="Sale Price Change Report"
+              sequence="2"
+              action="custom_product_common.change_price_report_wizard_action"
+              parent="purchase.purchase_report"
+              groups="custom_product_common.group_manager"
+        />
+
+        <menuitem id="menu_product_category_config_purchase" name="Product Categories"
+        parent="purchase.menu_purchase_products"
+        action="product.product_category_action_form" sequence="29"/>
+
+        <menuitem id="product_brand_common_menu" name="Product Brand"
+        parent="purchase.menu_purchase_products"
+        action="custom_product_common.product_brand_common_action" sequence="30"/>
+
+        <menuitem
+         id="menu_sales_price_update"
+         name="Sales Price Update (Product)"
+         sequence="80"
+         parent="purchase.menu_purchase_products"
+         action="custom_product_common.sales_price_update_action"
+         groups="custom_product_common.group_manager"/>
+    </data>
+</odoo>

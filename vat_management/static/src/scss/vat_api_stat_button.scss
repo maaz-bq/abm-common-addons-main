@@ -1,0 +1,31 @@
+.o_form_view .oe_button_box {
+    .btn.oe_stat_button.o_vat_api_eligible_false {
+        > .o_button_icon:before,
+        .o_stat_text {
+            color: #6c757d;
+        }
+
+        &:hover,
+        &:focus {
+            > .o_button_icon:before,
+            .o_stat_text {
+                color: #495057;
+            }
+        }
+    }
+
+    .btn.oe_stat_button.o_vat_api_eligible_true {
+        > .o_button_icon:before,
+        .o_stat_text {
+            color: #28a745;
+        }
+
+        &:hover,
+        &:focus {
+            > .o_button_icon:before,
+            .o_stat_text {
+                color: #1e7e34;
+            }
+        }
+    }
+}

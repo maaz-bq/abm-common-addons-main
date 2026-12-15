@@ -1,0 +1,154 @@
+.o_bquick_map_view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #f7f8fa;
+  overflow-x: hidden;
+}
+
+.o_bquick_map_toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #e6e9ef;
+}
+
+.o_bquick_map_title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2a37;
+  line-height: 1.2;
+}
+
+.o_bquick_map_subtitle {
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.o_bquick_map_body {
+  position: relative;
+  flex: 1 1 auto;
+  // Allow Leaflet to size correctly inside Odoo's flex layouts.
+  // min-height: 0 prevents the body from forcing page scrollbars.
+  min-height: 0;
+  overflow: hidden;
+}
+
+.o_bquick_map_container {
+  height: 100%;
+  min-height: 0;
+  background: #e5e7eb;
+}
+
+.o_bquick_map_loading,
+.o_bquick_map_empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.o_bquick_map_loading_card,
+.o_bquick_map_empty_card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #e6e9ef;
+  box-shadow: 0 6px 22px rgba(17, 24, 39, 0.12);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #111827;
+}
+
+.o_bquick_map_empty_title {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+// Leaflet tweaks for a cleaner look inside Odoo
+.o_bquick_map_view {
+  .leaflet-control-zoom a {
+    border-radius: 8px;
+  }
+  .leaflet-popup-content-wrapper {
+    border-radius: 10px;
+  }
+  .leaflet-popup-content {
+    margin: 10px 12px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  // Permanent tooltip styling (used by dashboards).
+  .o_bquick_map_permanent_tooltip {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid #e6e9ef;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(17, 24, 39, 0.12);
+    color: #111827;
+    padding: 0;
+    // Leaflet tooltips default to pointer-events:none; allow click-to-expand.
+    pointer-events: auto;
+  }
+  .o_bquick_map_permanent_tooltip .leaflet-tooltip-content {
+    margin: 0;
+  }
+}
+
+// Popup/tooltip inner layout used by dashboards
+.o_bquick_map_popup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+}
+
+.o_bquick_map_avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 1px solid #e6e9ef;
+  background: #f3f4f6;
+}
+
+.o_bquick_map_popup_title {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+// Compact + expandable permanent tooltip details
+.o_bquick_map_permanent_tooltip {
+  max-width: 260px;
+}
+
+.o_bquick_map_permanent_tooltip .o_bquick_tt_details {
+  display: none;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.o_bquick_map_permanent_tooltip .o_bquick_tt_toggle {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.o_bquick_map_permanent_tooltip.is-expanded .o_bquick_tt_details {
+  display: block;
+  white-space: normal;
+  overflow: visible;
+}
+
+// Odoo's .text-muted is too light on map tooltips; darken it locally.
+.o_bquick_map_view {
+  .o_bquick_map_popup .text-muted {
+    color: #374151 !important;
+  }
+}
+

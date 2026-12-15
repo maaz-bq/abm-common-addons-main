@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="inherited_view_picking_inherit_custom_po_lc" model="ir.ui.view">
+            <field name="name">inherited.view.picking.inherit.custom.po.lc</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='owner_id']" position="after">
+                    <field name="po_lc_id" readonly="1" forde_save="1" options="{'no_open':True,'no_create':1}" attrs="{'invisible': [('po_lc_id', '=', False)]}"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="inherited_stock_move_line_inherit_stock_form_views" model="ir.ui.view">
+            <field name="name">inherit.stock.move.line.form</field>
+            <field name="model">stock.move.line</field>
+            <field name="inherit_id" ref="stock.view_move_line_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='owner_id']" position="after">
+                    <field name="price_unit"/>
+                    <field name="total_unit_price"/>
+                    <field name="other_cost"/>
+                    <field name="total_other_cost"/>
+                    <field name="total_cost"/>
+                    <field name="sales_price"/>
+                    <field name="po_id" attrs="{'invisible': [('po_id','=', False)]}"/>
+                    <field name="sale_id" attrs="{'invisible': [('sale_id','=', False)]}"/>
+                    <field name="customer_id" attrs="{'invisible': [('customer_id','=', False)]}"/>
+                </xpath>
+                <xpath expr="//form/sheet" position="before">
+                     <div style="top:25px; right:20px" name="button_box" class="oe_button_box">
+                        <button name="action_account_move_journal"
+                                class="oe_stat_button"
+                                icon="fa-bars"
+                                type="object"
+                                string="Journal Entries">
+                        </button>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="inherited_stock_move_line_inherit_stock_tree_views" model="ir.ui.view">
+            <field name="name">inherit.stock.move.line.tree</field>
+            <field name="model">stock.move.line</field>
+            <field name="inherit_id" ref="stock.view_move_line_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='product_uom_id']" position="after">
+                    <field name="price_unit"/>
+                    <field name="total_unit_price"/>
+                    <field name="other_cost"/>
+                    <field name="total_other_cost"/>
+                    <field name="total_cost"/>
+                    <field name="sales_price"/>
+                </xpath>
+                <xpath expr="//field[@name='location_dest_id']" position="after">
+                    <field name="customer_id"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+     <record id="stock_view_picking_form_inherit_custom_mo_view_search" model="ir.ui.view">
+        <field name="name">stock.picking.search</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+             <xpath expr="//search/field[@name='origin']" position="after">
+                 <field name="mo_service_transfer_type"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Manufacture Order Receive Transfer================================== -->
+    <!--mo stock transfer action and menu-->
+    <record id="mo_stock_transfer_action" model="ir.actions.server">
+        <field name="name">Material Internal Transfer</field>
+        <field name="type">ir.actions.server</field>
+        <field name="model_id" ref="model_stock_picking"/>
+        <field name="state">code</field>
+        <field name="code">
+        action = model.get_mo_stock_transfer_by_location()
+        </field>
+   </record>
+
+    <menuitem id="sub_menu_mo_transfer"
+              name="Material Internal Transfer" sequence="35"
+              action="mo_stock_transfer_action" parent="mrp.menu_mrp_manufacturing"/>
+
+    <!--mo stock receive action and menu-->
+    <record id="mo_stock_receive_action" model="ir.actions.server">
+        <field name="name">Material Receive</field>
+        <field name="type">ir.actions.server</field>
+        <field name="model_id" ref="model_stock_picking"/>
+        <field name="state">code</field>
+        <field name="code">
+        action = model.get_mo_stock_receive_by_location()
+        </field>
+   </record>
+
+    <menuitem id="sub_menu_mo_receive"
+              name="Material Receive" sequence="40"
+              action="mo_stock_receive_action" parent="mrp.menu_mrp_manufacturing"/>
+
+</odoo>

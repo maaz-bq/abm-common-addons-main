@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sales Management → Configuration → Planning (same actions as custom_common_settings) -->
+    <menuitem id="menu_sale_config_planning"
+              name="Planning"
+              parent="sale.menu_sale_config"
+              sequence="20"
+              />
+
+    <menuitem id="menu_sale_planning_divisions"
+              name="Divisions"
+              parent="sales_zone.menu_sale_config_planning"
+              action="custom_common_settings.division_list_action"
+              sequence="5"/>
+
+    <menuitem id="menu_sale_planning_districts"
+              name="Districts"
+              parent="sales_zone.menu_sale_config_planning"
+              action="custom_common_settings.district_list_action"
+              sequence="10"/>
+
+    <menuitem id="menu_sale_planning_thana"
+              name="Upazila/Thana"
+              parent="sales_zone.menu_sale_config_planning"
+              action="custom_common_settings.thana_list_action"
+              sequence="15"/>
+
+    <menuitem id="menu_sale_planning_cluster"
+              name="Clusters"
+              parent="sales_zone.menu_sale_config_planning"
+              action="sales_zone.sale_cluster_list_action"
+              sequence="20"/>
+
+    <menuitem id="menu_sale_planning_sale_division"
+              name="Sales Divisions"
+              parent="sales_zone.menu_sale_config_planning"
+              action="sales_zone.sale_division_list_action"
+              sequence="25"/>
+
+    <menuitem id="menu_sale_planning_sale_region"
+              name="Sales Regions"
+              parent="sales_zone.menu_sale_config_planning"
+              action="sales_zone.sale_region_list_action"
+              sequence="30"/>
+
+    <menuitem id="menu_sale_planning_sale_area"
+              name="Sales Areas"
+              parent="sales_zone.menu_sale_config_planning"
+              action="sales_zone.sale_area_list_action"
+              sequence="35"/>
+
+    <menuitem id="menu_sale_planning_sale_territory"
+              name="Sales Territories"
+              parent="sales_zone.menu_sale_config_planning"
+              action="sales_zone.sale_territory_list_action"
+              sequence="40"/>
+
+    <menuitem id="menu_sale_planning_sale_market"
+              name="Sales Markets"
+              parent="sales_zone.menu_sale_config_planning"
+              action="sales_zone.sale_market_list_action"
+              sequence="45"/>
+</odoo>

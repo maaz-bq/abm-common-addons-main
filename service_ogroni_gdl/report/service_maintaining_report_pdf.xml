@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="service_maintaining_report_pdf_form" model="ir.ui.view">
+            <field name="name">service.maintaining.report.pdf.form</field>
+            <field name="model">service.maintaining.report.pdf</field>
+            <field name="arch" type="xml">
+                <form string="Service Sales Report">
+                    <group>
+                        <group>
+                            <field name="from_date" required="1"/>
+                        </group>
+                        <group>
+                            <field name="to_date" required="1"/>
+                        </group>
+                        <group>
+                            <field name="technician" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="service_maintaining_report_pdf" string="Download (PDF)" type="object" class="btn-primary" context="{'from_date': from_date, 'to_date': to_date, 'technician': technician}"/>
+                        <!--<button name="service_maintaining_report_excel" string="Download (Excel)" type="object" class="btn-primary" context="{'from_date': from_date, 'to_date': to_date, 'technician': technician}"/>-->
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="service_maintaining_report_pdf_action" model="ir.actions.act_window">
+            <field name="name">Service Sales Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">service.maintaining.report.pdf</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="service_maintaining_report_pdf_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Service Schedule Report Menu: Reporting > Service Maintaining Report (PDF) -->
+        <menuitem action="service_maintaining_report_pdf_action" id="menu_service_maintaining_report_pdf"
+            parent="menu_reporting"
+            sequence="2"
+            name="Service Sales Report"
+        />
+
+        <!-- Service Schedule List: Action > Service Maintaining Report -->
+        <act_window
+            name="Service Sales Report"
+            res_model="service.maintaining.report.pdf"
+            binding_model="service.schedule"
+            binding_views="list"
+            view_mode="form"
+            target="new"
+            view_id="service_maintaining_report_pdf_form"
+            id="action_service_maintaining_report_pdf"
+        />
+
+        <report
+            id="service_maintaining_report_pdf_tmpl"
+            string="Service Sales Report"
+            model="service.schedule"
+            report_type="qweb-pdf"
+            name="service_ogroni_gdl.service_maintaining_report_pdf"
+            file="service_ogroni_gdl.service_maintaining_report_pdf"
+            />
+        
+        <!-- Print Menu Excel -->
+        <report
+            id="report_service_sales_xlsx"
+            model="service.schedule"
+            string="Service Sales to XLSX"
+            report_type="xlsx"
+            name="service_ogroni_gdl.report_print_sales_service"
+            file="service_ogroni_gdl.report_print_sales_service"
+            attachment_use="False"
+        />
+    </data>
+</odoo>

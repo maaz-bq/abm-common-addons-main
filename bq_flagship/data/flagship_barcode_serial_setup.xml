@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <function model="flagship.shop" name="sync_flagship_barcode_serial_setup"/>
+    </data>
+</odoo>

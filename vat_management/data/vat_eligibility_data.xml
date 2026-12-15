@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="icp_vat_auto_eligibility_enabled" model="ir.config_parameter">
+            <field name="key">vat_management.auto_eligibility_enabled</field>
+            <field name="value">False</field>
+        </record>
+
+        <!-- Example defaults from eligibility math (daily 30% / monthly 30%). -->
+        <record id="vat_eligibility_cap_main" model="vat.eligibility.cap">
+            <field name="company_id" ref="base.main_company"/>
+            <field name="daily_cap_percent">30.0</field>
+            <field name="monthly_cap_percent">30.0</field>
+        </record>
+
+        <record id="channel_vat_eligibility" model="queue.job.channel">
+            <field name="name">vat_eligibility</field>
+            <field name="parent_id" ref="queue_job.channel_root"/>
+        </record>
+
+        <record id="job_function_vat_evaluate_eligibility" model="queue.job.function">
+            <field name="model_id" ref="model_stock_picking"/>
+            <field name="method">_vat_job_evaluate_eligibility</field>
+            <field name="channel_id" ref="channel_vat_eligibility"/>
+        </record>
+
+        <record id="job_function_vat_evaluate_scoped" model="queue.job.function">
+            <field name="model_id" ref="model_stock_picking"/>
+            <field name="method">_vat_job_evaluate_scoped</field>
+            <field name="channel_id" ref="channel_vat_eligibility"/>
+        </record>
+    </data>
+</odoo>

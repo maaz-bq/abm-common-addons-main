@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="warranty_policy_form_view" model="ir.ui.view">
+        <field name="name">warranty.policy.form</field>
+        <field name="model">warranty.policy</field>
+        <field name="arch" type="xml">
+            <form string="Warranty Policy">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Product Warranty">
+                            <field name="product_id" options="{'no_create': True}"/>
+                            <label for="period_value"/>
+                            <div class="o_row">
+                                <field name="period_value" class="oe_inline"/>
+                                <field name="period_unit" class="oe_inline"/>
+                            </div>
+                            <field name="std_head_id" readonly="1"/>
+                        </group>
+                        <group string="Warranty Responsibility">
+                            <field name="is_warranty_provider"/>
+                            <field name="warranty_provider_erp"
+                                   attrs="{'readonly': [('is_warranty_provider', '=', True)]}"/>
+                            <p class="text-muted" colspan="2">
+                                Origin ERP and warranty provider sent to HRMS are taken from this policy,
+                                not from the company validating the delivery. On later sales of the same serial,
+                                HRMS should keep the original values (see is_serial_redelivery in push logs).
+                            </p>
+                        </group>
+                        <group string="Audit">
+                            <field name="created_at"/>
+                            <field name="last_update"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Components" name="components">
+                            <field name="component_line_ids">
+                                <tree editable="bottom" create="false" delete="false">
+                                    <field name="product_id" readonly="1"/>
+                                    <field name="qty" readonly="1"/>
+                                    <field name="same_as_product"/>
+                                    <field name="component_policy_id"
+                                           attrs="{'invisible': [('same_as_product', '=', True)], 'required': [('same_as_product', '=', False)]}"
+                                           options="{'no_create': True}"/>
+                                    <field name="policy_id" invisible="1"/>
+                                </tree>
+                            </field>
+                            <div class="text-muted" attrs="{'invisible': [('std_head_id', '!=', False)]}">
+                                No conversion-standard BoM found for this product. Confirm the product has a done conversion standard before configuring component warranty rules.
+                            </div>
+                            <div class="text-muted" attrs="{'invisible': [('std_head_id', '=', False)]}">
+                                Only components with serial or lot tracking are listed.
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="warranty_policy_tree_view" model="ir.ui.view">
+        <field name="name">warranty.policy.tree</field>
+        <field name="model">warranty.policy</field>
+        <field name="arch" type="xml">
+            <tree string="Warranty Policies">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="period_value"/>
+                <field name="period_unit"/>
+                <field name="std_head_id"/>
+                <field name="is_warranty_provider"/>
+                <field name="warranty_provider_erp"/>
+                <field name="last_update"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="warranty_policy_search_view" model="ir.ui.view">
+        <field name="name">warranty.policy.search</field>
+        <field name="model">warranty.policy</field>
+        <field name="arch" type="xml">
+            <search string="Warranty Policies">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="std_head_id"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_by_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

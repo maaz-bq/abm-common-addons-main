@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend" inherit_id="web.assets_backend" name="bquick_employee_geolocation assets">
+        <xpath expr="." position="inside">
+            <link rel="stylesheet" type="text/scss" href="/bquick_employee_geolocation/static/src/scss/map_dashboards.scss"/>
+            <script type="text/javascript" src="/bquick_geolocation/static/src/js/map_provider.js"/>
+            <script type="text/javascript" src="/bquick_employee_geolocation/static/src/js/sr_movement_dashboard.js"/>
+            <script type="text/javascript" src="/bquick_employee_geolocation/static/src/js/sr_current_location_dashboard.js"/>
+        </xpath>
+    </template>
+</odoo>
+

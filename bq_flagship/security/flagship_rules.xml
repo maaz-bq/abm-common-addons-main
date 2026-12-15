@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Shop operators only (Flagship User / Manager). Not Flagship Admin — see group_flagship_admin implied_ids. -->
+
+    <!-- Flagship User / Manager (shared read rules) -->
+    <record id="rule_flagship_shop_user" model="ir.rule">
+        <field name="name">Flagship shop: assigned users</field>
+        <field name="model_id" ref="model_flagship_shop"/>
+        <field name="domain_force">[('user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_stock_warehouse_fs" model="ir.rule">
+        <field name="name">Flagship warehouse</field>
+        <field name="model_id" ref="stock.model_stock_warehouse"/>
+        <field name="domain_force">[('flagship_shop_id.user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_user'))]"/>
+        <field name="perm_read" eval="True"/>
+    </record>
+
+    <record id="rule_stock_location_fs" model="ir.rule">
+        <field name="name">Flagship locations</field>
+        <field name="model_id" ref="stock.model_stock_location"/>
+        <!-- Partner/customer + view roots (putaway on delivery) are outside the shop tree but required for barcode UI -->
+        <field name="domain_force">['|', ('id', 'child_of', user.flagship_location_ids.ids), ('usage', 'in', ('customer', 'supplier', 'view'))]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_user'))]"/>
+        <field name="perm_read" eval="True"/>
+    </record>
+
+    <record id="rule_stock_picking_type_fs" model="ir.rule">
+        <field name="name">Flagship operation types</field>
+        <field name="model_id" ref="stock.model_stock_picking_type"/>
+        <field name="domain_force">[('flagship_shop_id.user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_user'))]"/>
+        <field name="perm_read" eval="True"/>
+    </record>
+
+    <record id="rule_stock_picking_fs" model="ir.rule">
+        <field name="name">Flagship pickings</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="domain_force">[('picking_type_id.flagship_shop_id.user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+    </record>
+
+    <record id="rule_stock_move_fs" model="ir.rule">
+        <field name="name">Flagship stock moves</field>
+        <field name="model_id" ref="stock.model_stock_move"/>
+        <field name="domain_force">['|', ('location_id', 'child_of', user.flagship_location_ids.ids), ('location_dest_id', 'child_of', user.flagship_location_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+    </record>
+
+    <record id="rule_stock_move_line_fs" model="ir.rule">
+        <field name="name">Flagship move lines</field>
+        <field name="model_id" ref="stock.model_stock_move_line"/>
+        <field name="domain_force">['|', ('location_id', 'child_of', user.flagship_location_ids.ids), ('location_dest_id', 'child_of', user.flagship_location_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+    </record>
+
+    <record id="rule_stock_quant_fs" model="ir.rule">
+        <field name="name">Flagship quants</field>
+        <field name="model_id" ref="stock.model_stock_quant"/>
+        <field name="domain_force">[('location_id', 'child_of', user.flagship_location_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_user'))]"/>
+        <field name="perm_read" eval="True"/>
+    </record>
+
+    <record id="rule_sale_order_fs" model="ir.rule">
+        <field name="name">Flagship sale orders</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="domain_force">[('flagship_shop_id.user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_sale_order_line_fs" model="ir.rule">
+        <field name="name">Flagship sale order lines</field>
+        <field name="model_id" ref="sale.model_sale_order_line"/>
+        <field name="domain_force">[('order_id.flagship_shop_id.user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_product_pricelist_fs_user" model="ir.rule">
+        <field name="name">Flagship pricelist read</field>
+        <field name="model_id" ref="product.model_product_pricelist"/>
+        <field name="domain_force">['|', ('flagship_shop_id.user_ids', 'in', [user.id]), ('id', 'in', user.mapped('flagship_shop_ids.pricelist_id').ids)]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+    </record>
+
+    <record id="rule_product_pricelist_fs_manager" model="ir.rule">
+        <field name="name">Flagship pricelist write</field>
+        <field name="model_id" ref="product.model_product_pricelist"/>
+        <field name="domain_force">['|', ('flagship_shop_id.user_ids', 'in', [user.id]), ('id', 'in', user.mapped('flagship_shop_ids.pricelist_id').ids)]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+    </record>
+
+    <record id="rule_product_pricelist_item_fs_user" model="ir.rule">
+        <field name="name">Flagship pricelist items read</field>
+        <field name="model_id" ref="product.model_product_pricelist_item"/>
+        <field name="domain_force">[('pricelist_id.flagship_shop_id.user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_user'))]"/>
+        <field name="perm_read" eval="True"/>
+    </record>
+
+    <record id="rule_product_pricelist_item_fs_manager" model="ir.rule">
+        <field name="name">Flagship pricelist items write</field>
+        <field name="model_id" ref="product.model_product_pricelist_item"/>
+        <field name="domain_force">[('pricelist_id.flagship_shop_id.user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_res_partner_flagship_catalog" model="ir.rule">
+        <field name="name">Flagship customers</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="domain_force">[('is_flagship', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+    </record>
+
+    <record id="rule_account_payment_flagship" model="ir.rule">
+        <field name="name">Flagship payments</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="domain_force">[('flagship_shop_id.user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+    </record>
+
+    <record id="rule_account_journal_flagship" model="ir.rule">
+        <field name="name">Flagship payment journals</field>
+        <field name="model_id" ref="account.model_account_journal"/>
+        <field name="domain_force">[('id', 'in', user.mapped('flagship_shop_ids.payment_journal_id').ids)]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_user'))]"/>
+        <field name="perm_read" eval="True"/>
+    </record>
+
+    <record id="rule_account_move_flagship" model="ir.rule">
+        <field name="name">Flagship payment moves</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain_force">['|', ('journal_id', 'in', user.mapped('flagship_shop_ids.payment_journal_id').ids), ('line_ids.payment_id.flagship_shop_id.user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_user'))]"/>
+        <field name="perm_read" eval="True"/>
+    </record>
+
+    <record id="rule_account_move_line_flagship" model="ir.rule">
+        <field name="name">Flagship payment move lines</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="domain_force">['|', ('journal_id', 'in', user.mapped('flagship_shop_ids.payment_journal_id').ids), ('payment_id.flagship_shop_id.user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_user'))]"/>
+        <field name="perm_read" eval="True"/>
+    </record>
+
+    <record id="rule_mrp_bom_flagship_none" model="ir.rule">
+        <field name="name">Flagship: no BoM visibility</field>
+        <field name="model_id" ref="mrp.model_mrp_bom"/>
+        <field name="domain_force">[(0, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_mrp_bom_line_flagship_none" model="ir.rule">
+        <field name="name">Flagship: no BoM line visibility</field>
+        <field name="model_id" ref="mrp.model_mrp_bom_line"/>
+        <field name="domain_force">[(0, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_user'))]"/>
+        <field name="perm_read" eval="True"/>
+    </record>
+
+    <!-- Legacy admin OR-rules (harmless if admin is not also Flagship User). Kept for dual-group assignments. -->
+    <record id="rule_flagship_admin_shop" model="ir.rule">
+        <field name="name">Flagship admin: all shops</field>
+        <field name="model_id" ref="model_flagship_shop"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_admin'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_flagship_admin_sale" model="ir.rule">
+        <field name="name">Flagship admin: all flagship orders</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="domain_force">['|', ('flagship_shop_id', '=', False), (1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_flagship_admin'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+</odoo>

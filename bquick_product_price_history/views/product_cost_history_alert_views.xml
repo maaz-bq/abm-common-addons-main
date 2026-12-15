@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_cost_history_alert_settings_form" model="ir.ui.view">
+        <field name="name">product.cost.history.alert.settings.form</field>
+        <field name="model">product.cost.history.alert.settings</field>
+        <field name="arch" type="xml">
+            <form string="Cost Change Alert Settings">
+                <header>
+                    <button name="action_send_test_alert_email_from_settings"
+                            type="object"
+                            string="Send Test Email"
+                            class="btn-secondary"
+                            groups="stock.group_stock_manager"
+                            confirm="Send a test email to all stakeholder addresses below using the latest row from Cost Change Alerts?"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="threshold_percent"/>
+                    </group>
+                    <group string="Stakeholder Emails">
+                        <field name="stakeholder_line_ids" nolabel="1">
+                            <tree editable="bottom">
+                                <field name="email" placeholder="name@company.com"/>
+                            </tree>
+                        </field>
+                    </group>
+                    <field name="stakeholder_emails" invisible="1"/>
+                    <p class="text-muted">
+                        Add one row per email address (use <strong>Add a line</strong>).
+                        When total cost (standard price + other cost) changes by more than
+                        the threshold percentage, the line appears on the
+                        <strong>Cost Change Alerts</strong> dashboard and an email is sent
+                        to each address listed here.
+                    </p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_open_product_cost_history_alert_settings" model="ir.actions.server">
+        <field name="name">Cost Change Alert Settings</field>
+        <field name="model_id" ref="model_product_cost_history_alert_settings"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_settings()</field>
+    </record>
+
+    <menuitem id="menu_product_cost_history_alert_settings"
+              name="Cost Change Alert Settings"
+              parent="stock.menu_stock_config_settings"
+              action="action_open_product_cost_history_alert_settings"
+              sequence="45"
+              groups="stock.group_stock_manager"/>
+
+    <record id="action_product_cost_history_alerts_dashboard" model="ir.actions.act_window">
+        <field name="name">Cost Change Alerts</field>
+        <field name="res_model">product.cost.history</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('threshold_exceeded', '=', True)]</field>
+        <field name="context">{'search_default_threshold_exceeded': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No cost changes above the configured threshold.
+            </p>
+            <p>
+                Adjust the threshold under
+                <em>Inventory → Configuration → Cost Change Alert Settings</em>.
+            </p>
+        </field>
+    </record>
+
+    <record id="view_product_cost_history_alert_dashboard_tree" model="ir.ui.view">
+        <field name="name">product.cost.history.alert.dashboard.tree</field>
+        <field name="model">product.cost.history</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <tree string="Cost Change Alerts"
+                  decoration-danger="threshold_exceeded"
+                  default_order="date_ext desc">
+                <field name="product_id"/>
+                <field name="categ_id"/>
+                <field name="operation_type"/>
+                <field name="total_old_cost"/>
+                <field name="total_new_cost"/>
+                <field name="cost_change_prcnt" string="Cost Change %"/>
+                <field name="threshold_exceeded" invisible="1"/>
+                <field name="purchase_ref"/>
+                <field name="origin_ref"/>
+                <field name="source_create_date"/>
+                <field name="date_ext"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_product_cost_history_form_readonly" model="ir.ui.view">
+        <field name="name">product.cost.history.form</field>
+        <field name="model">product.cost.history</field>
+        <field name="arch" type="xml">
+            <form string="Product Cost History" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="product_id"/>
+                            <field name="categ_id"/>
+                            <field name="operation_type"/>
+                            <field name="purchase_ref"/>
+                            <field name="origin_ref"/>
+                        </group>
+                        <group>
+                            <field name="source_create_date"/>
+                            <field name="date_ext"/>
+                            <field name="total_old_cost"/>
+                            <field name="total_new_cost"/>
+                            <field name="cost_change_prcnt"/>
+                            <field name="threshold_exceeded"/>
+                        </group>
+                    </group>
+                    <group string="Cost Breakdown">
+                        <group>
+                            <field name="old_standard_price"/>
+                            <field name="new_standard_price"/>
+                            <field name="old_other_cost"/>
+                            <field name="new_other_cost"/>
+                        </group>
+                        <group>
+                            <field name="old_quantity"/>
+                            <field name="new_quantity"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_product_cost_history_alerts_dashboard_view_tree" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_product_cost_history_alert_dashboard_tree"/>
+        <field name="act_window_id" ref="action_product_cost_history_alerts_dashboard"/>
+    </record>
+
+    <menuitem id="menu_product_cost_history_alerts_dashboard"
+              name="Cost Change Alerts"
+              parent="stock.menu_warehouse_report"
+              action="action_product_cost_history_alerts_dashboard"
+              sequence="3"
+              groups="stock.group_stock_manager"/>
+</odoo>

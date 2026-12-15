@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- cheque number added in vendor payment form-->
+    <record id="inherited_vendor_payment_form_view" model="ir.ui.view">
+        <field name="name">account.vendor.payment.inherited.view</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form" />
+          <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="po_id" options="{'no_create': True, 'no_create_edit': True}"
+                       attrs="{'invisible': ['|',('partner_type', '!=', 'supplier'),('payment_type', '!=', 'outbound')],'readonly':[('state','=','posted')]}"
+                       domain="[('partner_id', '=', partner_id),('state', '=', 'draft')]"/>
+            </xpath>
+          </field>
+    </record>
+
+    <record id="view_account_payment_tree_search" model="ir.ui.view">
+        <field name="name">account.payment.tree.search</field>
+        <field name="model">account.payment</field>
+        <field eval="3" name="priority"/>
+        <field name="inherit_id" ref="account.view_account_payment_search"/>
+        <field name="arch" type="xml">
+            <!-- Filter by customer mobile -->
+            <xpath expr="//search/field[@name='name']" position="after">
+                <field name="po_id" string="Purchase Order No"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

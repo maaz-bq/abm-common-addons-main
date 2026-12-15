@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="act_res_partner_count_cheque_book" model="ir.actions.act_window">
+            <field name="name">Cheque Book</field>
+            <field name="res_model">cheque.book.account.details</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{'search_default_partner_id': active_id, 'default_partner_id': active_id}</field>
+    </record>
+
+    <record id="res_partner_view_cheque_book_buttons" model="ir.ui.view">
+        <field name="name">res.partner.view.cheque.book.buttons</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="priority" eval="12"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button class="oe_stat_button" name="%(act_res_partner_count_cheque_book)d" type="action"
+                    icon="fa-money" help="Cheque Book" attrs="{'invisible':[('cheque_book_count','=',0)]}">
+                    <field string="Cheque Book" name="cheque_book_count" widget="statinfo"/>
+                </button>
+            </div>
+        </field>
+    </record>
+
+     <record id="act_res_partner_count_receipt_cheque" model="ir.actions.act_window">
+            <field name="name">Receipt Cheque</field>
+            <field name="res_model">receipt.cheque.book</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{'search_default_partner_id': active_id, 'default_partner_id': active_id}</field>
+    </record>
+
+    <record id="res_partner_view_receipt_cheque_book_buttons" model="ir.ui.view">
+        <field name="name">res.partner.view.cheque.book.buttons</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="priority" eval="12"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button class="oe_stat_button" name="%(act_res_partner_count_receipt_cheque)d" type="action"
+                    icon="fa-money" help="Receipt Cheque" attrs="{'invisible':[('receipt_cheque_count','=',0)]}">
+                    <field string="Receipt Cheque" name="receipt_cheque_count" widget="statinfo"/>
+                </button>
+            </div>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="pending_service_schedule_report_pdf">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style type="text/css">
+                        table {
+                            font-family: arial, sans-serif;
+                            border-collapse: collapse;
+                            width: 100%;
+                        }
+
+                        td, th {
+                            border: 1px solid #dddddd;
+                            padding: 5px;
+                        }
+
+                        th{
+                            background: #90ee90;
+                            text-align: center;
+                        }
+
+                        tr:nth-child(even) {
+                            background-color: #dddddd;
+                        }
+
+                        h2 {
+                            color:green;
+                            text-align:center !important;
+                        }
+                    </style>
+                    <div class="oe_structure"/>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2>Service Schedule Report: <span t-esc="context_timestamp(datetime.datetime.now() - datetime.timedelta(days=1)).strftime('%d-%b-%Y')"/></h2>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="align-middle">Sl.</th>
+                                    <th class="align-middle"><strong>Created Date </strong></th>
+                                    <th class="align-middle"><strong>Schedule No.</strong></th>
+                                    <th class="align-middle"><strong>Service Date </strong></th>
+                                    <th class="align-middle"><strong>Customer Name </strong></th>
+                                    <th class="align-middle"><strong>Mobile </strong></th>
+                                    <th class="align-middle"><strong>Address </strong></th>
+                                    <th class="align-middle"><strong>Product Name</strong></th>
+                                    <th class="align-middle"><strong>Sold Date </strong></th>
+                                    <th class="align-middle"><strong>Warranty Exp.</strong></th>
+                                    <th class="align-middle"><strong>Free/ Paid</strong></th>
+                                    <th class="align-middle"><strong>Technician Name</strong></th>
+                                    <t t-if="state=='all'">
+                                        <th class="align-middle"><strong>Service Status</strong></th>
+                                    </t>
+                                    <t t-if="state in ('all', 'incomplete')">
+                                        <th class="align-middle"><strong>Incomplete Reason</strong></th>
+                                    </t>
+                                    <th class="align-middle"><strong>Customer Feedback</strong></th>
+                                    <th class="align-middle"><strong>Customer Comment</strong></th>
+                                    <th class="align-middle"><strong>Service Dept Comment</strong></th>
+                                    <!--
+                                    <th><strong>Product Problems</strong></th>
+                                    <th><strong>Complain Details</strong></th>
+                                    -->
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-foreach="ss" t-as="o">
+                                    <tr>
+                                        <td class="text-center">
+                                            <t t-if="o['service_status'] == 'pending'">
+                                                <span style="color: #FF0000;">
+                                                    <t t-esc="sl_no" />
+                                                </span>
+                                            </t>
+                                            <t t-if="o['service_status'] == 'incomplete'">
+                                                <span style="color: #000080;">
+                                                    <t t-esc="sl_no" />
+                                                </span>
+                                            </t>
+                                            <t t-if="not o['service_status'] in ('pending', 'incomplete')">
+                                                <t t-esc="sl_no" />
+                                            </t>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-if="o['service_status'] == 'pending'">
+                                                <span style="color: #FF0000;">
+                                                    <t t-esc="o['service_create_date']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="o['service_status'] == 'incomplete'">
+                                                <span style="color: #000080;">
+                                                    <t t-esc="o['service_create_date']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="not o['service_status'] in ('pending', 'incomplete')">
+                                                <t t-esc="o['service_create_date']" />
+                                            </t>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-if="o['service_status'] == 'pending'">
+                                                <span style="color: #FF0000;">
+                                                    <t t-esc="o['service_no']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="o['service_status'] == 'incomplete'">
+                                                <span style="color: #000080;">
+                                                    <t t-esc="o['service_no']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="not o['service_status'] in ('pending', 'incomplete')">
+                                                <t t-esc="o['service_no']"/>
+                                            </t>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-if="o['service_status'] == 'pending'">
+                                                <span style="color: #FF0000;">
+                                                    <t t-esc="o['service_date']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="o['service_status'] == 'incomplete'">
+                                                <span style="color: #000080;">
+                                                    <t t-esc="o['service_date']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="not o['service_status'] in ('pending', 'incomplete')">
+                                                <t t-esc="o['service_date']"/>
+                                            </t>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-if="o['service_status'] == 'pending'">
+                                                <span style="color: #FF0000;">
+                                                    <t t-esc="o['customer_name']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="o['service_status'] == 'incomplete'">
+                                                <span style="color: #000080;">
+                                                    <t t-esc="o['customer_name']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="not o['service_status'] in ('pending', 'incomplete')">
+                                                <t t-esc="o['customer_name']"/>
+                                            </t>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-if="o['service_status'] == 'pending'">
+                                                <span style="color: #FF0000;">
+                                                    <t t-esc="o['customer_mobile']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="o['service_status'] == 'incomplete'">
+                                                <span style="color: #000080;">
+                                                    <t t-esc="o['customer_mobile']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="not o['service_status'] in ('pending', 'incomplete')">
+                                                <t t-esc="o['customer_mobile']"/>
+                                            </t>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-if="o['service_status'] == 'pending'">
+                                                <span style="color: #FF0000;">
+                                                    <t t-esc="o['address']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="o['service_status'] == 'incomplete'">
+                                                <span style="color: #000080;">
+                                                    <t t-esc="o['address']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="not o['service_status'] in ('pending', 'incomplete')">
+                                                <t t-esc="o['address']"/>
+                                            </t>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-if="o['service_status'] == 'pending'">
+                                                <span style="color: #FF0000;">
+                                                    <t t-esc="o['product_name']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="o['service_status'] == 'incomplete'">
+                                                <span style="color: #000080;">
+                                                    <t t-esc="o['product_name']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="not o['service_status'] in ('pending', 'incomplete')">
+                                                <t t-esc="o['product_name']"/>
+                                            </t>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-if="o['service_status'] == 'pending'">
+                                                <span style="color: #FF0000;">
+                                                    <t t-esc="o['sold_date']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="o['service_status'] == 'incomplete'">
+                                                <span style="color: #000080;">
+                                                    <t t-esc="o['sold_date']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="not o['service_status'] in ('pending', 'incomplete')">
+                                                <t t-esc="o['sold_date']"/>
+                                            </t>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-if="o['service_status'] == 'pending'">
+                                                <span style="color: #FF0000;">
+                                                    <t t-esc="o['warranty_exp']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="o['service_status'] == 'incomplete'">
+                                                <span style="color: #000080;">
+                                                    <t t-esc="o['warranty_exp']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="not o['service_status'] in ('pending', 'incomplete')">
+                                                <t t-esc="o['warranty_exp']"/>
+                                            </t>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-if="o['service_status'] == 'pending'">
+                                                <span style="color: #FF0000;">
+                                                    <t t-esc="o['payment_type']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="o['service_status'] == 'incomplete'">
+                                                <span style="color: #000080;">
+                                                    <t t-esc="o['payment_type']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="not o['service_status'] in ('pending', 'incomplete')">
+                                                <t t-esc="o['payment_type']"/>
+                                            </t>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-if="o['service_status'] == 'pending'">
+                                                <span style="color: #FF0000;">
+                                                    <t t-esc="o['technician_name']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="o['service_status'] == 'incomplete'">
+                                                <span style="color: #000080;">
+                                                    <t t-esc="o['technician_name']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="not o['service_status'] in ('pending', 'incomplete')">
+                                                <t t-esc="o['technician_name']"/>
+                                            </t>
+                                        </td>
+                                        <t t-if="state=='all'">
+                                            <td class="text-center">
+                                                <t t-if="o['service_status'] == 'confirm'">
+                                                    Confirm
+                                                </t>
+                                                <t t-if="o['service_status'] == 'done'">
+                                                    Completed
+                                                </t>
+                                                <t t-if="not o['service_status'] == 'confirm'">
+                                                    <t t-if="o['service_status'] == 'pending'">
+                                                        <span style="color: #FF0000;">
+                                                            <t t-esc="o['service_status'].title()"/>
+                                                        </span>
+                                                    </t>
+                                                    <t t-if="o['service_status'] == 'incomplete'">
+                                                        <span style="color: #000080;">
+                                                             <t t-esc="o['service_status'].title()"/>
+                                                        </span>
+                                                    </t>
+                                                    <t t-if="not o['service_status'] in ('pending', 'incomplete', 'done')">
+                                                        <t t-esc="o['service_status'].title()"/>
+                                                    </t>
+                                                </t>
+                                            </td>
+                                        </t>
+                                        <t t-if="state in ('all', 'incomplete')">
+                                            <td class="text-center">
+                                                <t t-if="o['service_status'] == 'incomplete'">
+                                                    <span style="color: #000080;">
+                                                        <t t-esc="o['incomplete_reason']"/>
+                                                    </span>
+                                                </t>
+                                            </td>
+                                        </t>
+                                        <td class="text-center">
+                                            <t t-if="o['service_status'] == 'pending'">
+                                                <span style="color: #FF0000;">
+                                                    <t t-esc="o['customer_feedback']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="o['service_status'] == 'incomplete'">
+                                                <span style="color: #000080;">
+                                                    <t t-esc="o['customer_feedback']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="not o['service_status'] in ('pending', 'incomplete')">
+                                                <t t-esc="o['customer_feedback']"/>
+                                            </t>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-if="o['service_status'] == 'pending'">
+                                                <span style="color: #FF0000;">
+                                                    <t t-esc="o['customer_comment']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="o['service_status'] == 'incomplete'">
+                                                <span style="color: #000080;">
+                                                    <t t-esc="o['customer_comment']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="not o['service_status'] in ('pending', 'incomplete')">
+                                                <t t-esc="o['customer_comment']"/>
+                                            </t>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-if="o['service_status'] == 'pending'">
+                                                <span style="color: #FF0000;">
+                                                    <t t-esc="o['service_dept_comment']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="o['service_status'] == 'incomplete'">
+                                                <span style="color: #000080;">
+                                                    <t t-esc="o['service_dept_comment']" />
+                                                </span>
+                                            </t>
+                                            <t t-if="not o['service_status'] in ('pending', 'incomplete')">
+                                                <t t-esc="o['service_dept_comment']"/>
+                                            </t>
+                                        </td>
+                                        <!--
+                                        <td>
+                                            <t t-esc="o['mobile_customer_type']"/>
+                                        </td>
+                                        
+                                        <td>
+                                            <t t-esc="o['service_type']"/>
+                                        </td>
+                                        
+                                        <td>
+                                            <t t-esc="o['product_problem']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="o['customer_remark']"/>
+                                        </td>
+                                        
+                                        <td>
+                                            <t t-esc="o['service_detail']"/>
+                                        </td>
+                                        -->
+                                        <t t-set="sl_no" t-value="sl_no+1"/>
+                                    </tr>
+                                </t>
+                                
+                            </tbody>
+                            <!--
+                            <thead>
+                                <tr>
+                                    <th>Sl.</th>
+                                    <th><strong>Service </strong></th>
+                                    <th><strong>Service Date </strong></th>
+                                    <th><strong>Service Created Date </strong></th>
+                                    <th><strong>Next Service Date </strong></th>
+                                    <th><strong>Last Service Date </strong></th>
+                                    <th><strong>Customer Name </strong></th>
+                                    <th><strong>Customer ID/Mobile No. </strong></th>
+                                    <th><strong>Address </strong></th>
+                                    <th><strong>Alternative Contact </strong></th>
+
+                                    <th><strong>Product Name </strong></th>
+                                    <th><strong>Payment Type </strong></th>
+                                    
+                                    <th><strong>Sold Date </strong></th>
+                                    <th><strong>Warranty Exp. </strong></th>
+                                    
+                                    <th><strong>Technician Name</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-foreach="ss" t-as="o">
+                                    
+                                    <tr>
+                                        <td>
+                                            <t t-esc="sl_no" />
+                                        </td>
+                                        <td>
+                                            <t t-esc="o['schedule_no']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="o['service_date']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="o['service_create_date']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="o['next_service_date']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="o['last_service_date']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="o['customer_name']"/>
+                                            
+                                        </td>
+                                        <td>
+                                            <t t-esc="o['customer_mobile']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="o['address']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="o['alternative_contact']"/>
+                                        </td>
+                                        
+                                        <td>
+                                            <t t-esc="o['product_name']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="o['payment_type']"/>
+                                        </td>
+                                        
+                                        <td>
+                                            <t t-esc="o['sold_date']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="o['warranty_exp']"/>
+                                        </td>
+                                        
+                                        <td>
+                                            <t t-esc="o['technician_name']"/>
+                                        </td>
+                                        <t t-set="sl_no" t-value="sl_no+1"/>
+                                    </tr>
+                                    
+                                </t>
+                                
+                            </tbody>
+                            -->
+
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

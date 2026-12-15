@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="dealer_wise_yearly_turnover_wizard_form" model="ir.ui.view">
+            <field name="name">dealer.wise.yearly.turnover.wizard.form</field>
+            <field name="model">dealer.wise.yearly.turnover.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Dealer Wise Yearly Tunrover">
+                    <group>
+                        <group string="Years">
+                            <field name="first_year"/>
+                            <field name="second_year"/>
+                        </group>
+                        <group string="Zone Filters">
+                            <field name="zone_level"/>
+                            <field name="country_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   attrs="{'invisible': [('zone_level', '!=', 'country')]}"/>
+                            <field name="cluster_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   attrs="{'invisible': [('zone_level', '!=', 'cluster')]}"/>
+                            <field name="division_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   attrs="{'invisible': [('zone_level', '!=', 'division')]}"/>
+                            <field name="region_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   attrs="{'invisible': [('zone_level', '!=', 'region')]}"/>
+                            <field name="area_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   attrs="{'invisible': [('zone_level', '!=', 'area')]}"/>
+                            <field name="territory_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   attrs="{'invisible': [('zone_level', '!=', 'territory')]}"/>
+                            <field name="thana_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   attrs="{'invisible': [('zone_level', '!=', 'thana')]}"/>
+                            <field name="market_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   attrs="{'invisible': [('zone_level', '!=', 'market')]}"/>
+                        </group>
+                        <group string="Customer Filters">
+                            <field name="partner_type"/>
+                            <field name="partner_id"
+                                   options="{'no_open': True, 'no_create': True, 'no_create_edit': True, 'no_quick_create': True}"/>
+                            <field name="crm_team_id"
+                                   options="{'no_open': True, 'no_create': True, 'no_create_edit': True, 'no_quick_create': True}"/>
+                            <field name="salesperson_id"
+                                   options="{'no_open': True, 'no_create': True, 'no_create_edit': True, 'no_quick_create': True}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="download_excel" string="Download (Excel)" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="dealer_wise_yearly_turnover_wizard_action" model="ir.actions.act_window">
+            <field name="name">Dealer Wise Yearly Tunrover</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">dealer.wise.yearly.turnover.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="dealer_wise_yearly_turnover_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_dealer_wise_yearly_turnover_report"
+                  name="Dealer Wise Yearly Tunrover"
+                  sequence="32"
+                  action="dealer_wise_yearly_turnover_wizard_action"
+                  parent="sale.menu_sale_report"/>
+
+        <menuitem id="menu_dealer_wise_yearly_turnover_report_acc"
+                  name="Dealer Wise Yearly Tunrover"
+                  sequence="32"
+                  action="dealer_wise_yearly_turnover_wizard_action"
+                  parent="custom_common_settings.submenu_sales_reporting"
+                  groups="account.group_account_manager"/>
+    </data>
+</odoo>

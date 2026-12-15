@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="delivery_report_inherit" inherit_id="stock.report_delivery_document">
+
+        <xpath expr="//div[@class='row mt32 mb32']" position="inside">
+            <div t-if="o.origin" class="col-auto" name="div_origin">
+                <strong>Status:</strong>
+                <p t-field="o.state"/>
+            </div>
+        </xpath>
+<!--        <xpath expr="//h2" position="replace">-->
+<!--            <t t-if="'/OUT/' in o.name">-->
+<!--                <h2 style="text-align:center;">Delivery Note- <span t-field="o.name"/></h2>-->
+<!--            </t>-->
+<!--            <t t-if="'/IN/' in o.name">-->
+<!--                <h2 style="text-align:center;"><span t-field="o.origin"/></h2>-->
+<!--            </t>-->
+<!--        </xpath>-->
+
+    </template>
+</odoo>

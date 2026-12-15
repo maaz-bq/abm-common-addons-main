@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <report
+        id="report_zone_wise_sales_report"
+        string="Zone Wise Sales Report"
+        model="zone.wise.sales.report.wizard"
+        report_type="qweb-pdf"
+        name="sales_zone.zone_wise_sales_report_document"
+        file="sales_zone.zone_wise_sales_report_document"
+        paperformat="base.paperformat_euro"
+    />
+</odoo>

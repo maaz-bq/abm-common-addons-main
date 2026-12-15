@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <report
+            id="action_report_lot_serial_zpl_2x1"
+            model="stock.production.lot"
+            string="Lot/Serial Numbers (ZPL) 2*1"
+            report_type="qweb-text"
+            name="lot_serial_traceability.label_lot_zpl_2x1_view"
+            file="lot_serial_traceability.label_lot_zpl_2x1_view"
+            print_report_name="'LotSerial_ZPL_2x1_%s' % object.name"
+        />
+        <report
+            id="action_report_lot_serial_zpl_1_5x1"
+            model="stock.production.lot"
+            string="Lot/Serial Numbers (ZPL) 1.5*1"
+            report_type="qweb-text"
+            name="lot_serial_traceability.label_lot_zpl_1_5x1_view"
+            file="lot_serial_traceability.label_lot_zpl_1_5x1_view"
+            print_report_name="'LotSerial_ZPL_1_5x1_%s' % object.name"
+        />
+        <report
+            id="action_report_lot_serial_zpl_4x3"
+            model="stock.production.lot"
+            string="Lot/Serial Numbers (ZPL) 4*3"
+            report_type="qweb-text"
+            name="lot_serial_traceability.label_lot_zpl_4x3_view"
+            file="lot_serial_traceability.label_lot_zpl_4x3_view"
+            print_report_name="'LotSerial_ZPL_4x3_%s' % object.name"
+        />
+    </data>
+</odoo>

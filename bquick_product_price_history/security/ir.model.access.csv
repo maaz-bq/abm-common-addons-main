@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_cost_history,product.cost.history,model_product_cost_history,base.group_user,1,1,1,1
+access_product_cost_history_alert_settings_user,product.cost.history.alert.settings,model_product_cost_history_alert_settings,stock.group_stock_user,1,0,0,0
+access_product_cost_history_alert_settings_manager,product.cost.history.alert.settings,model_product_cost_history_alert_settings,stock.group_stock_manager,1,1,1,1
+access_product_cost_history_alert_stakeholder_user,product.cost.history.alert.stakeholder,model_product_cost_history_alert_stakeholder,stock.group_stock_user,1,0,0,0
+access_product_cost_history_alert_stakeholder_manager,product.cost.history.alert.stakeholder,model_product_cost_history_alert_stakeholder,stock.group_stock_manager,1,1,1,1

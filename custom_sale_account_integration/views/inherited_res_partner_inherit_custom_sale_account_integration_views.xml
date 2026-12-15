@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="inherit_view_partner_form_inherit_custom_sale_account_integration" model="ir.ui.view">
+        <field name="name">inherit.partner.property.inherit.custom.sale.account.integration.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+        	<xpath expr="//field[@name='website']" position="after">
+                <field name="marketing_team_lead_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'required': [('customer_rank', '=', 1)]}"/>
+                <field name="sales_representative_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'required': [('customer_rank', '=', 1)]}"/>
+            </xpath>
+            <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='sales_purchases']/group[@name='container_row_2']/group[@name='sale']/field[@name='user_id']" position="attributes">
+                <attribute name="string">Bill Person</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

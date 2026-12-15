@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Approved Cash Requisition Tree View -->
+    <record id="view_approved_cash_requisition_tree" model="ir.ui.view">
+        <field name="name">approved.cash.requisition.tree</field>
+        <field name="model">cash.requisition</field>
+        <field name="arch" type="xml">
+            <tree string="Cash Requisition List" decoration-muted="state=='cancel'" decoration-info="state=='draft'" decoration-success="state=='issued'" multi_edit="1" delete="0" create="0">
+                <field name="name" string="Cash Requisition Number" readonly="1"/>
+                <field name="user_id" string="Created By" readonly="1"/>
+                <field name="created_date" string="Created Date" readonly="1"/>
+                <field name="debit_acc_id" string="Debit Account" readonly="1"/>
+                <field name="credit_acc_id" string="Credit Account" readonly="1"/>
+                <field name="state" string="State" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Approved Cash Requisition Action -->
+    <record id="approved_cash_requisition_action" model="ir.actions.act_window">
+        <field name="name">Approved Cash Requisition</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">tree,form</field>
+        <field name="res_model">cash.requisition</field>
+        <field name="domain">[('state', '=', 'approve')]</field>
+        <field name="view_id" ref="requisition_management.view_approved_cash_requisition_tree"/>
+    </record>
+
+<!--    &lt;!&ndash; Approved Cash Requisition Tree View &ndash;&gt;
+    <record id="approved_cash_requisition_tree" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="requisition_management.view_cash_requisition_tree"/>
+        <field name="act_window_id" ref="approved_cash_requisition_action"/>
+    </record>-->
+
+    <!-- Approved Requisition menu -->
+    <menuitem id="menu_approved_cash_requisition" name="Approved Cash Requisition" parent="sub_menu_cash_requisition" action="approved_cash_requisition_action" sequence="2"/>
+</odoo>

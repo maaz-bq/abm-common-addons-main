@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_salesperson_target_root" name="Salesperson Target" parent="sale.sale_menu_root" sequence="4"/>
+</odoo>

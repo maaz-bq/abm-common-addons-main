@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Early Service Wizard -->
+        <record id="view_reschedule_service" model="ir.ui.view">
+            <field name="name">Early/Extra Service</field>
+            <field name="model">reschedule.service</field>
+            <field name="arch" type="xml">
+                <form string="Early Service">
+                    <div>
+                        <h3>
+                            <p class="text-warning text-center">
+                                <!--
+                                <strong>Note: </strong>All other pending service schedules will be rescheduled automatically, associated with this order. 
+                                -->
+                            </p>
+                        </h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="reschedule_date" required="1"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="reschedule_service" string="Submit Re-Schedule" type="object" class="oe_highlight" context="{'reschedule_date': reschedule_date}"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+             </form>
+            </field>
+        </record>
+
+        <record id="action_reschedule_service" model="ir.actions.act_window">
+            <field name="name">Early/Extra Service</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">reschedule.service</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

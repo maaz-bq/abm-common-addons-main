@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_lot_sticker_print_wizard_form" model="ir.ui.view">
+            <field name="name">lot.sticker.print.wizard.form</field>
+            <field name="model">lot.sticker.print.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Print Lot/Serial Labels">
+                    <group>
+                        <field name="company_id"/>
+                        <field name="output_type"/>
+                        <field name="size_code"/>
+                        <field name="sticker_format_id" options="{'no_create_edit': False}"/>
+                    </group>
+                    <footer>
+                        <button string="Print" type="object" name="action_print" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_lot_sticker_print_wizard" model="ir.actions.act_window">
+            <field name="name">Print Lot Labels (choose format)</field>
+            <field name="res_model">lot.sticker.print.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="stock.model_stock_production_lot"/>
+            <field name="binding_type">action</field>
+        </record>
+    </data>
+</odoo>
+

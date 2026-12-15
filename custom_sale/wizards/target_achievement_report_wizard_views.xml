@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+        <record id="view_target_achievement_report_wizard_form" model="ir.ui.view">
+            <field name="name">target.achievement.report.wizard.form</field>
+            <field name="model">target.achievement.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Target Achievement Report">
+                    <group>
+                        <group>
+                            <field name="year"/>
+                            <field name="month"/>
+                        </group>
+                        <group>
+                            <field name="user_id"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="target_achievement_report_pdf" string="Download (PDF)" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="target_achievement_report_wizard_action" model="ir.actions.act_window">
+            <field name="name">Target Achievement Report Wizard</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">target.achievement.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_target_achievement_report_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Salesman Cannot Create Any Target in Tree View When User Own Documents Only-->
+        <record id="view_salesman_target_tree_salesman_access" model="ir.ui.view">
+            <field name="name">salesman.target.tree.salesman.access</field>
+            <field name="model">salesman.target</field>
+            <field name="inherit_id" ref="custom_sale.view_salesman_target_tree"/>
+            <field name="groups_id" eval="[(6, 0, [ref('sales_team.group_sale_salesman')])]"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tree" position="attributes">
+                    <attribute name="create">false</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Salesman Cannot Create Any Target in Tree View When User All Documents-->
+        <record id="view_salesman_target_tree_salesman_all_access" model="ir.ui.view">
+            <field name="name">salesman.target.tree.salesman.all.access</field>
+            <field name="model">salesman.target</field>
+            <field name="inherit_id" ref="custom_sale.view_salesman_target_tree"/>
+            <field name="groups_id" eval="[(6, 0, [ref('sales_team.group_sale_salesman_all_leads')])]"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tree" position="attributes">
+                    <attribute name="create">false</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Manager Can Create Any Target in Tree View When Manager Access-->
+        <record id="view_salesman_target_tree_manager_access" model="ir.ui.view">
+            <field name="name">salesman.target.tree.manager.access</field>
+            <field name="model">salesman.target</field>
+            <field name="inherit_id" ref="custom_sale.view_salesman_target_tree"/>
+            <field name="groups_id" eval="[(6, 0, [ref('sales_team.group_sale_manager')])]"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tree" position="attributes">
+                    <attribute name="create">true</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Salesman Cannot Create,Edit Any Target in Form View When User Own Documents Only-->
+        <record id="view_salesman_target_form_salesman_access" model="ir.ui.view">
+            <field name="name">salesman.target.form.salesman.access</field>
+            <field name="model">salesman.target</field>
+            <field name="inherit_id" ref="custom_sale.view_salesman_target_form"/>
+            <field name="groups_id" eval="[(6, 0, [ref('sales_team.group_sale_salesman')])]"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form" position="attributes">
+                    <attribute name="edit">false</attribute>
+                    <attribute name="create">false</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Salesman Cannot Create,Edit Any Target in Form View When User All Documents-->
+        <record id="view_salesman_target_form_salesman_all_access" model="ir.ui.view">
+            <field name="name">salesman.target.form.salesman.all.access</field>
+            <field name="model">salesman.target</field>
+            <field name="inherit_id" ref="custom_sale.view_salesman_target_form"/>
+            <field name="groups_id" eval="[(6, 0, [ref('sales_team.group_sale_salesman_all_leads')])]"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form" position="attributes">
+                    <attribute name="edit">false</attribute>
+                    <attribute name="create">false</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Manager Can Create, Edit Any Target in Form View When Manager Access-->
+        <record id="view_salesman_target_form_manager_access" model="ir.ui.view">
+            <field name="name">salesman.target.form.manager.access</field>
+            <field name="model">salesman.target</field>
+            <field name="inherit_id" ref="custom_sale.view_salesman_target_form"/>
+            <field name="groups_id" eval="[(6, 0, [ref('sales_team.group_sale_manager')])]"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form" position="attributes">
+                    <attribute name="edit">true</attribute>
+                    <attribute name="create">true</attribute>
+                </xpath>
+            </field>
+        </record>
+		
+        <!-- Sales Menu: Salesman Target > Target Achievement Report -->
+        <menuitem id="menu_target_achievement_report_wizard"
+              name="Target Achievement Report"
+              sequence="1"
+              action="target_achievement_report_wizard_action"
+              parent="custom_sale.menu_salesman_target_root"
+              groups="sales_team.group_sale_manager"
+        />
+    </data>
+</odoo>

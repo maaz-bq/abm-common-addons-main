@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================== -->
+    <!-- sales.zone.target FORM                                         -->
+    <!-- ============================================================== -->
+    <record id="view_sales_zone_target_form" model="ir.ui.view">
+        <field name="name">sales.zone.target.form</field>
+        <field name="model">sales.zone.target</field>
+        <field name="arch" type="xml">
+            <form string="Zone Sales/Collection Target">
+                <header>
+                    <button name="action_confirm"
+                            string="Confirm"
+                            type="object"
+                            class="oe_highlight"
+                            states="draft"
+                            groups="zone_wise_sales_target.group_zone_sales_target_manager"/>
+                    <button name="action_refresh_achievement"
+                            string="Refresh Achievement"
+                            type="object"
+                            class="btn-primary"
+                            states="active"
+                            groups="zone_wise_sales_target.group_zone_sales_target_user"/>
+                    <button name="action_close"
+                            string="Close"
+                            type="object"
+                            states="active"
+                            confirm="Close this target? The record will be locked until a manager reopens it with a documented reason."
+                            groups="zone_wise_sales_target.group_zone_sales_target_manager"/>
+                    <button name="action_reopen"
+                            string="Reopen"
+                            type="object"
+                            states="closed"
+                            groups="zone_wise_sales_target.group_zone_sales_target_manager"/>
+                    <button name="action_reset_to_draft"
+                            string="Reset to Draft"
+                            type="object"
+                            states="cancelled"
+                            groups="zone_wise_sales_target.group_zone_sales_target_manager"/>
+                    <button name="action_cancel"
+                            string="Cancel"
+                            type="object"
+                            states="draft,active"
+                            groups="zone_wise_sales_target.group_zone_sales_target_manager"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,active,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_lines"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-list-ul">
+                            <field name="line_count" widget="statinfo" string="Lines"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Period">
+                            <field name="target_type"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="date_start"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="date_end"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="company_id" groups="base.group_multi_company"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"
+                                   options="{'no_open': True, 'no_create': True}"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Totals">
+                            <field name="total_target_amount"/>
+                            <field name="total_achievement_amount"/>
+                            <field name="total_variance"/>
+                            <separator string="Achievement vs Target"/>
+                            <div>
+                                <field name="achievement_progressbar_value"
+                                       widget="progressbar"
+                                       nolabel="1"
+                                       options="{'current_value': 'total_achievement_amount', 'max_value': 'total_target_amount', 'editable': false}"/>
+                            </div>
+                            <field name="last_refresh_at"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Target Lines" name="target_lines">
+                            <field name="line_ids"
+                                   attrs="{'readonly': [('state', 'not in', ('draft', 'active'))]}"
+                                   context="{'default_target_id': active_id}">
+                                <tree editable="bottom" decoration-muted="state == 'cancelled'">
+                                    <field name="leaf_zone_id"
+                                           options="{'no_create': True, 'no_create_edit': True}"/>
+                                    <field name="sale_area_id" optional="hide"/>
+                                    <field name="sale_region_id" optional="show"/>
+                                    <field name="sale_division_id" optional="hide"/>
+                                    <field name="sale_cluster_id" optional="hide"/>
+                                    <field name="responsible_employee_id" optional="show"/>
+                                    <field name="target_amount" sum="Total Target"/>
+                                    <field name="achievement_amount" sum="Total Achievement"
+                                           force_save="1"/>
+                                    <field name="variance" sum="Variance" optional="show"/>
+                                    <field name="achievement_amount"
+                                           widget="progressbar"
+                                           options="{'current_value': 'achievement_amount', 'max_value': 'target_amount', 'editable': false}"
+                                           string="Progress"/>
+                                    <field name="last_refresh_at" optional="hide"/>
+                                    <field name="state" invisible="1"/>
+                                    <field name="currency_id" invisible="1"/>
+                                    <button name="action_open_partners"
+                                            type="object"
+                                            icon="fa-users"
+                                            string="Customers"
+                                            attrs="{'invisible': [('leaf_zone_id', '=', False)]}"/>
+                                </tree>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <group>
+                                                <field name="leaf_zone_id"
+                                                       options="{'no_create': True, 'no_create_edit': True}"/>
+                                                <field name="responsible_employee_id" readonly="1"/>
+                                                <field name="sale_area_id" readonly="1"/>
+                                                <field name="sale_region_id" readonly="1"/>
+                                                <field name="sale_division_id" readonly="1"/>
+                                                <field name="sale_cluster_id" readonly="1"/>
+                                                <field name="country_id" readonly="1"/>
+                                            </group>
+                                            <group>
+                                                <field name="target_amount"/>
+                                                <field name="achievement_amount"/>
+                                                <field name="variance"/>
+                                                <field name="last_refresh_at"/>
+                                                <field name="currency_id" invisible="1"/>
+                                                <field name="target_id" invisible="1"/>
+                                            </group>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================== -->
+    <!-- sales.zone.target TREE                                         -->
+    <!-- ============================================================== -->
+    <record id="view_sales_zone_target_tree" model="ir.ui.view">
+        <field name="name">sales.zone.target.tree</field>
+        <field name="model">sales.zone.target</field>
+        <field name="arch" type="xml">
+            <tree decoration-info="state == 'draft'"
+                  decoration-success="state == 'active'"
+                  decoration-muted="state in ('closed', 'cancelled')">
+                <field name="name"/>
+                <field name="target_type"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="line_count" string="Lines"/>
+                <field name="total_target_amount" sum="Total Target"/>
+                <field name="total_achievement_amount" sum="Total Achievement"/>
+                <field name="total_variance" sum="Variance" optional="show"/>
+                <field name="achievement_progressbar_value"
+                       widget="progressbar"
+                       options="{'current_value': 'total_achievement_amount', 'max_value': 'total_target_amount', 'editable': false}"
+                       string="Progress"/>
+                <field name="state"/>
+                <field name="currency_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ============================================================== -->
+    <!-- sales.zone.target SEARCH                                       -->
+    <!-- ============================================================== -->
+    <record id="view_sales_zone_target_search" model="ir.ui.view">
+        <field name="name">sales.zone.target.search</field>
+        <field name="model">sales.zone.target</field>
+        <field name="arch" type="xml">
+            <search string="Zone Sales Targets">
+                <field name="name"/>
+                <field name="target_type"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <filter name="filter_sales" string="Sales"
+                        domain="[('target_type', '=', 'sales')]"/>
+                <filter name="filter_collection" string="Collection"
+                        domain="[('target_type', '=', 'collection')]"/>
+                <separator/>
+                <filter name="filter_draft" string="Draft"
+                        domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_active" string="Active"
+                        domain="[('state', '=', 'active')]"/>
+                <filter name="filter_closed" string="Closed"
+                        domain="[('state', '=', 'closed')]"/>
+                <filter name="filter_cancelled" string="Cancelled"
+                        domain="[('state', '=', 'cancelled')]"/>
+                <separator/>
+                <filter name="filter_current_period" string="Current Period"
+                        domain="[('date_start', '&lt;=', context_today()),
+                                 ('date_end',   '&gt;=', context_today())]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_target_type" string="Target Type"
+                            context="{'group_by': 'target_type'}"/>
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_start_month" string="Start Month"
+                            context="{'group_by': 'date_start:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ============================================================== -->
+    <!-- sales.zone.target ACTIONS                                      -->
+    <!-- ============================================================== -->
+    <record id="action_sales_zone_target_all" model="ir.actions.act_window">
+        <field name="name">All Zone Targets</field>
+        <field name="res_model">sales.zone.target</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_sales_zone_target_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new zone-wise sales or collection target.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_sales_zone_target_sales" model="ir.actions.act_window">
+        <field name="name">Sales Targets</field>
+        <field name="res_model">sales.zone.target</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('target_type', '=', 'sales')]</field>
+        <field name="context">{'default_target_type': 'sales',
+                               'search_default_filter_active': 1}</field>
+        <field name="search_view_id" ref="view_sales_zone_target_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a Sales Target for a Sales-Territory period.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_sales_zone_target_collection" model="ir.actions.act_window">
+        <field name="name">Collection Targets</field>
+        <field name="res_model">sales.zone.target</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('target_type', '=', 'collection')]</field>
+        <field name="context">{'default_target_type': 'collection',
+                               'search_default_filter_active': 1}</field>
+        <field name="search_view_id" ref="view_sales_zone_target_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a Collection Target for a Sales-Territory period.
+            </p>
+        </field>
+    </record>
+
+</odoo>

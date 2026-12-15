@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record model="ir.cron" id="send_email_pending_service">
+            <field name="name">Send Mail Pending Service Data</field>
+            <field name="model_id" ref="model_service_schedule"/>
+            <field name="state">code</field>
+            <field name="code">model._send_pending_service_mail_cron()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_customer_payment_approval_root"
+              name="Customer Collection"
+              parent="account.menu_finance"
+              sequence="46"/>
+
+    <menuitem id="menu_customer_collection_payments"
+              name="All Collection Payments"
+              parent="menu_customer_payment_approval_root"
+              action="action_customer_collection_payment"
+              sequence="10"/>
+
+    <menuitem id="menu_vendor_payment_approvals"
+              name="Vendor Payment Approvals"
+              parent="menu_customer_payment_approval_root"
+              action="action_vendor_payment_approval"
+              sequence="15"/>
+
+    <menuitem id="menu_customer_collection_pending_review"
+              name="Pending Review"
+              parent="menu_customer_payment_approval_root"
+              action="action_customer_collection_pending_review"
+              sequence="20"
+              groups="custom_customer_payment_approval.group_payment_approval_accounts_team,custom_customer_payment_approval.group_payment_approval_support"/>
+
+    <menuitem id="menu_customer_collection_pending_approval"
+              name="Pending Approval"
+              parent="menu_customer_payment_approval_root"
+              action="action_customer_collection_pending_approval"
+              sequence="30"
+              groups="custom_customer_payment_approval.group_payment_approval_accounts_manager,custom_customer_payment_approval.group_payment_approval_support"/>
+
+    <menuitem id="menu_customer_payment_approval_config"
+              name="Configuration"
+              parent="menu_customer_payment_approval_root"
+              sequence="90"
+              groups="account.group_account_manager"/>
+
+    <menuitem id="menu_customer_payment_sms_templates"
+              name="SMS Templates"
+              parent="menu_customer_payment_approval_config"
+              action="action_customer_payment_sms_template"
+              sequence="10"/>
+</odoo>

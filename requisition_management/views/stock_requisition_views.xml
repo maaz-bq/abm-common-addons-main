@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Stock Requisition Form View -->
+	<record id="view_stock_requisition_form" model="ir.ui.view">
+        <field name="name">requisition.requisition.form</field>
+        <field name="model">requisition.requisition</field>
+        <field name="arch" type="xml">
+            <form string="Stock Requisition Form">
+                <header>
+                    <button name="action_confirm" id="action_confirm" class="btn-primary" type="object" string="Confirm" attrs="{'invisible': [('state', 'in', ['confirm', 'approve', 'issued', 'cancel'])]}"/>
+                    <button name="action_approve" id="action_approve" class="btn-primary" type="object" string="Approve" attrs="{'invisible': [('state', 'in', ['draft', 'approve', 'issued', 'cancel'])]}" groups="requisition_management.group_approver, requisition_management.group_manager"/>
+                    <button name="check_availability" id="check_availability" class="btn-secondary" type="object" string="Check Availability"
+                        attrs="{'invisible': ['|',('state', 'in', ('issued','cancel'))]}"/>
+                    <button name="action_issued" id="action_issued" class="btn-primary" type="object" string="Issue"
+                            attrs="{'invisible': ['|','|',('state', 'in', ['draft', 'confirm', 'issued', 'cancel']),('po_request_id', '!=', False),('purchase_request_enable', '=', True)]}"
+                            groups="requisition_management.group_manager" confirm="Are you sure you want to issued this Requisition?" />
+
+<!--                    <button name="action_purchase_request" type="object" string="Sent to Purchase"-->
+<!--                            confirm="Are you sure you want to create Purchase Request?"-->
+<!--                            class='btn-primary' attrs="{'invisible': ['|','|',('state', 'in', ['draft', 'confirm', 'issued', 'cancel']),-->
+<!--                            ('po_request_id', '!=', False), ('purchase_request_enable', '=', False)]}"/>-->
+
+                    <button name="action_cancel" type="object" string="Cancel" attrs="{'invisible': [('state', 'in', ['issued', 'cancel'])]}" groups="requisition_management.group_approver, requisition_management.group_manager"/>
+                    <button name="action_draft" type="object" string="Set to Requisition" attrs="{'invisible': [('state', 'not in', ['confirm'])]}"/>
+                    <button name="action_print" type="object" string="Print" attrs="{'invisible': [('state', 'in', ['cancel'])]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirm,approve,issued"/>
+                </header>
+                <sheet>
+                    <div  class="oe_button_box" name="button_box">
+                        <button name="action_show_transfers"
+                                class="oe_stat_button"
+                                icon="fa-bars"
+                                type="object"
+                                string="Internal Transfers">
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                            <field name="purchase_request_enable" invisible="1"  force_save="1"/>
+                            <field name="is_merged" invisible="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="user_id" readonly="1" options="{'no_open':True,'no_create':1,'no_create_edit':1}"/>
+                            <field name="operation_types" required="1" attrs="{'readonly': [('state', 'not in', ['draft','confirm'])]}" options="{'no_open':True,'no_create':1,'no_create_edit':1}"/>
+                            <field name="source_location" options="{'no_open':True,'no_create':1,'no_create_edit':1}"  attrs="{'readonly': [('state', 'not in', ['draft','confirm'])]}"/>
+                            <field name="destination_location" required="1" options="{'no_open':True,'no_create':1,'no_create_edit':1}" attrs="{'readonly': [('state', 'not in', ['draft','confirm'])]}"/>
+                            <field name="project_name" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="remarks"  attrs="{'readonly': [('state', 'not in', ['draft','confirm'])]}"/>
+                        </group>
+                        <group>
+                            <field name="created_date" readonly="1"/>
+                            <field name="is_issue_created" invisible="1"/>
+                            <field name="transfer_id" readonly="1" attrs="{'invisible': [('transfer_id', '=', False)]}"/>
+                            <field name="transfer_ids" readonly="1" force_save="1" widget="many2many_tags" attrs="{'invisible': [('transfer_ids', '=', False)]}"/>
+                            <field name="is_po_created" invisible="1"/>
+                            <field name="purchase_ref" invisible="1"  />
+                            <field name="po_ref_id" readonly="1" attrs="{'invisible': [('po_ref_id', '=', False)]}"/>
+                            <field name="requisition_merge_id" readonly="1" attrs="{'invisible': [('requisition_merge_id', '=', False)]}"/>
+                            <field groups="purchase.group_purchase_user" name="po_request_id" readonly="1" force_save="1" attrs="{'invisible': [('po_request_id', '=', False)]}"/>
+                            <field name="requisition_date" attrs="{'readonly': [('state', 'not in', ['draft','confirm'])]}"/>
+                        </group>
+                    </group>
+
+                     <h2 style="color:#7C7BAD" class="pull-left">Requisition Lines</h2>
+                     <div style="margin-bottom:40px" attrs="{'invisible': ['|','|', ('is_merged', '=', True),
+                                                                ('state', 'in', ['draft', 'confirm', 'issued', 'cancel']),('purchase_request_enable', '=', False)]}">
+
+                        <button name="action_cancel_issue" id="action_cancel_issue" class="btn-secondary pull-right" type="object" string="Cancel Pending Issues"
+                            attrs="{'invisible': ['|',('state', 'in', ['draft', 'confirm', 'issued', 'cancel']),('is_issue_created', '=', True)]}"
+                            groups="requisition_management.group_manager" confirm="Are you sure you want to cancel pending issues?" />
+
+                        <button name="action_issued" id="action_issued" class="btn-primary pull-right" type="object" string="Issue" style="margin-right:6px"
+                            attrs="{'invisible': ['|',('state', 'in', ['draft', 'confirm', 'issued', 'cancel']),('is_issue_created', '=', True)]}"
+                            groups="requisition_management.group_manager" confirm="Are you sure you want to issued this Requisition?" />
+
+                        <button name="action_purchase_request" type="object" string="Sent to Purchase"
+                            confirm="Are you sure you want to create Purchase Request?" style="position:relative; right:6px"
+                            class='btn-primary pull-right' attrs="{'invisible': ['|',('state', 'in', ['draft', 'confirm', 'issued', 'cancel']),('is_po_created', '=', True)]}"/>
+                    </div>
+
+                    <field name="requisition_line_ids" >
+                        <form>
+                            <group>
+                                <field name="sequence"/>
+                                <field name="product_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                <field name="demand_qty"/>
+                                <field name="product_uom" readonly="1"/>
+                                <field name="demand_date" required="1"/>
+                                <field name="user_id"/>
+                                <field name="remarks"/>
+                                <field name="product_available_qty" groups="requisition_management.group_manager"/>
+                                <field name="minimum_stock_qty"/>
+                                <field name="gap_qty" groups="requisition_management.group_manager"/>
+                                <field name="issued_qty"/>
+                                <field name="issued_date"/>
+                                <field name="issuer_remarks"/>
+                                <field name="po_ref_id"/>
+                                <field name="state" invisible="1"/>
+                            </group>
+                        </form>
+                        <tree decoration-danger="demand_qty &gt; product_available_qty" string="Requisition Order Lines" editable="bottom" delete="true">
+                            <field name="sequence" widget="handle"/>
+                            <field name="product_id" attrs="{'readonly': [('state', 'in', ('approve', 'issued', 'cancel'))]}" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="demand_qty" attrs="{'readonly': [('state', 'in', ('approve', 'issued', 'cancel'))]}"/>
+                            <field name="product_uom" readonly="1"/>
+                            <field name="demand_date" attrs="{'readonly': [('state', 'in', ('approve', 'issued', 'cancel'))]}"/>
+                            <field name="user_id" attrs="{'readonly': [('state', 'in', ('approve', 'issued', 'cancel'))]}" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="remarks" attrs="{'readonly': [('state', 'in', ('approve', 'issued', 'cancel'))]}"/>
+                            <field name="product_available_qty" force_save="1" groups="requisition_management.group_approver, requisition_management.group_manager"/>
+                            <field name="minimum_stock_qty" force_save="1" groups="requisition_management.group_approver, requisition_management.group_manager"/>
+                            <field name="gap_qty" readonly="1" force_save="1" groups="requisition_management.group_approver, requisition_management.group_manager"/>
+                            <field name="done_issued_qty" readonly="1" force_save="1"/>
+                            <field name="issued_qty"/>
+                            <field name="is_issue_done" invisible="1"/>
+                            <field name="done_pr" readonly="1" force_save="1" attrs="{'column_invisible': [('parent.purchase_request_enable','=', False)]}"/>
+                            <field name="pending_pr" force_save="1"  attrs="{'readonly': ['|',('is_pr_done', '=', True),('parent.state','in',['draft', 'confirm', 'cancel'])], 'column_invisible': [('parent.purchase_request_enable', '=', False)]}"/>
+                            <field name="is_pr_done" invisible="1"/>
+                            <field name="issued_date"/>
+                            <field name="po" string="PO" attrs="{'readonly': ['|','|','|',('po_ref_id', '!=', False),('parent.po_ref_id', '!=', False),('parent.is_merged', '=', True),('state', 'in', ('issued', 'cancel'))], 'column_invisible': [('parent.purchase_request_enable', '=', True)]}"/>
+                            <field name="po_ref_id" readonly="1" attrs="{'column_invisible': [('parent.purchase_request_enable','=', True)]}"/>
+                            <field name="issuer_remarks"/>
+                            <field name="state" invisible="1"/>
+                        </tree>
+                    </field>
+
+                    <footer attrs="{'invisible': ['|','|','|', ('is_merged', '=', True),
+                                                                ('state', 'in', ['draft', 'confirm', 'issued', 'cancel']),
+                                                                ('is_po_created', '=', True),
+                                                                ('purchase_request_enable', '=', True)]}">
+
+                        <button name="action_create_po" id="action_create_po_foreign" class="btn-primary pull-right" type="object" string="Create Foreign Purchase Order"
+                                groups="requisition_management.group_manager" confirm="Are you sure you want to create Purchase Order?"
+                                context="{'po_type': 'foreign'}"/>
+                        <button name="action_create_po" id="action_create_po_local" class="btn-primary pull-right" type="object" string="Create Local Purchase Order"
+                            groups="requisition_management.group_manager" confirm="Are you sure you want to create Purchase Order?"
+                            context="{'po_type': 'local'}" style="position:relative; right:6px"/>
+                    </footer>
+                </sheet>
+                <!-- Chatter -->
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" groups="requisition_management.group_user"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Stock Requisition Tree View -->
+    <record id="view_stock_requisition_tree" model="ir.ui.view">
+        <field name="name">requisition.requisition.tree</field>
+        <field name="model">requisition.requisition</field>
+        <field name="priority" eval="12"/>
+        <field name="arch" type="xml">
+            <tree string="Material Requisition List" decoration-muted="state=='cancel'" decoration-info="po_ref_id!=False" decoration-success="state=='issued'" multi_edit="1" default_order="name desc" delete="0">
+                <field name="name" string="Material Requisition Number" readonly="1"/>
+                <field name="source_location" string="Source Location" readonly="1"/>
+                <field name="destination_location" string="Destination Location" readonly="1"/>
+                <field name="operation_types" string="Operation Type" readonly="1"/>
+                <field name="user_id" string="Created By" readonly="1"/>
+                <field name="created_date" string="Created Date" readonly="1"/>
+                <field name="state" string="State" optional="show"/>
+                <field name="po_ref_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Stock Requisition Filter -->
+    <record id="view_stock_requisition_filter" model="ir.ui.view">
+        <field name="name">view.requisition.filter</field>
+        <field name="model">requisition.requisition</field>
+        <field name="arch" type="xml">
+            <search string="Search Stock Requisition">
+                <field name="name" string="Material Requisition Number" filter_domain="[('name', 'ilike', self)]"/>
+                <field name="user_id" string="Created By" filter_domain="[('user_id', 'ilike', self)]"/>
+                <field name="created_date" string="Created Date" filter_domain="[('created_date', 'ilike', self)]"/>
+                <field name="state" string="State" filter_domain="[('state', 'ilike', self)]"/>
+                <field name="purchase_ref" string="Purchase Order"/>
+                <field name="project_name"/>
+                <field name="requisition_line_ids" string="Product" filter_domain="[('requisition_line_ids.product_id', 'ilike', self)]"/>
+           </search>
+        </field>
+    </record>
+
+    <!-- Stock Requisition Form Readonly Based on Requisition User -->
+    <record id="view_stock_requisition_form_user_access" model="ir.ui.view">
+        <field name="name">requisition.form.user.access</field>
+        <field name="model">requisition.requisition</field>
+        <field name="inherit_id" ref="requisition_management.view_stock_requisition_form"/>
+        <field name="groups_id" eval="[(6, 0, [ref('requisition_management.group_user')])]"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet/group/group[1]/field[@name='source_location']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['confirm', 'approve', 'issued'])]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/field[@name='requisition_line_ids']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['confirm', 'approve', 'issued'])]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/field[@name='requisition_line_ids']/tree/field[@name='issued_qty']" position="attributes">
+                <attribute name="attrs">{'readonly':['|',('state','in',['draft', 'confirm', 'approve', 'issued']),('is_issue_done', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/field[@name='requisition_line_ids']/tree/field[@name='issued_date']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['draft', 'confirm', 'approve', 'issued'])]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/field[@name='requisition_line_ids']/tree/field[@name='issuer_remarks']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['draft', 'confirm', 'approve', 'issued'])]}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Stock Requisition Form Readonly Based on Requisition Approver-->
+    <record id="view_stock_requisition_form_approver_access" model="ir.ui.view">
+        <field name="name">requisition.form.approver.access</field>
+        <field name="model">requisition.requisition</field>
+        <field name="inherit_id" ref="requisition_management.view_stock_requisition_form"/>
+        <field name="groups_id" eval="[(6, 0, [ref('requisition_management.group_approver')])]"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/header/button[@name='action_cancel']" position="attributes">
+                <attribute name="attrs">{'invisible':[('state','in',['approve', 'issued', 'cancel'])]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/group/group[1]/field[@name='source_location']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state', 'not in', ['draft','confirm'])]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/field[@name='requisition_line_ids']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['approve', 'issued', 'cancel'])]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/field[@name='requisition_line_ids']/tree/field[@name='issuer_remarks']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['draft', 'confirm', 'approve', 'issued'])]}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Issued Remarks Readonly Based on Requisition Manager -->
+    <record id="view_stock_requisition_form_manager_access" model="ir.ui.view">
+        <field name="name">requisition.form.manager.access</field>
+        <field name="model">requisition.requisition</field>
+        <field name="inherit_id" ref="requisition_management.view_stock_requisition_form"/>
+        <field name="groups_id" eval="[(6, 0, [ref('requisition_management.group_manager')])]"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/header/button[@name='action_cancel']" position="attributes">
+                <attribute name="attrs">{'invisible':[('state','in',['issued', 'cancel'])]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/group/group[1]/field[@name='source_location']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state', 'not in', ['draft','confirm'])]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/field[@name='requisition_line_ids']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['issued', 'cancel'])]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/field[@name='requisition_line_ids']/tree/field[@name='issued_qty']" position="attributes">
+                <attribute name="attrs">{'readonly':['|',('state','in',['draft', 'confirm', 'issued']),('is_issue_done', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/field[@name='requisition_line_ids']/tree/field[@name='issued_date']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['draft', 'confirm', 'approve', 'issued'])]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/field[@name='requisition_line_ids']/tree/field[@name='issuer_remarks']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['draft', 'confirm', 'issued'])]}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Stock (Saleable) Requisition Action -->
+    <record id="stock_requisition_saleable_action" model="ir.actions.act_window">
+        <field name="name">Material Requisition (Saleable)</field>
+        <field name="res_model">requisition.requisition</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('requisition_line_ids.product_id.sale_ok', '=', True)]</field>
+        <field name="context">{'is_saleable': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a Material (saleable) requisition!
+            </p>
+            <p>
+                The Material (saleable) requisition contains the products that will be internally transferred or purchased.
+            </p>
+        </field>
+        <field name="view_id" ref="requisition_management.view_stock_requisition_tree"/>
+    </record>
+
+    <!-- Stock (Saleable) Requisition menu -->
+    <menuitem id="menu_stock_requisition_saleable" name="Material Requisition (Saleable)" parent="sub_menu_requisition" action="stock_requisition_saleable_action" sequence="1"/>
+
+        <!-- Stock (Non-Saleable) Requisition Action -->
+    <record id="stock_requisition_nonsaleable_action" model="ir.actions.act_window">
+        <field name="name">Material Requisition (Non - Saleable)</field>
+        <field name="res_model">requisition.requisition</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('requisition_line_ids.product_id.sale_ok', '=', False)]</field>
+        <field name="context">{'is_saleable': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a Material (non-saleable) requisition!
+            </p>
+            <p>
+                The Material (non-saleable) requisition contains the products that will be internally transferred or purchased.
+            </p>
+        </field>
+        <field name="view_id" ref="requisition_management.view_stock_requisition_tree"/>
+    </record>
+
+    <!-- Stock (Non-Saleable) Requisition menu -->
+    <menuitem id="menu_stock_requisition_nonsaleable" name="Material Requisition (Non-Saleable)" parent="sub_menu_requisition" action="stock_requisition_nonsaleable_action" sequence="1"/>
+</odoo>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Security Group: Barcode Generator -->
+        <record id="group_barcode_generator" model="res.groups">
+            <field name="name">Barcode Generator</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+    </data>
+</odoo>

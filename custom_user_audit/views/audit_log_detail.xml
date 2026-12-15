@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+	<record model="ir.ui.view" id="view_audit_log_detail_tree">
+		<field name="name">audit.log.detail.tree</field>
+		<field name="model">audit.log.detail</field>
+		<field name="arch" type="xml">
+			<tree create="false" edit="false" delete="false" default_order="id desc">
+				<field name="id" invisible="1" />
+				<field name="field_name" />
+				<field name="old_value_display" string="Old Value" />
+				<field name="new_value_display" string="New Value"  />
+				<field name="user_id" />
+				<field name="date" />
+			</tree>
+		</field>
+	</record>
+
+</odoo>

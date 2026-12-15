@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-extend="sale_stock.qtyAtDate">
+        <t t-jquery="div" t-operation="replace"/>
+    </t>
+    <t t-extend="sale_stock.QtyDetailPopOver">
+        <t t-jquery="table" t-operation="replace"/>
+        <t t-jquery="button" t-operation="replace"/>
+    </t>
+</templates>

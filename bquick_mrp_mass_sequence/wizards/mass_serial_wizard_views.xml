@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mass_serial_wizard_form" model="ir.ui.view">
+        <field name="name">bquick.mass.serial.wizard.form</field>
+        <field name="model">bquick.mass.serial.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Assign Mass Serial Numbers">
+                <header>
+                    <button name="action_generate_serial_numbers" 
+                            string="Assign Serial Numbers" 
+                            type="object" 
+                            class="oe_highlight"/>
+                    <button string="Confirm" 
+                            name="action_confirm" 
+                            type="object" 
+                            class="oe_highlight"
+                            attrs="{'invisible': [('serial_line_ids', '=', [])]}"/>
+                    
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="production_id" readonly="1"/>
+                            <field name="product_id" readonly="1"/>
+                            <field name="qty_to_produce" readonly="1"/>
+                            <field name="existing_count" readonly="1"/>
+                            <field name="remaining_count" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="move_id" invisible="1"/>
+                            <field name="serial_generation_method" readonly="1"/>
+                            <field name="first_serial_number" 
+                                   attrs="{'required': [('serial_generation_method', '=', 'manual')],
+                                           'invisible': [('serial_generation_method', '!=', 'manual')]}"/>
+                            <div attrs="{'invisible': [('serial_generation_method', '!=', 'sequence')]}">
+                                <label for="product_id" string="Sequence"/>
+                                <div>
+                                    <span class="text-muted">
+                                        Using sequence: <field name="product_id" readonly="1" attrs="{'invisible': [('serial_generation_method', '!=', 'sequence')]}"/>
+                                        <field name="product_id" readonly="1" invisible="1"/>
+                                        <i class="fa fa-info-circle" title="Serial numbers will be generated using the product's lot sequence configuration"/>
+                                    </span>
+                                </div>
+                            </div>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Serial Numbers">
+                            <field name="serial_line_ids" nolabel="1" readonly="1">
+                                <tree>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="serial_number"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer create="0" edit="0">
+                    <!-- Empty footer to hide default Save and Discard buttons -->
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

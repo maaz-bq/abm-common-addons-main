@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="thana_view_form_sales_zone" model="ir.ui.view">
+        <field name="name">district.thana.form.sales.zone</field>
+        <field name="model">district.thana</field>
+        <field name="inherit_id" ref="custom_common_settings.thana_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet/group/group[2]" position="inside">
+                <field name="sale_territory_id"
+                       options="{'no_open':True,'no_create':1,'no_create_edit':1,'no_quick_create':True}"/>
+                <field name="sale_area_id" readonly="1"
+                       attrs="{'invisible': [('sale_territory_id','=', False)]}"/>
+                <field name="sale_region_id" readonly="1"
+                       attrs="{'invisible': [('sale_territory_id','=', False)]}"/>
+                <field name="sale_division_id" readonly="1"
+                       attrs="{'invisible': [('sale_territory_id','=', False)]}"/>
+                <field name="sale_cluster_id" readonly="1"
+                       attrs="{'invisible': [('sale_territory_id','=', False)]}"/>
+            </xpath>
+            <xpath expr="//form/sheet" position="inside">
+                <notebook>
+                    <page string="Sales Markets">
+                        <field name="sale_market_ids" readonly="1" context="{'default_thana_id': active_id}">
+                            <tree create="false" edit="false" delete="false">
+                                <field name="name"/>
+                                <field name="sale_territory_id"/>
+                                <field name="country_id"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="thana_view_tree_sales_zone" model="ir.ui.view">
+        <field name="name">district.thana.tree.sales.zone</field>
+        <field name="model">district.thana</field>
+        <field name="inherit_id" ref="custom_common_settings.thana_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='country_id']" position="after">
+                <field name="sale_territory_id" optional="show"/>
+                <field name="sale_area_id" optional="hide"/>
+                <field name="sale_region_id" optional="hide"/>
+                <field name="sale_division_id" optional="hide"/>
+                <field name="sale_cluster_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="thana_view_search_sales_zone" model="ir.ui.view">
+        <field name="name">district.thana.search.sales.zone</field>
+        <field name="model">district.thana</field>
+        <field name="inherit_id" ref="custom_common_settings.thana_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='country_id']" position="after">
+                <field name="sale_territory_id"/>
+                <field name="sale_area_id"/>
+                <field name="sale_region_id"/>
+                <field name="sale_division_id"/>
+                <field name="sale_cluster_id"/>
+            </xpath>
+            <xpath expr="//filter[@name='group_district']" position="after">
+                <filter name="group_sale_territory" string="Sales Territory" context="{'group_by':'sale_territory_id'}"/>
+                <filter name="group_sale_area" string="Sales Area" context="{'group_by':'sale_area_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="report_zpl_product_barcode_view">
+  <t t-foreach="docs" t-as="product">
+    <t t-translation="off">
+  
+    
+^XA
+^PW812
+^LL1218   
+
+^CF0,30
+^FO50,45^FDSomething 10 Inch Black Wire [310666]^FS
+
+
+^CF0,25
+^FO300,80^GB190,60,3^FS
+^FO320,100^FDQC PASSED^FS
+
+
+^CF0,28
+^FO50,160^GB330,260,2^FS
+^FO70,170^FDModel : 310666^FS
+^FO70,210^FDStages : 05 (Five)^FS
+^FO70,250^FDPower : 30W^FS
+^FO70,290^FDSize : 310x440x550mm^FS
+^FO70,330^FDNet Weight : 13.6kg^FS
+^FO70,370^FDMRP : <t t-esc="product.list_price"/> BDT^FS
+
+^FO420,160^GB330,260,2^FS
+^FO440,170^FDManufactured and^FS
+^FO440,210^FDAssembled by:^FS
+^FO440,250^FDABM Engineering Limited^FS
+^FO440,290^FDNorth Kalma, Savar^FS
+^FO440,330^FDSavar - 1341^FS
+
+^FO60,440^BY2
+^BC,120,Y,N,N
+^FD202123460007^FS
+
+^FO420,440^BY2
+^BC,120,Y,N,N
+^FD20250803001^FS
+
+^XZ
+    
+
+    </t>
+ </t>
+</template>
+
+
+
+
+    </data>
+</odoo>

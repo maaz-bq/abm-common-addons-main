@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend_sale_approval_core" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <script src="/sale_approval_core/static/src/js/form_controller_sale_approval_edit.js" type="text/javascript"/>
+        </xpath>
+    </template>
+</odoo>

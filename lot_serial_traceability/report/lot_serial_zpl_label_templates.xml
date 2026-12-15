@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Label sizes use 203 dpi (8 dots/mm), common on Zebra desktop printers: width x height in inches. -->
+        <template id="label_lot_zpl_2x1_view">
+            <t t-foreach="docs" t-as="lot">
+                <t t-translation="off">
+^XA
+^PW<t t-esc="sticker_format and (sticker_format.zpl_pw or 406) or 406"/>
+^LL<t t-esc="sticker_format and (sticker_format.zpl_ll or 203) or 203"/>
+^LH0,0
+^LS<t t-esc="sticker_format and (sticker_format.zpl_label_shift or 0) or 0"/>
+^PQ1
+^FO<t t-esc="sticker_format and (sticker_format.product_x or 8) or 8"/>,<t t-esc="sticker_format and (sticker_format.product_y or 8) or 8"/>
+^FB<t t-esc="sticker_format and (sticker_format.product_block_width or 390) or 390"/>,<t t-esc="sticker_format and (sticker_format.product_max_lines or 1) or 1"/>,<t t-esc="sticker_format and (sticker_format.product_line_spacing or 0) or 0"/>,<t t-esc="sticker_format and (sticker_format.product_alignment or '0') or '0'"/>
+^A0N,<t t-esc="sticker_format and (sticker_format.product_font_h or 28) or 28"/>,<t t-esc="sticker_format and (sticker_format.product_font_w or 28) or 28"/>^FD<t t-esc="lot.abm_truncate_zpl_label_text(lot.product_id.display_name if lot.product_id else '', sticker_format and (sticker_format.product_max_chars or 32) or 32)"/>^FS
+^FO<t t-esc="sticker_format and (sticker_format.serial_x or 8) or 8"/>,<t t-esc="sticker_format and (sticker_format.serial_y or 48) or 48"/>
+^FB<t t-esc="sticker_format and (sticker_format.serial_block_width or 390) or 390"/>,1,0,<t t-esc="sticker_format and (sticker_format.serial_alignment or '0') or '0'"/>
+^A0N,<t t-esc="sticker_format and (sticker_format.serial_font_h or 22) or 22"/>,<t t-esc="sticker_format and (sticker_format.serial_font_w or 22) or 22"/>^FD<t t-esc="sticker_format and (sticker_format.serial_prefix or 'LN/SN:') or 'LN/SN:'"/> <t t-esc="lot.abm_truncate_zpl_label_text(lot.name, sticker_format and (sticker_format.serial_max_chars or 36) or 36)"/>^FS
+^FO<t t-esc="sticker_format and (sticker_format.barcode_x or 8) or 8"/>,<t t-esc="sticker_format and (sticker_format.barcode_y or 82) or 82"/>^BY<t t-esc="sticker_format and (sticker_format.barcode_module_width or 2) or 2"/>
+^BCN,<t t-esc="sticker_format and (sticker_format.barcode_height or 72) or 72"/>,<t t-esc="sticker_format and ('Y' if sticker_format.barcode_print_hri else 'N') or 'N'"/>,N,N
+^FD<t t-esc="lot.name"/>^FS
+^XZ
+                </t>
+            </t>
+        </template>
+        <template id="label_lot_zpl_1_5x1_view">
+            <t t-foreach="docs" t-as="lot">
+                <t t-translation="off">
+^XA
+^PW<t t-esc="sticker_format and (sticker_format.zpl_pw or 305) or 305"/>
+^LL<t t-esc="sticker_format and (sticker_format.zpl_ll or 203) or 203"/>
+^LH0,0
+^LS<t t-esc="sticker_format and (sticker_format.zpl_label_shift or 0) or 0"/>
+^PQ1
+^FO<t t-esc="sticker_format and (sticker_format.product_x or 4) or 4"/>,<t t-esc="sticker_format and (sticker_format.product_y or 25) or 25"/>
+^FB<t t-esc="sticker_format and (sticker_format.product_block_width or 297) or 297"/>,<t t-esc="sticker_format and (sticker_format.product_max_lines or 2) or 2"/>,<t t-esc="sticker_format and (sticker_format.product_line_spacing or 4) or 4"/>,<t t-esc="sticker_format and (sticker_format.product_alignment or '1') or '1'"/>
+^A0N,<t t-esc="sticker_format and (sticker_format.product_font_h or 16) or 16"/>,<t t-esc="sticker_format and (sticker_format.product_font_w or 16) or 16"/>^FD<t t-esc="lot.abm_truncate_zpl_label_text(lot.product_id.display_name if lot.product_id else '', sticker_format and (sticker_format.product_max_chars or 34) or 34)"/>^FS
+^FO<t t-esc="sticker_format and (sticker_format.serial_x or 4) or 4"/>,<t t-esc="sticker_format and (sticker_format.serial_y or 52) or 52"/>
+^FB<t t-esc="sticker_format and (sticker_format.serial_block_width or 301) or 301"/>,1,0,<t t-esc="sticker_format and (sticker_format.serial_alignment or '1') or '1'"/>
+^A0N,<t t-esc="sticker_format and (sticker_format.serial_font_h or 14) or 14"/>,<t t-esc="sticker_format and (sticker_format.serial_font_w or 14) or 14"/>^FD<t t-esc="sticker_format and (sticker_format.serial_prefix or 'SN:') or 'SN:'"/> <t t-esc="lot.abm_truncate_zpl_label_text(lot.name, sticker_format and (sticker_format.serial_max_chars or 26) or 26)"/>^FS
+^FO<t t-esc="sticker_format and (sticker_format.barcode_x or 4) or 4"/>,<t t-esc="sticker_format and (sticker_format.barcode_y or 78) or 78"/>^BY<t t-esc="sticker_format and (sticker_format.barcode_module_width or 1) or 1"/>
+^BCN,<t t-esc="sticker_format and (sticker_format.barcode_height or 34) or 34"/>,<t t-esc="sticker_format and ('Y' if sticker_format.barcode_print_hri else 'N') or 'N'"/>,N,N
+^FD<t t-esc="lot.name"/>^FS
+^XZ
+                </t>
+            </t>
+        </template>
+        <template id="label_lot_zpl_4x3_view">
+            <t t-foreach="docs" t-as="lot">
+                <t t-translation="off">
+^XA
+^PW<t t-esc="sticker_format and (sticker_format.zpl_pw or 812) or 812"/>
+^LL<t t-esc="sticker_format and (sticker_format.zpl_ll or 609) or 609"/>
+^LH0,0
+^LS<t t-esc="sticker_format and (sticker_format.zpl_label_shift or 0) or 0"/>
+^PQ1
+^FO<t t-esc="sticker_format and (sticker_format.product_x or 24) or 24"/>,<t t-esc="sticker_format and (sticker_format.product_y or 32) or 32"/>
+^FB<t t-esc="sticker_format and (sticker_format.product_block_width or 760) or 760"/>,<t t-esc="sticker_format and (sticker_format.product_max_lines or 1) or 1"/>,<t t-esc="sticker_format and (sticker_format.product_line_spacing or 0) or 0"/>,<t t-esc="sticker_format and (sticker_format.product_alignment or '0') or '0'"/>
+^A0N,<t t-esc="sticker_format and (sticker_format.product_font_h or 48) or 48"/>,<t t-esc="sticker_format and (sticker_format.product_font_w or 48) or 48"/>^FD<t t-esc="lot.abm_truncate_zpl_label_text(lot.product_id.display_name if lot.product_id else '', sticker_format and (sticker_format.product_max_chars or 64) or 64)"/>^FS
+^FO<t t-esc="sticker_format and (sticker_format.serial_x or 24) or 24"/>,<t t-esc="sticker_format and (sticker_format.serial_y or 112) or 112"/>
+^FB<t t-esc="sticker_format and (sticker_format.serial_block_width or 760) or 760"/>,1,0,<t t-esc="sticker_format and (sticker_format.serial_alignment or '0') or '0'"/>
+^A0N,<t t-esc="sticker_format and (sticker_format.serial_font_h or 40) or 40"/>,<t t-esc="sticker_format and (sticker_format.serial_font_w or 40) or 40"/>^FD<t t-esc="sticker_format and (sticker_format.serial_prefix or 'LN/SN:') or 'LN/SN:'"/> <t t-esc="lot.abm_truncate_zpl_label_text(lot.name, sticker_format and (sticker_format.serial_max_chars or 48) or 48)"/>^FS
+^FO<t t-esc="sticker_format and (sticker_format.barcode_x or 24) or 24"/>,<t t-esc="sticker_format and (sticker_format.barcode_y or 188) or 188"/>^BY<t t-esc="sticker_format and (sticker_format.barcode_module_width or 3) or 3"/>
+^BCN,<t t-esc="sticker_format and (sticker_format.barcode_height or 200) or 200"/>,<t t-esc="sticker_format and ('Y' if sticker_format.barcode_print_hri else 'N') or 'N'"/>,N,N
+^FD<t t-esc="lot.name"/>^FS
+^XZ
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

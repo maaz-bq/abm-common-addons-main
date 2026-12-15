@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="customer_registered_apps_report_form" model="ir.ui.view">
+            <field name="name">customer.registered.apps.report.form</field>
+            <field name="model">customer.registered.apps.report</field>
+            <field name="arch" type="xml">
+                <form string="Customer Registered Through Apps Report">
+                    <group string="Registration">
+                        <group>
+                            <field name="reg_start_date"/>
+                        </group>
+                        <group>
+                            <field name="reg_end_date"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="customer_registered_apps_report_pdf" string="Download (PDF)" type="object"
+                                class="btn-primary"
+                                context="{'reg_start_date': reg_start_date, 'reg_end_date': reg_end_date}"/>
+                        <button name="customer_registered_apps_report_excel" string="Download (Excel)" type="object"
+                                class="btn-primary"
+                                context="{'reg_start_date': reg_start_date, 'reg_end_date': reg_end_date}"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="customer_registered_apps_report_action" model="ir.actions.act_window">
+            <field name="name">Customer Registered Through Apps</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">customer.registered.apps.report</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="customer_registered_apps_report_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Customer Sales Report Menu: Reporting > Customer Sales Report -->
+        <menuitem action="customer_registered_apps_report_action" id="menu_customer_registered_apps_report_menu"
+                  parent="sale.menu_sale_report" sequence="3" name="Customer Registered Through Apps"/>
+
+        <!-- Service Schedule List: Action > Customer Sales Report -->
+
+        <act_window
+                name="Customer Registered Through Apps"
+                res_model="customer.registered.apps.report"
+                binding_model="service.schedule"
+                binding_views="list"
+                view_mode="form"
+                target="new"
+                view_id="customer_registered_apps_report_form"
+                id="customer_registered_apps_report_action"
+        />
+
+        <report
+                id="customer_registered_apps_report_tmpl"
+                string="Customer Registered Through Apps (PDF)"
+                model="service.schedule"
+                report_type="qweb-pdf"
+                name="service_ogroni_gdl.customer_registered_apps_report"
+                file="service_ogroni_gdl.customer_registered_apps_report"
+        />
+
+        <report
+                id="customer_registered_apps_report_xlsx"
+                model="service.schedule"
+                string="Customer Registered Through Apps  (XLSX)"
+                report_type="xlsx"
+                name="service_ogroni_gdl.customer_registered_apps_xlsx"
+                file="service_ogroni_gdl.customer_registered_apps_xlsx"
+                attachment_use="False"
+        />
+
+    </data>
+</odoo>

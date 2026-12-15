@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--  cheque info notebook added in vendor bill-->
+    <record id="inherited_account_move_form_view" model="ir.ui.view">
+        <field name="name">account.move.inherited.view</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+          <field name="arch" type="xml">
+              <xpath expr="//notebook[last()]" position="inside">
+                <page string="Cheque Info" invisible="context.get('default_type') not in ('in_invoice', 'in_refund','in_receipt')">
+                    <field name="cheque_info_ids" attrs="{'readonly': [('invoice_payment_state',  '=', 'paid')]}" >
+                        <tree editable="bottom" >
+                            <field name="cheque_number_id" required="1" />
+                            <field name="bank_id" readonly="1"/>
+                            <field name="bank_branch_id" readonly="1"/>
+                            <field name="account_id" readonly="1"/>
+                            <field name="account_no" readonly="1"/>
+                            <field name="amount"/>
+                            <field name="note"/>
+                            <field name="issue_date" readonly="1"/>
+                            <field name="cheque_date" />
+                            <field name="honour_date" readonly="1"/>
+                        </tree>
+                        <form>
+                            <group>
+                                 <field name="cheque_number_id" required="1" />
+                                <field name="bank_id" readonly="1"/>
+                                <field name="bank_branch_id" readonly="1"/>
+                                <field name="account_id" readonly="1"/>
+                                <field name="account_no" readonly="1"/>
+                                <field name="amount" readonly="1"/>
+                                <field name="note"/>
+                                <field name="issue_date" readonly="1"/>
+                                <field name="cheque_date" />
+                                <field name="honour_date" readonly="1"/>
+                            </group>
+                        </form>
+                    </field>
+                </page>
+              </xpath>
+              <xpath expr="//field[@name='ref']" position="after">
+                 <field name="cheque_number_details_id" options="{'no_create': True, 'no_create_edit': True}"
+                 invisible="context.get('default_type') in ('in_invoice','out_invoice', 'in_refund','in_receipt')"
+                  attrs="{'readonly':[('state','=','posted')]}"/>
+              </xpath>
+<!--              <xpath expr="//field[@name='partner_id']" position="attributes">-->
+<!--                  <attribute name="attrs">{'required': [('cheque_number_details_id', '!=', False)]}</attribute>-->
+<!--              </xpath>-->
+        </field>
+    </record>
+
+</odoo>

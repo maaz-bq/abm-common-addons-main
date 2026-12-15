@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <!-- Customer Feedback -->
+        <record id="view_customer_feedback_filter" model="ir.ui.view">
+            <field name="name">customer.feedback.list.select</field>
+            <field name="model">customer.feedback</field>
+            <field name="priority" eval="15"/>
+            <field name="arch" type="xml">
+                <search string="Search Customer Feedback">
+                    <field name="customer" string="Customer Name" filter_domain="[('customer.name', 'ilike', self)]"/>
+                    <field name="customer" string="Customer Mobile" filter_domain="[('customer.mobile', 'ilike', self)]"/>
+               </search>
+            </field>
+        </record>
+
+        <record id="view_customer_feedback_tree_view" model="ir.ui.view">
+            <field name="name">view.customer.feedback.list.tree</field>
+            <field name="model">customer.feedback</field>
+            <field name="arch" type="xml">
+                <tree string="Customer Feedback" delete="0">
+                    <field name="name" />
+                    <field name="ss_no" />
+                    <field name="customer" />
+                    <field name="rating" />
+                    <field name="comment" />
+                    <field name="technician_name" />
+                    <field name="comment_from_service" />
+                    
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_customer_feedback_form" model="ir.ui.view">
+            <field name="name">view.customer.feedback.form</field>
+            <field name="model">customer.feedback</field>
+            <field name="arch" type="xml">
+                <form string="Customer Feedback" delete="0">
+                    
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group>
+                                <!--<field name="so_no" readonly="True"/>-->
+                                <field name="ss_no" readonly="True"/>
+                                <field name="technician_name" readonly="True"/>
+                            </group>
+                            <group>
+                                <field name="rating" readonly="True"/>
+                                <field name="customer" readonly="True"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="comment" readonly="True"/>
+                        </group>
+                        <group>
+                            <field name="comment_from_service" />
+                        </group>
+                        
+                    </sheet>
+
+                </form>
+                
+            </field>
+        </record>
+
+        <record id="customer_feedback_action" model="ir.actions.act_window">
+            <field name="name">Customer Feedback</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,kanban,form,pivot,graph,activity</field>
+            <field name="res_model">customer.feedback</field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="customer_feedback_tree_all">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_customer_feedback_tree_view"/>
+            <field name="act_window_id" ref="customer_feedback_action"/>
+        </record>
+
+    </data>
+</odoo>

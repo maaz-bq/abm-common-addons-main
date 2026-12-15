@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="channel_warranty_hrms" model="queue.job.channel">
+        <field name="name">warranty_hrms</field>
+        <field name="parent_id" ref="queue_job.channel_root"/>
+    </record>
+
+    <record id="job_function_stock_picking_job_push_warranty_to_hrms" model="queue.job.function">
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="method">_job_push_warranty_to_hrms</field>
+        <field name="channel_id" ref="channel_warranty_hrms"/>
+    </record>
+</odoo>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vat_eligibility_re_evaluate_wizard_form" model="ir.ui.view">
+        <field name="name">vat.eligibility.re_evaluate.wizard.form</field>
+        <field name="model">vat.eligibility.re_evaluate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Re-evaluate VAT delivery eligibility">
+                <div class="alert alert-info" role="alert">
+                    Clears eligibility on unsent deliveries in scope, then marks oldest
+                    <strong>date done</strong> first while daily and monthly caps allow.
+                    Deliveries already sent to VAT keep their eligibility flag.
+                </div>
+                <group>
+                    <field name="scope_mode" widget="radio"/>
+                    <field name="scope_month"
+                           attrs="{'invisible': [('scope_mode', '!=', 'calendar_month')],
+                                   'required': [('scope_mode', '=', 'calendar_month')]}"/>
+                    <field name="scope_date_start"
+                           attrs="{'invisible': [('scope_mode', '!=', 'date_range')],
+                                   'required': [('scope_mode', '=', 'date_range')]}"/>
+                    <field name="scope_date_end"
+                           attrs="{'invisible': [('scope_mode', '!=', 'date_range')],
+                                   'required': [('scope_mode', '=', 'date_range')]}"/>
+                </group>
+                <footer>
+                    <button name="action_re_evaluate" type="object" string="Re-evaluate" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_vat_eligibility_re_evaluate_wizard" model="ir.actions.act_window">
+        <field name="name">Re-evaluate deliveries</field>
+        <field name="res_model">vat.eligibility.re_evaluate.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_vat_eligibility_re_evaluate"
+              name="Re-evaluate deliveries"
+              parent="menu_vat_management_configuration"
+              action="action_vat_eligibility_re_evaluate_wizard"
+              groups="vat_management.group_vat_manager"
+              sequence="16"/>
+</odoo>

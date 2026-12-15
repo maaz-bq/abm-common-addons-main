@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+    <record id="view_location_notebook_inherit_stock_alert" model="ir.ui.view">
+      <field name="name">stock.location.notebook.inherit.stock.alert</field>
+      <field name="model">stock.location</field>
+      <field name="inherit_id" ref="stock.view_location_form" />
+      <field name="priority">20</field>
+      <field name="arch" type="xml">
+        <xpath expr="//form/sheet" position="inside">
+
+          <notebook colspan="4">
+            <page string="Stock Alert" name="stock_alert" autofocus="autofocus">
+              <group>
+                <field name="send_weekly_stock_alerts" />
+                <field name="send_instant_stock_alerts" />
+                <field name="stock_alert_recipient_list" widget="many2many_tags" />
+              </group>
+            </page>
+          </notebook>
+
+        </xpath>
+      </field>
+    </record>
+
+  </data>
+</odoo>

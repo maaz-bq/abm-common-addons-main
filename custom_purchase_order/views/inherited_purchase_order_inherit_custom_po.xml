@@ -1,0 +1,596 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_inherit_custom_po" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.custom_po</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_view_invoice']" position="replace"/>
+            <xpath expr="//button[@name='action_view_invoice']" position="replace"/>
+            <xpath expr="//button[@id='bid_confirm']" position="before">
+            	<button name="button_confirm_pre" type="object" string="Confirm Purchase Order" class="oe_highlight" id="bid_confirm_pre"
+                        attrs="{'invisible': [('is_pre_confirmed', '=', True)]}" groups="custom_purchase_order.group_batch_product_in_po"/>
+            	<button name="button_confirm_rate" type="object" string="Confirm Rate" class="oe_highlight" id="button_confirm_rate"
+                        attrs="{'invisible': ['|',('is_rate_confirmed', '=', True),('state', 'not in', ('draft'))]}" groups="custom_purchase_order.group_confirm_rate_in_po"/>
+            </xpath>
+
+            <xpath expr="//button[@name='button_unlock']" position="attributes">
+                <attribute name="groups">custom_common_settings.group_purchase_controller</attribute>
+            </xpath>
+
+            <xpath expr="//form/header/button[@name='print_quotation']" position="after">
+                <button name="action_check_availability" id="action_check_availability"
+                        string="Check Availability" type="object"
+                        attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+            </xpath>
+
+            <xpath expr="//button[@id='draft_confirm']" position="attributes">
+                <attribute name="attrs">{'invisible': ['|',('is_rate_confirmed', '=', False)]}</attribute>
+                <attribute name="groups">custom_common_settings.group_purchase_controller</attribute>
+            </xpath>
+			            
+            <!-- Added Challan No in Purchase Order Form-->
+            <xpath expr="//form/sheet/group/group[1]/field[@name='currency_id']" position="after">
+                <field name="challan_no" placeholder="Add a Challan Number" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <label for="global_discount"/>
+                <div class="o_row" name="update_cost_price">
+                    <field name="global_discount"  attrs="{'readonly': [('state', 'in', ('purchase','done'))]}"/>
+<!--                    <button style="color:#000" attrs="{'invisible':[('global_discount', '&lt;=' , 1)]}" type="object" string="Update" class="btn-secondary oe_link oe_inline"-->
+<!--                            name="update_discount_amount"/>-->
+                    <button style="color:#000" attrs="{'invisible':['|',('global_discount', '&lt;=' , 1),('state', 'in', ('purchase','done'))]}" type="object" string="Clear" class="btn-secondary oe_link oe_inline"
+                            name="clear_discount_amount"/>
+                </div>
+<!--                <field name="global_discount" attrs="{'readonly': [('state', 'in', ('purchase','done'))]}"/>-->
+            </xpath>
+            <xpath expr="//field[@name='date_order']" position="after">
+                <field name="is_pre_confirmed" readonly="1"/>
+                <field name="is_rate_confirmed" invisible="1"/>
+                <!--usd rate-->
+<!--                <field name="usd_rate" attrs="{'invisible': [('po_type', '!=', 'foreign')],'readonly': [('state', 'in', ('purchase','done'))]}" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>-->
+                <field name="foreign_currency_type" attrs="{'invisible': [('po_type', '!=', 'foreign')],'readonly': [('state', 'in', ('purchase','done'))]}" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                <label for="usd_rate" string="Foreign Rate"  attrs="{'invisible': [('po_type', '!=', 'foreign')]}"/>
+                <div class="o_row o_row_readonly o_hr_holidays_dates">
+                    <field nolabel="0" name="usd_rate" class="oe_inline"
+                       attrs="{'invisible': [('po_type', '!=', 'foreign')],'readonly': [('state', 'in', ('purchase','done'))]}"/>
+                     <field name="currency_symbol" class="oe_inline" readonly="1" force_save="1"
+                        attrs="{'invisible': [('po_type', '!=', 'foreign')]}"/>
+                </div>
+<!--                <field name="terms_condition_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'readonly': [('state', 'in', ('purchase','done'))]}"/>-->
+<!--                <field  name="terms_condtion_details" readonly="1" force_save="1"/>-->
+            </xpath>
+			<xpath expr="//field[@name='date_order']" position="attributes">
+                <attribute name="attrs">{'readonly': [('is_pre_confirmed', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_ref']" position="attributes">
+                <attribute name="attrs">{'readonly': ['|',('is_pre_confirmed', '=', True),('state', 'in', ('purchase','done'))]}</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state', 'in', ('purchase','done'))]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='currency_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state', 'in', ('purchase','done'))]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state', 'in', ('purchase','done'))]}</attribute>
+            </xpath>
+
+            <!-- Added PO Type in Purchase Order Form-->
+            <xpath expr="//form/sheet/group/group[1]/field[@name='partner_id']" position="before">
+                <field name="po_type" attrs="{'readonly': [('po_type', '!=', '')]}"/>
+            </xpath>
+            <xpath expr="//form/sheet/group/group[1]/field[@name='partner_id']" position="after">
+                <label for="partner_balance_amt"/>
+                <div>
+                    <span style="color: green !important;" attrs="{'invisible': [('partner_balance_amt', '&gt;=', 0)]}">
+                        <field name="partner_balance_amt"/> (Payable)
+                    </span>
+                    <span style="color: red !important;" attrs="{'invisible': [('partner_balance_amt', '&lt;=', 0)]}">
+                        <field name="partner_balance_amt"/> (Vendor Advance)
+                    </span>
+                    <span attrs="{'invisible': ['|', ('partner_balance_amt', '&lt;', 0), ('partner_balance_amt', '&gt;', 0)]}">
+                        <field name="partner_balance_amt"/>
+                    </span>
+                </div>
+<!--                <field name="partner_balance_amt" />-->
+            </xpath>
+
+            <!-- Added Purchase Referral in Purchase Order Form -->
+
+            <xpath expr="//form/sheet/group/group[2]/field[@name='date_order']" position="after">
+                <field name="credit_tenor_date"  attrs="{'readonly': [('state',  '!=', 'draft')]}"/>
+                <field name="user_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+            </xpath>
+            <xpath expr="//form/sheet/group/group[1]/field[@name='partner_id']" position="before">
+                <field name="purchase_referal" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"
+                       attrs="{'readonly': ['|',('is_pre_confirmed', '=', True),('state', 'in', ('purchase','done'))]}"/>
+            </xpath>
+
+            <!-- Replaced Product ID in Purchase Order Form-->
+            <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='product_id']" position="replace">
+                <field name="product_id"
+                       attrs="{
+                       'readonly': [('state', 'in', ('purchase', 'to approve','done', 'cancel'))],
+                       'required': [('display_type', '=', False)]
+                       }"
+                       context="{'partner_id':parent.partner_id, 'quantity':product_qty,'uom':product_uom, 'company_id': parent.company_id}"
+                       force_save="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+            </xpath>
+
+            <!-- Added Sale Price in Purchase Order Form-->
+            <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='price_unit']" position="after">
+                <field name="sale_price"  readonly="1" force_save="1"/>
+                <field name="discount"/>
+                <field name="fixed_discount" sum="fixed_discount"/>
+                <field name="available_stock" readonly="1" force_save="1"/>
+            </xpath>
+
+            <!-- Added Sale Price in Purchase Order Form-->
+            <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='price_unit']" position="before">
+                <field name="previous_purchase_price" readonly="1" force_save="1"/>
+                <field name="usd_price" attrs="{'column_invisible': [('parent.po_type','=','local')],'readonly': [('state', '=', 'purchase')]}"/>
+                <field name="qty_usd_price" readonly="1" sum="qty_usd_price" attrs="{'column_invisible': [('parent.po_type','=','local')],'readonly': [('state', '=', 'purchase')]}"/>
+            </xpath>
+
+            <!-- Added Tax Value in Purchase Order Form-->
+            <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='price_subtotal']" position="before">
+                <field name="tax_value"  readonly="1" force_save="1"/>
+            </xpath>
+
+            <!-- Added Subtotal with Tax in Purchase Order Form-->
+            <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='price_subtotal']" position="after">
+                <field name="subtotal_with_tax"  readonly="1" force_save="1"/>
+            </xpath>
+
+            <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='name']" position="attributes">
+                <attribute name="required">0</attribute>
+            </xpath>
+
+            <xpath expr="/form/sheet/group[1]/group[1]/field[@name='partner_id']" position="attributes">
+                <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+                <attribute name="attrs">{'readonly': [('is_pre_confirmed', '=', True)]}</attribute>
+            </xpath>
+
+            <xpath expr="/form/sheet/group[1]/group[1]/field[@name='currency_id']" position="attributes">
+                <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+                <attribute name="attrs">{'readonly': [('is_pre_confirmed', '=', True)]}</attribute>
+            </xpath>
+
+            <xpath expr="/form/sheet/group[1]/group[2]/field[@name='company_id']" position="attributes">
+                <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+            </xpath>
+
+            <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='product_id']" position="attributes">
+                <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+            </xpath>
+
+            <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='product_id']" position="attributes">
+                <attribute name="style">width: 200px !important;max-width: 200px !important;</attribute>
+            </xpath>
+			
+			<xpath expr="//notebook/page[1]" position="attributes">
+				<attribute name="string">Product-Variants</attribute>
+				<!-- <attribute name="groups">custom_purchase_order.group_batch_product_in_po</attribute> -->
+			</xpath>
+			
+			<xpath expr="//notebook" position="before">
+				<div style="width:100%;" groups="custom_purchase_order.group_batch_product_in_po" attrs="{'invisible': [('is_pre_confirmed', '=', True)]}">
+					<separator />
+					<button name="button_add_product" type="object" states="draft,sent"
+						string="Add Product" id="add_product" class="oe_highlight oe_edit_only" />
+				</div>
+			</xpath>
+
+            <xpath expr="//notebook[last()]" position="inside">
+                <page string="Terms &amp; Condition">
+                    <group>
+                        <field name="terms_condition_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'readonly': [('state', 'in', ('purchase','done'))]}"/>
+                        <field  name="terms_condtion_details" attrs="{'readonly': [('state', 'in', ('purchase','done'))]}"/>
+                    </group>
+                </page>
+              </xpath>
+			
+			<xpath expr="//page[1]" position="before">
+				<page string="Products" groups="custom_purchase_order.group_batch_product_in_po">
+					<group>
+						<field name="product_order_lines" nolabel="1">
+							<tree string="Products" create="false" sum="true">
+								<field name="name" />
+								<field name="date_planned" string="Delivery Date" />
+								<field name="price_unit" />
+								<field name="product_uom" string="UoM" />
+								<field name="product_variant_qty" />
+								<field name="product_total_qty" sum="Total Order Qty"/>
+								<field name="taxes_id" widget="many2many_tags"
+									domain="[('type_tax_use','=','purchase')]" context="{'default_type_tax_use': 'purchase'}" />
+								<field name="price_subtotal"/>
+							</tree>
+                            <form string="Product Line">
+                                <group>
+                                    <group>
+                                        <field name="product_temp_id" domain="[('state', '=', 'approve')]" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"
+                                            tabindex="1" autofocus="autofocus" />
+                                        <field name="product_uom" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'invisible': [('product_uom', '=', False)]}"/>
+                                        <field name="from_value"/>
+                                        <field name="from_uom_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                    </group>
+                                    <group>
+                                        <field name="date_planned" string="Scheduled Date" />
+                                        <field name="price_unit" tabindex="2" />
+                                        <field name="taxes_id" widget="many2many_tags"
+                                                domain="[('type_tax_use','=','purchase')]" context="{'default_type_tax_use': 'purchase'}" tabindex="3"/>
+                                        <label for="product_total_qty" />
+                                        <div class="o_row">
+                                            <field name="product_total_qty" class="oe_inline" nolabel="0"/>
+                                            <field name="product_uom" class="oe_inline" nolabel="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" readonly="1"/>
+                                        </div>
+                                    </group>
+                                </group>
+                                <separator string="Product Variants"></separator>
+                                <group>
+                                    <field name="product_order_line_variants" nolabel="1">
+                                        <tree string="Product Variants" editable="bottom" sum="true"> <!-- create="false" delete="false"  -->
+                                            <field name="product_id" string="Product-Variants" tabindex="-1" domain="[('product_tmpl_id','=', parent.product_temp_id)]" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                            <field name="attr_val" string="Product-Variants" readonly="1"
+                                                tabindex="-1" invisible="1"/>
+                                            <field name="price_unit" tabindex="-1" />
+                                            <field name="sale_price" tabindex="-1" readonly="1" force_save="1"/>
+                                            <field name="prod_qty" tabindex="5" sum="Total Qty"/>
+                                            <field name="product_uom_id" width="0.1"/>
+                                        </tree>
+                                    </field>
+                                </group>
+                            </form>
+						</field>
+					</group>
+					<group class="oe_subtotal_footer oe_right">
+						<field name="quantity_total" />
+						<field name="amount_untaxed_tmp" widget="monetary"
+							options="{'currency_field': 'currency_id'}" />
+						<field name="amount_tax_tmp" widget="monetary"
+							options="{'currency_field': 'currency_id'}" />
+						<div class="oe_subtotal_footer_separator oe_inline">
+							<label for="amount_total_tmp" />
+						</div>
+						<field name="amount_total_tmp" nolabel="1"
+							class="oe_subtotal_footer_separator" widget="monetary"
+							options="{'currency_field': 'currency_id'}" />
+
+					</group>
+					<field name="po_comments" class="oe_inline" placeholder="Purchase Order Comments" />
+					
+					<div class="oe_clear" />
+				</page>
+			</xpath>
+            <xpath expr="//group[@name='planning']" position="inside">
+                <field name="vehicle_no" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                <field name="vehicle_contact_no" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                <field name="vehicle_details" attrs="{'readonly': [('state', '=', 'done')]}"/>
+            </xpath>
+            <xpath expr="//notebook/page/group/field[@name='amount_untaxed']" position="before">
+                <field name="total_po_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="total_discount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="inherit_purchase_order_tree_view" model="ir.ui.view">
+        <field name="name">purchase.order.tree.inherit.custom_po</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_tree"/>
+        <field name="arch" type="xml">
+            <!-- Added PO Type in Purchase Order Tree -->
+             <xpath expr="//field[@name='name']" position="after">
+                 <field name="po_type"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="inherited_po_view_search" model="ir.ui.view">
+        <field name="name">purchase.order.search</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="arch" type="xml">
+            <!-- Added PO Type in Purchase Order Search-->
+             <xpath expr="//search/field[@name='name']" position="before">
+                 <field name="po_type"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Making existing request for quotation and purchase order invisible -->
+    <record id="make_invisible" model="res.groups">
+        <field name="name">Purchase Invisible</field>
+    </record>
+    <record model="ir.ui.menu" id="purchase.menu_purchase_rfq">
+         <field name="groups_id" eval="[(6,0,[ref('make_invisible')])]"/>
+    </record>
+    <record model="ir.ui.menu" id="purchase.menu_purchase_form_action">
+         <field name="groups_id" eval="[(6,0,[ref('make_invisible')])]"/>
+    </record>
+
+    <record model="ir.ui.menu" id="purchase.menu_procurement_management">
+        <field name="name">Orders (Local)</field>
+    </record>
+
+    <!-- Request for Quotation (Local-Saleable) Action -->
+    <record id="purchase_rfq_local_saleable" model="ir.actions.act_window">
+        <field name="name">Requests for Quotation (Local - Saleable)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[ '|','&amp;', ('po_type', '=', 'local'), ('order_line', '=', False), '&amp;', ('po_type', '=', 'local'), ('order_line.product_id.sale_ok', '=', True)]</field>
+        <field name="search_view_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="context">{'quotation_only': True, 'is_saleable': True, 'default_po_type':'local','search_default_draft': 1}</field>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+            Create a request for quotation local-saleable
+          </p><p>
+            The quotation contains the history of the discussion
+            you had with your vendor.
+          </p>
+        </field>
+    </record>
+
+    <!-- Request for Quotation (Local-Saleable) Menu -->
+    <record id="menu_rfq_local_saleable" model="ir.ui.menu" >
+        <field name="name">Requests for Quotation (Local - Saleable)</field>
+        <field name="sequence" eval="1"/>
+        <field name="action" ref="purchase_rfq_local_saleable"/>
+        <field name="parent_id" ref="purchase.menu_procurement_management"/>
+         <field name="groups_id" eval="[(4,ref('custom_purchase_order.group_po_user_local')), (4,ref('purchase.group_purchase_manager'))]"/>
+    </record>
+
+    <!-- Purchase Order (Local-Saleable) Action -->
+    <record id="purchase_order_local_saleable" model="ir.actions.act_window">
+        <field name="name">Purchase Orders (Local - Saleable)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[ '|','&amp;', ('po_type', '=', 'local'), ('order_line', '=', False), '&amp;',('state','in',('purchase', 'done')),('po_type', '=', 'local'), ('order_line.product_id.sale_ok', '=', True)]</field>
+        <field name="search_view_id" ref="purchase.purchase_order_view_search"/>
+        <field name="context">{'is_saleable': True, 'default_po_type':'local'}</field>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+            Create a quotation for local-saleable
+          </p><p>
+            It will be converted into a purchase order.
+          </p>
+        </field>
+    </record>
+
+    <!-- Purchase Order (Local-Saleable) Menu -->
+    <record id="menu_purchase_order_local_saleable" model="ir.ui.menu" >
+        <field name="name">Purchase Orders (Local - Saleable)</field>
+        <field name="sequence" eval="6"/>
+        <field name="action" ref="purchase_order_local_saleable"/>
+        <field name="parent_id" ref="purchase.menu_procurement_management"/>
+         <field name="groups_id" eval="[(4,ref('custom_purchase_order.group_po_user_local')), (4,ref('purchase.group_purchase_manager'))]"/>
+    </record>
+
+    <!-- Request for Quotation (Local-Non Saleable) Action -->
+    <record id="purchase_rfq_local_nonsaleable" model="ir.actions.act_window">
+        <field name="name">Requests for Quotation (Local - Non Saleable)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[ '|','&amp;', ('po_type', '=', 'local'), ('order_line', '=', False), '&amp;', ('po_type', '=', 'local'), ('order_line.product_id.sale_ok', '=', False)]</field>
+<!--        <field name="domain">[('po_type', '=', 'local'), ('order_line.product_id.sale_ok', '=', False)]</field>-->
+        <field name="search_view_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="context">{'quotation_only': True, 'is_saleable': False, 'default_po_type':'local'}</field>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+            Create a request for quotation local-non saleable
+          </p><p>
+            The quotation contains the history of the discussion
+            you had with your vendor.
+          </p>
+        </field>
+    </record>
+
+    <!-- Request for Quotation (Local-Non Saleable) Menu -->
+    <record id="menu_rfq_local_nonsaleable" model="ir.ui.menu" >
+        <field name="name">Requests for Quotation (Local - Non Saleable)</field>
+        <field name="sequence" eval="1"/>
+        <field name="action" ref="purchase_rfq_local_nonsaleable"/>
+        <field name="parent_id" ref="purchase.menu_procurement_management"/>
+         <field name="groups_id" eval="[(4,ref('custom_purchase_order.group_po_user_local')), (4,ref('purchase.group_purchase_manager'))]"/>
+    </record>
+
+    <!-- Purchase Order (Local-Non Saleable) Action -->
+    <record id="purchase_order_local_nonsaleable" model="ir.actions.act_window">
+        <field name="name">Purchase Orders (Local - Non Saleable)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[ '|','&amp;', ('po_type', '=', 'local'), ('order_line', '=', False), '&amp;', ('state','in',('purchase', 'done')),('po_type', '=', 'local'), ('order_line.product_id.sale_ok', '=', False)]</field>
+        <field name="search_view_id" ref="purchase.purchase_order_view_search"/>
+        <field name="context">{'is_saleable': False, 'default_po_type':'local'}</field>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+            Create a quotation for local-non saleable
+          </p><p>
+            It will be converted into a purchase order.
+          </p>
+        </field>
+    </record>
+
+    <!-- Purchase Order (Local-Non Saleable) Menu -->
+    <record id="menu_purchase_order_local_nonsaleable" model="ir.ui.menu" >
+        <field name="name">Purchase Orders (Local - Non Saleable)</field>
+        <field name="sequence" eval="6"/>
+        <field name="action" ref="purchase_order_local_nonsaleable"/>
+        <field name="parent_id" ref="purchase.menu_procurement_management"/>
+         <field name="groups_id" eval="[(4,ref('custom_purchase_order.group_po_user_local')), (4,ref('purchase.group_purchase_manager'))]"/>
+    </record>
+
+    <menuitem id="menu_procurement_management_foreign" name="Orders (Foreign)"
+              parent="purchase.menu_purchase_root" sequence="2"/>
+
+
+
+    <record id="purchase_order_foreign_tree" model="ir.ui.view">
+            <field name="name">purchase.order.tree</field>
+            <field name="model">purchase.order</field>
+            <field name="arch" type="xml">
+                <tree string="Purchase Order" multi_edit="1" decoration-bf="message_unread==True"
+                      decoration-muted="state=='cancel'" decoration-info="state in ('wait','confirmed')" class="o_purchase_order">
+                    <field name="message_unread" invisible="1"/>
+                    <field name="partner_ref" optional="hide"/>
+                    <field name="name" string="Reference" readonly="1"/>
+                    <field name="date_order" invisible="not context.get('quotation_only', False)" optional="show"/>
+                    <field name="date_approve" invisible="context.get('quotation_only', False)" optional="show"/>
+                    <field name="partner_id" readonly="1"/>
+                    <field name="company_id" readonly="1" options="{'no_create': True}"
+                        groups="base.group_multi_company" optional="show"/>
+                    <field name="date_planned" invisible="context.get('quotation_only', False)" optional="show"/>
+                    <field name="user_id" optional="show"/>
+                    <field name="origin" optional="show"/>
+                    <field name="amount_untaxed" sum="Total Untaxed amount" string="Untaxed" widget="monetary" optional="hide"/>
+                    <field name="amount_total" sum="Total amount" widget="monetary" optional="show"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="state" optional="show"/>
+                    <field name="invoice_status" optional="hide"/>
+                    <field name="activity_exception_decoration" widget="activity_exception"/>
+                </tree>
+            </field>
+        </record>
+
+    <!-- Request for Quotation (Foreign-Saleable) Action -->
+    <record id="purchase_rfq_foreign_saleable" model="ir.actions.act_window">
+        <field name="name">Requests for Quotation (Foreign - Saleable)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="custom_purchase_order.purchase_order_foreign_tree"/>
+        <field name="domain">[ '|','&amp;', ('po_type', '=', 'foreign'), ('order_line', '=', False), '&amp;',('po_type', '=', 'foreign'), ('order_line.product_id.sale_ok', '=', True)]</field>
+        <field name="search_view_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="context">{'is_saleable': True, 'quotation_only': True, 'default_po_type':'foreign'}</field>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+            Create a request for quotation foreign-saleable
+          </p><p>
+            The quotation contains the history of the discussion
+            you had with your vendor.
+          </p>
+        </field>
+    </record>
+
+    <!-- Request for Quotation (Foreign-Saleable) Menu -->
+    <record id="menu_rfq_foreign_saleable" model="ir.ui.menu" >
+        <field name="name">Requests for Quotation (Foreign - Saleable)</field>
+        <field name="sequence" eval="2"/>
+        <field name="action" ref="purchase_rfq_foreign_saleable"/>
+        <field name="parent_id" ref="custom_purchase_order.menu_procurement_management_foreign"/>
+        <field name="groups_id" eval="[(4,ref('custom_purchase_order.group_po_user_foreign')), (4,ref('purchase.group_purchase_manager'))]"/>
+    </record>
+
+    <!-- Purchase Order (Foreign-Saleable) Action -->
+    <record id="purchase_order_foreign_saleable" model="ir.actions.act_window">
+        <field name="name">Purchase Orders (Foreign - Saleable)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="custom_purchase_order.purchase_order_foreign_tree"/>
+        <field name="domain">[ '|','&amp;', ('po_type', '=', 'foreign'), ('order_line', '=', False), '&amp;',('state','in',('purchase', 'done')),('po_type', '=', 'foreign'), ('order_line.product_id.sale_ok', '=', True)]</field>
+        <field name="search_view_id" ref="purchase.purchase_order_view_search"/>
+        <field name="context">{'is_saleable': True, 'default_po_type':'foreign'}</field>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+            Create a quotation for foreign-saleable
+          </p><p>
+            It will be converted into a purchase order.
+          </p>
+        </field>
+    </record>
+
+    <!-- Purchase Order (Foreign-Saleable) Menu -->
+    <record id="menu_purchase_order_foreign_saleable" model="ir.ui.menu" >
+        <field name="name">Purchase Orders (Foreign - Saleable)</field>
+        <field name="sequence" eval="7"/>
+        <field name="action" ref="purchase_order_foreign_saleable"/>
+        <field name="parent_id" ref="custom_purchase_order.menu_procurement_management_foreign"/>
+        <field name="groups_id" eval="[(4,ref('custom_purchase_order.group_po_user_foreign')), (4,ref('purchase.group_purchase_manager'))]"/>
+    </record>
+
+
+    <!-- Request for Quotation (Foreign-Non Saleable) Action -->
+    <record id="purchase_rfq_foreign_nonsaleable" model="ir.actions.act_window">
+        <field name="name">Requests for Quotation (Foreign - Non Saleable)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="custom_purchase_order.purchase_order_foreign_tree"/>
+        <field name="domain">['|','&amp;', ('po_type', '=', 'foreign'), ('order_line', '=', False), '&amp;',('po_type', '=', 'foreign'), ('order_line.product_id.sale_ok', '=', False)]</field>
+        <field name="search_view_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="context">{'is_saleable': False, 'quotation_only': True, 'default_po_type':'foreign'}</field>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+            Create a request for quotation foreign-non saleable
+          </p><p>
+            The quotation contains the history of the discussion
+            you had with your vendor.
+          </p>
+        </field>
+    </record>
+
+    <!-- Request for Quotation (Foreign-Non Saleable) Menu -->
+    <record id="menu_rfq_foreign_nonsaleable" model="ir.ui.menu" >
+        <field name="name">Requests for Quotation (Foreign - Non Saleable)</field>
+        <field name="sequence" eval="2"/>
+        <field name="action" ref="purchase_rfq_foreign_nonsaleable"/>
+        <field name="parent_id" ref="custom_purchase_order.menu_procurement_management_foreign"/>
+        <field name="groups_id" eval="[(4,ref('custom_purchase_order.group_po_user_foreign')), (4,ref('purchase.group_purchase_manager'))]"/>
+    </record>
+
+
+    <!-- Purchase Order (Foreign-Non Saleable) Action -->
+    <record id="purchase_order_foreign_nonsaleable" model="ir.actions.act_window">
+        <field name="name">Purchase Orders (Foreign - Non Saleable)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="custom_purchase_order.purchase_order_foreign_tree"/>
+        <field name="domain">['|','&amp;', ('po_type', '=', 'foreign'), ('order_line', '=', False), '&amp;',('state','in',('purchase', 'done')),('po_type', '=', 'foreign'), ('order_line.product_id.sale_ok', '=', False)]</field>
+        <field name="search_view_id" ref="purchase.purchase_order_view_search"/>
+        <field name="context">{'is_saleable': False, 'default_po_type':'foreign'}</field>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+            Create a quotation for foreign-non saleable
+          </p><p>
+            It will be converted into a purchase order.
+          </p>
+        </field>
+    </record>
+
+
+    <!-- Purchase Order (Foreign-Non Saleable) Menu -->
+    <record id="menu_purchase_order_foreign_nonsaleable" model="ir.ui.menu" >
+        <field name="name">Purchase Orders (Foreign - Non Saleable)</field>
+        <field name="sequence" eval="7"/>
+        <field name="action" ref="purchase_order_foreign_nonsaleable"/>
+        <field name="parent_id" ref="custom_purchase_order.menu_procurement_management_foreign"/>
+        <field name="groups_id" eval="[(4,ref('custom_purchase_order.group_po_user_foreign')), (4,ref('purchase.group_purchase_manager'))]"/>
+    </record>
+	
+	<!--Supplier menu-->
+    <menuitem id="menu_purchase_root_submenu_vendor" 
+       	name="Vendors"
+        parent="purchase.menu_purchase_root"
+		sequence="4"/>
+            
+    <record id="purchase.menu_procurement_management_supplier_name" model="ir.ui.menu" >
+        <field name="name">Vendors</field>
+        <field name="sequence" eval="1"/>
+        <field name="action" ref="account.res_partner_action_supplier"/>
+        <field name="parent_id" ref="menu_purchase_root_submenu_vendor"/>
+    </record>
+
+
+    <record model="ir.ui.menu" id="purchase.product_product_menu">
+         <field name="groups_id" eval="[(6,0,[ref('base.group_system')])]"/>
+    </record>
+
+</odoo>

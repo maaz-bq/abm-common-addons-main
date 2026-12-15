@@ -1,0 +1,118 @@
+/* VAT ops dashboards — adapted glass KPI cards (Odoo 13 / BS4) */
+
+#bq-vat-dash {
+    padding: 16px 20px 32px;
+    min-height: 100%;
+    background: linear-gradient(160deg, #f4f7fb 0%, #eef2f7 40%, #f8fafc 100%);
+}
+
+#bq-vat-dash .bq-vat-dash-filters {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+#bq-vat-dash .bq-vat-dash-filters .form-group {
+    margin-right: 16px;
+    margin-bottom: 8px;
+}
+
+#bq-vat-dash .bq-vat-dash-filters label {
+    font-weight: 600;
+    font-size: 12px;
+    color: #475569;
+    display: block;
+}
+
+#bq-vat-dash .bq-vat-dash-filters input[type="date"] {
+    min-width: 150px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    padding: 6px 8px;
+}
+
+#bq-vat-dash .bq-vat-dash-btn {
+    border-radius: 8px;
+    font-weight: 600;
+    margin-right: 8px;
+    margin-top: 18px;
+}
+
+#bq-vat-dash .bq-vat-dash-empty,
+#bq-vat-dash .bq-vat-dash-loading {
+    text-align: center;
+    padding: 48px 16px;
+    color: #64748b;
+    font-size: 15px;
+}
+
+#bq-vat-dash .bq-vat-dash-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -8px;
+}
+
+#bq-vat-dash .bq-vat-dash-tile {
+    flex: 1 1 220px;
+    margin: 8px;
+    border-radius: 16px;
+    padding: 20px 18px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+    min-height: 120px;
+}
+
+#bq-vat-dash .bq-vat-dash-tile:hover {
+    transform: translateY(-4px) scale(1.01);
+}
+
+#bq-vat-dash .bq-vat-dash-tile.color-blue {
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    box-shadow: 0 8px 28px rgba(59, 130, 246, 0.12);
+}
+
+#bq-vat-dash .bq-vat-dash-tile.color-green {
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.25);
+    box-shadow: 0 8px 28px rgba(34, 197, 94, 0.12);
+}
+
+#bq-vat-dash .bq-vat-dash-tile.color-orange {
+    background: rgba(249, 115, 22, 0.12);
+    border: 1px solid rgba(249, 115, 22, 0.25);
+    box-shadow: 0 8px 28px rgba(249, 115, 22, 0.12);
+}
+
+#bq-vat-dash .bq-vat-dash-tile-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+#bq-vat-dash .bq-vat-dash-tile-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.15;
+    word-break: break-all;
+}
+
+#bq-vat-dash .bq-vat-dash-tile-count {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+#bq-vat-dash .bq-vat-dash-meta {
+    margin-top: 16px;
+    font-size: 12px;
+    color: #94a3b8;
+}

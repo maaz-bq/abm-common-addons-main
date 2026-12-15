@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bquick_employee_location_track_user,bquick.employee.location.track user,model_bquick_employee_location_track,base.group_user,1,0,0,0
+access_bquick_employee_location_track_manager,bquick.employee.location.track manager,model_bquick_employee_location_track,hr.group_hr_manager,1,1,1,1
+

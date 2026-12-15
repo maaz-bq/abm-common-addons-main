@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <template id="cheque_pdf_report_qweb">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style type="text/css">
+                        th{
+                            background: #90ee90;
+                        }
+
+                        tr:nth-child(even) {
+                            background-color: #dddddd;
+                        }
+
+                        h2 {
+                            color:teal;
+                            text-align:center !important;
+                        }
+
+                        .total-row{
+                            background-color: #ffffff !important;
+                            text-align: center !important;
+                            border: 1px solid #000; !important
+                        }
+
+                    </style>
+
+                    <div class="oe_structure"/>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2 style="color: #000">CHEQUE REGISTER REPORT</h2><br/>
+                            <p style="color: #000; text-align: center; font-size:25px ">Date Range:  <t t-esc="from_date"/> To <t t-esc="to_date"/> </p>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th style="background-color: #FFFF00 !important" rowspan="2" class="align-left"><strong>Bank</strong></th>
+                                    <th style="background-color: #FFFF00 !important" rowspan="2" class="align-left"><strong>Branch</strong></th>
+                                    <th style="background-color: #FFFF00 !important" rowspan="2" class="align-left"><strong>Account Type</strong></th>
+                                    <th style="background-color: #FFFF00 !important; text-align: left" rowspan="2" ><strong>COA</strong></th>
+                                    <th style="background-color: #FFFF00 !important; text-align: left" rowspan="2" ><strong>Account Number</strong></th>
+                                    <th style="background-color: #FFFF00 !important; text-align: left" rowspan="2" ><strong>Cheque Number</strong></th>
+                                    <th style="background-color: #FFFF00 !important; text-align: left" rowspan="2" ><strong>Issued To</strong></th>
+                                    <th style="background-color: #FFFF00 !important; text-align: left" rowspan="2" ><strong>Issue Date</strong></th>
+                                    <th style="background-color: #FFFF00 !important; text-align: left" rowspan="2" ><strong>Cheque Date</strong></th>
+                                    <th style="background-color: #FFFF00 !important; text-align: left" rowspan="2" ><strong>Honour Date</strong></th>
+                                    <th style="background-color: #FFFF00 !important; text-align: right" rowspan="2" ><strong>Amount</strong></th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="csr" t-as="o">
+                                    <tr style="border: 1px solid #000;">
+                                        <td class="text-left" >
+                                           <t t-esc="o['bank']"/>
+                                        </td>
+                                         <td class="text-left" >
+                                           <t t-esc="o['branch']"/>
+                                        </td>
+                                         <td class="text-left" >
+                                           <t t-esc="o['account_type']"/>
+                                        </td>
+                                         <td class="text-left" >
+                                           <t t-esc="o['coa']"/>
+                                        </td>
+                                         <td class="text-left" >
+                                           <t t-esc="o['account_number']"/>
+                                        </td>
+                                         <td class="text-left" >
+                                           <t t-esc="o['cheque_number']"/>
+                                        </td>
+                                         <td class="text-left" >
+                                           <t t-esc="o['issued_to']"/>
+                                        </td>
+                                         <td class="text-left" >
+                                           <t t-esc="o['issue_date']"/>
+                                        </td>
+                                         <td class="text-left" >
+                                           <t t-esc="o['cheque_date']"/>
+                                        </td>
+                                         <td class="text-left" >
+                                           <t t-esc="o['honour_date']"/>
+                                        </td>
+                                        <td class="text-right" >
+                                           <t t-esc="o['amount']"/>
+                                        </td>
+
+                                    </tr>
+                                </t>
+
+<!--                                 <tr class="total-row">-->
+<!--                                     <td class="text-right margin-auto" style="border: 1px solid #000;" t-att-colspan="4">-->
+<!--                                        <p style="font-weight: bold" >Total:</p>-->
+<!--                                    </td>-->
+<!--                                    <td class="text-right"><strong><t t-esc="'{0:,.2f}'.format(total_bonus_qty)"/></strong></td>-->
+<!--                                    <td class="text-right"><strong><t t-esc="'{0:,.2f}'.format(total_qty)"/></strong></td>-->
+<!--                                    <td class="text-right"><strong><t t-esc="'{0:,.2f}'.format(total_amount)"/></strong></td>-->
+<!--                                </tr>-->
+                            </tbody>
+                        </table>
+                    </div>
+
+<!--                     <div style="margin-top:200px" class="row">-->
+<!--                        <div style="text-align:center" class="col-4">-->
+<!--                            <p style="margin:0 auto; border-top:1px solid #000; width:200px; font-wight:bold">Prepared By</p>-->
+<!--                        </div>-->
+<!--                        <div style="text-align:center" class="col-4">-->
+<!--                            <p style="margin:0 auto; border-top:1px solid #000; width:200px; font-wight:bold">Checked By</p>-->
+<!--                        </div>-->
+<!--                        <div style="text-align:center" class="col-4">-->
+<!--                            <p style="margin:0 auto; border-top:1px solid #000; width:200px; font-wight:bold">Approved By</p>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+                </div>
+            </t>
+        </t>
+    </template>
+    </data>
+</odoo>

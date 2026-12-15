@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_form_rsm_approval" model="ir.ui.view">
+        <field name="name">sale.order.form.rsm.approval</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="statusbar_visible">draft,rsm_approved,agm_approved,approve1,sale,done</attribute>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_rsm_approve"
+                        string="RSM Approve"
+                        type="object"
+                        class="btn-primary"
+                        attrs="{'invisible': [('can_rsm_approve', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

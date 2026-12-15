@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="assets_backend" name="custom_user_audit assets" inherit_id="web.assets_backend">
+        <script position="after">        	
+        	<script type="text/javascript" src="/custom_user_audit/static/src/js/action_menu.js"></script>
+        </script>
+    </template>
+
+</odoo>

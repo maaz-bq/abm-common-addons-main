@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Job A (evaluate hash) and Job B (post one row). Set vat_sync_post:1 in [queue_job] channels. -->
+    <record id="channel_vat_sync_evaluate" model="queue.job.channel">
+        <field name="name">vat_sync_evaluate</field>
+        <field name="parent_id" ref="queue_job.channel_root"/>
+    </record>
+
+    <record id="channel_vat_sync_post" model="queue.job.channel">
+        <field name="name">vat_sync_post</field>
+        <field name="parent_id" ref="queue_job.channel_root"/>
+    </record>
+
+    <record id="job_function_vat_sync_outbox_evaluate_hash" model="queue.job.function">
+        <field name="model_id" ref="vat_management.model_vat_sync_outbox"/>
+        <field name="method">_job_evaluate_hash</field>
+        <field name="channel_id" ref="channel_vat_sync_evaluate"/>
+    </record>
+
+    <record id="job_function_vat_sync_outbox_post_row" model="queue.job.function">
+        <field name="model_id" ref="vat_management.model_vat_sync_outbox"/>
+        <field name="method">_job_post_row</field>
+        <field name="channel_id" ref="channel_vat_sync_post"/>
+    </record>
+
+    <record id="job_function_vat_sync_outbox_post_batch" model="queue.job.function">
+        <field name="model_id" ref="vat_management.model_vat_sync_outbox"/>
+        <field name="method">_job_post_entity_batch</field>
+        <field name="channel_id" ref="channel_vat_sync_post"/>
+    </record>
+
+    <record id="channel_vat_sync_drain" model="queue.job.channel">
+        <field name="name">vat_sync_drain</field>
+        <field name="parent_id" ref="queue_job.channel_root"/>
+    </record>
+
+    <record id="job_function_vat_sync_drain_run" model="queue.job.function">
+        <field name="model_id" ref="vat_management.model_vat_sync_drain_run"/>
+        <field name="method">_job_drain</field>
+        <field name="channel_id" ref="channel_vat_sync_drain"/>
+    </record>
+
+    <record id="channel_vat_sync_scoped_test" model="queue.job.channel">
+        <field name="name">vat_sync_scoped_test</field>
+        <field name="parent_id" ref="queue_job.channel_root"/>
+    </record>
+
+    <record id="job_function_vat_sync_scoped_run" model="queue.job.function">
+        <field name="model_id" ref="vat_management.model_vat_sync_scoped_run"/>
+        <field name="method">_job_scoped_send</field>
+        <field name="channel_id" ref="channel_vat_sync_scoped_test"/>
+    </record>
+</odoo>

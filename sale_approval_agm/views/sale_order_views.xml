@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_form_agm_approval" model="ir.ui.view">
+        <field name="name">sale.order.form.agm.approval</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_agm_approve"
+                        string="Manager Approve"
+                        type="object"
+                        class="btn-primary"
+                        attrs="{'invisible': [('can_agm_approve', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sale_order_form_audit_approval_state" model="ir.ui.view">
+        <field name="name">sale.order.form.audit.approval.state</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_multilevel_approval.view_sale_order_form_multilevel_approval"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_approve']" position="attributes">
+                <attribute name="attrs">{'invisible': [('state', '!=', 'agm_approved')]}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="inherited_sale_order_form_check_availability_approval_states" model="ir.ui.view">
+        <field name="name">sale.order.form.check.availability.approval.states</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_multilevel_approval.inherited_sale_order_form_check_availability_update"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@id='action_check_availability']" position="attributes">
+                <attribute name="attrs">
+                    {'invisible': [('state', 'not in', ('draft', 'rsm_approved', 'agm_approved', 'approve1'))]}
+                </attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_order_form_cancel_states_approval_pipeline" model="ir.ui.view">
+        <field name="name">sale.order.form.cancel.states.approval.pipeline</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sales_security.view_order_form_cancel_states_accounting_clearance"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_cancel']" position="attributes">
+                <attribute name="states">draft,sent,sale,done,approve1,rsm_approved,agm_approved</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

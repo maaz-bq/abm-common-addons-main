@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="sale_market_view_form" model="ir.ui.view">
+        <field name="name">sale.market.form</field>
+        <field name="model">sale.market</field>
+        <field name="arch" type="xml">
+            <form string="Sales Market">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="country_id" options="{'no_open':True,'no_create':1,'no_create_edit':1}"/>
+                            <field name="sale_cluster_id"
+                                   options="{'no_open':True,'no_create':1,'no_create_edit':1}"
+                                   attrs="{'invisible': [('country_id','=', False)]}"
+                                   domain="[('country_id', '=', country_id)]"/>
+                            <field name="sale_division_id"
+                                   options="{'no_open':True,'no_create':1,'no_create_edit':1}"
+                                   attrs="{'invisible': [('sale_cluster_id','=', False)]}"
+                                   domain="[('sale_cluster_id', '=', sale_cluster_id)]"/>
+                            <field name="sale_region_id"
+                                   options="{'no_open':True,'no_create':1,'no_create_edit':1}"
+                                   attrs="{'invisible': [('sale_division_id','=', False)]}"
+                                   domain="[('sale_division_id', '=', sale_division_id)]"/>
+                            <field name="sale_area_id"
+                                   options="{'no_open':True,'no_create':1,'no_create_edit':1}"
+                                   attrs="{'invisible': [('sale_region_id','=', False)]}"
+                                   domain="[('sale_region_id', '=', sale_region_id)]"/>
+                            <field name="sale_territory_id"
+                                   options="{'no_open':True,'no_create':1,'no_create_edit':1}"
+                                   attrs="{'invisible': [('sale_area_id','=', False)]}"
+                                   domain="[('sale_area_id', '=', sale_area_id)]"/>
+                            <field name="thana_id"
+                                   options="{'no_open':True,'no_create':1,'no_create_edit':1}"
+                                   attrs="{'invisible': [('sale_territory_id','=', False)]}"
+                                   domain="[('sale_territory_id', '=', sale_territory_id)]"/>
+                            <field name="name" attrs="{'invisible': [('thana_id','=', False)]}"/>
+                        </group>
+                        <group></group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="sale_market_view_tree" model="ir.ui.view">
+        <field name="name">sale.market.tree</field>
+        <field name="model">sale.market</field>
+        <field name="arch" type="xml">
+            <tree string="Sales Markets">
+                <field name="name"/>
+                <field name="thana_id"/>
+                <field name="sale_territory_id"/>
+                <field name="sale_area_id"/>
+                <field name="sale_region_id"/>
+                <field name="sale_division_id"/>
+                <field name="sale_cluster_id"/>
+                <field name="country_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="sale_market_view_search" model="ir.ui.view">
+        <field name="name">sale.market.search</field>
+        <field name="model">sale.market</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="thana_id"/>
+                <field name="sale_territory_id"/>
+                <field name="sale_area_id"/>
+                <field name="sale_region_id"/>
+                <field name="sale_division_id"/>
+                <field name="sale_cluster_id"/>
+                <field name="country_id"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_thana" string="Upazila/Thana" context="{'group_by':'thana_id'}"/>
+                    <filter name="group_territory" string="Sales Territory" context="{'group_by':'sale_territory_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="sale_market_list_action" model="ir.actions.act_window">
+        <field name="name">Sales Markets</field>
+        <field name="res_model">sale.market</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create Sales Markets</p>
+        </field>
+    </record>
+</odoo>

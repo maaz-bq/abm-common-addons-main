@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_stock_sn_retrofit_wizard_form" model="ir.ui.view">
+        <field name="name">stock.sn.retrofit.wizard.form</field>
+        <field name="model">stock.sn.retrofit.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Retrofit Serial Numbers">
+                <sheet>
+                    
+                    <group>
+                        <group string="Target">
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="product_id"/>
+                            <field name="location_id"/>
+                        </group>
+                        <group string="Existing Untracked Stock">
+                            <field name="untracked_qty" readonly="1"/>
+                            <field name="untracked_quant_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Serial Number Generation">
+                        <field name="generation_method" widget="radio"/>
+                        <field name="first_serial_number"
+                               attrs="{'invisible': [('generation_method', '!=', 'first_sn')],
+                                       'required':  [('generation_method', '=',  'first_sn')]}"/>
+                        <field name="count_to_assign"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_retrofit"
+                            string="Assign Serial Numbers"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stock_sn_retrofit_wizard" model="ir.actions.act_window">
+        <field name="name">Retrofit Serial Numbers</field>
+        <field name="res_model">stock.sn.retrofit.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_stock_sn_retrofit_wizard"
+              name="Retrofit Serial Numbers"
+              parent="stock.menu_stock_warehouse_mgmt"
+              action="action_stock_sn_retrofit_wizard"
+              groups="stock.group_stock_manager"
+              sequence="200"/>
+
+</odoo>

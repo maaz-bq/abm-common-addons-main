@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <report
+            id="referal_wise_purchase_report_tmpl"
+            string="Referal Wise Purchase Report"
+            model="referal.wise.purchase.report.wizard"
+            report_type="qweb-pdf"
+            name="custom_purchase_order.referal_wise_purchase_report_qweb"
+            file="custom_purchase_order.referal_wise_purchase_report_qweb"
+            />
+
+        <template id="referal_wise_purchase_report_qweb">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style type="text/css">
+                        table, th, tr, td{
+                                background: white;
+                                border: 1px solid black !important;
+                                padding: 5px !important;
+                        }
+
+                        h2 {
+                            color:teal;
+                            text-align:center !important;
+                        }
+
+                        .total-row{
+                            background-color: #ffffff !important;
+                            text-align: center !important;
+                            border: 1px solid #000; !important
+                        }
+
+                    </style>
+
+
+                    <div class="oe_structure"/>
+
+                    <div class="row">
+                        <div style="color: #000; text-align: center" class="col-lg-12">
+                            <h4 class="head_font_color">Referal Wise Summarized Purchase Report</h4>
+                            <span><strong>Period: </strong><span t-esc="start_date" t-options='{"widget": "date"}'/> to <span t-esc="end_date" t-options='{"widget": "date"}'/></span>
+<!--                            <p style="color: #000; text-align: center; font-size:25px ">Date Range:  <t t-esc="start_date"/> To <t t-esc="end_date"/> </p>-->
+                        </div>
+                    </div>
+                    <br/>
+
+                    <div class="row">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th style="text-align:center" rowspan="1" class="align-middle bg_color font_color"><strong>SL. No</strong></th>
+                                    <th rowspan="2" class="align-left bg_color font_color"><strong>Name</strong></th>
+                                    <th style="text-align:center;" rowspan="2" class="align-left  bg_color font_color"><strong>Number Of Bills</strong></th>
+                                    <th style="text-align:right;" rowspan="2" class="align-right  bg_color font_color"><strong>Purchase Amount</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="d_amount_total" t-value="0"/>
+                                <t t-set="d_qty" t-value="0"/>
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-foreach="csr" t-as="o">
+                                    <tr style="border: 1px solid #000;">
+                                        <td style="width: 100px; text-align:center" >
+                                           <t t-esc="sl_no"/>
+                                        </td>
+                                        <td class="text-left" >
+                                           <t t-esc="o['po_ref']"/>
+                                        </td>
+                                        <td class="text-center" >
+                                           <t t-esc="o['count_bill']"/>
+                                           <t t-set="d_qty" t-value="d_qty + o['count_bill']"/>
+                                        </td>
+                                        <td class="text-right" >
+                                           <t t-esc="'{0:,.2f}'.format(o['total_amount'])"/>
+                                           <t t-set="d_amount_total" t-value="d_amount_total + o['total_amount']"/>
+                                        </td>
+                                        <t t-set="sl_no" t-value="sl_no+1"/>
+                                    </tr>
+                                </t>
+                                <tr style="border: 1px solid black;background-color: #dddddd">
+                                  <td class="text-right" colspan="2"><strong> Total</strong></td>
+                                  <td class="text-center">
+                                     <strong><t t-esc="d_qty"/></strong>
+                                  </td>
+                                  <td class="text-right">
+                                     <strong><t t-esc="'{0:,.2f}'.format(d_amount_total)"/></strong>
+                                  </td>
+                               </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="page-break-after: always;"/>
+
+                    <div style="color: #000; text-align: center" class="row">
+                        <div class="col-lg-12">
+                            <h5 style="color: #000">Referal Wise Detailed Purchase Report</h5>
+                            <span><strong>Period: </strong><span t-esc="start_date" t-options='{"widget": "date"}'/> to <span t-esc="end_date" t-options='{"widget": "date"}'/></span>
+<!--                            <p style="color: #000; text-align: center; font-size:25px ">Date Range:  <t t-esc="start_date"/> To <t t-esc="end_date"/> </p>-->
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        <table class="table">
+                            <thead>
+                                <tr>
+<!--                                    <th style="color: #000;text-align:center" rowspan="1"><strong>SL. No</strong></th>-->
+                                    <th style="text-align:center" rowspan="2" class="align-left  bg_color font_color"><strong>SL. NO.</strong></th>
+                                    <th rowspan="2" class="align-left bg_color font_color"><strong>Vendor</strong></th>
+                                    <th style="text-align:left;" rowspan="2" class="align-left bg_color font_color"><strong>Ref. Person</strong></th>
+                                    <th style="text-align:left;" rowspan="2" class="align-left bg_color font_color"><strong>Bill Number</strong></th>
+                                    <th style="text-align:left;" rowspan="2" class="align-left bg_color font_color"><strong>Date</strong></th>
+                                    <th style="text-align:right;" rowspan="2" class="align-left bg_color font_color"><strong>Total Purchase</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="t_total" t-value="0"/>
+                                <t t-set="t_item_extra_amount" t-value="0"/>
+                                <t t-set="t_total_amount" t-value="0"/>
+                                <t t-set="t_qty" t-value="0"/>
+                                <t t-foreach="csr" t-as="a">
+<!--                                    <tr t-if="'po_list' in a" style="border: 1px solid #000;">-->
+<!--                                        <td style="font-weight:bold" colspan="5" class="text-left" >-->
+<!--                                            <t t-esc="a['referal_name']"/>-->
+<!--                                        </td>-->
+<!--                                    </tr>-->
+                                     <t t-if="'po_list' in a">
+                                        <t t-set="d_amount_total" t-value="0"/>
+                                        <t t-set="d_item_extra_amount" t-value="0"/>
+                                        <t t-set="d_total_amount" t-value="0"/>
+                                        <t t-set="d_qty" t-value="0"/>
+                                        <t t-set="sl_no" t-value="1"/>
+                                        <t t-foreach="a['po_list']" t-as="o">
+                                            <tr style="border: 1px solid #000;">
+                                                <td style="width: 100px; text-align:center" >
+                                                   <t t-esc="sl_no"/>
+                                                </td>
+                                                <td class="text-left" >
+                                                   <t t-esc="o['partner_name']"/>
+                                                </td>
+                                                <td class="text-left" >
+                                                   <t t-esc="o['po_ref']"/>
+                                                </td>
+                                                <td class="text-left" >
+                                                   <t t-esc="o['name']"/>
+                                                </td>
+                                                <td style="width: 120px" class="text-left" >
+                                                   <t t-esc="o['date']"/>
+                                                </td>
+                                                <td class="text-right" >
+                                                   <t t-esc="'{0:,.2f}'.format(o['amount_total'])"/>
+                                                   <t t-set="d_amount_total" t-value="d_amount_total + o['amount_total']"/>
+                                                </td>
+                                                <t t-set="sl_no" t-value="sl_no+1"/>
+                                            </tr>
+                                        </t>
+                                           <t t-set="t_total" t-value="t_total + d_amount_total"/>
+                                           <t t-set="t_item_extra_amount" t-value="t_item_extra_amount + d_item_extra_amount"/>
+                                           <t t-set="t_total_amount" t-value="t_total_amount + d_total_amount"/>
+                                           <t t-set="t_qty" t-value="t_qty + d_qty"/>
+                                           <tr style="border: 1px solid black; background-color: #dddddd">
+                                              <td class="text-right" colspan="5"><strong> Total</strong></td>
+                                              <td class="text-right">
+                                                 <strong><t t-esc="'{0:,.2f}'.format(d_amount_total)"/></strong>
+                                              </td>
+                                           </tr>
+                                    </t>
+                                </t>
+                                <tr style="border: 1px solid black;background-color: #dddddd">
+                                     <td class="text-right" colspan="5"><strong> Grand Total</strong></td>
+
+                                     <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(t_total)"/></strong>
+                                     </td>
+
+                                 </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </t>
+        </t>
+    </template>
+    </data>
+</odoo>

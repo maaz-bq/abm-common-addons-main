@@ -1,0 +1,22 @@
+{
+    'name': 'Custom HR Official Announcements',
+    'version': "1.0.1",
+    'category': "Human Resources",
+    'sequence': 1,
+    'summary': "Managing Official Announcements for Odoo v13",
+    'description': """This module helps you to manage hr official announcements for Odoo v13""",
+    'author': "Ogroni Informatix Limited",
+    'company': "Ogroni Informatix Limited",
+    'maintainer': "Ogroni Informatix Limited",
+    'website': 'https://ogroni.net/',
+    'depends': ['custom_hr_employee', 'mail'],
+    'data': [
+        'security/ir.model.access.csv',
+        'security/reward_security.xml',
+        'views/hr_announcement_view.xml',
+    ],
+    'demo': ['data/demo_data.xml'],
+    'installable': True,
+    'auto_install': False,
+    'application': False,
+}

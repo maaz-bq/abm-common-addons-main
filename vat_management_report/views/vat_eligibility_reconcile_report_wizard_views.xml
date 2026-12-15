@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_vat_eligibility_reconcile_report_wizard_form" model="ir.ui.view">
+        <field name="name">vat.eligibility.reconcile.report.wizard.form</field>
+        <field name="model">vat.eligibility.reconcile.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="VAT FG Pool vs Marked Eligible">
+                <group>
+                    <group>
+                        <field name="date_from" string="Start Date"/>
+                    </group>
+                    <group>
+                        <field name="date_to" string="End Date"/>
+                    </group>
+                </group>
+                <p class="text-muted">
+                    Excel workbook: <strong>Eligible lines</strong> sheet (same as the
+                    standalone Eligible Sale Lines report), all FG delivery lines,
+                    and a totals comparison.
+                </p>
+                <footer>
+                    <button name="action_print_xlsx"
+                            string="Download Excel"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_vat_eligibility_reconcile_report_wizard" model="ir.actions.act_window">
+        <field name="name">VAT FG Pool vs Marked Eligible</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">vat.eligibility.reconcile.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_vat_eligibility_reconcile_report_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_vat_eligibility_reconcile_report"
+              name="VAT FG Pool vs Marked Eligible"
+              parent="menu_vat_management_reporting"
+              action="action_vat_eligibility_reconcile_report_wizard"
+              groups="vat_management.group_vat_manager"
+              sequence="13"/>
+
+    <report
+        id="action_vat_eligibility_reconcile_xlsx"
+        string="VAT FG Pool vs Marked Eligible"
+        model="vat.eligibility.reconcile.report.wizard"
+        report_type="xlsx"
+        name="vat_management_report.vat_eligibility_reconcile_xlsx"
+        file="VAT FG Pool vs Marked Eligible"
+        attachment_use="False"
+    />
+
+</odoo>

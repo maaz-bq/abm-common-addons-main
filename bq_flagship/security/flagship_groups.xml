@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.module.category" id="module_category_flagship">
+        <field name="name">Flagship Shops</field>
+        <field name="description">Access for flagship retail shops</field>
+        <field name="sequence">45</field>
+    </record>
+
+    <record id="group_flagship_user" model="res.groups">
+        <field name="name">Flagship: User</field>
+        <field name="category_id" ref="module_category_flagship"/>
+        <field name="implied_ids" eval="[
+            (4, ref('base.group_user')),
+            (4, ref('stock.group_production_lot')),
+            (4, ref('stock.group_tracking_lot')),
+        ]"/>
+    </record>
+
+    <record id="group_flagship_manager" model="res.groups">
+        <field name="name">Flagship: Manager</field>
+        <field name="category_id" ref="module_category_flagship"/>
+        <field name="implied_ids" eval="[(4, ref('group_flagship_user'))]"/>
+    </record>
+
+    <record id="group_flagship_admin" model="res.groups">
+        <field name="name">Flagship: Admin</field>
+        <field name="category_id" ref="module_category_flagship"/>
+        <!-- Does NOT imply Manager/User — shop-scoped record rules apply only there (see DECISIONS). -->
+        <field name="implied_ids" eval="[
+            (4, ref('base.group_user')),
+            (4, ref('stock.group_stock_manager')),
+            (4, ref('sales_team.group_sale_manager')),
+            (4, ref('analytic.group_analytic_accounting')),
+            (4, ref('account.group_account_manager')),
+            (4, ref('mrp.group_mrp_manager')),
+        ]"/>
+    </record>
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_manual_untracked_transfer" model="ir.ui.view">
+        <field name="name">stock.manual.untracked.transfer.form</field>
+        <field name="model">stock.manual.untracked.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Apply non-tracked products?">
+                <group>
+                    <p>
+                        Some non-tracked products on this transfer have no done quantity yet.
+                        By clicking <i>Apply</i>, Odoo will set the full demand quantity or available quantity as done
+                        for those products only. Partially processed non-tracked products are
+                        unchanged and may create a backorder as usual.
+                    </p>
+                </group>
+                <footer>
+                    <button name="process" string="Apply" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

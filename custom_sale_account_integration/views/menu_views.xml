@@ -1,0 +1,6 @@
+<odoo>
+    <data>
+        <menuitem id="menu_account_report_plg_sales" sequence="41" action="account_dynamic_reports.action_ins_partner_ledger_wizard"
+          name="Partner Ledger" parent="sale.menu_sale_report" groups="sales_team.group_sale_manager"/>
+    </data>
+</odoo>

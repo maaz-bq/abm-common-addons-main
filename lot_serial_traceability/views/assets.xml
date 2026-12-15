@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="assets_backend_assembly" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <link rel="stylesheet" href="/lot_serial_traceability/static/src/css/assembly_serial_form.css"/>
+            <script src="/lot_serial_traceability/static/src/js/assembly_serial_input.js" type="text/javascript"/>
+            <script src="/lot_serial_traceability/static/src/js/mc_fg_serial_scan.js" type="text/javascript"/>
+            <script src="/lot_serial_traceability/static/src/js/form_controller_touch_wizard.js" type="text/javascript"/>
+        </xpath>
+    </template>
+</odoo>

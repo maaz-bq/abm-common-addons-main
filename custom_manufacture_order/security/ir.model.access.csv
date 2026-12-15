@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_single_line_mo2_head,access.single.line.mo2.head,model_single_line_mo2_head,,1,1,1,1
+access_single_line_mo_rm_line,access.single.line.mo.rm.line,model_single_line_mo_rm_line,,1,1,1,1
+access_single_line_mo_fg_line,access.single.line.mo.rg.line,model_single_line_mo_fg_line,,1,1,1,1
+
+access_single_line_mo2_std_head,access.single.line.mo2.std.head,model_single_line_mo2_std_head,,1,1,1,1
+access_single_line_mo2_std_rm_line,access.single.line.mo2.std.rm.line,model_single_line_mo2_std_rm_line,,1,1,1,1
+
+access_mo_qc_problem_type,access.mo.qc.problem.type.list,model_mo_qc_problem_type,,1,1,1,1
+access_mo_qc_problem_list,access.mo.qc.problem.list,model_mo_qc_problem_list,,1,1,1,1
+access_mo_qc_problem_list_line,access.mo.qc.problem.list.line,model_mo_qc_problem_list_line,,1,1,1,1
+access_mo_work_center_table,access.mo.work.center.table,model_mo_work_center_table,,1,1,1,1
+access_work_center_table_config,access.work.center.table.config,model_work_center_table_config,,1,1,1,1
+
+access_routing_work_center_table,access.routing.work.center.table,model_routing_work_center_table,,1,1,1,1
+
+

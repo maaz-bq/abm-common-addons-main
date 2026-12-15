@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_quant_package_builder_form" model="ir.ui.view">
+        <field name="name">stock.quant.package.builder.form</field>
+        <field name="model">stock.quant.package</field>
+        <field name="priority">5</field>
+        <field name="arch" type="xml">
+            <form string="Build Package">
+                <header>
+                    <button name="unpack" string="Unpack All" type="object"
+                            confirm="Remove every serial from this package?"
+                            groups="stock.group_tracking_lot"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="action_view_picking"
+                                string="Transfers" type="object"
+                                widget="statinfo" icon="fa-arrows-v"/>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Package Reference" class="oe_edit_only"/>
+                        <h1><field name="name" class="oe_inline" placeholder="Scan or enter package barcode"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="product_id" required="1"
+                                   options="{'no_create': True}"
+                                   attrs="{'readonly': [('content_count', '&gt;', 0)]}"/>
+                            <field name="build_location_id" required="1"
+                                   options="{'no_create': True}"/>
+                            <field name="location_id" readonly="1"/>
+                            <field name="content_count"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                            <field name="owner_id" groups="stock.group_tracking_owner" readonly="1"/>
+                        </group>
+                    </group>
+                    <separator string="Scan serials"/>
+                    <div class="o_package_builder_scan_section">
+                        <div class="o_package_builder_scan_panel mb-2">
+                            <div class="o_package_builder_scan_idle">
+                                <a href="#" role="button"
+                                   class="btn btn-success o_package_builder_start_scan">
+                                    Start Scanning
+                                </a>
+                            </div>
+                            <div class="o_package_builder_scan_active o_hidden alert alert-success mb-0 py-2">
+                                <span>Scan mode active — scan serials now.</span>
+                                <a href="#" role="button"
+                                   class="btn btn-success o_package_builder_stop_scan ml-2">
+                                    Stop Scanning
+                                </a>
+                            </div>
+                        </div>
+                        <group col="1">
+                            <field name="manual_scan_barcode" widget="package_builder_scan_input"
+                                   placeholder="Scan or type serial, press Enter"/>
+                            <field name="_barcode_scanned" widget="package_builder_barcode_handler"
+                                   invisible="1"/>
+                        </group>
+                    </div>
+                    <separator string="Package content"/>
+                    <!-- No inline add/edit/delete; use Remove (Edit mode) or Unpack All -->
+                    <field name="quant_ids">
+                        <tree create="false" edit="false" delete="false">
+                            <field name="product_id"/>
+                            <field name="lot_id"/>
+                            <field name="location_id"/>
+                            <field name="quantity"/>
+                            <field name="reserved_quantity" optional="hide"/>
+                            <button name="action_remove_from_package" type="object"
+                                    string="Remove" icon="fa-times"
+                                    attrs="{'invisible': [('reserved_quantity', '&gt;', 0)]}"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_quant_package_builder_tree" model="ir.ui.view">
+        <field name="name">stock.quant.package.builder.tree</field>
+        <field name="model">stock.quant.package</field>
+        <field name="priority">5</field>
+        <field name="arch" type="xml">
+            <tree string="Packages">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="build_location_id"/>
+                <field name="location_id"/>
+                <field name="content_count"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_quant_package_builder_search" model="ir.ui.view">
+        <field name="name">stock.quant.package.builder.search</field>
+        <field name="model">stock.quant.package</field>
+        <field name="priority">5</field>
+        <field name="arch" type="xml">
+            <search string="Packages">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="build_location_id"/>
+                <field name="location_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_package_builder" model="ir.actions.act_window">
+        <field name="name">Build Package</field>
+        <field name="res_model">stock.quant.package</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[
+            (5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_quant_package_builder_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_quant_package_builder_form')}),
+        ]"/>
+        <field name="search_view_id" ref="view_quant_package_builder_search"/>
+        <field name="context">{'form_view_ref': 'stock_package_builder.view_quant_package_builder_form'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a package and scan serials into it
+            </p>
+            <p>
+                No transfer is required. Set the packing location, save, then scan
+                serial barcodes to add them. Remove serials individually or move
+                the whole package later from a delivery or internal transfer.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_package_builder"
+              name="Build Package"
+              parent="stock.menu_stock_warehouse_mgmt"
+              action="action_package_builder"
+              groups="stock.group_tracking_lot"
+              sequence="25"/>
+
+    <!-- Extend standard package form with link to builder fields -->
+    <record id="view_quant_package_form_inherit_builder" model="ir.ui.view">
+        <field name="name">stock.quant.package.form.inherit.builder</field>
+        <field name="model">stock.quant.package</field>
+        <field name="inherit_id" ref="stock.view_quant_package_form"/>
+        <field name="arch" type="xml">
+            <field name="location_id" position="before">
+                <field name="product_id" options="{'no_create': True}"
+                       attrs="{'readonly': [('content_count', '&gt;', 0)]}"/>
+                <field name="build_location_id" options="{'no_create': True}"/>
+                <field name="content_count"/>
+            </field>
+            <xpath expr="//header/button[@name='unpack']" position="before">
+                <button name="action_open_builder" string="Build / Scan" type="object"
+                        groups="stock.group_tracking_lot"/>
+            </xpath>
+            <xpath expr="//sheet" position="after">
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </xpath>
+            <!-- Match builder form: no inline delete; Remove only in Edit mode -->
+            <xpath expr="//field[@name='quant_ids']/tree" position="attributes">
+                <attribute name="create">false</attribute>
+                <attribute name="edit">false</attribute>
+                <attribute name="delete">false</attribute>
+            </xpath>
+            <xpath expr="//field[@name='quant_ids']/tree/field[@name='quantity']" position="after">
+                <field name="reserved_quantity" invisible="1"/>
+                <button name="action_remove_from_package" type="object"
+                        string="Remove" icon="fa-times"
+                        attrs="{'invisible': [('reserved_quantity', '&gt;', 0)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

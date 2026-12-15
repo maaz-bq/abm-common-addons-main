@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_fg_rm_consumption_report_wizard_form" model="ir.ui.view">
+            <field name="name">fg.rm.consumption.report.wizard.form</field>
+            <field name="model">fg.rm.consumption.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="FG Raw Material Consumption Report">
+                    <group>
+                        <group>
+                            <field name="date_mode" widget="radio"/>
+                            <field name="year"
+                                      attrs="{'invisible': [('date_mode', '!=', 'monthly')], 'required': [('date_mode', '=', 'monthly')]}"/>
+                            <field name="month"
+                                      attrs="{'invisible': [('date_mode', '!=', 'monthly')], 'required': [('date_mode', '=', 'monthly')]}"/>
+                            <field name="start_date"
+                                      attrs="{'invisible': [('date_mode', '!=', 'custom')], 'required': [('date_mode', '=', 'custom')]}"/>
+                            <field name="end_date"
+                                      attrs="{'invisible': [('date_mode', '!=', 'custom')], 'required': [('date_mode', '=', 'custom')]}"/>
+                        </group>
+                        <group>
+                            <field name="location_id"
+                                      options="{'no_open': True, 'no_create': 1, 'no_create_edit': 1, 'no_quick_create': True}"/>
+                            <field name="categ_ids"
+                                      widget="many2many_tags"
+                                      options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                            <field name="product_ids"
+                                      widget="many2many_tags"
+                                      options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="action_download_excel"
+                                string="Download (Excel)"
+                                type="object"
+                                class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_fg_rm_consumption_report_wizard" model="ir.actions.act_window">
+            <field name="name">FG Raw Material Consumption Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">fg.rm.consumption.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_fg_rm_consumption_report_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_fg_rm_consumption_report_wizard"
+                  name="FG Raw Material Consumption Report"
+                  parent="mrp.menu_mrp_reporting"
+                  action="action_fg_rm_consumption_report_wizard"
+                  sequence="16"/>
+    </data>
+</odoo>

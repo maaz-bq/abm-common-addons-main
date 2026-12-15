@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="individual_vendor_report_ledger_form" model="ir.ui.view">
+            <field name="name">individual.vendor.history.report.wizard.form</field>
+            <field name="model">individual.vendor.history.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Individual Vendor Ledger">
+                    <group>
+                        <group>
+                            <field name="from_date" required="1"/>
+                            <field name="customer" required="1" options="{'no_open': True,'no_create': True, 'no_create_edit': True}"/>
+                        </group>
+                        <group>
+                            <field name="to_date" required="1"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="individual_vendor_report_ledger_pdf" string="Download (PDF)" type="object" class="btn-primary" context="{'from_date': from_date, 'customer': customer, 'to_date': to_date}"/>
+                        <button name="individual_vendor_report_ledger_excel" string="Download (Excel)" type="object" class="btn-primary" context="{'from_date': from_date, 'customer': customer, 'to_date': to_date}"/>
+                        <!--<button name="customer_sales_report_excel" string="Download (Excel)" type="object" class="btn-primary" context="{'customer': customer}"/>-->
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="individual_vendor_report_ledger_action" model="ir.actions.act_window">
+            <field name="name">Individual Vendor History Ledger</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">individual.vendor.history.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="individual_vendor_report_ledger_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Accounting Report Menu: Analytic Reporting > Customer Ledger -->
+        <menuitem id="menu_date_wise_customer_ledger_report"
+              name="Individual Vendor History"
+              sequence="9"
+              action="individual_vendor_report_ledger_action"
+              parent="base_accounting_kit.account_reports_generic_statements"
+        />
+
+        <!-- Accounting Report Menu: Reporting > Date wise Customer Ledger -->
+        <menuitem id="menu_date_wise_customer_ledger_report_rep"
+              name="Individual Vendor History"
+              sequence="99"
+              action="individual_vendor_report_ledger_action"
+              parent="custom_common_settings.submenu_purchase_reporting"
+        />
+
+        <report
+            id="individual_vendor_report_ledger_pdf_tmpl"
+            string="Individual Vendor Ledger"
+            model="date.wise.customer.ledger.report.wizard"
+            report_type="qweb-pdf"
+            name="custom_purchase_order.individual_vendor_ledger_report"
+            file="custom_purchase_order.individual_vendor_ledger_report"
+            />
+
+        <report
+            id="individual_xlsx_vendor_ledger_report_tmpl"
+            string="Date Wise Product Ledger Excel"
+            model="date.wise.customer.ledger.report.wizard"
+            report_type="xlsx"
+            name="custom_sale.date_wise_ledger_xlsx_report"
+            file="Date Wise Product Ledger Excel"
+            />
+
+    </data>
+</odoo>

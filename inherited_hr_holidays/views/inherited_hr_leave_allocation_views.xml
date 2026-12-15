@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="inherited_view_hr_leave_allocation_filter" model="ir.ui.view">
+        <field name="name">inherited.hr.holidays.filter_allocations</field>
+        <field name="model">hr.leave.allocation</field>
+        <field name="inherit_id" ref="hr_holidays.view_hr_leave_allocation_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="after">
+                <field name="company_id"/>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="inherited_hr_leave_allocation_view_form" model="ir.ui.view">
+        <field name="name">inherited.hr.holidays.form.allocations</field>
+        <field name="model">hr.leave.allocation</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_allocation_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='holiday_status_id']" position="attributes">
+                 <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+            </xpath>
+<!--            <xpath expr="//field[@name='holiday_status_id']" position="after">
+                    <field name="validity_start" force_save="1" readonly="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                    <field name="validity_stop" force_save="1" readonly="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+            </xpath>-->
+            <xpath expr="//field[@name='employee_id']" position="attributes">
+                 <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="inherited_hr_leave_allocation_manager_inherit_hr_holidays_form" model="ir.ui.view">
+        <field name="name">inherited.hr.leave.allocation.manager.inherit.hr.holidays.form</field>
+        <field name="model">hr.leave.allocation</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_allocation_view_form_manager"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="attributes">
+                 <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="inherited_hr_leave_allocation_view_tree" model="ir.ui.view">
+        <field name="name">inherited..leave.allocation.view.tree</field>
+        <field name="model">hr.leave.allocation</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_allocation_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="after">
+                <field name="company_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

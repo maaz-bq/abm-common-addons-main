@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <data>
+        <record id='view_vat_data_send_run_tree' model='ir.ui.view'>
+            <field name='name'>vat.data.send.run.tree</field>
+            <field name='model'>vat.data.send.run</field>
+            <field name='arch' type='xml'>
+                <tree string='Bulk send runs' create='0' edit='0' delete='0'>
+                    <field name='name'/>
+                    <field name='create_date'/>
+                    <field name='target_model'/>
+                    <field name='send_limit'/>
+                    <field name='chunk_index'/>
+                    <field name='chunk_total'/>
+                    <field name='state'/>
+                </tree>
+            </field>
+        </record>
+
+        <record id='view_vat_data_send_run_form' model='ir.ui.view'>
+            <field name='name'>vat.data.send.run.form</field>
+            <field name='model'>vat.data.send.run</field>
+            <field name='arch' type='xml'>
+                <form string='Bulk send run' create='0' edit='0' delete='0'>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name='name'/>
+                                <field name='state'/>
+                                <field name='target_model'/>
+                                <field name='send_limit'/>
+                                <field name='chunk_index'/>
+                                <field name='chunk_total'/>
+                                <field name='create_date'/>
+                            </group>
+                        </group>
+                        <group attrs="{'invisible': [('result_message', '=', False)]}">
+                            <field name='result_message' nolabel='1' readonly='1'/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id='action_vat_data_send_run' model='ir.actions.act_window'>
+            <field name='name'>Bulk send runs</field>
+            <field name='res_model'>vat.data.send.run</field>
+            <field name='view_mode'>tree,form</field>
+        </record>
+
+        <menuitem id='menu_vat_data_send_run'
+                  name='Bulk send runs'
+                  parent='menu_vat_management_root'
+                  action='action_vat_data_send_run'
+                  groups='vat_management.group_vat_manager'
+                  sequence='15'/>
+    </data>
+</odoo>

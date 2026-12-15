@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="sale_cluster_view_form_inherit_sales_designation" model="ir.ui.view">
+        <field name="name">sale.cluster.form.inherit.sales.designation</field>
+        <field name="model">sale.cluster</field>
+        <field name="inherit_id" ref="sales_zone.sale_cluster_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group/group" position="after">
+                <group string="Designation">
+                    <field name="agm_employee_id"
+                           options="{'no_create': True, 'no_create_edit': True}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_cluster_view_tree_inherit_sales_designation" model="ir.ui.view">
+        <field name="name">sale.cluster.tree.inherit.sales.designation</field>
+        <field name="model">sale.cluster</field>
+        <field name="inherit_id" ref="sales_zone.sale_cluster_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="country_id" position="after">
+                <field name="agm_employee_id" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="sale_cluster_view_search_inherit_sales_designation" model="ir.ui.view">
+        <field name="name">sale.cluster.search.inherit.sales.designation</field>
+        <field name="model">sale.cluster</field>
+        <field name="inherit_id" ref="sales_zone.sale_cluster_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="agm_employee_id"/>
+                <filter name="filter_assigned_agm"
+                        string="With AGM Assigned"
+                        domain="[('agm_employee_id','!=', False)]"/>
+                <filter name="filter_unassigned_agm"
+                        string="No AGM"
+                        domain="[('agm_employee_id','=', False)]"/>
+            </xpath>
+            <xpath expr="//filter[@name='group_country']" position="after">
+                <filter name="group_agm"
+                        string="AGM"
+                        context="{'group_by':'agm_employee_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

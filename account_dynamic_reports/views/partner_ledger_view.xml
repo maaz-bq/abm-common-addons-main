@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <template id="account_dynamic_reports.partner_ledger">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <div class="oe_structure"/>
+                    <style>
+                        table, th, td, tr{
+                            background: white !important;
+                            border-style: none !important;
+                            border-top: 1px solid grey !important;
+                            border-bottom: 1px solid grey !important;
+                        }
+
+                        .pims_report_content{
+                            font-size: 14px;
+                            font-family" 'Arial';
+                        }
+
+                        .pims_report_line_table {
+                            width:100%;
+                        }
+
+                        .pims_report_line_main_tr {
+                            font-weight:bold;
+                            font-size: 14px;
+                            font-family" 'Arial';
+                            border-bottom:1px solid grey;
+                        }
+
+                        .pims_report_line_initial_tr {
+                            font-style:italic;
+                        }
+
+                        .pims_report_line_data_tr {
+                            font-style:inherit;
+                        }
+
+                        .pims_report_line_subtotal {
+                            font-weight:bold;
+                            background-color: white;
+                            border:1px solid grey;
+                        }
+                    </style>
+                    <h3><span t-esc="res_company.name"/>: Partner ledger</h3>
+                    <div>
+
+                        <div class="row mt32 pims_report_content">
+                            <div class="col-3">
+                                <strong>Journals:</strong>
+                                <p t-esc="', '.join([ lt or '' for lt in Filters['journals'] ])"/>
+                            </div>
+                            <div class="col-3">
+                                <strong>Display Account</strong>
+                                <p t-esc="Filters['display_accounts']"></p>
+                            </div>
+                            <div class="col-3">
+                                <strong>Target Moves:</strong>
+                                <p t-esc="Filters['target_moves']"></p>
+                            </div>
+                            <div class="col-3">
+                                <strong>Reconciled:</strong>
+                                <p t-esc="Filters['reconciled']"></p>
+                            </div>
+                        </div>
+
+                        <div class="row pims_report_content">
+                            <div class="col-3">
+                                <strong>Date From:</strong>
+                                <p t-esc="Filters['date_from']" t-options='{"widget": "date"}'></p>
+                            </div>
+                            <div class="col-3">
+                                <strong>Date To:</strong>
+                                <p t-esc="Filters['date_to']" t-options='{"widget": "date"}'></p>
+                            </div>
+                            <div class="col-3">
+                                <strong>Accounts:</strong>
+                                <p t-esc="', '.join([ lt or '' for lt in Filters['accounts'] ])"/>
+                            </div>
+                            <div class="col-3">
+                                <strong>Partner Tags:</strong>
+                                <p t-esc="', '.join([ lt or '' for lt in Filters['categories'] ])"/>
+                            </div>
+                        </div>
+
+                        <br></br><br></br>
+                        <table class="pims_report_line_table pims_report_content">
+                            <thead>
+                                <t t-if="not Filters['include_details']">
+                                    <tr class="text-center">
+                                        <th colspan="5" class="text-center">Partner</th>
+                                        <th style="text-align:right;padding-bottom:10px;">Debit</th>
+                                        <th style="text-align:right">Credit</th>
+                                        <th style="text-align:right">Balance</th>
+                                    </tr>
+                                </t>
+                                <t t-if="Filters['include_details']">
+                                    <tr class="text-center">
+                                        <th style="text-align:left;">Date</th>
+                                        <th style="text-align:left;">Journal</th>
+                                        <th style="text-align:left;">Account</th>
+                                        <th style="text-align:left;">Move</th>
+                                        <th style="text-align:left;">Reference</th>
+                                        <th style="text-align:right;padding-bottom:10px;">Debit</th>
+                                        <th style="text-align:right">Credit</th>
+                                        <th style="text-align:right">Balance</th>
+                                    </tr>
+                                </t>
+                            </thead>
+                            <t t-foreach="Ledger_data" t-as="line">
+                                <t t-set="currency_decimal_places" t-if="decimal_places" t-value="decimal_places"/>
+                                <t t-set="currency_decimal_places" t-else="" t-value="2"/>
+                                <tr class="pims_report_line_main_tr">
+                                    <td colspan="5">
+                                        <span style="color: white;" t-esc="'..'"/>
+                                        <span t-esc="Ledger_data[line]['name']"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="currency_symbol"/> <span t-esc="'{0:,.{1}f}'.format(Ledger_data[line]['debit'], currency_decimal_places)"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="currency_symbol"/> <span t-esc="'{0:,.{1}f}'.format(Ledger_data[line]['credit'], currency_decimal_places)"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="currency_symbol"/> <span t-esc="'{0:,.{1}f}'.format(Ledger_data[line]['balance'], currency_decimal_places)"/>
+                                    </td>
+                                </tr>
+
+                                <t t-foreach="Ledger_data[line]['lines']" t-as="sub_line">
+                                    <t t-if="sub_line['initial_bal']">
+                                        <tr class="pims_report_line_initial_tr">
+                                            <td colspan="5" class="text-right">
+                                                <span>Opening Balance</span>
+                                            </td>
+                                            <td class="text-right">
+                                                <span t-esc="currency_symbol"/> <span t-esc="'{0:,.{1}f}'.format(sub_line['debit'], currency_decimal_places)"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <span t-esc="currency_symbol"/> <span t-esc="'{0:,.{1}f}'.format(sub_line['credit'], currency_decimal_places)"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <span t-esc="currency_symbol"/> <span t-esc="'{0:,.{1}f}'.format(sub_line['balance'], currency_decimal_places)"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <t t-if="Filters['include_details']">
+                                        <t t-if="not sub_line['initial_bal'] and not sub_line['ending_bal']">
+                                            <tr class="pims_report_line_data_tr">
+                                                <td><t t-esc="sub_line.get('ldate')" t-options='{"widget": "date"}'/></td>
+                                                <td><t t-esc="sub_line.get('lcode')"/></td>
+                                                <td><t t-esc="sub_line.get('account_name')"/></td>
+                                                <td><t t-esc="sub_line.get('move_name')"/></td>
+                                                <td style="width:30%;"><t t-esc="sub_line.get('lname')"/></td>
+                                                <td class="text-right">
+                                                    <span t-esc="currency_symbol"/> <t t-esc="'{0:,.{1}f}'.format(sub_line.get('debit'), currency_decimal_places)"/>
+                                                </td>
+                                                <td class="text-right">
+                                                    <span t-esc="currency_symbol"/> <t t-esc="'{0:,.{1}f}'.format(sub_line.get('credit'), currency_decimal_places)"/>
+                                                </td>
+                                                <td class="text-right">
+                                                    <span t-esc="currency_symbol"/> <t t-esc="'{0:,.{1}f}'.format(sub_line.get('balance'), currency_decimal_places)"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    <t t-if="sub_line['ending_bal']">
+                                        <tr class="pims_report_line_initial_tr">
+                                            <td colspan="5" class="text-right">
+                                                <span>Closing Balance</span>
+                                            </td>
+                                            <td class="text-right">
+                                                <span t-esc="currency_symbol"/> <span t-esc="'{0:,.{1}f}'.format(sub_line['debit'], currency_decimal_places)"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <span t-esc="currency_symbol"/> <span t-esc="'{0:,.{1}f}'.format(sub_line['credit'], currency_decimal_places)"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <span t-esc="currency_symbol"/> <span t-esc="'{0:,.{1}f}'.format(sub_line['balance'], currency_decimal_places)"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </t>
+                            </t>
+                        </table>
+                    </div>
+                    <br></br>
+                    <p style="text-align:center"> *** END OF DOCUMENT ***</p>
+                </div>
+           </t>
+        </t>
+    </template>
+
+    <report id="action_print_partner_ledger"
+        model="ins.partner.ledger"
+        report_type="qweb-pdf"
+        menu="False"
+        string="Partner Ledger"
+        name="account_dynamic_reports.partner_ledger"
+        file="account_dynamic_reports.partner_ledger"
+        attachment_use="False"
+        print_report_name="'Partner Ledger - %s/%s' % (object.date_from,object.date_to)"
+    />
+
+    <report
+        id="action_ins_partner_ledger_xlsx"
+        model="ins.partner.ledger"
+        string="Partner Ledger"
+        report_type="xlsx"
+        name="account_dynamic_reports.ins_partner_ledger_xlsx"
+        file="account_dynamic_reports.ins_partner_ledger_xlsx"
+        attachment_use="False"
+        print_report_name="'Partner Ledger - %s/%s' % (object.date_from,object.date_to)"
+    />
+
+</odoo>

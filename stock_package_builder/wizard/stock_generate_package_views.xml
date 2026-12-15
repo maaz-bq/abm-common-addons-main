@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_stock_generate_package_wizard_form" model="ir.ui.view">
+        <field name="name">stock.generate.package.wizard.form</field>
+        <field name="model">stock.generate.package.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate Package">
+                <group>
+                    <field name="product_id" required="1" options="{'no_create': True}"/>
+                    <field name="quantity"/>
+                    <field name="location_id" options="{'no_create': True}"/>
+                </group>
+                <footer>
+                    <button name="action_generate" string="Generate" type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_generate_package_wizard" model="ir.actions.act_window">
+        <field name="name">Generate Package</field>
+        <field name="res_model">stock.generate.package.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_generate_package"
+              name="Generate Package"
+              parent="stock.menu_stock_warehouse_mgmt"
+              action="action_generate_package_wizard"
+              groups="stock.group_tracking_lot"
+              sequence="24"/>
+
+</odoo>

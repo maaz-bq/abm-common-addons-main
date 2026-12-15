@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+        <menuitem id="menu_attendance_report_root"
+              name="Attendance"
+              sequence="1"
+              parent="hr.hr_menu_hr_reports"
+              groups="hr.group_hr_user"
+        />
+
+        <menuitem id="menu_leave_report_root"
+              name="Leave"
+              sequence="2"
+              parent="hr.hr_menu_hr_reports"
+              groups="hr.group_hr_user"
+        />
+
+        <menuitem id="menu_salary_report_root"
+              name="Salary"
+              sequence="3"
+              parent="hr.hr_menu_hr_reports"
+              groups="hr.group_hr_user"
+        />
+
+        <menuitem id="menu_employee_info_report_root"
+              name="Employee Info"
+              sequence="4"
+              parent="hr.hr_menu_hr_reports"
+              groups="hr.group_hr_user"
+        />
+
+        <menuitem id="hr_presence.menu_hr_presence_view"
+              name="Employee Presence"
+              action="hr_presence.ir_actions_server_action_open_presence_view"
+              parent="custom_hr_report.menu_employee_info_report_root"
+              sequence="40"
+              groups="hr.group_hr_user"/>
+    </data>
+</odoo>

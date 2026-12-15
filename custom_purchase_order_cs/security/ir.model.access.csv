@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_comparative_statement,access.comparative.statement,model_comparative_statement,,1,1,1,1
+access_comparative_statement_rfq,access.comparative.statement.rfq,model_comparative_statement_rfq,,1,1,1,1
+access_comparative_statement_line,access.comparative.statement.line,model_comparative_statement_line,,1,1,1,1
+
+
+
+
+

@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_company_api_settings,access.company.api.settings,hr_transfer.model_company_api_settings,,1,1,1,1
+access_hr_transfer,access.hr.transfer,hr_transfer.model_hr_transfer,,1,1,1,1
+access_hr_employee_transfer_history,access.hr.employee.transfer_history,hr_transfer.model_hr_employee_transfer_history,,1,1,1,1
+access_inter_company_transfer_history,access.inter.company.transfer.history,hr_transfer.model_inter_company_transfer_history,,1,1,1,1
+access_company_api_settings_other_location,access.company.api.settings.other.location,hr_transfer.model_company_api_settings_other_location,,1,1,1,1
+access_company_api_settings_other_department,access.company.api.settings.other.department,hr_transfer.model_company_api_settings_other_department,,1,1,1,1
+access_company_api_settings_other_designation,access.company.api.settings.other.designation,hr_transfer.model_company_api_settings_other_designation,,1,1,1,1
+access_company_api_settings_other_work_schedule,access.company.api.settings.other.work_schedule,hr_transfer.model_company_api_settings_other_work_schedule,,1,1,1,1
+access_company_api_settings_other_att_policy,access.company.api.settings.other.att_policy,hr_transfer.model_company_api_settings_other_att_policy,,1,1,1,1

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <report
+        id="coa_report_config_tmpl_pdf"
+        model="coa.report.config.wizard"
+        string="CoA Report Configuration"
+        report_type="qweb-pdf"
+        name="custom_financial_reports.coa_report_config_tmpl_view"
+        file="custom_financial_reports.coa_report_config_tmpl_view"
+    />
+
+    <report
+        id="coa_report_config_tmpl_html"
+        model="coa.report.config.wizard"
+        string="CoA Report Configuration"
+        report_type="qweb-html"
+        name="custom_financial_reports.coa_report_config_tmpl_view"
+        file="custom_financial_reports.coa_report_config_tmpl_view"
+    />
+
+    <template id="coa_report_config_tmpl_view">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style>
+                        table, th, tr, td{
+                            background: white !important;
+                            border: 1px solid black !important;
+                        }
+                    </style>
+                    <div class="row">
+                        <div class="col-12 text-center">
+                            <h5 style="text-transform: uppercase; font-weight: bold; font-family: 'Times and Roman' !important;">
+                                <t t-esc="form['company_id'][1]"/>
+                            </h5>
+                            <h5 style="font-family: 'Times and Roman' !important;">
+                                Chart of Accounts Report Configuration
+                            </h5>
+                        </div>
+                    </div>
+                    <br/>
+                    <table class="table table-condensed">
+                        <thead>
+                            <tr>
+                                <th class="text-center align-middle" style="border: 2px solid black !important;">Sl. No.</th>
+                                <th class="text-left align-middle" style="border: 2px solid black !important;">Account Name</th>
+                                <th class="text-left align-middle" style="border: 2px solid black !important;">Code</th>
+                                <th class="text-left align-middle" style="border: 2px solid black !important;">Parent Name</th>
+                                <th class="text-left align-middle" style="border: 2px solid black !important;">Included Titles</th>
+                                <th class="text-center align-middle" style="border: 2px solid black !important;">Title Count</th>
+                                <th class="text-left align-middle" style="border: 2px solid black !important;">Rec. Titles</th>
+                                <th class="text-left align-middle" style="border: 2px solid black !important;">Rec. Title Count</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="sl_no" t-value="1"/>
+                            <t t-foreach="csr" t-as="line">
+                                <tr>
+                                    <td class="text-center align-middle"><span t-esc="sl_no"/></td>
+                                    <td class="text-left align-middle"><span t-esc="line['acc_name']"/></td>
+                                    <td class="text-left align-middle"><span t-esc="line['acc_code']"/></td>
+                                    <td class="text-left align-middle"><span t-esc="line['parent_coa_name']"/></td>
+                                    <td class="text-left align-middle"><span t-esc="line['title']"/></td>
+                                    <td class="text-center align-middle"><span t-esc="line['title_count']"/></td>
+                                    <td class="text-left align-middle"><span t-esc="line['rec_title']"/></td>
+                                    <td class="text-center align-middle"><span t-esc="line['rec_title_count']"/></td>
+                                </tr>
+                                <t t-set="sl_no" t-value="sl_no + 1"/>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

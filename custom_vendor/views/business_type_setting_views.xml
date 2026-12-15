@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="business_type_tree_view" model="ir.ui.view">
+        <field name="name">business.type.tree</field>
+        <field name="model">business.type</field>
+        <field name="arch" type="xml">
+            <tree string="Business Type" editable="bottom">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="business_type_action" model="ir.actions.act_window">
+        <field name="name">Business Type</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">business.type</field>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+            Create a Business Type!
+          </p><p>
+            The Business Type contains the Vendor's Business Type.
+          </p>
+        </field>
+    </record>
+    <menuitem id="business_type_setting_tree_view_menu" name="Business Type Setting"
+    parent="purchase.menu_procurement_management"
+    action="business_type_action" sequence="17"/>
+</odoo>

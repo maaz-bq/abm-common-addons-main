@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	<data>
+		<record id="add_purchase_product_wizard_view_form" model="ir.ui.view">
+			<field name="name">purchase.product.add.wizard.form</field>
+			<field name="model">purchase.product.add.wizard</field>
+			<field name="arch" type="xml">
+				<form string="Add Product wizard Form">
+					<group>
+						<group>
+							<field name="product_temp_id" domain="[('state', '=', 'approve')]" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"
+								tabindex="1" autofocus="autofocus" />
+							<field name="product_uom_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'invisible': [('product_uom_id', '=', False)]}"/>
+							<field name="from_value"/>
+							<field name="from_uom_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+<!--							<field name="global_discount"/>-->
+						</group>
+						<group>
+							<field name="date_planned" string="Scheduled Date" />
+							<field name="previous_purchase_price" readonly="1" force_save="1" tabindex="2" />
+							<field name="price_unit" tabindex="2" />
+							<field name="taxes_id" widget="many2many_tags"
+									domain="[('type_tax_use','=','purchase')]" context="{'default_type_tax_use': 'purchase'}" tabindex="3"/>
+							<label for="product_total_qty" />
+                            <div class="o_row">
+								<field name="product_total_qty" class="oe_inline" nolabel="0"/>
+								<field name="product_uom_id" class="oe_inline" nolabel="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            </div>
+						</group>
+					</group>
+					<separator string="Product Variants"/>
+					<group>
+						<field name="product_line_ids" nolabel="1">
+							<tree string="Product Variants" editable="bottom" sum="true"> <!-- create="false" delete="false"  -->
+								<field name="product_id" string="Product-Variants" tabindex="-1" domain="[('product_tmpl_id','=', parent.product_temp_id)]" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+								<field name="attr_val" string="Product-Variants" readonly="1"
+									tabindex="-1" invisible="1"/>
+								<field name="product_uom_id" width="0.1"/>
+								<field name="prod_qty" tabindex="5" sum="Total Qty"/>
+								<field name="price_unit" tabindex="-1" />
+								<field name="is_bonus"/>
+								<field name="sale_price" tabindex="-1" readonly="1" force_save="1"/>
+								<field name="available_stock" readonly="1" force_save="1" />
+								<field name="discount" />
+								<field name="fixed_discount" />
+								<field name="subtotal" sum="subtotal" readonly="1" force_save="1"/>
+								<field name="net_total" sum="net_total" readonly="1" force_save="1"/>
+							</tree>
+						</field>
+					</group>
+					<button string="Check Barcode" name="check_barcode" class="oe_highlight" type="object"/>
+					<separator string="Stored Products"/>
+					<group>
+						<field name="product_store_ids" nolabel="1">
+							<tree string="Stored Products" create="false" edit="false" sum="true"> <!-- create="false" delete="false"  -->
+								<field style="pointer-events:none;" name="product_id" string="Product-Variants" tabindex="-1" domain="[('product_tmpl_id','=', parent.product_temp_id)]" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+								<field style="pointer-events:none;" name="attr_val" string="Product-Variants" readonly="1"
+									tabindex="-1" invisible="1"/>
+								<field style="pointer-events:none;" name="available_stock" readonly="1" force_save="1" />
+								<field style="pointer-events:none;" name="price_unit" tabindex="-1" />
+								<field style="pointer-events:none;" name="sale_price" tabindex="-1" readonly="1" force_save="1"/>
+								<field style="pointer-events:none;" name="prod_qty" tabindex="5" sum="Total Qty"/>
+								<field style="pointer-events:none;" name="discount" />
+								<field style="pointer-events:none;" name="fixed_discount" sum="fixed_discount"/>
+								<field style="pointer-events:none;" name="product_uom_id" width="0.1"/>
+							</tree>
+						</field>
+					</group>
+					<footer>
+						<button name="save_purchase_product_line" type="object"
+							string="Save" class="oe_highlight" tabindex="5" />
+						<button string="No" special="cancel" class="oe_link"
+							tabindex="6" />
+					</footer>
+				</form>
+			</field>
+		</record>
+	</data>
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sms_template_form_cpa" model="ir.ui.view">
+        <field name="name">sms.template.form.cpa</field>
+        <field name="model">sms.template</field>
+        <field name="inherit_id" ref="sms.sms_template_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='model_id']" position="after">
+                <field name="cpa_template_code"
+                       attrs="{'invisible': [('model', '!=', 'account.payment')]}"/>
+                <field name="cpa_sms_enabled"
+                       attrs="{'invisible': [('cpa_template_code', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sms_template_tree_cpa" model="ir.ui.view">
+        <field name="name">sms.template.tree.cpa</field>
+        <field name="model">sms.template</field>
+        <field name="inherit_id" ref="sms.sms_template_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='model_id']" position="after">
+                <field name="cpa_template_code"/>
+                <field name="cpa_sms_enabled"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_customer_payment_sms_template" model="ir.actions.act_window">
+        <field name="view_id" ref="view_sms_template_tree_cpa"/>
+    </record>
+</odoo>

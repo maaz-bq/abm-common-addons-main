@@ -1,0 +1,7 @@
+<odoo>
+    <!-- register payment user Group -->
+     <record model="res.groups" id="group_register_payment_button">
+       <field name="name">Register Payment Button</field>
+    </record>
+
+</odoo>

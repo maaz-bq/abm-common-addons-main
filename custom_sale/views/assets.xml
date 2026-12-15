@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="invoice_tree_print_btn_render_js" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <script src="/custom_sale/static/src/js/invoice_report_tree_print_controller.js" type="text/javascript"/>
+            <script src="/custom_sale/static/src/js/invoice_print_tree_view.js" type="text/javascript"/>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Documents Form View -->
+	<record id="view_document_form" model="ir.ui.view">
+        <field name="name">document.document.form</field>
+        <field name="model">document.document</field>
+        <field name="arch" type="xml">
+            <form string="Documents Form">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="ref_type"/>
+                            <field name="po_id" attrs="{'invisible': [('ref_type','!=','po')]}" options="{'no_open':1,'no_create':1,'no_create_edit':1}"/>
+                            <field name="so_id" attrs="{'invisible': [('ref_type','!=','so')]}" options="{'no_open':1,'no_create':1,'no_create_edit':1}"/>
+                            <field name="daybook_id" attrs="{'invisible': [('ref_type','!=','day_book')]}" options="{'no_open':1,'no_create':1,'no_create_edit':1}"/>
+                            <field name="note"/>
+                        </group>
+                        <group>
+
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Documents">
+                        <group name="hr_doc_group">
+							<field name="document_line_ids" string="Document List">
+								<tree string="Document List">
+									<field name="document_name" string="Document Name" force_save="1"/>
+									<field name="attachement_file_ids" />
+								</tree>
+								<form string="Document List">
+									<group>
+										<field name="document_name" force_save="1"/>
+										<field name="attachement_file_ids"
+											widget="many2many_binary" />
+									</group>
+								</form>
+							</field>
+						</group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Stock Requisition Tree View -->
+    <record id="view_document_tree" model="ir.ui.view">
+        <field name="name">document.document.tree</field>
+        <field name="model">document.document</field>
+        <field name="arch" type="xml">
+            <tree string="Documents List">
+                <field name="name" string="Name" readonly="1"/>
+                <field name="ref_type" string="Reference Type" readonly="1"/>
+                <field name="po_id" string="Purchase Order" readonly="1"/>
+                <field name="so_id" string="Sales Order" readonly="1"/>
+                <field name="daybook_id" string="Day Book" readonly="1"/>
+                <field name="note" string="Note" readonly="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_document_filter" model="ir.ui.view">
+        <field name="name">document.document.filter</field>
+        <field name="model">document.document</field>
+        <field name="priority" eval="15"/>
+        <field name="arch" type="xml">
+            <search string="Search Document Information">
+                <field name="name" string="Document Name" filter_domain="[('name', 'ilike', self)]"/>
+                <field name="ref_type" string="Reference Type" filter_domain="[('ref_type', 'ilike', self)]"/>
+                <field name="so_id" string="Sales Order" filter_domain="[('so_id', 'ilike', self)]"/>
+                <field name="po_id" string="Purchase Order" filter_domain="[('po_id', 'ilike', self)]"/>
+                <field name="daybook_id" string="Day Book" filter_domain="[('daybook_id', 'ilike', self)]"/>
+                <field name="note" string="Note" filter_domain="[('note', 'ilike', self)]"/>
+           </search>
+        </field>
+    </record>
+
+
+
+    <!-- Stock (Saleable) Requisition Action -->
+    <record id="documents_action" model="ir.actions.act_window">
+        <field name="name">Document Information</field>
+        <field name="res_model">document.document</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a New Document !
+            </p>
+<!--            <p>-->
+<!--                The Material (saleable) requisition contains the products that will be internally transferred or purchased.-->
+<!--            </p>-->
+        </field>
+    </record>
+
+      <menuitem id="sub_menu_document" name="Documents" parent="menu_document_root" sequence="1" action="documents_action"/>
+
+
+</odoo>

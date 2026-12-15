@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="sales_report_wizard_form" model="ir.ui.view">
+            <field name="name">sales.report.wizard.form</field>
+            <field name="model">sales.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Sales Report">
+                    <group>
+                        <group>
+                            <field name="start_date"/>
+                            <field name="end_date" required="1"/>
+                            <field name="location_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'invisible': [('report_type', '!=', '06')]}"/>
+                            <field name="partner_type"/>
+                            <field name="partner_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="report_type" widget="radio"/>
+                            <field name="category_id"
+                                   options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"
+                            attrs="{'invisible': [('report_type', 'in', ('02', '03', '06', '07'))]}"/>
+                            <field name="product_id"
+                                   options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"
+                            attrs="{'invisible': [('report_type', 'in', ('02', '03', '04', '05', '06', '07'))]}"/>
+                            <field name="crm_team_id"
+                                   options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"
+                            attrs="{'invisible': [('report_type', 'in', ('03', '06'))]}"/>
+                            <field name="salesperson_id"
+                                   options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"
+                            attrs="{'invisible': [('report_type', 'in', ('03', '06'))]}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="sales_report_pdf" string="Download (PDF)" type="object" class="btn-primary"/>
+                        <button name="sales_report_excel" string="Download (Excel)" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="sales_report_action" model="ir.actions.act_window">
+            <field name="name">Sales Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sales.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="sales_report_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Sales Report Menu: Analytic Reporting > Sales Report -->
+        <menuitem id="menu_sales_report"
+              name="Sales Report"
+              sequence="1"
+              action="sales_report_action"
+              parent="sale.menu_sale_report"
+
+        />
+
+        <!-- Accounting Report Menu: Reporting > Sales Report -->
+        <menuitem id="menu_sales_report_rep"
+              name="Sales Report"
+              sequence="2"
+              action="sales_report_action"
+              parent="custom_common_settings.submenu_sales_reporting"
+              groups="account.group_account_manager"
+        />
+
+<!--        <report
+            id="customer_ledger_report_tmpl"
+            string="Customer Ledger Report"
+            model="customer.ledger.report.wizard"
+            report_type="qweb-pdf"
+            name="custom_sale.customer_ledger_report"
+            file="custom_sale.customer_ledger_report"
+            />-->
+
+    </data>
+</odoo>

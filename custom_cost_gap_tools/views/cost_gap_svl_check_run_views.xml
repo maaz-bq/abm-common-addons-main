@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_cost_gap_svl_check_run_form" model="ir.ui.view">
+            <field name="name">cost.gap.svl.check.run.form</field>
+            <field name="model">cost.gap.svl.check.run</field>
+            <field name="arch" type="xml">
+                <form string="SVL qty/value check" create="0">
+                    <header>
+                        <button name="action_open_mismatched_products"
+                                type="object"
+                                string="Open mismatched products"
+                                class="btn-primary"
+                                attrs="{'invisible': [('product_count', '=', 0)]}"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                                <field name="product_count"/>
+                            </group>
+                            <group>
+                                <field name="job_done"/>
+                                <field name="job_total"/>
+                            </group>
+                        </group>
+                        <field name="product_ids" readonly="1">
+                            <tree>
+                                <field name="default_code"/>
+                                <field name="name"/>
+                                <field name="categ_id"/>
+                                <field name="qty_available"/>
+                            </tree>
+                        </field>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_cost_gap_svl_check_run_tree" model="ir.ui.view">
+            <field name="name">cost.gap.svl.check.run.tree</field>
+            <field name="model">cost.gap.svl.check.run</field>
+            <field name="arch" type="xml">
+                <tree create="0" string="SVL check runs">
+                    <field name="name"/>
+                    <field name="state"/>
+                    <field name="job_done"/>
+                    <field name="job_total"/>
+                    <field name="product_count"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_cost_gap_svl_check_run" model="ir.actions.act_window">
+            <field name="name">SVL Check Runs</field>
+            <field name="res_model">cost.gap.svl.check.run</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

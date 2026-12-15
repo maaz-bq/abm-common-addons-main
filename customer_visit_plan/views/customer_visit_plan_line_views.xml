@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_customer_visit_plan_line_tree" model="ir.ui.view">
+        <field name="name">customer.visit.plan.line.tree</field>
+        <field name="model">customer.visit.plan.line</field>
+        <field name="arch" type="xml">
+            <tree string="Plan Lines">
+                <field name="plan_id"/>
+                <field name="employee_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_customer_visit_plan_line_search" model="ir.ui.view">
+        <field name="name">customer.visit.plan.line.search</field>
+        <field name="model">customer.visit.plan.line</field>
+        <field name="arch" type="xml">
+            <search string="Plan Lines">
+                <field name="employee_id"/>
+                <field name="plan_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_customer_visit_plan_line_form" model="ir.ui.view">
+        <field name="name">customer.visit.plan.line.form</field>
+        <field name="model">customer.visit.plan.line</field>
+        <field name="arch" type="xml">
+            <form string="Plan Line">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_plan_days" type="object"
+                                class="oe_stat_button" icon="fa-calendar"
+                                attrs="{'invisible': [('day_count', '=', 0)]}">
+                            <field string="Days" name="day_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <group>
+                    <group>
+                        <field name="plan_id" readonly="1"/>
+                        <field name="employee_id" readonly="1"/>
+                        <field name="plan_state" invisible="1"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Days" name="days">
+                        <field name="day_ids" nolabel="1" create="0" delete="0">
+                            <tree editable="bottom">
+                                <field name="plan_state" optional="hide"/>
+                                <field name="visit_date" readonly="1"/>
+                                <field name="day_of_week" readonly="1"/>
+                                <field name="partner_ids" widget="many2many_tags"/>
+                                <button name="action_add_customers" type="object" string="Add Customers" icon="fa-user-plus"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

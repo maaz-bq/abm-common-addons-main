@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <report
+        id="sales_collection_report_tmpl"
+        string="Sales Collection Report"
+        model="sales.collection.report.wizard"
+        report_type="qweb-pdf"
+        name="custom_sale_account_integration.sales_collection_report"
+        file="custom_sale_account_integration.sales_collection_report"
+        />
+
+    <report
+        id="sales_collection_report_tmpl_html"
+        model="sales.collection.report.wizard"
+        string="Sales Collection Report"
+        report_type="qweb-html"
+        name="custom_sale_account_integration.sales_collection_report"
+        file="custom_sale_account_integration.sales_collection_report"
+    />
+    <template id="sales_collection_report">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style type="text/css">
+                        th{
+                            background: #90ee90;
+                        }
+                        tr:nth-child(even) {
+                            background-color: #dddddd;
+                        }
+                        h4 {
+                            color:green;
+                            text-align:center !important;
+                        }
+                        .total-row{
+                            background-color: #ffffff !important;
+                            text-align: center !important;
+                        }
+                    </style>
+
+                    <div class="oe_structure"/>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h4><strong>Sales Collection Report (<t t-if="form['start_date']">From: <t t-esc="form['start_date']" t-options='{"widget": "date"}'/> </t><t t-if="form['end_date']">To: <t t-esc="form['end_date']" t-options='{"widget": "date"}'/></t>)</strong></h4>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="align-middle text-center bg_color font_color"><strong>Sl.</strong></th>
+                                    <th class="align-middle text-left bg_color font_color"><strong>Customer</strong></th>
+                                    <th class="align-middle text-left bg_color font_color"><strong>Customer Type</strong></th>
+                                    <th class="align-middle text-left bg_color font_color"><strong>Marketing Team Lead</strong></th>
+                                    <th class="align-middle text-left bg_color font_color"><strong>Reference</strong></th>
+                                    <th class="align-middle text-right bg_color font_color"><strong>Opening</strong></th>
+                                    <th class="align-middle text-right bg_color font_color"><strong>Debit</strong></th>
+                                    <th class="align-middle text-right bg_color font_color"><strong>Credit</strong></th>
+                                    <th class="align-middle text-right bg_color font_color"><strong>Advance</strong></th>
+                                    <th class="align-middle text-right bg_color font_color"><strong>Balance</strong></th>
+                                    <th class="align-middle text-right bg_color font_color"><strong>Total Collection</strong></th>
+                                    <th class="align-middle text-right bg_color font_color"><strong>Cash Amount</strong></th>
+                                    <th class="align-middle text-right bg_color font_color"><strong>Bank Amount</strong></th>
+                                    <th class="align-middle text-right bg_color font_color"><strong>Provision</strong></th>
+                                    <th class="align-middle text-right bg_color font_color"><strong>Sales Discount</strong></th>
+                                    <th class="align-middle text-right bg_color font_color"><strong>JRV</strong></th>
+                                    <th class="align-middle text-right bg_color font_color"><strong>Credit Note</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody class="align-middle">
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-set="balance" t-value="0"/>
+                                <t t-set="total_op" t-value="0"/>
+                                <t t-set="total_debit" t-value="0"/>
+                                <t t-set="total_credit" t-value="0"/>
+                                <t t-set="total_adv" t-value="0"/>
+                                <t t-set="total_balance" t-value="0"/>
+                                <t t-set="total_net_credit" t-value="0"/>
+                                <t t-set="total_cash_amt" t-value="0"/>
+                                <t t-set="total_bank_amt" t-value="0"/>
+                                <t t-set="total_provision_amt" t-value="0"/>
+                                <t t-set="total_sales_discount_amt" t-value="0"/>
+                                <t t-set="total_jrv_amt" t-value="0"/>
+                                <t t-set="total_net_ret_amt" t-value="0"/>
+
+                                <t t-if="not form['include_zero_balance']">
+                                    <t t-foreach="csr" t-as="o">
+                                        <t t-set="balance" t-value="o['op_bl'] + (o['debit'] - o['credit'] + o['adv_bl'])"/>
+                                        <tr t-if="balance != 0">
+                                            <td class="text-center">
+                                                <t t-esc="sl_no"/>
+                                            </td>
+                                            <td class="text-left">
+                                                <t t-esc="o['partner_name']"/>
+                                            </td>
+                                            <td class="text-left">
+                                                <t t-esc="o['customer_type']"/>
+                                            </td>
+                                            <td class="text-left">
+                                                <t t-esc="o['marketing_team_lead']"/>
+                                            </td>
+                                            <td class="text-left">
+                                                <t t-esc="o['ref_name']"/>
+                                            </td>
+                                            <td class="text-right" style="white-space: text-nowrap;">
+                                                <t t-if="o['op_bl'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['op_bl'])"/>
+                                                </t>
+                                                <t t-elif="o['op_bl'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['op_bl'])"/>)
+                                                </t>
+                                                <t t-set="total_op" t-value="total_op + o['op_bl']"/>
+                                            </td>
+                                            <td class="text-right" style="white-space: text-nowrap;">
+                                                <t t-if="o['debit'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['debit'])"/>
+                                                </t>
+                                                <t t-elif="o['debit'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['debit'])"/>)
+                                                </t>
+                                                <t t-set="total_debit" t-value="total_debit + o['debit']"/>
+                                            </td>
+                                            <td class="text-right" style="white-space: text-nowrap;">
+                                                <t t-if="o['credit'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['credit'])"/>
+                                                </t>
+                                                <t t-elif="o['credit'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['credit'])"/>)
+                                                </t>
+                                                <t t-set="total_credit" t-value="total_credit + o['credit']"/>
+                                            </td>
+                                            <td class="text-right" style="white-space: text-nowrap;">
+                                                <t t-if="o['adv_bl'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['adv_bl'])"/>
+                                                </t>
+                                                <t t-if="o['adv_bl'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['adv_bl'])"/>)
+                                                </t>
+                                                <t t-set="total_adv" t-value="total_adv + o['adv_bl']"/>
+                                            </td>
+                                            <td class="text-right" style="white-space: text-nowrap;">
+                                                <t t-if="balance &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(balance)"/>
+                                                </t>
+                                                <t t-elif="balance &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * balance)"/>)
+                                                </t>
+                                                <t t-set="total_balance" t-value="total_balance + balance"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="o['net_credit'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['net_credit'])"/>
+                                                </t>
+                                                <t t-elif="o['net_credit'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['net_credit'])"/>)
+                                                </t>
+                                                <t t-set="total_net_credit" t-value="total_net_credit + o['net_credit']"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="o['cash_amt'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['cash_amt'])"/>
+                                                </t>
+                                                <t t-elif="o['cash_amt'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['cash_amt'])"/>)
+                                                </t>
+                                                <t t-set="total_cash_amt" t-value="total_cash_amt + o['cash_amt']"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="o['bank_amt'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['bank_amt'])"/>
+                                                </t>
+                                                <t t-if="o['bank_amt'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['bank_amt'])"/>)
+                                                </t>
+                                                <t t-set="total_bank_amt" t-value="total_bank_amt + o['bank_amt']"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="o['prv_bl'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['prv_bl'])"/>
+                                                </t>
+                                                <t t-elif="o['prv_bl'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['prv_bl'])"/>)
+                                                </t>
+                                                <t t-set="total_provision_amt" t-value="total_provision_amt + o['prv_bl']"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="o['sd_bl'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['sd_bl'])"/>
+                                                </t>
+                                                <t t-elif="o['sd_bl'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['sd_bl'])"/>)
+                                                </t>
+                                                <t t-set="total_sales_discount_amt" t-value="total_sales_discount_amt + o['sd_bl']"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="o['jrv_bl'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['jrv_bl'])"/>
+                                                </t>
+                                                <t t-elif="o['jrv_bl'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['jrv_bl'])"/>)
+                                                </t>
+                                                <t t-set="total_jrv_amt" t-value="total_jrv_amt + o['jrv_bl']"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="o['net_ret_amt'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['net_ret_amt'])"/>
+                                                </t>
+                                                <t t-elif="o['net_ret_amt'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['net_ret_amt'])"/>)
+                                                </t>
+                                                <t t-set="total_net_ret_amt" t-value="total_net_ret_amt + o['net_ret_amt']"/>
+                                            </td>
+                                            <t t-set="sl_no" t-value="sl_no+1"/>
+                                        </tr>
+                                    </t>
+                                </t>
+
+                                <t t-if="form['include_zero_balance']">
+                                    <t t-foreach="csr" t-as="o">
+                                        <t t-set="balance" t-value="o['op_bl'] + (o['debit'] - o['credit'] + o['adv_bl'])"/>
+                                        <tr>
+                                            <td class="text-center">
+                                                <t t-esc="sl_no"/>
+                                            </td>
+                                            <td class="text-left">
+                                                <t t-esc="o['partner_name']"/>
+                                            </td>
+                                            <td class="text-left">
+                                                <t t-esc="o['customer_type']"/>
+                                            </td>
+                                            <td class="text-left">
+                                                <t t-esc="o['marketing_team_lead']"/>
+                                            </td>
+                                            <td class="text-left">
+                                                <t t-esc="o['ref_name']"/>
+                                            </td>
+                                            <td class="text-right" style="white-space: text-nowrap;">
+                                                <t t-if="o['op_bl'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['op_bl'])"/>
+                                                </t>
+                                                <t t-elif="o['op_bl'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['op_bl'])"/>)
+                                                </t>
+                                                <t t-set="total_op" t-value="total_op + o['op_bl']"/>
+                                            </td>
+                                            <td class="text-right" style="white-space: text-nowrap;">
+                                                <t t-if="o['debit'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['debit'])"/>
+                                                </t>
+                                                <t t-elif="o['debit'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['debit'])"/>)
+                                                </t>
+                                                <t t-set="total_debit" t-value="total_debit + o['debit']"/>
+                                            </td>
+                                            <td class="text-right" style="white-space: text-nowrap;">
+                                                <t t-if="o['credit'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['credit'])"/>
+                                                </t>
+                                                <t t-elif="o['credit'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['credit'])"/>)
+                                                </t>
+                                                <t t-set="total_credit" t-value="total_credit + o['credit']"/>
+                                            </td>
+                                            <td class="text-right" style="white-space: text-nowrap;">
+                                                <t t-if="o['adv_bl'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['adv_bl'])"/>
+                                                </t>
+                                                <t t-if="o['adv_bl'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['adv_bl'])"/>)
+                                                </t>
+                                                <t t-set="total_adv" t-value="total_adv + o['adv_bl']"/>
+                                            </td>
+                                            <td class="text-right" style="white-space: text-nowrap;">
+                                                <t t-if="balance &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(balance)"/>
+                                                </t>
+                                                <t t-elif="balance &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * balance)"/>)
+                                                </t>
+                                                <t t-set="total_balance" t-value="total_balance + balance"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="o['net_credit'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['net_credit'])"/>
+                                                </t>
+                                                <t t-elif="o['net_credit'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['net_credit'])"/>)
+                                                </t>
+                                                <t t-set="total_net_credit" t-value="total_net_credit + o['net_credit']"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="o['cash_amt'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['cash_amt'])"/>
+                                                </t>
+                                                <t t-elif="o['cash_amt'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['cash_amt'])"/>)
+                                                </t>
+                                                <t t-set="total_cash_amt" t-value="total_cash_amt + o['cash_amt']"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="o['bank_amt'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['bank_amt'])"/>
+                                                </t>
+                                                <t t-if="o['bank_amt'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['bank_amt'])"/>)
+                                                </t>
+                                                <t t-set="total_bank_amt" t-value="total_bank_amt + o['bank_amt']"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="o['prv_bl'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['prv_bl'])"/>
+                                                </t>
+                                                <t t-elif="o['prv_bl'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['prv_bl'])"/>)
+                                                </t>
+                                                <t t-set="total_provision_amt" t-value="total_provision_amt + o['prv_bl']"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="o['sd_bl'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['sd_bl'])"/>
+                                                </t>
+                                                <t t-elif="o['sd_bl'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['sd_bl'])"/>)
+                                                </t>
+                                                <t t-set="total_sales_discount_amt" t-value="total_sales_discount_amt + o['sd_bl']"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="o['jrv_bl'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['jrv_bl'])"/>
+                                                </t>
+                                                <t t-elif="o['jrv_bl'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['jrv_bl'])"/>)
+                                                </t>
+                                                <t t-set="total_jrv_amt" t-value="total_jrv_amt + o['jrv_bl']"/>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="o['net_ret_amt'] &gt; 0">
+                                                    <t t-esc="'{0:,.2f}'.format(o['net_ret_amt'])"/>
+                                                </t>
+                                                <t t-elif="o['net_ret_amt'] &lt; 0">
+                                                    (<t t-esc="'{0:,.2f}'.format((-1) * o['net_ret_amt'])"/>)
+                                                </t>
+                                                <t t-set="total_net_ret_amt" t-value="total_net_ret_amt + o['net_ret_amt']"/>
+                                            </td>
+                                            <t t-set="sl_no" t-value="sl_no+1"/>
+                                        </tr>
+                                    </t>
+                                </t>
+
+                                <tr class="total-row">
+                                    <td class="text-right" style="border-top:1px solid black !important;" colspan="5">
+                                        <strong>Total</strong>
+                                    </td>
+                                    <td class="text-right" style="border-top:1px solid black !important; white-space: text-nowrap;">
+                                        <t t-if="total_op &gt; 0">
+                                            <t t-esc="'{0:,.2f}'.format(total_op)"/>
+                                        </t>
+                                        <t t-elif="total_op &lt; 0">
+                                            (<t t-esc="'{0:,.2f}'.format((-1) * total_op)"/>)
+                                        </t>
+                                        <t t-else="total_op == 0">
+                                            <t t-esc="'{0:,.2f}'.format(0)"/>
+                                        </t>
+                                    </td>
+                                    <td class="text-right" style="border-top:1px solid black !important; white-space: text-nowrap;">
+                                        <t t-if="total_debit &gt; 0">
+                                            <t t-esc="'{0:,.2f}'.format(total_debit)"/>
+                                        </t>
+                                        <t t-elif="total_debit &lt; 0">
+                                            (<t t-esc="'{0:,.2f}'.format((-1) * total_debit)"/>)
+                                        </t>
+                                        <t t-else="total_debit == 0">
+                                            <t t-esc="'{0:,.2f}'.format(0)"/>
+                                        </t>
+                                    </td>
+                                    <td class="text-right" style="border-top:1px solid black !important; white-space: text-nowrap;">
+                                        <t t-if="total_credit &gt; 0">
+                                            <t t-esc="'{0:,.2f}'.format(total_credit)"/>
+                                        </t>
+                                        <t t-elif="total_credit &lt; 0">
+                                            (<t t-esc="'{0:,.2f}'.format((-1) * total_credit)"/>)
+                                        </t>
+                                        <t t-else="total_credit == 0">
+                                            <t t-esc="'{0:,.2f}'.format(0)"/>
+                                        </t>
+                                    </td>
+                                    <td class="text-right" style="border-top:1px solid black !important; white-space: text-nowrap;">
+                                        <t t-if="total_adv &gt; 0 or total_adv == 0">
+                                            <t t-esc="'{0:,.2f}'.format(total_adv)"/>
+                                        </t>
+                                        <t t-elif="total_adv &lt; 0">
+                                            (<t t-esc="'{0:,.2f}'.format((-1) * total_adv)"/>)
+                                        </t>
+                                    </td>
+                                    <td class="text-right" style="border-top:1px solid black !important; white-space: text-nowrap;">
+                                        <t t-if="total_balance &gt; 0 or total_balance == 0">
+                                            <t t-esc="'{0:,.2f}'.format(total_balance)"/>
+                                        </t>
+                                        <t t-elif="total_balance &lt; 0">
+                                            (<t t-esc="'{0:,.2f}'.format((-1) * total_balance)"/>)
+                                        </t>
+                                    </td>
+                                    <td class="text-right" style="border-top:1px solid black !important; white-space: text-nowrap;">
+                                        <t t-if="total_net_credit &gt; 0 or total_net_credit == 0">
+                                            <t t-esc="'{0:,.2f}'.format(total_net_credit)"/>
+                                        </t>
+                                        <t t-elif="total_net_credit &lt; 0">
+                                            (<t t-esc="'{0:,.2f}'.format((-1) * total_net_credit)"/>)
+                                        </t>
+                                    </td>
+                                    <td class="text-right" style="border-top:1px solid black !important; white-space: text-nowrap;">
+                                        <t t-if="total_cash_amt &gt; 0 or total_cash_amt == 0">
+                                            <t t-esc="'{0:,.2f}'.format(total_cash_amt)"/>
+                                        </t>
+                                        <t t-elif="total_cash_amt &lt; 0">
+                                            (<t t-esc="'{0:,.2f}'.format((-1) * total_cash_amt)"/>)
+                                        </t>
+                                    </td>
+                                    <td class="text-right" style="border-top:1px solid black !important; white-space: text-nowrap;">
+                                        <t t-if="total_bank_amt &gt; 0 or total_bank_amt == 0">
+                                            <t t-esc="'{0:,.2f}'.format(total_bank_amt)"/>
+                                        </t>
+                                        <t t-elif="total_bank_amt &lt; 0">
+                                            (<t t-esc="'{0:,.2f}'.format((-1) * total_bank_amt)"/>)
+                                        </t>
+                                    </td>
+                                    <td class="text-right" style="border-top:1px solid black !important; white-space: text-nowrap;">
+                                        <t t-if="total_provision_amt &gt; 0 or total_provision_amt == 0">
+                                            <t t-esc="'{0:,.2f}'.format(total_provision_amt)"/>
+                                        </t>
+                                        <t t-elif="total_provision_amt &lt; 0">
+                                            (<t t-esc="'{0:,.2f}'.format((-1) * total_provision_amt)"/>)
+                                        </t>
+                                    </td>
+                                    <td class="text-right" style="border-top:1px solid black !important; white-space: text-nowrap;">
+                                        <t t-if="total_sales_discount_amt &gt; 0 or total_sales_discount_amt == 0">
+                                            <t t-esc="'{0:,.2f}'.format(total_provision_amt)"/>
+                                        </t>
+                                        <t t-elif="total_sales_discount_amt &lt; 0">
+                                            (<t t-esc="'{0:,.2f}'.format((-1) * total_provision_amt)"/>)
+                                        </t>
+                                    </td>
+                                    <td class="text-right" style="border-top:1px solid black !important; white-space: text-nowrap;">
+                                        <t t-if="total_jrv_amt &gt; 0 or total_jrv_amt == 0">
+                                            <t t-esc="'{0:,.2f}'.format(total_provision_amt)"/>
+                                        </t>
+                                        <t t-elif="total_jrv_amt &lt; 0">
+                                            (<t t-esc="'{0:,.2f}'.format((-1) * total_provision_amt)"/>)
+                                        </t>
+                                    </td>
+                                    <td class="text-right" style="border-top:1px solid black !important; white-space: text-nowrap;">
+                                        <t t-if="total_net_ret_amt &gt; 0 or total_net_ret_amt == 0">
+                                            <t t-esc="'{0:,.2f}'.format(total_net_ret_amt)"/>
+                                        </t>
+                                        <t t-elif="total_net_ret_amt &lt; 0">
+                                            (<t t-esc="'{0:,.2f}'.format((-1) * total_net_ret_amt)"/>)
+                                        </t>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

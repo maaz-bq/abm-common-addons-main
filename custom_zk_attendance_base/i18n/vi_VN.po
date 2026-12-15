@@ -1,0 +1,128 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* custom_zk_attendance_base
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 13.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-03-12 02:43+0000\n"
+"PO-Revision-Date: 2021-03-12 02:43+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: custom_zk_attendance_base
+#: model:ir.model,name:custom_zk_attendance_base.model_res_company
+msgid "Companies"
+msgstr "Công ty"
+
+#. module: custom_zk_attendance_base
+#: model:ir.model,name:custom_zk_attendance_base.model_res_config_settings
+msgid "Config Settings"
+msgstr "Thiết lập Cấu hình"
+
+#. module: custom_zk_attendance_base
+#: model:ir.model,name:custom_zk_attendance_base.model_res_currency_rate
+msgid "Currency Rate"
+msgstr "Tỷ giá"
+
+#. module: custom_zk_attendance_base
+#: model:ir.model.fields,field_description:custom_zk_attendance_base.field_custom_zk_attendance_base__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: custom_zk_attendance_base
+#: model:ir.model.fields,field_description:custom_zk_attendance_base.field_res_company__font
+msgid "Font"
+msgstr ""
+
+#. module: custom_zk_attendance_base
+#: model:ir.model.fields,field_description:custom_zk_attendance_base.field_custom_zk_attendance_base__id
+msgid "ID"
+msgstr ""
+
+#. module: custom_zk_attendance_base
+#: code:addons/custom_zk_attendance_base/models/custom_zk_attendance_base.py:0
+#, python-format
+msgid "Invalid input base number for EAN13 code"
+msgstr "Số cơ sở để sinh mã EAN13 không hợp lệ"
+
+#. module: custom_zk_attendance_base
+#: code:addons/custom_zk_attendance_base/models/custom_zk_attendance_base.py:0
+#, python-format
+msgid "Invalid year '%s'"
+msgstr "Năm không hợp lệ '%s'"
+
+#. module: custom_zk_attendance_base
+#: model:ir.model.fields,field_description:custom_zk_attendance_base.field_custom_zk_attendance_base____last_update
+msgid "Last Modified on"
+msgstr "Sửa lần cuối"
+
+#. module: custom_zk_attendance_base
+#: code:addons/custom_zk_attendance_base/models/custom_zk_attendance_base.py:0
+#: code:addons/custom_zk_attendance_base/models/custom_zk_attendance_base.py:0
+#, python-format
+msgid ""
+"Local time zone is not defined. You may need to set a time zone in your "
+"user's Preferences."
+msgstr ""
+"Múi giờ địa phương không xác định. Bạn có thể cần chọn múi giờ trong hồ sơ "
+"người dùng của bạn (Trình đơn 'Tuỳ chọn' xổ xuống từ `Tên bạn` ở góc phải "
+"bên trên)."
+
+#. module: custom_zk_attendance_base
+#: model:ir.model,name:custom_zk_attendance_base.model_ir_ui_menu
+msgid "Menu"
+msgstr "Trình đơn"
+
+#. module: custom_zk_attendance_base
+#: code:addons/custom_zk_attendance_base/models/res_currency_rate.py:0
+#, python-format
+msgid "Only one currency rate per day allowed!"
+msgstr ""
+
+#. module: custom_zk_attendance_base
+#: model:ir.model,name:custom_zk_attendance_base.model_custom_zk_attendance_base
+msgid "TVTMA Base Model"
+msgstr ""
+
+#. module: custom_zk_attendance_base
+#: code:addons/custom_zk_attendance_base/models/custom_zk_attendance_base.py:0
+#, python-format
+msgid ""
+"The `start_day_offset` passed to the method `period_iter` must be greater "
+"than or equal to zero!"
+msgstr ""
+
+#. module: custom_zk_attendance_base
+#: code:addons/custom_zk_attendance_base/models/custom_zk_attendance_base.py:0
+#, python-format
+msgid ""
+"The method get_weekdays_for_period(dt_from, dt_to) does not support the "
+"periods having more than 7 days"
+msgstr ""
+
+#. module: custom_zk_attendance_base
+#: model:ir.model.fields.selection,name:custom_zk_attendance_base.selection__res_company__font__times_new_roman
+msgid "Times New Roman"
+msgstr ""
+
+#. module: custom_zk_attendance_base
+#: code:addons/custom_zk_attendance_base/models/custom_zk_attendance_base.py:0
+#: code:addons/custom_zk_attendance_base/models/custom_zk_attendance_base.py:0
+#, python-format
+msgid ""
+"Wrong value passed to the argument `period_name` of the method "
+"`find_last_date_of_period`. The value for `period_name` should be either "
+"'weekly' or 'monthly' or 'quarterly' or 'biannually' or 'annually'"
+msgstr ""
+
+#. module: custom_zk_attendance_base
+#: code:addons/custom_zk_attendance_base/models/custom_zk_attendance_base.py:0
+#, python-format
+msgid "the method guess_lang has not been implemented yet"
+msgstr ""

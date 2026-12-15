@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_inherit_purchase_referal" model="ir.ui.view">
+        <field name="name">res.partner.inherit.purchase.referal</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account.view_partner_property_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='purchase']" position="inside">
+                <field name="purchase_referal"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

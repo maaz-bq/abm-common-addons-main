@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+	<data>
+        <report id="shop_wise_sales_report_tmpl"
+				string="Branch wise Sales Report"
+				model="shop.wise.sales.report.wizard"
+				report_type="qweb-pdf"
+				file="custom_sale.shop_wise_sales_report_view"
+				name="custom_sale.shop_wise_sales_report_view"/>
+
+		<template id="shop_wise_sales_report_view">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            th, tr, td{
+                                background: white !important;
+                            }
+                        </style>
+                        <div class="oe_structure"/>
+                        <div>
+                            <h3 class="text-center head_font_color">
+                                <strong class="head_font_color">Branch wise Sales Report
+                                    (<span t-esc="start_date"/> - <span t-esc="end_date"/>)
+                                </strong>
+                            </h3>
+                        </div>
+                        <br/>
+                        <table style="border-collapse: collapse;width: 100%; margin-bottom: 2em;" class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-center bg_color font_color">Branch Location</th>
+                                    <th class="text-center bg_color font_color">Sold Amount</th>
+                                    <th class="text-center bg_color font_color">Return Amount</th>
+                                    <th class="text-center bg_color font_color">Net Amount</th>
+                                    <th class="text-center bg_color font_color">Paid Amount</th>
+                                    <th class="text-center bg_color font_color">Due Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody class="consumed_tbody">
+                                <t t-foreach="csr" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <span t-esc="line['team_name']"/>
+                                        </td>
+                                        <td class="text-right">
+                                            BDT <span t-esc="'{0:,.2f}'.format(line['sold_amt'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            BDT <span t-esc="'{0:,.2f}'.format(line['ret_amt'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            BDT <span t-esc="'{0:,.2f}'.format(line['net_amt'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            BDT <span t-esc="'{0:,.2f}'.format(line['paid_amt'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            BDT <span t-esc="'{0:,.2f}'.format(line['due_amt'])"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <tr style="border: 1px solid black;">
+                                    <td class="text-right"><strong>TOTAL</strong></td>
+                                    <td class="text-right">
+                                        <strong>BDT <t t-esc="'{0:,.2f}'.format(sum(l['sold_amt'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong>BDT <t t-esc="'{0:,.2f}'.format(sum(l['ret_amt'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong>BDT <t t-esc="'{0:,.2f}'.format(sum(l['net_amt'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong>BDT <t t-esc="'{0:,.2f}'.format(sum(l['paid_amt'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong>BDT <t t-esc="'{0:,.2f}'.format(sum(l['due_amt'] for l in csr))"/></strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+		</template>
+	</data>
+</odoo>

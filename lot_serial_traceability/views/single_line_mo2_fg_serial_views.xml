@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="single_line_mo2_form_view_inherit_fg_serial_scan" model="ir.ui.view">
+            <field name="name">single.line.mo2.head.form.fg.serial.scan</field>
+            <field name="model">single.line.mo2.head</field>
+            <field name="inherit_id" ref="custom_manufacture_order.single_line_mo2_form_view" />
+            <field name="arch" type="xml">
+                <xpath expr="//sheet" position="inside">
+                    <field name="require_fg_serial_scan" invisible="1" />
+                    <field name="fg_serial_assigned_count" invisible="1" />
+                    <field name="fg_serial_required_count" invisible="1" />
+                    <group string="Finished Good Serials (Pre-generated Labels)"
+                        attrs="{'invisible': ['|', ('state', '!=', 'confirm'), ('require_fg_serial_scan', '=', False)]}">
+                        <group>
+                            <field name="fg_serial_assigned_count" readonly="1" />
+                            <field name="fg_serial_required_count" readonly="1" />
+                        </group>
+                    </group>
+                    <separator string="Scan finished-good serials"
+                        attrs="{'invisible': ['|', ('state', '!=', 'confirm'), ('require_fg_serial_scan', '=', False)]}" />
+                    <div class="o_mc_fg_serial_scan_section"
+                        attrs="{'invisible': ['|', ('state', '!=', 'confirm'), ('require_fg_serial_scan', '=', False)]}">
+                        <div class="o_mc_fg_serial_scan_panel mb-2">
+                            <div class="o_mc_fg_serial_scan_idle">
+                                <a href="#" role="button"
+                                    class="btn btn-success o_mc_fg_serial_start_scan">
+                                    Start Scanning
+                                </a>
+                            </div>
+                            <div class="o_mc_fg_serial_scan_active o_hidden alert alert-success mb-0 py-2">
+                                <span>Scan mode active — scan serials now.</span>
+                                <a href="#" role="button"
+                                    class="btn btn-success o_mc_fg_serial_stop_scan ml-2">
+                                    Stop Scanning
+                                </a>
+                            </div>
+                        </div>
+                        <group col="1">
+                            <field name="manual_scan_fg_barcode" widget="mc_fg_serial_scan_input"
+                                placeholder="Scan or type serial, press Enter" />
+                            <field name="_barcode_scanned" widget="mc_fg_serial_barcode_handler"
+                                invisible="1" />
+                        </group>
+                    </div>
+                    <field name="fg_serial_line_ids" nolabel="1"
+                        attrs="{'invisible': ['|', ('state', '!=', 'confirm'), ('require_fg_serial_scan', '=', False)]}"
+                        context="{'default_head_id': active_id}">
+                        <tree editable="bottom">
+                            <field name="fg_line_id" options="{'no_create': True}"
+                                domain="[('head_id', '=', parent.id)]" />
+                            <field name="product_id" readonly="1" />
+                            <field name="lot_id" options="{'no_create': True}"
+                                domain="[('product_id', '=', product_id), ('linked_with_stock', '=', False), ('used_in_assembly', '=', False), '|', ('pending_mc_head_id', '=', False), ('pending_mc_head_id', '=', parent.id)]" />
+                            <field name="qty" />
+                        </tree>
+                    </field>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Material Conversion Standard code: MCS + 6 digits, per company -->
+        <record id="seq_material_conversion_standard_gdl" model="ir.sequence">
+            <field name="name">Material Conversion Standard (GDL)</field>
+            <field name="code">slmo.material.conversion.standard.gdl</field>
+            <field name="prefix">MCS</field>
+            <field name="padding">6</field>
+            <field name="implementation">standard</field>
+        </record>
+        <record id="seq_material_conversion_standard_ael" model="ir.sequence">
+            <field name="name">Material Conversion Standard (AEL)</field>
+            <field name="code">slmo.material.conversion.standard.ael</field>
+            <field name="prefix">MCS</field>
+            <field name="padding">6</field>
+            <field name="implementation">standard</field>
+        </record>
+        <record id="seq_material_conversion_standard_wbl" model="ir.sequence">
+            <field name="name">Material Conversion Standard (WBL)</field>
+            <field name="code">slmo.material.conversion.standard.wbl</field>
+            <field name="prefix">MCS</field>
+            <field name="padding">6</field>
+            <field name="implementation">standard</field>
+        </record>
+        <!-- Assembly code part: ASM + 8 digits, per company -->
+        <record id="seq_assembly_code_gdl" model="ir.sequence">
+            <field name="name">Assembly Code (GDL)</field>
+            <field name="code">slmo.assembly.code.gdl</field>
+            <field name="prefix">ASM</field>
+            <field name="padding">8</field>
+            <field name="implementation">standard</field>
+        </record>
+        <record id="seq_assembly_code_ael" model="ir.sequence">
+            <field name="name">Assembly Code (AEL)</field>
+            <field name="code">slmo.assembly.code.ael</field>
+            <field name="prefix">ASM</field>
+            <field name="padding">8</field>
+            <field name="implementation">standard</field>
+        </record>
+        <record id="seq_assembly_code_wbl" model="ir.sequence">
+            <field name="name">Assembly Code (WBL)</field>
+            <field name="code">slmo.assembly.code.wbl</field>
+            <field name="prefix">ASM</field>
+            <field name="padding">8</field>
+            <field name="implementation">standard</field>
+        </record>
+    </data>
+</odoo>

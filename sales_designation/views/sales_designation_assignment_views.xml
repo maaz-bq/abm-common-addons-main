@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="sales_designation_assignment_view_tree" model="ir.ui.view">
+        <field name="name">sales.designation.assignment.tree</field>
+        <field name="model">sales.designation.assignment</field>
+        <field name="arch" type="xml">
+            <tree string="Sales Designation Assignments"
+                  decoration-success="is_current==True"
+                  decoration-muted="is_current==False">
+                <field name="employee_id"/>
+                <field name="designation"/>
+                <field name="zone_model"/>
+                <field name="zone_display"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="is_current"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="sales_designation_assignment_view_form" model="ir.ui.view">
+        <field name="name">sales.designation.assignment.form</field>
+        <field name="model">sales.designation.assignment</field>
+        <field name="arch" type="xml">
+            <form string="Sales Designation Assignment">
+                <header>
+                    <button name="action_open_zone"
+                            string="Open Zone"
+                            type="object"
+                            class="oe_highlight"
+                            attrs="{'invisible': [('zone_res_id','=', False)]}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="1"/>
+                            <field name="designation" readonly="1"/>
+                            <field name="company_id" readonly="1" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="zone_model" readonly="1"/>
+                            <field name="zone_res_id" readonly="1"/>
+                            <field name="zone_display" readonly="1"/>
+                            <field name="is_current" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Period">
+                            <field name="date_from" readonly="1"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group string="Notes">
+                            <field name="note" nolabel="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="sales_designation_assignment_view_search" model="ir.ui.view">
+        <field name="name">sales.designation.assignment.search</field>
+        <field name="model">sales.designation.assignment</field>
+        <field name="arch" type="xml">
+            <search string="Sales Designation Assignments">
+                <field name="employee_id"/>
+                <field name="designation"/>
+                <field name="zone_display"/>
+                <field name="zone_model"/>
+                <separator/>
+                <filter name="filter_current"
+                        string="Currently Assigned"
+                        domain="[('is_current','=', True)]"/>
+                <filter name="filter_past"
+                        string="Past Assignments"
+                        domain="[('is_current','=', False)]"/>
+                <separator/>
+                <filter name="filter_gm" string="GM"
+                        domain="[('designation','=', 'gm')]"/>
+                <filter name="filter_agm" string="AGM"
+                        domain="[('designation','=', 'agm')]"/>
+                <filter name="filter_dsm" string="DSM"
+                        domain="[('designation','=', 'dsm')]"/>
+                <filter name="filter_rsm" string="RSM"
+                        domain="[('designation','=', 'rsm')]"/>
+                <filter name="filter_asm" string="ASM"
+                        domain="[('designation','=', 'asm')]"/>
+                <filter name="filter_so" string="Sales Officer"
+                        domain="[('designation','=', 'so')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_designation"
+                            string="Designation"
+                            context="{'group_by':'designation'}"/>
+                    <filter name="group_employee"
+                            string="Employee"
+                            context="{'group_by':'employee_id'}"/>
+                    <filter name="group_zone_model"
+                            string="Zone Type"
+                            context="{'group_by':'zone_model'}"/>
+                    <filter name="group_status"
+                            string="Status"
+                            context="{'group_by':'is_current'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="sales_designation_assignment_current_action" model="ir.actions.act_window">
+        <field name="name">Current Sales Assignments</field>
+        <field name="res_model">sales.designation.assignment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="sales_designation_assignment_view_search"/>
+        <field name="context">{'search_default_filter_current': 1, 'search_default_group_designation': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Live snapshot of who currently holds which sales designation
+                across the zone hierarchy.
+            </p>
+        </field>
+    </record>
+
+    <record id="sales_designation_assignment_history_action" model="ir.actions.act_window">
+        <field name="name">Assignment History</field>
+        <field name="res_model">sales.designation.assignment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="sales_designation_assignment_view_search"/>
+        <field name="context">{'search_default_group_designation': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Full history of sales designation assignments,
+                including past holders.
+            </p>
+        </field>
+    </record>
+
+</odoo>

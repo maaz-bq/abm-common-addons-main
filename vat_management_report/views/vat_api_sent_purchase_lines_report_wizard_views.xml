@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_vat_api_sent_purchase_lines_report_wizard_form" model="ir.ui.view">
+        <field name="name">vat.api.sent.purchase.lines.report.wizard.form</field>
+        <field name="model">vat.api.sent.purchase.lines.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="VAT API Sent Purchase Lines">
+                <group>
+                    <group>
+                        <field name="date_from" string="Start Date"/>
+                    </group>
+                    <group>
+                        <field name="date_to" string="End Date"/>
+                    </group>
+                </group>
+                <p class="text-muted">
+                    One row per receipt + product code (FG qty summed), same grain as
+                    PURCHASEINFO: done incoming with <strong>vat_api_sent</strong> and lines
+                    with <strong>purchase_sync_ok</strong>. Quantity, unit price, and subtotal
+                    come only from <strong>vat.sync.state</strong>
+                    (<code>sent_product_qty</code>, <code>sent_unit_price</code>,
+                    <code>sent_line_amount</code>) — not from PO line price or move qty.
+                </p>
+                <footer>
+                    <button name="action_print_xlsx"
+                            string="Download Excel"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_vat_api_sent_purchase_lines_report_wizard" model="ir.actions.act_window">
+        <field name="name">VAT API Sent Purchase Lines</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">vat.api.sent.purchase.lines.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_vat_api_sent_purchase_lines_report_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_vat_api_sent_purchase_lines_report"
+              name="VAT API Sent Purchase Lines"
+              parent="menu_vat_management_reporting"
+              action="action_vat_api_sent_purchase_lines_report_wizard"
+              groups="vat_management.group_vat_manager"
+              sequence="23"/>
+
+    <report
+        id="action_vat_api_sent_purchase_lines_xlsx"
+        string="VAT API Sent Purchase Lines"
+        model="vat.api.sent.purchase.lines.report.wizard"
+        report_type="xlsx"
+        name="vat_management_report.vat_api_sent_purchase_lines_xlsx"
+        file="VAT API Sent Purchase Lines"
+        attachment_use="False"
+    />
+
+</odoo>

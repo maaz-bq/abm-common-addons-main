@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <!-- GDL Zone -->
+        <record id="view_gdl_zone_filter" model="ir.ui.view">
+            <field name="name">gdl.zone.list.select</field>
+            <field name="model">gdl.zone</field>
+            <field name="priority" eval="15"/>
+            <field name="arch" type="xml">
+                <search string="Search GDL Zone">
+                    <field name="name" string="Zone" filter_domain="[('name', 'ilike', self)]"/>
+               </search>
+            </field>
+        </record>
+
+        <record id="view_gdl_zone_tree_view" model="ir.ui.view">
+            <field name="name">view.gdl.zone.list.tree</field>
+            <field name="model">gdl.zone</field>
+            <field name="arch" type="xml">
+                <tree string="GDL Zone" delete="0">
+                    <field name="name" readonly="1"/>
+                    <field name="zone" readonly="1"/>
+                    <field name="division" readonly="1"/>
+                    <field name="district" readonly="1"/>
+                    <field name="covered_area" readonly="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_gdl_zone_form" model="ir.ui.view">
+            <field name="name">view.gdl.zone.form</field>
+            <field name="model">gdl.zone</field>
+            <field name="arch" type="xml">
+                <form string="GDL Zone" delete="0">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Zone Code" required="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="zone" required="1"/>
+                                <field name="division" />
+                            </group>
+                            <group>
+                                <field name="district" />
+                                <field name="covered_area" />
+                            </group>
+                        </group>
+                        <group>
+                            <field name="comment" />
+                        </group>
+                        <notebook>
+                            <page name="technician_line" string="Technician Lines">
+                                <field name="technician_line">
+                                    <tree string="Technician Lines" editable="bottom" create="false">
+                                        <field name="hr_employee" readonly="True"/>
+                                        <field name="job_role" readonly="True"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="gdl_zone_action" model="ir.actions.act_window">
+            <field name="name">GDL Zone</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,kanban,form,pivot,graph,activity</field>
+            <field name="res_model">gdl.zone</field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="gdl_zone_tree_all">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_gdl_zone_tree_view"/>
+            <field name="act_window_id" ref="gdl_zone_action"/>
+        </record>
+
+        <!-- GDL Zone in Employee -->
+        <record id="view_new_employee_form_inherit" model="ir.ui.view">
+            <field name="name">view.new.employee.form.inherit</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='hr_settings']" position="after">
+                    <page name="zone_line" string="GDL Zone">
+                        <field name="zone_line" readonly="False" mode="tree">
+                            <tree string="GDL Zone" editable="bottom" create="true">
+                                <field name="gdl_zone" />
+                            </tree>
+                        </field>
+                    </page>
+
+                </xpath>
+
+                <!-- <xpath expr="//field[@name='parent_id']" position="after">
+                    <field name="technician" />
+                </xpath> -->
+            </field>
+        </record>
+
+
+        <record id="view_inherit_hr_employee_inherited_hr_employee" model="ir.ui.view">
+            <field name="name">view.inherit.hr.employee.inherited_hr.employee</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="custom_hr_employee.inherited_hr_emp_employee_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='work_location_id']" position="attributes">
+                    <attribute name="required">1</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <report
+            id="ss_pdf_report"
+            string="Service Schedule Report"
+            model="sale.order"
+            report_type="qweb-pdf"
+            name="service_ogroni_gdl.ss_report"
+            file="service_ogroni_gdl.ss_report"
+            menu="False"
+            />
+    <template id="ss_report">
+            <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page" style="margin-top:0">
+                    <style type="text/css">
+
+<!--                        h2 {-->
+<!--                            color:teal;-->
+<!--                            text-align:left !important;-->
+<!--                        }-->
+
+                        .total-row{
+                            background-color: #ffffff !important;
+                            text-align: center !important;
+                            border: 1px solid #000; !important
+                        }
+
+
+                    </style>
+
+                    <div class="oe_structure"/>
+
+                    <t t-set="sale_data" t-value="sale_data"/>
+                    <div>
+                        <h2 style="position: relative; right:15px; bottom:6px; text-align:center">Service Order: <span style="color:teal" t-esc="order_id_name" />
+                            (Proforma Invoice)
+                        </h2>
+                    </div>
+                    <div style="margin-top:0" class="custom-address">
+                        <div class="container-fluid">
+                            <div class="row" style="border: 1px solid black;padding:10px">
+                                <div class="col-6">
+                                    <strong>Customer Name:</strong> <span t-esc="cus_name" />
+                                    <div t-if="partner_code">
+                                        <strong>Customer Code:</strong>
+                                        <span t-esc="partner_code"/>
+                                    </div>
+                                    <strong>Partner Code:</strong> <span t-esc="cus_name" />
+                                    <div t-esc="street" />
+                                    <span t-if="street2"><div t-esc="street2" /></span>
+                                    <span t-if="city"><div t-esc="city" /></span>
+                                    <span t-if="cus_zip"><div t-esc="cus_zip" /></span>
+                                    <div t-if="email"><strong> Email: </strong><span t-esc="email" /></div>
+                                    <div>
+                                        <strong>Mobile:</strong>
+                                        <span t-esc="mobile" />
+                                    </div>
+                                    <div>
+                                        <strong>Secondary Mobile:</strong>
+                                        <span t-esc="secondary_mobile_no" />
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div>
+                                        <strong>Delivery Address:</strong>
+                                        <t t-if="delivery_address">
+                                            <span t-esc="delivery_address"/>
+                                        </t>
+                                        <t t-else="">
+                                            <span t-esc="partner_shipping_name" /> <br></br>
+                                            <div t-esc="partner_shipping_street" />
+                                            <span t-if="partner_shipping_id_street2"><div t-esc="partner_shipping_id_street2" /></span>
+                                            <span t-if="partner_shipping_id_city"><div t-esc="partner_shipping_id_city" /></span>
+                                            <span t-if="partner_shipping_id_zip"><div t-esc="partner_shipping_id_zip" /></span>
+                                            <div t-if="partner_shipping_id_email"><span t-esc="partner_shipping_id_email" /></div>
+                                        </t>
+                                        <div>
+                                            <strong>Mobile:</strong>
+                                            <span t-esc="partner_shipping_id_mobile" />
+                                        </div>
+                                    </div>
+    <!--                                <div t-if="order_id_name">-->
+    <!--                                    <strong>Order No.: </strong>-->
+    <!--                                    <span t-esc="order_id_name"/>-->
+    <!--                                </div>-->
+                                    <div t-if="payment_type">
+                                        <strong>Service Mode: </strong>
+                                        <span t-esc="payment_type"/>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                     <div style="padding-left:4px" id="informations" class="row mt32 mb32">
+                        <div class="col-auto mw-100 mb-2" t-if="date_order" name="date_order">
+                            <strong>Order Date:</strong>
+                            <p class="m-0" t-esc="date_order"/>
+                        </div>
+                        <div class="col-auto mw-100 mb-2" t-if="reference_ss" name="reference_ss">
+                            <strong>SS Reference:</strong>
+                            <p class="m-0" t-esc="reference_ss"/>
+                        </div>
+                        <div class="col-auto mw-100 mb-2" t-if="technician_name" name="technician_name">
+                            <strong>Technician Name:</strong>
+                            <p class="m-0" t-esc="technician_name"/>
+                        </div>
+                        <div class="col-auto mw-100 mb-2" t-if="partner_Code" name="customer_code">
+                            <strong>Customer Code:</strong>
+                            <p class="m-0" t-esc="partner_Code"/>
+                        </div>
+                        <div class="col-auto mw-100 mb-2" t-if="reference" name="reference">
+                            <strong>Reference:</strong>
+                            <p class="m-0" t-esc="reference"/>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin: 5px; padding-top:0">
+                        <table class="table">
+                            <thead >
+                                <tr>
+                                    <th style="text-align: left">Sl.</th>
+                                    <th style="text-align: left" rowspan="2" ><strong>Description</strong></th>
+                                    <th style="text-align: right" rowspan="2" ><strong>Quantity</strong></th>
+                                    <th style="text-align: right" rowspan="2" ><strong>Unit Price</strong></th>
+                                    <th style="text-align: right" rowspan="2" ><strong>Total Price</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-foreach="csr" t-as="o">
+                                    <tr style="border: 1px solid #000;">
+                                        <td class="text-left">
+                                            <t t-esc="sl_no" />
+                                        </td>
+                                        <td class="text-left" >
+                                           <t t-esc="o['description']"/>
+                                        </td>
+                                         <td class="text-right" >
+                                           <t t-esc="o['quantity']"/>
+                                        </td>
+                                        <td class="text-right" >
+                                           <t t-esc="o['unit_price']"/>
+                                        </td>
+                                         <td class="text-right" >
+                                           <t t-esc="o['total_price']"/>
+                                        </td>
+                                        <t t-set="sl_no" t-value="sl_no+1"/>
+                                    </tr>
+                                </t>
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                     <div id="total" class="row">
+                         <div class="col-8"></div>
+                         <div class="col-4" style="position: relative; right:5px">
+                            <table class="table table-sm" style="page-break-inside: avoid;">
+                                <tr class="border-black o_subtotal" style="">
+                                    <td><strong>Subtotal</strong></td>
+                                    <td class="text-right">
+                                        <span t-esc="amount_untaxed"/>
+                                    </td>
+                                </tr>
+<!--                                <t t-if="tax != 0" >-->
+<!--                                <tr class="border-black o_subtotal" style="">-->
+<!--                                    <td><strong>Tax</strong></td>-->
+<!--                                    <td class="text-right">-->
+<!--                                        <span t-esc="amount_tax"/>-->
+<!--                                    </td>-->
+<!--                                </tr>-->
+<!--                                </t>-->
+                                <tr class="border-black o_total">
+                                    <td><strong>Total</strong></td>
+                                    <td class="text-right">
+                                        <span class="text-nowrap" t-esc="amount_total"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="informations" style="position: relative; left:7px" class="row mt32 mb32">
+                        <div class="col-auto mw-100 mb-2" t-if="date_order" name="date_order">
+                            <strong>Amount in words: </strong>
+                            <span class="m-0" t-esc="amount_in_word"/> Taka Only.
+                        </div>
+                    </div>
+
+                    <p t-if="comment" name="comment">
+                        <span t-esc="comment"/>
+                    </p>
+
+                    <div class="row" style="margin-top: 30px; margin-right: 5px; margin-left: 5px">
+
+                        <div  class="col-6">
+                            <p style="color:black;margin-bottom:2px;position: relative; right:8px"></p>
+                            <div class="row">
+                                <table class="table">
+                                    <thead >
+                                        <tr>
+                                            <th style="text-align: left" rowspan="2" ><strong>MAIN PRODUCT</strong></th>
+                                            <th style="text-align: right" rowspan="2" ><strong>QUANTITY</strong></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="ss_list" t-as="o">
+                                            <tr style="border: 1px solid #000;">
+                                                <td class="text-left" >
+                                                   <t t-esc="o['product']"/>
+                                                </td>
+                                                 <td class="text-right" >
+                                                   <t t-esc="o['quantity']"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="col-1"></div>
+                        <div class="col-5" style="position: relative; bottom:18px">
+                            <p style="color:black;margin-top:0;margin-left:0;margin-bottom:10px;position: relative;
+                                      right:12px;border-bottom:1px solid black; bottom:5px; width:130px; width:fit-content">Product Problems</p>
+                            <div  class="row">
+                                <div style="margin-left:20px">
+                                     <ol>
+                                         <t t-if="ss_data['product_problem1']" >
+                                             <li>Motor Malfunction</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem2']" >
+                                             <li>Machine Makes Noise</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem3']" >
+                                             <li>PP Got Dark/Black</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem4']" >
+                                             <li>Water Clogged</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem5']" >
+                                             <li>Water Leak</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem6']" >
+                                             <li>Tasteless Water</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem7']" >
+                                             <li>Dirty Water</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem8']" >
+                                             <li>Low Water Pressure</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem9']" >
+                                             <li>Bad Smelling Water</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem10']" >
+                                             <li>Filter Needs to be Change</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem11']" >
+                                             <li>Circuit Problem</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem12']" >
+                                             <li>Low Tank Pressure</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem13']" >
+                                             <li>Excess Wastage Water</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem14']" >
+                                             <li>Address Changing</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem15']" >
+                                             <li>Motor leakage</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem16']" >
+                                             <li>Hot water problem</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem17']" >
+                                             <li>Cold water problem</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem18']" >
+                                             <li>Wastage off </li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem19']" >
+                                             <li>Low tank pressure</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem20']" >
+                                             <li>UV problem</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem21']" >
+                                             <li>Machine light off</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem22']" >
+                                             <li>Re-Installation</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem23']" >
+                                             <li>Installation</li>
+                                         </t>
+                                         <t t-if="ss_data['product_problem24']" >
+                                             <li>Extra pipe</li>
+                                         </t>
+
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                     <div style="margin-top:150px" class="row">
+                        <div style="text-align:center" class="col-3">
+                            <p style="margin:0 auto; border-top:1px solid #000; width:200px; font-wight:bold">Prepared by</p>
+                            <p t-esc="user_name" style="margin:0 auto; width:200px" />
+                        </div>
+                        <div style="text-align:center" class="col-3">
+                            <p style="margin:0 auto; border-top:1px solid #000; width:150px; font-wight:bold">Manager</p>
+                        </div>
+                        <div style="text-align:center" class="col-3">
+                            <p style="margin:0 auto; border-top:1px solid #000; width:150px; font-wight:bold">Auditor</p>
+                        </div>
+                        <div style="text-align:center" class="col-3">
+                            <p style="margin:0 auto; border-top:1px solid #000; width:200px; font-wight:bold">Authorized Signature</p>
+                        </div>
+                    </div>
+
+
+
+<!--                    <div class="custom-address">-->
+<!--                        <div class="row" style="border: 1px solid black;">-->
+<!--                            <div class="col-6">-->
+<!--&lt;!&ndash;                                <strong>Customer Name: <span t-field="sale_data['partner_id'].['name']" /></strong>&ndash;&gt;-->
+<!--                                <strong>Customer Name: <span t-esc="cus_name" /></strong>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+<!--                    </div>-->
+
+                </div>
+            </t>
+        </t>
+    </template>
+
+
+</odoo>

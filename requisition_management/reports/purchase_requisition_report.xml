@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+	<data>
+        <report id="purchase_requisition_report_id"
+				string="Print Purchase Request"
+				model="purchase.request"
+				report_type="qweb-html"
+				file="requisition_management.purchase_requisition_report_view"
+				name="requisition_management.purchase_requisition_report_view"
+                print_report_name="object.name"/>
+
+		<template id="purchase_requisition_report_view">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            th, tr, td{
+                                background: white !important;
+                            }
+                        </style>
+                        <div class="oe_structure"/>
+                        <div>
+                            <h3 class="text-center head_font_color">
+                                <strong>Purchase Request- <span t-field="o.name"/></strong>
+                            </h3>
+                        </div>
+
+                        <div style="margin-bottom:15px">
+                            <p style="margin-bottom:5px"><strong>Created By</strong>: <span t-field="o.create_uid"/></p>
+                            <p style="margin-bottom:5px"><strong>Created Date</strong>: <span t-field="o.create_date"/></p>
+                            <p style="margin-bottom:5px"><strong>Requisition Reference</strong>: <span t-field="o.requisition_id.name"/></p>
+                        </div>
+
+                        <table style="border-collapse: collapse;width: 100%; margin-bottom: 2em;" class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-center bg_color font_color">S/N</th>
+                                    <th class="text-left bg_color font_color">Product Name</th>
+                                    <th class="text-right bg_color font_color">Demand Qty</th>
+                                    <th class="text-right bg_color font_color">Done Qty</th>
+                                    <th class="text-right bg_color font_color">Pending Qty</th>
+                                </tr>
+                            </thead>
+                            <tbody class="consumed_tbody">
+                                <t t-set="line_no" t-value="1"/>
+                                <t t-foreach="o.request_line_ids" t-as="line">
+                                    <tr>
+                                        <td class="text-center">
+                                            <span t-esc="line_no"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="line.product_id"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-field="line.demand_qty"/> <span t-field="line.product_uom"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-field="line.done_qty"/> <span t-field="line.product_uom"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-field="line.po_qty"/> <span t-field="line.product_uom"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="line_no" t-value="line_no+1"/>
+                                </t>
+                                <tr style="border: 1px solid black;">
+                                    <td colspan="2" class="text-right"><strong>TOTAL</strong></td>
+                                    <td class="text-right">
+                                        <strong> <t t-esc="'{0:,.2f}'.format(sum(l.demand_qty for l in o.request_line_ids))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong> <t t-esc="'{0:,.2f}'.format(sum(l.done_qty for l in o.request_line_ids))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong> <t t-esc="'{0:,.2f}'.format(sum(l.po_qty for l in o.request_line_ids))"/></strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="row" style="margin: 6em auto 0 auto !important;">
+                            <div class="col-3 text-center">
+                                <div>
+                                    <p style="padding-top: 120px;text-align:center;text-decoration: overline; margin-bottom:0 !important;"><strong>Prepared by</strong></p>
+                                </div>
+                                <div>
+                                    <span t-field="o.create_uid"/>
+                                </div>
+                            </div>
+                            <div class="col-3 text-center">
+                                <div>
+                                    <p style="padding-top: 120px;text-align:center;text-decoration: overline;"><strong>Approved by</strong></p>
+                                </div>
+                            </div>
+                            <div class="col-3 text-center">
+                                <div>
+                                    <p style="padding-top: 120px;text-align:center;text-decoration: overline;"><strong>Purchase Dept.</strong></p>
+                                </div>
+                            </div>
+                            <div class="col-3 text-center">
+                                <div>
+                                    <p style="padding-top: 120px;text-align:center;text-decoration: overline;"><strong>Board of Director</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+                </t>
+            </t>
+		</template>
+	</data>
+</odoo>

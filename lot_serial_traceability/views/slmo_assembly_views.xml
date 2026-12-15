@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Add Track in Assembly to Conversion Standard raw material lines; add code and body part -->
+        <record id="single_line_mo2_std_form_track_in_assembly" model="ir.ui.view">
+            <field name="name">single.line.mo2.std.head.form.track.in.assembly</field>
+            <field name="model">single.line.mo2.std.head</field>
+            <field name="inherit_id" ref="custom_manufacture_order.single_line_mo2_std_form_view" />
+            <field name="arch" type="xml">
+                <xpath expr="//group/group[1]/field[@name='product_id']" position="before">
+                    <field name="code" />
+                </xpath>
+                <xpath expr="//group/group[2]" position="inside">
+                    <field name="body_part_rm_line_id" options="{'no_create': True}"
+                        domain="[('head_id', '=', id)]"/>
+                </xpath>
+                <xpath expr="//field[@name='rm_line_ids']/tree/field[@name='qty']" position="after">
+                    <field name="track_in_assembly" />
+                </xpath>
+                <xpath expr="//field[@name='rm_line_ids']/form/group/group/field[@name='qty']"
+                    position="after">
+                    <field name="track_in_assembly" />
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Extend Material Conversion form: Assemblies to Produce -->
+        <record id="single_line_mo2_head_form_assembly" model="ir.ui.view">
+            <field name="name">single.line.mo2.head.form.assembly</field>
+            <field name="model">single.line.mo2.head</field>
+            <field name="inherit_id" ref="custom_manufacture_order.single_line_mo2_form_view" />
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='fg_line_id']" position="after">
+                    <group string="Assemblies to Produce">
+                        <field name="allowed_assembly_std_head_ids" invisible="1" />
+                        <field name="assembly_ids" nolabel="1" widget="many2many_tags"
+                            options="{'no_create': True}"
+                            attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}" />
+                        <button name="action_check_assembly" type="object" string="Check Assemblies"
+                            class="btn-secondary"
+                            attrs="{'invisible': [('state', 'in', ['done', 'cancel'])]}" />
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Assembly form -->
+        <record id="single_line_mo2_assembly_form_view" model="ir.ui.view">
+            <field name="name">single.line.mo2.assembly.form</field>
+            <field name="model">single.line.mo2.assembly</field>
+            <field name="arch" type="xml">
+                <form string="Assembly">
+                    <header>
+                        <field name="state" widget="statusbar"
+                            statusbar_visible="draft,assembled,qc_checked,produced" />
+                        <button name="action_qc_checked" type="object" string="QC checked"
+                            class="oe_highlight"
+                            attrs="{'invisible': [('state', '!=', 'assembled')]}" />
+                    </header>
+                    <sheet>
+                        <group attrs="{'readonly': [('state', '=', 'qc_checked')]}">
+                            <group>
+                                <field name="code" />
+                                <field name="std_head_id" options="{'no_create': True}" />
+                                <field name="product_id" />
+                                <field name="body_lot_id" options="{'no_create': True}" />
+                                <field name="company_id" groups="base.group_multi_company" />
+                            </group>
+                            <group>
+                                <field name="finished_lot_id"
+                                    attrs="{'invisible': [('state', 'not in', ['produced', 'qc_checked'])]}"
+                                    options="{'no_create': True}" />
+                            </group>
+                        </group>
+                        <group string="Raw Material Serials" attrs="{'readonly': [('state', '=', 'qc_checked')]}">
+                            <field name="raw_serial_line_ids" nolabel="1">
+                                <tree editable="bottom">
+                                    <field name="product_id" options="{'no_create': True}" />
+                                    <field name="lot_id" options="{'no_create': True}" />
+                                    <field name="tracking" />
+                                </tree>
+                            </field>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="single_line_mo2_assembly_tree_view" model="ir.ui.view">
+            <field name="name">single.line.mo2.assembly.tree</field>
+            <field name="model">single.line.mo2.assembly</field>
+            <field name="arch" type="xml">
+                <tree string="Assemblies" decoration-muted="state == 'draft'">
+                    <field name="code" />
+                    <field name="display_name" />
+                    <field name="std_head_id" />
+                    <field name="product_id" />
+                    <field name="body_lot_id" />
+                    <field name="state" />
+                    <field name="finished_lot_id" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="single_line_mo2_assembly_search_view" model="ir.ui.view">
+            <field name="name">single.line.mo2.assembly.search</field>
+            <field name="model">single.line.mo2.assembly</field>
+            <field name="arch" type="xml">
+                <search string="Assemblies">
+                    <field name="code" />
+                    <field name="display_name" />
+                    <field name="finished_lot_id" />
+                    <field name="raw_serial_lot_ids" />
+                    <field name="std_head_id" />
+                    <field name="product_id" />
+                    <field name="state" />
+                    <filter name="filter_qc_checked" string="QC Checked" domain="[('state', '=', 'qc_checked')]" />
+                    <separator />
+                    <filter name="group_by_std_head_id" string="Conversion Standard" context="{'group_by': 'std_head_id'}" />
+                </search>
+            </field>
+        </record>
+
+        <!-- QC Checked wizard -->
+        <record id="slmo_assembly_qc_wizard_form" model="ir.ui.view">
+            <field name="name">slmo.assembly.qc.wizard.form</field>
+            <field name="model">slmo.assembly.qc.wizard</field>
+            <field name="arch" type="xml">
+                <form string="QC Checked - Enter Serial">
+                    <group>
+                        <field name="assembly_id" invisible="1" />
+                        <field name="product_id" />
+                        <field name="serial_number" placeholder="Enter finished product serial number" />
+                    </group>
+                    <footer>
+                        <button name="action_confirm" type="object" string="Confirm" class="btn-primary" />
+                        <button string="Cancel" class="btn-secondary" special="cancel" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Standalone Create Assembly: Conversion Standard + Start Assembly Session (opens serial-entry in
+        new window) -->
+        <record id="slmo_assembly_create_wizard_form" model="ir.ui.view">
+            <field name="name">slmo.assembly.create.wizard.form.standalone</field>
+            <field name="model">slmo.assembly.create.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Start Assembly Session" class="oe_standalone_assembly_start">
+                    <sheet>
+                        <div class="oe_assembly_start_content"
+                            style="max-width: 720px; margin: 40px auto; text-align: center;">
+
+                            
+
+                            <!-- Conversion Standard -->
+                            <div style="margin-top: 24px; text-align:left;">
+                                
+
+                                <field name="std_head_id"
+                                    nolabel="1"
+                                    options="{'no_create': True}"
+                                    placeholder="Select a conversion standard..."
+                                    style="width:100%;
+                                        font-size:40px;
+                                        height:140px;
+                                        line-height:140px;
+                                        border-radius:10px;" />
+                            </div>
+
+                            <!-- Button -->
+                            <div style="margin-top: 40px;">
+                                <button name="action_start_assembly"
+                                    type="object"
+                                    string="Start Assembly Session"
+                                    class="btn btn-primary"
+                                    style="width:100%;
+                                        font-size:40px;
+                                        height:140px;
+                                        border-radius:10px;" />
+                            </div>
+
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_slmo_assembly" model="ir.actions.act_window">
+            <field name="name">Assemblies</field>
+            <field name="res_model">single.line.mo2.assembly</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="single_line_mo2_assembly_search_view" />
+            <field name="context">{'search_default_filter_qc_checked': 1, 'search_default_group_by_std_head_id': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create assemblies from Conversion Standard (standalone) or use &quot;Create
+                    Assembly&quot; then &quot;Start Assembly Session&quot;.
+                </p>
+            </field>
+        </record>
+        <record id="action_slmo_assembly_create_wizard" model="ir.actions.act_window">
+            <field name="name">Create Assembly</field>
+            <field name="res_model">slmo.assembly.create.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">current</field>
+            <field name="binding_model_id"
+                ref="custom_manufacture_order.model_single_line_mo2_std_head" />
+        </record>
+
+        <record id="action_server_material_conversion" model="ir.actions.server">
+            <field name="name">Material Conversion</field>
+            <field name="model_id" ref="model_single_line_mo2_assembly"/>
+            <field name="binding_model_id" ref="model_single_line_mo2_assembly"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">action = records.action_material_conversion()</field>
+        </record>
+
+        <menuitem id="menu_slmo_assembly" name="Assemblies"
+            parent="custom_manufacture_order.menu_mrp_manufacturing_slmo" sequence="2"
+            action="action_slmo_assembly" />
+        <menuitem id="menu_create_assembly_operations" name="Create Assembly"
+            parent="mrp.menu_mrp_manufacturing" sequence="25"
+            action="action_slmo_assembly_create_wizard"
+            groups="base.group_no_one"
+            active="False" />
+    </data>
+</odoo>

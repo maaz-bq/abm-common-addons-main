@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Cash Requisition Tree View -->
+    <record id="view_cash_requisition_tree" model="ir.ui.view">
+        <field name="name">cash.requisition.tree</field>
+        <field name="model">cash.requisition</field>
+        <field name="arch" type="xml">
+            <tree string="Cash Requisition List" decoration-muted="state=='cancel'" decoration-info="state=='draft'" decoration-success="state=='issued'" multi_edit="1" delete="0">
+                <field name="name" string="Cash Requisition Number" readonly="1"/>
+                <field name="user_id" string="Created By" readonly="1"/>
+                <field name="created_date" string="Created Date" readonly="1"/>
+                <field name="debit_acc_id" string="Debit Account" readonly="1"/>
+                <field name="credit_acc_id" string="Credit Account" readonly="1"/>
+                <field name="state" string="State" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Cash Requisition Form View -->
+    <record id="view_cash_requisition_form" model="ir.ui.view">
+        <field name="name">cash.requisition.requisition.form</field>
+        <field name="model">cash.requisition</field>
+        <field name="arch" type="xml">
+            <form string="Cash Requisition Form">
+                <header>
+                    <button name="action_confirm" id="action_confirm" class="btn-primary" type="object" string="Confirm" attrs="{'invisible': [('state', 'in', ['confirm', 'approve', 'issued', 'cancel'])]}"/>
+                    <button name="action_approve" id="action_approve" class="btn-primary" type="object" string="Approve" attrs="{'invisible': [('state', 'in', ['draft', 'approve', 'issued', 'cancel'])]}" groups="requisition_management.group_approver, requisition_management.group_manager"/>
+                    <button name="action_issued" id="action_issued" class="btn-primary" type="object" string="Issue" attrs="{'invisible': [('state', 'in', ['draft', 'confirm', 'issued', 'cancel', 'merge'])]}" groups="account.group_account_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel" groups="requisition_management.group_approver, requisition_management.group_manager"/>
+                    <button name="action_draft" states="cancel" type="object" string="Set to Requisition" attrs="{'invisible': [('state', 'in', ['draft', 'confirm', 'issued', 'approve'])]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirm,approve,issued"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="project_name" attrs="{'readonly': [('state', 'in', ('issued', 'cancel'))]}"/>
+                            <field name="user_id" readonly="1"/>
+                            <field name="debit_acc_id" groups="account.group_account_manager" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'readonly': [('state', 'in', ('issued', 'cancel'))]}"/>
+                            <field name="credit_acc_id" groups="account.group_account_manager" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'readonly': [('state', 'in', ('issued', 'cancel'))]}"/>
+                        </group>
+                        <group>
+                            <field name="work_station" attrs="{'readonly': [('state', 'in', ('issued', 'cancel'))]}"/>
+                            <field name="designation" readonly="1" force_save="1"/>
+                            <field name="created_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Order Lines" name="cash_req_order_lines">
+                            <field name="cash_requisition_line_ids" >
+                                <form>
+                                    <group>
+                                    	<field name="sequence"/>
+                                        <field name="purpose"/>
+                                        <field name="particular_qty"/>
+                                        <field name="demand_amount"/>
+                                        <field name="demand_date" required="1"/>
+                                        <field name="debit_acc_id" groups="account.group_account_manager"/>
+                                        <field name="user_id"/>
+                                        <field name="remarks"/>
+                                        <field name="issued_amount"/>
+                                        <field name="issued_remarks"/>
+                                        <field name="state" invisible="1"/>
+                                    </group>
+                                </form>
+                                <tree string="Cash Requisition Order Lines" editable="bottom" delete="true">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="purpose"/>
+                                    <field name="particular_qty"/>
+                                    <field name="demand_amount" sum="Total"/>
+                                    <field name="demand_date" attrs="{'readonly': [('state', 'in', ('approve', 'issued', 'cancel'))]}"/>
+                                    <field name="debit_acc_id" groups="account.group_account_manager" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                    <field name="user_id" attrs="{'readonly': [('state', 'in', ('approve', 'issued', 'cancel'))]}" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                    <field name="remarks" attrs="{'readonly': [('state', 'in', ('approve', 'issued', 'cancel'))]}"/>
+                                    <field name="issued_amount" sum="Total"/>
+                                    <field name="issued_remarks"/>
+                                    <field name="state" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <!-- Chatter -->
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" groups="requisition_management.group_user"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Cash Requisition Form Readonly Based on Requisition User -->
+    <record id="view_cash_requisition_form_user_access" model="ir.ui.view">
+        <field name="name">cash.requisition.form.user.access</field>
+        <field name="model">cash.requisition</field>
+        <field name="inherit_id" ref="requisition_management.view_cash_requisition_form"/>
+        <field name="groups_id" eval="[(6, 0, [ref('requisition_management.group_user')])]"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet/group/group[1]/field[@name='project_name']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['confirm', 'approve', 'issued'])]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/group/group[2]/field[@name='work_station']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['confirm', 'approve', 'issued'])]}</attribute>
+            </xpath>
+<!--            <xpath expr="//form/sheet/group/group[1]/field[@name='debit_acc_id']" position="attributes">-->
+<!--                <attribute name="attrs">{'readonly':[('state','in',['confirm', 'approve', 'issued'])]}</attribute>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//form/sheet/group/group[1]/field[@name='credit_acc_id']" position="attributes">-->
+<!--                <attribute name="attrs">{'readonly':[('state','in',['confirm', 'approve', 'issued'])]}</attribute>-->
+<!--            </xpath>-->
+            <xpath expr="//form/sheet/notebook/page[1]/field[@name='cash_requisition_line_ids']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['confirm', 'approve', 'issued'])]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/notebook/page[1]/field[@name='cash_requisition_line_ids']/tree/field[@name='issued_amount']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['draft', 'confirm', 'approve', 'issued'])]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/notebook/page[1]/field[@name='cash_requisition_line_ids']/tree/field[@name='issued_remarks']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['draft', 'confirm', 'approve', 'issued'])]}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Requisition Form Readonly Based on Requisition Approver -->
+    <record id="view_cash_requisition_form_approver_access" model="ir.ui.view">
+        <field name="name">cash.requisition.form.approver.access</field>
+        <field name="model">cash.requisition</field>
+        <field name="inherit_id" ref="requisition_management.view_cash_requisition_form"/>
+        <field name="groups_id" eval="[(6, 0, [ref('requisition_management.group_approver')])]"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/header/button[@name='action_cancel']" position="attributes">
+                <attribute name="attrs">{'invisible':[('state','in',['approve', 'issued', 'cancel'])]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/group/group[1]/field[@name='project_name']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['approve', 'issued'])]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/group/group[2]/field[@name='work_station']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['approve', 'issued'])]}</attribute>
+            </xpath>
+<!--            <xpath expr="//form/sheet/group/group[1]/field[@name='debit_acc_id']" position="attributes">-->
+<!--                <attribute name="attrs">{'readonly':[('state','in',['issued'])]}</attribute>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//form/sheet/group/group[1]/field[@name='credit_acc_id']" position="attributes">-->
+<!--                <attribute name="attrs">{'readonly':[('state','in',['issued'])]}</attribute>-->
+<!--            </xpath>-->
+            <xpath expr="//form/sheet/notebook/page[1]/field[@name='cash_requisition_line_ids']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['approve', 'issued', 'cancel'])]}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Issued Remarks Readonly Based on Requisition Manager -->
+    <record id="view_cash_requisition_form_manager_access" model="ir.ui.view">
+        <field name="name">cash.requisition.form.manager.access</field>
+        <field name="model">cash.requisition</field>
+        <field name="inherit_id" ref="requisition_management.view_cash_requisition_form"/>
+        <field name="groups_id" eval="[(6, 0, [ref('requisition_management.group_manager')])]"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/header/button[@name='action_cancel']" position="attributes">
+                <attribute name="attrs">{'invisible':[('state','in',['issued', 'cancel'])]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/group/group[1]/field[@name='project_name']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['issued'])]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/group/group[2]/field[@name='work_station']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['issued'])]}</attribute>
+            </xpath>
+<!--            <xpath expr="//form/sheet/group/group[1]/field[@name='debit_acc_id']" position="attributes">-->
+<!--                <attribute name="attrs">{'readonly':[('state','in',['issued'])]}</attribute>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//form/sheet/group/group[1]/field[@name='credit_acc_id']" position="attributes">-->
+<!--                <attribute name="attrs">{'readonly':[('state','in',['issued'])]}</attribute>-->
+<!--            </xpath>-->
+            <xpath expr="//form/sheet/notebook/page[1]/field[@name='cash_requisition_line_ids']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['issued', 'cancel'])]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/notebook/page[1]/field[@name='cash_requisition_line_ids']/tree/field[@name='issued_amount']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['draft', 'confirm', 'issued', 'cancel'])]}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/notebook/page[1]/field[@name='cash_requisition_line_ids']/tree/field[@name='issued_remarks']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','in',['draft', 'confirm', 'issued', 'cancel'])]}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- cash requisition action -->
+    <record id="cash_requisition_action" model="ir.actions.act_window">
+        <field name="name">Cash Requisition</field>
+        <field name="res_model">cash.requisition</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a cash requisition!
+            </p>
+            <p>
+                The cash requisition contains the purpose based debit and credit information.
+            </p>
+        </field>
+        <field name="view_id" ref="requisition_management.view_cash_requisition_tree"/>
+    </record>
+
+    <!-- cash requisition sub menu -->
+    <menuitem id="menu_cash_requisition" name="Cash Requisition" parent="sub_menu_cash_requisition" action="cash_requisition_action" sequence="1"/>
+</odoo>

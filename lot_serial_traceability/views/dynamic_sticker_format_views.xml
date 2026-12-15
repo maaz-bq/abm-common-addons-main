@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_dynamic_sticker_format_tree" model="ir.ui.view">
+            <field name="name">dynamic.sticker.format.tree</field>
+            <field name="model">dynamic.sticker.format</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="company_id"/>
+                    <field name="output_type"/>
+                    <field name="size_code"/>
+                    <field name="is_default"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_dynamic_sticker_format_form" model="ir.ui.view">
+            <field name="name">dynamic.sticker.format.form</field>
+            <field name="model">dynamic.sticker.format</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="company_id"/>
+                                <field name="active"/>
+                            </group>
+                            <group>
+                                <field name="output_type"/>
+                                <field name="size_code"/>
+                                <field name="is_default"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="ZPL">
+                                <group attrs="{'invisible': [('output_type','!=','zpl')]}">
+                                    <group string="Label size">
+                                        <field name="zpl_pw"/>
+                                        <field name="zpl_ll"/>
+                                        <field name="zpl_label_shift"/>
+                                    </group>
+                                    <group string="Product">
+                                        <field name="product_x"/>
+                                        <field name="product_y"/>
+                                        <field name="product_block_width"/>
+                                        <field name="product_max_lines"/>
+                                        <field name="product_line_spacing"/>
+                                        <field name="product_alignment"/>
+                                        <field name="product_font_h"/>
+                                        <field name="product_font_w"/>
+                                        <field name="product_max_chars"/>
+                                    </group>
+                                    <group string="Serial">
+                                        <field name="serial_prefix"/>
+                                        <field name="serial_x"/>
+                                        <field name="serial_y"/>
+                                        <field name="serial_block_width"/>
+                                        <field name="serial_alignment"/>
+                                        <field name="serial_font_h"/>
+                                        <field name="serial_font_w"/>
+                                        <field name="serial_max_chars"/>
+                                    </group>
+                                    <group string="Barcode">
+                                        <field name="barcode_x"/>
+                                        <field name="barcode_y"/>
+                                        <field name="barcode_module_width"/>
+                                        <field name="barcode_height"/>
+                                        <field name="barcode_print_hri"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page string="PDF">
+                                <group attrs="{'invisible': [('output_type','!=','pdf')]}">
+                                    <group string="Page size">
+                                        <field name="pdf_width_mm"/>
+                                        <field name="pdf_height_mm"/>
+                                        <field name="pdf_dpi"/>
+                                        <field name="paperformat_id" readonly="1"/>
+                                    </group>
+                                    <group string="Margins">
+                                        <field name="pdf_margin_top"/>
+                                        <field name="pdf_margin_bottom"/>
+                                        <field name="pdf_margin_left"/>
+                                        <field name="pdf_margin_right"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_dynamic_sticker_format" model="ir.actions.act_window">
+            <field name="name">Sticker Formats</field>
+            <field name="res_model">dynamic.sticker.format</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'default_company_id': allowed_company_ids[0]}</field>
+        </record>
+
+        <!-- Inventory / Configuration / Lot & Serials -->
+        <menuitem id="menu_stock_lot_serial_config_root"
+                  name="Lot &amp; Serials"
+                  parent="stock.menu_stock_config_settings"
+                  sequence="60"
+                  groups="stock.group_stock_manager"/>
+        <menuitem id="menu_dynamic_sticker_formats"
+                  name="Sticker Formats"
+                  parent="menu_stock_lot_serial_config_root"
+                  action="action_dynamic_sticker_format"
+                  sequence="10"
+                  groups="stock.group_stock_manager"/>
+    </data>
+</odoo>
+

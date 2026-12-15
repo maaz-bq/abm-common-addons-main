@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="customer_registered_apps_report">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style type="text/css">
+                        table {
+                        font-family: arial, sans-serif;
+                        border-collapse: collapse;
+                        width: 100%;
+                        }
+
+                        td, th {
+                        border: 1px solid #dddddd !important;
+                        padding: 5px;
+                        }
+
+                        th{
+                        background: #90ee90;
+                        text-align: center;
+                        }
+
+                        tr:nth-child(even) {
+                        background-color: #dddddd;
+                        }
+
+                        h2 {
+                        color:green;
+                        text-align: center !important;
+                        }
+
+                    </style>
+
+                    <div class="oe_structure"/>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2>Customer Registered Through Apps</h2>
+                            <h4>Registration</h4>
+                            <span style="font-weight: bold !important;">From Date:</span>
+                            <t t-esc="record['reg_start_date']"/>
+                            <br/>
+                            <span style="font-weight: bold !important;">To Date:</span>
+                            <t t-esc="record['reg_end_date']"/>
+                            <br/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="align-middle">
+                                        <strong>SL.</strong>
+                                    </th>
+                                    <th class="align-middle">
+                                        <strong>Customer Name</strong>
+                                    </th>
+                                    <th class="align-middle">
+                                        <strong>Mobile No</strong>
+                                    </th>
+                                    <th class="align-middle">
+                                        <strong>Registration Date</strong>
+                                    </th>
+                                    <th class="align-middle">
+                                        <strong>Last Login Time</strong>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-foreach="csr" t-as="o">
+                                    <tr>
+                                        <td class="text-center" style="border-style:none !important;">
+                                            <t t-esc="o['sl']"/>
+                                        </td>
+                                        <td class="text-center" style="border-style:none !important;">
+                                            <t t-esc="o['name']"/>
+                                        </td>
+                                        <td class="text-center" style="border-style:none !important;">
+                                            <t t-esc="o['mobile']"/>
+                                        </td>
+                                        <td class="text-center" style="border-style:none !important;">
+                                            <t t-esc="o['registration_time']"/>
+                                        </td>
+                                        <td class="text-center" style="border-style:none !important;">
+                                            <t t-esc="o['login_time']"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

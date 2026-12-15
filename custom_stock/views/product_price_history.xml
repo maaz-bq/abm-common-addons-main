@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <data>
+        <!-- Tree view for product price history -->
+        <record id="view_product_price_history_tree" model="ir.ui.view">
+            <field name="name">product.price.history.tree</field>
+            <field name="model">product.price.history</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="date" />
+                    <field name="from_standard_price" />
+                    <field name="to_standard_price" />
+                    <field name="from_other_cost" />
+                    <field name="to_other_cost" />
+                    <field name="responsible_user" />
+                    <field name="source" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- Action to show price history -->
+        <record id="action_product_price_history" model="ir.actions.act_window">
+            <field name="name">Price History</field>
+            <field name="res_model">product.price.history</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_product_price_history_tree"/>
+            <field name="domain">[('product_id', '=', active_id)]</field>
+            <field name="context">{'default_product_id': active_id}</field>
+        </record>
+
+        <!-- Smart button in the product form -->
+        <record id="view_product_form_inherit_price_history" model="ir.ui.view">
+            <field name="name">product.product.form.inherit.price.history.smartbutton</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="product.product_normal_form_view" />
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <button name="%(action_product_price_history)d" 
+                            string="Price History" 
+                            type="action" 
+                            icon="fa-history" 
+                            class="oe_highlight"
+                            groups="product_cost_security.group_product_cost" />
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record model="ir.ui.view" id="hr_employee_pf_settlement_form_view">
+        <field name="name">view.hr.employee.pf.settlement.form.</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr_resignation.hr_employee_resign_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='separation_date']" position="after">
+                <field name="pf_settlement_status" attrs="{'invisible': [('pf_settlement_status', '!=', True)]}"/>
+                <field name="final_settlement_status" attrs="{'invisible': [('final_settlement_status', '!=', True)]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

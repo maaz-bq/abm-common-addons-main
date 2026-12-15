@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+
+        <record id="paperformat_lead_vs_actual_report" model="report.paperformat">
+            <field name="name">Lead vs Actual Report Paperformat</field>
+            <field name="default" eval="True"/>
+            <field name="format">Legal</field>
+            <field name="orientation">Landscape</field>
+            <field name="margin_top">30</field>
+            <field name="margin_bottom">20</field>
+            <field name="margin_left">5</field>
+            <field name="margin_right">5</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">25</field>
+            <field name="dpi">110</field>
+        </record>
+
+
+        <report id="lead_vs_actual_report_id"
+				string="Lead vs Actual Report"
+				model="lead.vs.actual.report.wizard"
+				report_type="qweb-pdf"
+				file="custom_crm_common.lead_vs_actual_report_view"
+				name="custom_crm_common.lead_vs_actual_report_view"
+                paperformat="custom_crm_common.paperformat_lead_vs_actual_report"/>
+        />
+
+		<template id="lead_vs_actual_report_view">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            table, th, tr, td{
+                                background: white !important;
+                                border: 1px solid black !important;
+                            }
+                        </style>
+                        <div class="oe_structure"/>
+
+                        <h3 class="text-center">
+                            <strong>Lead vs Actual Report</strong>
+                        </h3>
+                        <div class="row">
+                            <div class="col-6">
+                                <div style="color: #000; font-size: 15px;"><strong>From Date:</strong> <t t-esc="form['from_date']" t-options='{"widget": "date"}'/></div>
+                                <div style="color: #000; font-size: 15px;"><strong>To Date:</strong> <t t-esc="form['to_date']" t-options='{"widget": "date"}'/></div>
+                                <div style="color: #000; font-size: 15px;"><strong>Representative:</strong> <t t-esc="representative_name"/></div>
+                            </div>
+                        </div>
+                        <table style="border-collapse: collapse;width: 100%; margin-top: 0.75em; margin-bottom: 0.75em;" class="table table-condensed">
+                            <thead>
+                                <t>
+                                    <tr>
+                                        <th class="text-center align-middle">Sl.</th>
+                                        <th class="text-center align-middle">Customer Name</th>
+                                        <th class="text-center align-middle">Address</th>
+                                        <th class="text-center align-middle">Mobile No.</th>
+                                        <th class="text-center align-middle">Expected Profit</th>
+                                        <th class="text-center align-middle">Expected Products</th>
+                                        <th class="text-center align-middle">Details</th>
+                                        <th class="text-center align-middle">Location</th>
+                                        <th class="text-center align-middle">Check In Time</th>
+                                        <th class="text-center align-middle">Check Out Time</th>
+                                        <th class="text-center align-middle">Representative Name</th>
+                                        <th class="text-center align-middle">Attendance Location</th>
+                                        <th class="text-center align-middle">Attendance Time</th>
+                                        <th class="text-center align-middle">Remarks by GM, Sales</th>
+                                        <th class="text-center align-middle">Status</th>
+                                        <th class="text-center align-middle">Actual Sale</th>
+                                        <th class="text-center align-middle">Actual Profit</th>
+                                        <th class="text-center align-middle">Gap</th>
+                                        <th class="text-center align-middle">Remarks by Sales Person</th>
+                                    </tr>
+                                </t>
+                                </thead>
+                            <tbody class="consumed_tbody">
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-foreach="csr" t-as="line">
+                                    <t t-set="address" t-value="[]"/>
+                                    <t t-if="line['street']">
+                                        <span t-esc="address.append(line['street'])"/>
+                                    </t>
+                                    <t t-if="line['street2']">
+                                        <span t-esc="address.append(line['street2'])"/>
+                                    </t>
+                                    <t t-if="line['city']">
+                                        <span t-esc="address.append(line['city'])"/>
+                                    </t>
+                                    <tr>
+                                        <td class="text-center">
+                                            <span t-esc="sl_no"/>
+                                        </td>
+                                        <td class="text-left" style="text-nowrap;">
+                                            <span t-esc="line['customer_name']"/>
+                                        </td>
+                                        <td class="text-center" style="text-wrap;">
+                                            <span t-esc="', '.join(address)"/>
+                                        </td>
+                                        <td class="text-center" style="text-nowrap;">
+                                            <span t-esc="line['customer_mobile']"/>
+                                        </td>
+                                        <td class="text-center" style="text-nowrap;">
+                                            <span t-esc="'{0:,.2f}'.format(line['expected_profit'])"/>
+                                        </td>
+                                        <td class="text-center" style="text-nowrap;">
+                                            <span t-esc="line['expected_products']"/>
+                                        </td>
+                                        <td class="text-center" style="text-nowrap;">
+                                            <span t-esc="line['details']"/>
+                                        </td>
+                                        <td class="text-center" style="text-nowrap;">
+                                            <span t-esc="line['location']"/>
+                                        </td>
+                                        <td class="text-center" style="text-nowrap;">
+                                            <span t-esc="line['check_in']" t-options="{'widget': 'datetime'}"/>
+                                        </td>
+                                        <td class="text-center" style="text-nowrap;">
+                                            <span t-esc="line['check_out']" t-options="{'widget': 'datetime'}"/>
+                                        </td>
+                                        <td class="text-center" style="text-nowrap;">
+                                            <span t-esc="line['representative_name']"/>
+                                        </td>
+                                        <td class="text-center" style="text-nowrap;">
+                                            <span />
+                                        </td>
+                                        <td class="text-center" style="text-nowrap;">
+                                            <span t-esc="line['att_check_in']" t-options="{'widget': 'datetime'}"/>
+                                        </td>
+                                        <td class="text-center" style="text-nowrap;">
+                                            <span t-esc="line['remarks']"/>
+                                        </td>
+                                        <td class="text-center" style="text-nowrap;">
+                                            <span t-if="line['actual_profit'] &gt; line['expected_profit'] or line['actual_profit'] == line['expected_profit']" t-esc="'Win'"/>
+                                            <span t-else="" t-esc="'Loss'"/>
+                                        </td>
+                                        <td class="text-center" style="text-nowrap;">
+                                            <span t-esc="'{0:,.2f}'.format(line['actual_sales'])"/>
+                                        </td>
+                                        <td class="text-center" style="text-nowrap;">
+                                            <span t-esc="'{0:,.2f}'.format(line['actual_profit'])"/>
+                                        </td>
+                                        <td class="text-center" style="text-nowrap;">
+                                            <span t-esc="'{0:,.2f}'.format(line['gap'])"/>
+                                        </td>
+                                        <td class="text-center" style="text-nowrap;">
+                                            <span />
+                                        </td>
+                                    </tr>
+                                    <t t-set="sl_no" t-value="sl_no + 1"/>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

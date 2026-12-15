@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+	<data>
+
+		<record model="ir.ui.menu" id="sale.sale_menu_root">
+			<field name='name'>Sales Management</field>
+        	<field name="sequence" eval="80" />
+			<field name="groups_id" eval="[(6,0,[ref('custom_common_settings.group_sales_manage_root_menu')])]"/>
+    	</record>
+
+		<record model="ir.ui.menu" id="stock.all_picking">
+        	<field name="groups_id" eval="[(6,0,[ref('stock.group_stock_user')])]"/>
+		</record>
+
+		<record model="ir.ui.menu" id="stock_picking_batch.stock_picking_batch_menu">
+			<field name="groups_id" eval="[(6,0,[ref('stock.group_stock_user')])]"/>
+		</record>
+
+		<record model="ir.ui.menu" id="stock.menu_stock_inventory_control">
+			<field name="groups_id" eval="[(6,0,[ref('base.group_erp_manager')])]"/>
+		</record>
+
+		<record model="ir.ui.menu" id="stock.menu_stock_root">
+			<field name='name'>Inventory &amp; Warehouse</field>
+			<field name="sequence" eval="65" />
+			<field name="groups_id" eval="[(6,0,[ref('custom_common_settings.group_inventory_manage_root_menu')])]"/>
+    	</record>
+
+		<menuitem id="root_planning_menu" name="Planning" sequence="10" parent="stock.menu_stock_config_settings"
+			groups="stock.group_stock_manager" />
+		<menuitem id="product_product_menu_stock" name="Products" action="stock.product_template_action_product"
+				  parent="stock.menu_stock_warehouse_mgmt" sequence="1"/>
+		
+<!--		<menuitem id="common_menu" name="Planning" parent="root_common_menu"
+			sequence="1" groups="common_group_manager,common_group_user,base.group_system,base.group_erp_manager" />-->
+		
+		<!-- <record id="base.menu_board_root"
+			model="ir.ui.menu">
+			<field name="groups_id"
+				eval="[(6,0,[ref('base.group_system')])]" />
+		</record> -->
+			
+	</data>
+</odoo>

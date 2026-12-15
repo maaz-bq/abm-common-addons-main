@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Sale Order: Quotation or Sale Order pdf report -->
+    <template id="sale_report_inherit_service_ogroni_gdl" inherit_id="custom_sale.sale_report_inherit_custom_sale">
+
+<!--        <xpath expr="//t[@t-set='address']" position="after">
+            <span>Mobile:</span>
+            <div t-field="doc.partner_id"
+                t-options='{"widget": "contact", "fields": ["mobile"], "no_marker": True}' />
+        </xpath>-->
+
+        <xpath expr="//div[@name='second_part']" position="inside">
+            <div t-if="doc.payment_type">
+                <strong>Service Mode: </strong>
+                <span t-field="doc.payment_type"/>
+            </div>
+            <div t-if="doc.technician_name">
+                <strong>Technician Name: </strong>
+                <span t-field="doc.technician_name.name"/>
+            </div>
+        </xpath>
+
+<!--        <xpath expr="//div[@class='row mt32 mb32']" position="before">
+            <div t-if="doc.payment_type" class="col-auto mw-100 mb-2">
+                <strong>Delivery Address:</strong>
+                <p class="m-0" t-field="doc.payment_type"/>
+            </div>
+            <div t-if="doc.technician_name" class="col-auto mw-100 mb-2">
+                <strong>Technician Name:</strong>
+                <p class="m-0" t-field="doc.technician_name.name"/>
+            </div>
+        </xpath>-->
+
+<!--        <xpath expr="//div[@class='clearfix']" position="after">
+
+            <br></br><br></br><br></br><br></br><br></br><br></br>
+            <br></br><br></br>
+            <div class="row">
+                <div class="col-4">
+                    <hr width="25%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                    <strong>Store Department</strong>
+                </div>
+                <div class="col-4">
+                    &amp;nbsp;
+                </div>
+                <div class="col-4">
+                    &amp;nbsp;
+                </div>
+            </div>
+        </xpath>-->
+    </template>
+</odoo>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Purchase Request Form View -->
+	<record id="view_purchase_request_form" model="ir.ui.view">
+        <field name="name">purchase.request.form</field>
+        <field name="model">purchase.request</field>
+        <field name="arch" type="xml">
+            <form create="false" delete="false" string="Purchase Request Form">
+                <header>
+                    <button name="action_approve" confirm="Are you sure you want to Approve?" id="action_approve" class="btn-primary"
+                            type="object" string="Approve" attrs="{'invisible': [('state', 'in', ['approve','cancel'])]}" />
+                    <button name="action_cancel" confirm="Are you sure you want to Cancel?" type="object" string="Cancel" attrs="{'invisible': [('state', 'in', ['cancel'])]}" />
+<!--                    <button name="action_print" type="object" string="Print" attrs="{'invisible': [('state', 'in', ['cancel'])]}"/>-->
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approve"/>
+                </header>
+                <sheet>
+                     <div  class="oe_button_box" name="button_box">
+                        <button name="action_show_po"
+                                class="oe_stat_button"
+                                icon="fa-bars"
+                                type="object"
+                                string="Purchase Orders">
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="create_uid" readonly="1"  options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="create_date" readonly="1"/>
+                            <field name="requisition_id" readonly="1" force_save="1" attrs="{'invisible': [('requisition_id', '=', False)]}"/>
+                        </group>
+                    </group>
+
+                        <button name="action_open_po_wizard" id="action_open_po_wizard" class="btn-primary pull-right" type="object" string="Create Purchase Order"
+                            context="{'po_type': 'foreign'}" style="margin-bottom:10px" attrs="{'invisible': [('state', 'not in', 'approve')]}"/>
+
+                        <button name="action_reset_pending_qty" id="action_open_po_wizard" class="btn-secondary pull-right" type="object" string="Reset Pending Qty"
+                            context="{'po_type': '1'}" style="margin-bottom:10px; margin-right:7px" attrs="{'invisible': [('state', 'not in', 'approve')]}"/>
+
+                        <button name="action_reset_pending_qty" id="action_open_po_wizard" class="btn-secondary pull-right" type="object" string="Pending Qty Set to 0"
+                            context="{'po_type': '0'}" style="margin-bottom:10px; margin-right:7px" attrs="{'invisible': [('state', 'not in', 'approve')]}"/>
+
+
+                        <field name="request_line_ids" attrs="{'readonly': [('state', 'not in', 'approve')]}">
+                            <form>
+                                <group>
+                                    <field name="sequence"/>
+                                    <field name="product_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                    <field name="demand_qty"/>
+                                    <field name="po_qty"/>
+                                    <field name="done_qty"/>
+                                    <field name="product_uom" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" readonly="1"/>
+                                    <field name="product_available_qty"/>
+                                    <field name="minimum_stock_qty"/>
+                                    <field name="po_ref_ids" widget="many2many_tags" readonly="1" force_save="1"/>
+                                </group>
+                            </form>
+                            <tree decoration-success="is_done==True" editable="top" delete="0" create="0" string="Requisition Order Lines" >
+                                <field name="product_id" readonly="1" force_save="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                <field name="product_uom"  options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" readonly="1" force_save="1"/>
+                                <field name="demand_qty" readonly="1" force_save="1"/>
+                                <field name="done_qty" readonly="1" force_save="1"/>
+                                <field name="po_qty" attrs="{'readonly': [('is_done', '=', True)]}"/>
+<!--                                <field name="product_available_qty"/>-->
+<!--                                <field name="minimum_stock_qty"/>-->
+                                <field name="is_done" invisible="1"/>
+                                <field name="po_ref_ids" widget="many2many_tags" readonly="1" force_save="1"/>
+                            </tree>
+                        </field>
+<!--                    <footer>-->
+<!--                        <button name="action_create_po" id="action_create_po_foreign" class="btn-primary pull-right" type="object" string="Create Foreign Purchase Order"-->
+<!--                                confirm="Are you sure you want to create Purchase Order?"-->
+<!--                                context="{'po_type': 'foreign'}"/>-->
+<!--                        <button name="action_create_po" id="action_create_po_local" class="btn-primary pull-right" type="object" string="Create Local Purchase Order"-->
+<!--                                confirm="Are you sure you want to create Purchase Order?"-->
+<!--                            context="{'po_type': 'local'}" style="position:relative; right:6px"/>-->
+<!--                    </footer>-->
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_purchase_request_tree" model="ir.ui.view">
+         <field name="name">purchase.request.tree</field>
+         <field name="model">purchase.request</field>
+         <field name="arch" type="xml">
+             <tree string="Purchase Request List" delete="0" create="0" default_order="name desc">
+                 <field name="name"  readonly="1"/>
+                 <field name="create_uid" string="Created By" readonly="1"/>
+                 <field name="create_date" string="Created Date" readonly="1"/>
+                 <field name="state" string="State" optional="show" readonly="1"/>
+             </tree>
+         </field>
+    </record>
+
+    <record id="purchase_request_action" model="ir.actions.act_window">
+        <field name="name">Purchase Request</field>
+        <field name="res_model">purchase.request</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                The Purchase Requests from Requisition.
+            </p>
+        </field>
+    </record>
+
+     <!--Purchase Request Menu in Requisition-->
+    <menuitem id="menu_purchase_request" name="Purchase Request" parent="sub_menu_requisition" action="purchase_request_action" sequence="10"
+              groups="purchase.group_purchase_user"/>
+
+    <!--Purchase Request Menu in Purchase Order-->
+    <menuitem id="menu_purchase_request_in_po" name="Purchase Request" groups="purchase.group_purchase_user"
+              parent="purchase.menu_purchase_root" action="purchase_request_action" sequence="0"/>
+
+</odoo>

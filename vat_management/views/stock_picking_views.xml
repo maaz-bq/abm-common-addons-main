@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_picking_form_vat_management" model="ir.ui.view">
+        <field name="name">stock.picking.form.vat.management</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="picking_type_code" invisible="1"/>
+                <field name="purchase_id" invisible="1"/>
+                <field name="vat_api_eligible" invisible="1"/>
+                <field name="vat_api_sent" invisible="1"/>
+                <button name="action_toggle_vat_api_eligible"
+                        type="object"
+                        class="oe_stat_button o_vat_api_eligible_false"
+                        icon="fa-check-circle-o"
+                        groups="vat_management.group_vat_manager"
+                        attrs="{'invisible': ['|', '|', '|', ('picking_type_code', '!=', 'outgoing'), ('state', '!=', 'done'), ('vat_api_sent', '=', True), ('vat_api_eligible', '=', True)]}">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">VAT API<br/>Eligible</span>
+                    </div>
+                </button>
+                <button name="action_toggle_vat_api_eligible"
+                        type="object"
+                        class="oe_stat_button o_vat_api_eligible_true"
+                        icon="fa-check-circle"
+                        groups="vat_management.group_vat_manager"
+                        attrs="{'invisible': ['|', '|', '|', ('picking_type_code', '!=', 'outgoing'), ('state', '!=', 'done'), ('vat_api_sent', '=', True), ('vat_api_eligible', '=', False)]}">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">VAT API<br/>Eligible</span>
+                    </div>
+                </button>
+                <button name="action_toggle_vat_api_eligible"
+                        type="object"
+                        class="oe_stat_button o_vat_api_eligible_false"
+                        icon="fa-check-circle-o"
+                        groups="vat_management.group_vat_manager"
+                        attrs="{'invisible': ['|', '|', '|', '|', ('picking_type_code', '!=', 'incoming'), ('purchase_id', '=', False), ('state', '!=', 'done'), ('vat_api_sent', '=', True), ('vat_api_eligible', '=', True)]}">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">VAT API<br/>Eligible</span>
+                    </div>
+                </button>
+                <button name="action_toggle_vat_api_eligible"
+                        type="object"
+                        class="oe_stat_button o_vat_api_eligible_true"
+                        icon="fa-check-circle"
+                        groups="vat_management.group_vat_manager"
+                        attrs="{'invisible': ['|', '|', '|', '|', ('picking_type_code', '!=', 'incoming'), ('purchase_id', '=', False), ('state', '!=', 'done'), ('vat_api_sent', '=', True), ('vat_api_eligible', '=', False)]}">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">VAT API<br/>Eligible</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_picking_tree_vat_management" model="ir.ui.view">
+        <field name="name">stock.picking.tree.vat.management</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="vat_api_eligible" readonly="1" optional="hide" groups="vat_management.group_vat_manager"/>
+                <field name="vat_api_sent" readonly="1" optional="hide" groups="vat_management.group_vat_manager"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_picking_internal_search_vat_management" model="ir.ui.view">
+        <field name="name">stock.picking.search.vat.management</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='available']" position="after">
+                <separator groups="vat_management.group_vat_manager"/>
+                <filter string="Done Sales Delivery" name="vat_done_sales_delivery"
+                        domain="[('sale_id', '!=', False), ('state', '=', 'done'), ('picking_type_code', '=', 'outgoing'), ('move_lines.origin_returned_move_id', '=', False)]"
+                        groups="vat_management.group_vat_manager"/>
+                <filter string="Done Purchase Receipt" name="vat_done_purchase_receipt"
+                        domain="[('purchase_id', '!=', False), ('state', '=', 'done'), ('picking_type_code', '=', 'incoming'), ('move_lines.origin_returned_move_id', '=', False)]"
+                        groups="vat_management.group_vat_manager"/>
+                <filter string="VAT API Eligible" name="vat_api_eligible"
+                        domain="[('vat_api_eligible', '=', True)]"
+                        groups="vat_management.group_vat_manager"/>
+                <filter string="VAT API Sent" name="vat_api_sent"
+                        domain="[('vat_api_sent', '=', True)]"
+                        groups="vat_management.group_vat_manager"/>
+                <filter string="VAT Sale Sync OK" name="vat_sale_sync_ok"
+                        domain="[('move_line_ids.sale_sync_ok', '=', True)]"
+                        groups="vat_management.group_vat_manager"/>
+                <filter string="VAT Sale Not Synced" name="vat_sale_sync_not_ok"
+                        domain="[('vat_api_eligible', '=', True), ('move_line_ids.sale_sync_ok', '=', False), ('move_line_ids.qty_done', '&gt;', 0)]"
+                        groups="vat_management.group_vat_manager"/>
+                <filter string="VAT Purchase Sync OK" name="vat_purchase_sync_ok"
+                        domain="[('move_line_ids.purchase_sync_ok', '=', True)]"
+                        groups="vat_management.group_vat_manager"/>
+                <filter string="VAT Purchase Not Synced" name="vat_purchase_sync_not_ok"
+                        domain="[('vat_api_eligible', '=', True), ('purchase_id', '!=', False), ('move_line_ids.purchase_sync_ok', '=', False), ('move_line_ids.qty_done', '&gt;', 0)]"
+                        groups="vat_management.group_vat_manager"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_mark_picking_vat_api_eligible" model="ir.actions.server">
+        <field name="name">Mark VAT API Eligible</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_set_vat_api_eligible()</field>
+    </record>
+
+    <record id="action_unmark_picking_vat_api_eligible" model="ir.actions.server">
+        <field name="name">Unmark VAT API Eligible</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_unmark_vat_api_eligible()</field>
+    </record>
+
+    <record id="action_vat_reset_picking_sent" model="ir.actions.server">
+        <field name="name">Reset VAT API Sent (testing)</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_open_vat_reset_picking_sent()</field>
+    </record>
+
+    <record id="action_vat_reset_purchase_sync_ok" model="ir.actions.server">
+        <field name="name">Reset VAT Purchase Sync OK</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_open_vat_reset_purchase_sync_ok()</field>
+    </record>
+
+    <record id="action_vat_backfill_purchase_sync_ok" model="ir.actions.server">
+        <field name="name">Backfill VAT Purchase Sync OK</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = env['stock.picking'].action_vat_backfill_purchase_sync_ok()</field>
+    </record>
+
+    <record id="action_vat_reset_sale_sync_ok" model="ir.actions.server">
+        <field name="name">Reset VAT Sale Sync OK</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_open_vat_reset_sale_sync_ok()</field>
+    </record>
+
+    <record id="action_vat_backfill_sale_sync_ok" model="ir.actions.server">
+        <field name="name">Backfill VAT Sale Sync OK</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = env['stock.picking'].action_vat_backfill_sale_sync_ok()</field>
+    </record>
+
+    <record id="action_vat_backfill_picking_vat_api_sent" model="ir.actions.server">
+        <field name="name">Backfill Delivery VAT API Sent</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = env['stock.picking'].action_vat_backfill_picking_vat_api_sent()</field>
+    </record>
+
+</odoo>

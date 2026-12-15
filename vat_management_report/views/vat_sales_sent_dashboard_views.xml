@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_vat_sales_sent_dashboard_line_tree" model="ir.ui.view">
+        <field name="name">vat.sales.sent.dashboard.line.tree</field>
+        <field name="model">vat.sales.sent.dashboard.line</field>
+        <field name="arch" type="xml">
+            <tree string="Monthly sales sent" create="false" delete="false" edit="false">
+                <field name="month_label"/>
+                <field name="monthly_cap_percent" string="Monthly cap %"/>
+                <field name="daily_cap_percent" optional="hide"/>
+                <field name="fg_delivery_count"/>
+                <field name="sent_delivery_count"/>
+                <field name="eligible_delivery_count" optional="show"/>
+                <field name="product_count"/>
+                <field name="sent_qty" sum="Total qty"/>
+                <field name="sent_list_amount" sum="Total sent amount"/>
+                <field name="avg_list_price"/>
+                <field name="fg_pool_amount" optional="hide"/>
+                <field name="eligible_amount" optional="hide"/>
+                <field name="cap_utilization_percent"/>
+                <field name="cap_headroom_percent"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_vat_sales_sent_dashboard_line_graph" model="ir.ui.view">
+        <field name="name">vat.sales.sent.dashboard.line.graph</field>
+        <field name="model">vat.sales.sent.dashboard.line</field>
+        <field name="arch" type="xml">
+            <graph string="Sent amount by month" type="bar" stacked="False">
+                <field name="month_start" type="row" interval="month"/>
+                <field name="sent_list_amount" type="measure"/>
+                <field name="sent_delivery_count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_vat_sales_sent_dashboard_line_pivot" model="ir.ui.view">
+        <field name="name">vat.sales.sent.dashboard.line.pivot</field>
+        <field name="model">vat.sales.sent.dashboard.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Monthly sales sent">
+                <field name="month_start" type="row" interval="month"/>
+                <field name="sent_list_amount" type="measure"/>
+                <field name="sent_delivery_count" type="measure"/>
+                <field name="product_count" type="measure"/>
+                <field name="avg_list_price" type="measure"/>
+                <field name="cap_utilization_percent" type="measure"/>
+                <field name="monthly_cap_percent" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+</odoo>

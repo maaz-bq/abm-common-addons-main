@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="po_line_assets"  name="Website Theme Install Assets"  inherit_id="web.assets_backend">
+        <xpath expr="link[last()]" position="after">
+            <link rel="stylesheet" type="text/scss" href="/custom_purchase_order_lc/static/src/scss/po_line.scss"/>
+        </xpath>
+    </template>
+
+</odoo>

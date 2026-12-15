@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="customer_service_statement_report_form" model="ir.ui.view">
+            <field name="name">customer.service.statement.report.form</field>
+            <field name="model">customer.service.statement.report</field>
+            <field name="arch" type="xml">
+                <form string="Statement of Customer Service">
+                    <group>
+                        <group>
+                            <field name="customer" required="0"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="customer_service_statement_report_pdf" string="Download (PDF)" type="object" class="btn-primary" context="{'customer': customer}"/>
+                        <button name="customer_service_statement_report_excel" string="Download (Excel)" type="object" class="btn-primary" context="{'customer': customer}"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="customer_service_statement_report_action" model="ir.actions.act_window">
+            <field name="name">Statement of Customer Service</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">customer.service.statement.report</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="customer_service_statement_report_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Statement of Customer Service Menu: Reporting > Statement of Customer Service -->
+        <menuitem action="customer_service_statement_report_action" id="menu_customer_service_statement_report"
+            parent="menu_reporting"
+            sequence="5"
+            name="Statement of Customer Service"
+        />
+
+        <!-- Service Schedule List: Action > Statement of Customer Service -->
+        <act_window
+            name="Statement of Customer Service"
+            res_model="customer.service.statement.report"
+            binding_model="service.schedule"
+            binding_views="list"
+            view_mode="form"
+            target="new"
+            view_id="customer_service_statement_report_form"
+            id="action_customer_service_statement_report"
+        />
+
+        <report
+            id="customer_service_statement_report_tmpl"
+            string="Statement of Customer Service"
+            model="service.schedule"
+            report_type="qweb-pdf"
+            name="service_ogroni_gdl.customer_service_statement_report"
+            file="service_ogroni_gdl.customer_service_statement_report"
+            />
+
+        <!-- Print Menu -->
+        <report
+            id="customer_service_statement_xlsx"
+            model="customer.feedback"
+            string="Customer Service Statement to XLSX"
+            report_type="xlsx"
+            name="service_ogroni_gdl.report_print_css"
+            file="service_ogroni_gdl.report_print_css"
+            attachment_use="False"
+        />
+
+    </data>
+</odoo>

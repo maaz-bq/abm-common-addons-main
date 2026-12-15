@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <report
+            id="po_pc_report_tmpl"
+            string="PO LC Report"
+            model="po.lc.report.wizard"
+            report_type="qweb-pdf"
+            name="custom_purchase_order_lc.po_lc_report_qweb"
+            file="custom_purchase_order_lc.po_lc_report_qweb"
+            />
+
+        <template id="po_lc_report_qweb">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style type="text/css">
+                        table, th, tr, td{
+                                background: white;
+                                border: 1px solid black !important;
+                                padding: 5px !important;
+                        }
+
+                        h2 {
+                            color:teal;
+                            text-align:center !important;
+                        }
+
+                        .total-row{
+                            background-color: #ffffff !important;
+                            text-align: center !important;
+                            border: 1px solid #000; !important
+                        }
+
+                    </style>
+
+
+                    <div class="oe_structure"/>
+
+                    <div class="row">
+                        <div style="color: #000; text-align: center" class="col-lg-12">
+                            <h4 class="text-center head_font_color">Purchase Order LC Report</h4>
+                            <span><strong>Period: </strong><span t-esc="start_date" t-options='{"widget": "date"}'/> to <span t-esc="end_date" t-options='{"widget": "date"}'/></span>
+<!--                            <p style="color: #000; text-align: center; font-size:25px ">Date Range:  <t t-esc="start_date"/> To <t t-esc="end_date"/> </p>-->
+                        </div>
+                    </div>
+                    <br/>
+
+                    <div class="row">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2" class="align-center  bg_color font_color"><strong>SL. No</strong></th>
+                                    <th rowspan="2" class="align-left  bg_color font_color"><strong>SUPPLIER NAME &amp; ADDRESS</strong></th>
+                                    <th style="text-align:center;" rowspan="2" class="align-left bg_color font_color"><strong>LC NO</strong></th>
+                                    <th style="text-align:center;" rowspan="2" class="align-left bg_color font_color"><strong>LC ISSUE BANK</strong></th>
+                                    <th style="text-align:center;" rowspan="2" class="align-left bg_color font_color"><strong>LC OPENING DATE</strong></th>
+                                    <th style="text-align:center;" rowspan="2" class="align-right bg_color font_color"><strong>LC VALUE</strong></th>
+                                    <th style="text-align:center;" rowspan="2" class="align-left bg_color font_color"><strong>PO NO</strong></th>
+                                    <th style="text-align:center;" rowspan="2" class="align-left bg_color font_color"><strong>PO DATE</strong></th>
+                                    <th style="text-align:center;" rowspan="2" class="align-right bg_color font_color"><strong>PO VALUE</strong></th>
+                                    <th style="text-align:center;" rowspan="2" class="align-left bg_color font_color"><strong>ITEM NAME</strong></th>
+                                    <th style="text-align:center;" rowspan="2" class="align-left bg_color font_color"><strong>LC PAYMENT FDATE</strong></th>
+                                    <th style="text-align:center;" rowspan="2" class="align-right bg_color font_color"><strong>LC MARGIN</strong></th>
+                                    <th style="text-align:center;" rowspan="2" class="align-right bg_color font_color"><strong>PAYABLE AMNT</strong></th>
+                                    <th style="text-align:center;" rowspan="2" class="align-left bg_color font_color"><strong>SHIPMENT ETA DATE</strong></th>
+                                    <th style="text-align:center;" rowspan="2" class="align-left bg_color font_color"><strong>SHIPMENT ETA REMARKS</strong></th>
+                                    <th style="text-align:center;" rowspan="2" class="align-left bg_color font_color"><strong>SHIPMENT DELIVERY DATE</strong></th>
+                                    <th style="text-align:center;" rowspan="2" class="align-left bg_color font_color"><strong>SHIPMENT DELIVERY REMARKS</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="d_amount_total" t-value="0"/>
+                                <t t-set="d_qty" t-value="0"/>
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-foreach="csr" t-as="o">
+                                    <tr style="border: 1px solid #000;">
+                                        <td style="width: 100px; text-align:center" >
+                                           <t t-esc="sl_no"/>
+                                        </td>
+                                        <td class="text-left" >
+                                           <t  t-esc="o['name']"/>;
+                                           <t  t-esc="o['vendor_address']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                           <t t-esc="o['lc_no']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                           <t t-esc="o['branch']"/> ; <t t-esc="o['bank']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                           <t t-esc="o['lc_opening_date']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                           <t t-esc="o['lc_value']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                           <t t-esc="o['po_no']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                           <t t-esc="o['po_date']"/>
+                                        </td>
+                                        <td class="text-right" >
+                                           <t t-esc="o['po_value']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                           <t t-esc="o['item_name']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                           <t t-esc="o['lc_payment_date']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                           <t t-esc="o['lc_margin']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                           <t t-esc="o['payable_amount']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                           <t t-esc="o['shipment_eta_date']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                           <t t-esc="o['shipment_eta_remarks']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                           <t t-esc="o['shipment_delivery_date']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                           <t t-esc="o['shipment_delivery_remarks']"/>
+                                        </td>
+<!--                                        <td class="text-right" >-->
+<!--                                           <t t-esc="'{0:,.2f}'.format(o['total_amount'])"/>-->
+<!--                                           <t t-set="d_amount_total" t-value="d_amount_total + o['total_amount']"/>-->
+<!--                                        </td>-->
+                                        <t t-set="sl_no" t-value="sl_no+1"/>
+                                    </tr>
+                                </t>
+<!--                                <tr style="border: 1px solid black;background-color: #dddddd">-->
+<!--                                  <td class="text-right" colspan="2"><strong> Total</strong></td>-->
+<!--                                  <td class="text-center">-->
+<!--                                     <strong><t t-esc="d_qty"/></strong>-->
+<!--                                  </td>-->
+<!--                                  <td class="text-right">-->
+<!--                                     <strong><t t-esc="'{0:,.2f}'.format(d_amount_total)"/></strong>-->
+<!--                                  </td>-->
+<!--                               </tr>-->
+                            </tbody>
+                        </table>
+                    </div>
+
+
+                </div>
+            </t>
+        </t>
+    </template>
+    </data>
+</odoo>

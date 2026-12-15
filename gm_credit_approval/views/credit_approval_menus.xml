@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_tree_credit_approval_request" model="ir.ui.view">
+        <field name="name">sale.order.tree.credit.approval.request</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <tree string="Credit Approval Request" create="false">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="sale_region_id"/>
+                <field name="sale_cluster_id"/>
+                <field name="amount_total"/>
+                <field name="credit_diff"/>
+                <field name="credit_approval_state"/>
+                <field name="state"/>
+                <field name="credit_request_user_id"/>
+                <field name="credit_request_date"/>
+                <button name="action_credit_approve"
+                        string="Credit Approve"
+                        type="object"
+                        icon="fa-check"
+                        groups="gm_credit_approval.group_sale_gm"/>
+                <button name="action_credit_reject"
+                        string="Credit Reject"
+                        type="object"
+                        icon="fa-times"
+                        groups="gm_credit_approval.group_sale_gm"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_credit_approval_request" model="ir.actions.act_window">
+        <field name="name">Credit Approval Request</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_sale_order_tree_credit_approval_request"/>
+        <field name="domain">[
+            ('credit_approval_state', '=', 'waiting'),
+            ('sale_payment_method', '=', 'credit'),
+        ]</field>
+        <field name="context">{'create': False}</field>
+    </record>
+
+    <menuitem id="menu_credit_approval_request"
+              name="Credit Approval Request"
+              parent="sale.sale_order_menu"
+              action="action_credit_approval_request"
+              sequence="25"/>
+</odoo>

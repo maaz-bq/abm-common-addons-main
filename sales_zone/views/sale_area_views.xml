@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="sale_area_view_form" model="ir.ui.view">
+        <field name="name">sale.area.form</field>
+        <field name="model">sale.area</field>
+        <field name="arch" type="xml">
+            <form string="Sales Area">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="country_id" options="{'no_open':True,'no_create':1,'no_create_edit':1}"/>
+                            <field name="sale_cluster_id"
+                                   options="{'no_open':True,'no_create':1,'no_create_edit':1}"
+                                   attrs="{'invisible': [('country_id','=', False)]}"
+                                   domain="[('country_id', '=', country_id)]"/>
+                            <field name="sale_division_id"
+                                   options="{'no_open':True,'no_create':1,'no_create_edit':1}"
+                                   attrs="{'invisible': [('sale_cluster_id','=', False)]}"
+                                   domain="[('sale_cluster_id', '=', sale_cluster_id)]"/>
+                            <field name="sale_region_id"
+                                   options="{'no_open':True,'no_create':1,'no_create_edit':1}"
+                                   attrs="{'invisible': [('sale_division_id','=', False)]}"
+                                   domain="[('sale_division_id', '=', sale_division_id)]"/>
+                            <field name="name" attrs="{'invisible': [('sale_region_id','=', False)]}"/>
+                        </group>
+                        <group></group>
+                    </group>
+                    <notebook>
+                        <page string="Sales Territories">
+                            <field name="sale_territory_ids" readonly="1" context="{'default_sale_area_id': active_id}">
+                                <tree create="false" edit="false" delete="false">
+                                    <field name="name"/>
+                                    <field name="country_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Upazila/Thana">
+                            <field name="thana_ids" readonly="1">
+                                <tree create="false" edit="false" delete="false">
+                                    <field name="name"/>
+                                    <field name="sale_territory_id"/>
+                                    <field name="district_id"/>
+                                    <field name="country_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Sales Markets">
+                            <field name="sale_market_ids" readonly="1" context="{'default_sale_area_id': active_id}">
+                                <tree create="false" edit="false" delete="false">
+                                    <field name="name"/>
+                                    <field name="thana_id"/>
+                                    <field name="sale_territory_id"/>
+                                    <field name="country_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="sale_area_view_tree" model="ir.ui.view">
+        <field name="name">sale.area.tree</field>
+        <field name="model">sale.area</field>
+        <field name="arch" type="xml">
+            <tree string="Sales Areas">
+                <field name="name"/>
+                <field name="sale_region_id"/>
+                <field name="sale_division_id"/>
+                <field name="sale_cluster_id"/>
+                <field name="country_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="sale_area_view_search" model="ir.ui.view">
+        <field name="name">sale.area.search</field>
+        <field name="model">sale.area</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="sale_region_id"/>
+                <field name="sale_division_id"/>
+                <field name="sale_cluster_id"/>
+                <field name="country_id"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_region" string="Sales Region" context="{'group_by':'sale_region_id'}"/>
+                    <filter name="group_division" string="Sales Division" context="{'group_by':'sale_division_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="sale_area_list_action" model="ir.actions.act_window">
+        <field name="name">Sales Areas</field>
+        <field name="res_model">sale.area</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create Sales Areas</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <report id="report_group_wise_account_summary_pdf"
+        model="group.wise.account.summary.wizard"
+        string="Books"
+        name="account_dynamic_reports.report_group_wise_account_summary_view"
+        file="account_dynamic_reports.report_group_wise_account_summary_view"
+        report_type="qweb-pdf"
+        print_report_name="'%s - (%s to %s)' % (object.books_title_id, object.start_date,object.end_date)"/>
+
+    <template id="report_group_wise_account_summary_view">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style>
+                        table, th, tr, td{
+                            background: white !important;
+                            border: 1px solid black !important;
+                        }
+                        .borderless-table, .borderless-table th, .borderless-table tr, .borderless-table td{
+                            background: white !important;
+                            border: none !important;
+                        }
+                    </style>
+                    <div class="row">
+                        <div class="col-12 text-center">
+                            <h2 class="head_font_color" t-if="form['report_type']=='01'"><strong><span t-esc="form['books_title_id'][1]"/></strong></h2>
+                            <h2 class="head_font_color" t-else=""><strong>Group wise Account Summary</strong></h2>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        <div class="col-4">
+                            <p style="color: #000; font-size: 15px;">
+                                <strong>Start Date: </strong>
+                                <span t-esc="form['start_date']" t-options='{"widget": "date"}'/>
+                                <br/>
+                                <strong>End Date: </strong>
+                                <span t-esc="form['end_date']" t-options='{"widget": "date"}'/>
+                            </p>
+                        </div>
+                        <div class="col-4"></div>
+                        <div class="col-4">
+                            <p style="color: #000; font-size: 15px;"><strong>Account Group(s): </strong><br/><t t-esc="account_group_names"/></p>
+                        </div>
+                    </div>
+                    <br/>
+                    <table class="table table-condensed">
+                        <thead>
+                            <tr>
+                                <th class="text-center align-middle bg_color font_color">Sl.</th>
+                                <th class="text-left align-middle bg_color font_color">Account</th>
+                                <th t-if="form['include_op_balance']" class="text-right align-middle bg_color font_color">Opening</th>
+                                <th class="text-right align-middle bg_color font_color">Debit</th>
+                                <th class="text-right align-middle bg_color font_color">Credit</th>
+                                <th class="text-right align-middle bg_color font_color">Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="sl_no" t-value="1"/>
+                            <t t-set="op_amt" t-value="0"/>
+                            <t t-set="total_op" t-value="0"/>
+                            <t t-set="total_debit" t-value="0"/>
+                            <t t-set="total_credit" t-value="0"/>
+                            <t t-set="balance" t-value="0"/>
+                            <t t-set="total_balance" t-value="0"/>
+                            <t t-foreach="csr" t-as="line">
+                                <t t-if="form['include_op_balance']" t-set="op_amt" t-value="line['op_amt']"/>
+                                <tr t-if="op_amt != 0 or line['debit'] != 0 or line['credit'] != 0">
+                                    <td class="text-center align-middle">
+                                        <span t-esc="sl_no"/>
+                                    </td>
+                                    <td class="text-left align-middle">
+                                        <span t-esc="line['acc_name']"/>
+                                    </td>
+                                    <td t-if="form['include_op_balance']" class="text-right align-middle">
+                                        <span t-esc="'{0:,.2f}'.format(op_amt)"/>
+                                        <t t-set="total_op" t-value="total_op + op_amt"/>
+                                    </td>
+                                    <td class="text-right align-middle">
+                                        <span t-esc="'{0:,.2f}'.format(line['debit'])"/>
+                                        <t t-set="total_debit" t-value="total_debit + line['debit']"/>
+                                    </td>
+                                    <td class="text-right align-middle">
+                                        <span t-esc="'{0:,.2f}'.format(line['credit'])"/>
+                                        <t t-set="total_credit" t-value="total_credit + line['credit']"/>
+                                    </td>
+                                    <td class="text-right align-middle">
+                                        <t t-if="form['include_op_balance']">
+                                            <t t-set="balance" t-value="op_amt + (line['debit'] - line['credit'])"/>
+                                        </t>
+                                        <t t-else="">
+                                            <t t-set="balance" t-value="line['debit'] - line['credit']"/>
+                                        </t>
+                                        <span t-esc="'{0:,.2f}'.format(balance)"/>
+                                        <t t-set="total_balance" t-value="total_balance + balance"/>
+                                    </td>
+                                    <t t-set="sl_no" t-value="sl_no + 1"/>
+                                </tr>
+                            </t>
+                            <tr>
+                                <td colspan="2" class="text-right align-middle">
+                                    <strong>TOTAL</strong>
+                                </td>
+                                <td t-if="form['include_op_balance']" class="text-right align-middle">
+                                    <strong><span t-esc="'{0:,.2f}'.format(total_op)"/></strong>
+                                </td>
+                                <td class="text-right align-middle">
+                                    <strong><span t-esc="'{0:,.2f}'.format(total_debit)"/></strong>
+                                </td>
+                                <td class="text-right align-middle">
+                                    <strong><span t-esc="'{0:,.2f}'.format(total_credit)"/></strong>
+                                </td>
+                                <td class="text-right align-middle">
+                                    <strong><span t-esc="'{0:,.2f}'.format(total_balance)"/></strong>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <t t-if="form['include_details']">
+                        <div class="row">
+                            <div class="col-12 text-center">
+                                <h2 class="head_font_color"><strong>Details</strong></h2>
+                            </div>
+                        </div>
+                        <table class="table table-condensed borderless-table">
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle bg_color font_color">DATE</th>
+                                    <th class="text-center align-middle bg_color font_color">JRNL</th>
+                                    <th class="text-left align-middle bg_color font_color">PARTNER</th>
+                                    <th class="text-left align-middle bg_color font_color">REF</th>
+                                    <th class="text-left align-middle bg_color font_color">USER</th>
+                                    <th class="text-right align-middle bg_color font_color">DEBIT</th>
+                                    <th class="text-right align-middle bg_color font_color">CREDIT</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="total_debit" t-value="0"/>
+                                <t t-set="total_acc_debit" t-value="0"/>
+                                <t t-set="total_credit" t-value="0"/>
+                                <t t-set="total_acc_credit" t-value="0"/>
+                                <t t-set="total_balance" t-value="0"/>
+                                <t t-set="total_acc_balance" t-value="0"/>
+                                <t t-foreach="details_list" t-as="line">
+                                    <tr t-if="line['debit'] != 0 or line['credit'] != 0">
+                                        <td colspan="5" class="text-left align-middle" style="font-weight: 900;">
+                                            <span t-esc="line['acc_name']"/>
+                                        </td>
+                                        <td class="text-right align-middle" style="font-weight: 900;">
+<!--                                            <span t-esc="'{0:,.2f}'.format(line['debit'])"/>-->
+<!--                                            <t t-set="total_debit" t-value="total_debit + line['debit']"/>-->
+                                        </td>
+                                        <td class="text-right align-middle" style="font-weight: 900;">
+<!--                                            <span t-esc="'{0:,.2f}'.format(line['credit'])"/>-->
+<!--                                            <t t-set="total_credit" t-value="total_credit + line['credit']"/>-->
+                                        </td>
+                                        <td class="text-right align-middle" style="font-weight: 900;">
+<!--                                            <span t-esc="'{0:,.2f}'.format(line['debit'] - line['credit'])"/>-->
+                                        </td>
+<!--                                        <t t-set="total_balance" t-value="total_balance + (line['debit'] - line['credit'])"/>-->
+                                    </tr>
+                                    <t t-foreach="line['line_list']" t-as="line2">
+                                        <tr t-if="line2['debit'] != 0 or line2['credit'] != 0">
+                                            <td class="text-center align-middle">
+                                                <span t-esc="line2['date']"/>
+                                            </td>
+                                            <td class="text-center align-middle">
+                                                <span t-esc="line2['jrnl']"/>
+                                            </td>
+                                            <td class="text-left align-middle">
+                                                <span t-esc="line2['partner']"/>
+                                            </td>
+                                            <td class="text-left align-middle">
+                                                <span t-esc="line2['ref']"/>
+                                            </td>
+                                            <td class="text-left align-middle">
+                                                <span t-esc="line2['user']"/>
+                                            </td>
+                                            <td class="text-right align-middle">
+                                                <span t-esc="'{0:,.2f}'.format(line2['debit'])"/>
+                                                <t t-set="total_acc_debit" t-value="total_acc_debit + line2['debit']"/>
+                                            </td>
+                                            <td class="text-right align-middle">
+                                                <span t-esc="'{0:,.2f}'.format(line2['credit'])"/>
+                                                <t t-set="total_acc_credit" t-value="total_acc_credit + line2['credit']"/>
+                                            </td>
+                                            <td></td>
+                                            <t t-set="total_acc_balance" t-value="total_acc_balance + (line2['debit'] - line2['credit'])"/>
+                                        </tr>
+                                    </t>
+                                    <tr t-if="total_acc_debit != 0 or total_acc_credit != 0">
+                                        <td colspan="5" class="text-right align-middle" style="font-weight: 900;">
+                                            TOTAL
+                                        </td>
+                                        <td class="text-right align-middle" style="font-weight: 900;">
+                                            <span t-esc="'{0:,.2f}'.format(total_acc_debit)"/>
+                                        </td>
+                                        <td class="text-right align-middle" style="font-weight: 900;">
+                                            <span t-esc="'{0:,.2f}'.format(total_acc_credit)"/>
+                                        </td>
+                                        <td class="text-right align-middle" style="font-weight: 900;">
+                                            <span style="border-bottom: 3px double black;" t-esc="'{0:,.2f}'.format(total_acc_balance)"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="total_acc_debit" t-value="0"/>
+                                    <t t-set="total_acc_credit" t-value="0"/>
+                                    <t t-set="total_acc_balance" t-value="0"/>
+                                </t>
+<!--                                <tr>
+                                    <td colspan="5" class="text-right align-middle">
+                                        <strong>Total</strong>
+                                    </td>
+                                    <td class="text-right align-middle">
+                                        <strong><span t-esc="'{0:,.2f}'.format(total_debit)"/></strong>
+                                    </td>
+                                    <td class="text-right align-middle">
+                                        <strong><span t-esc="'{0:,.2f}'.format(total_credit)"/></strong>
+                                    </td>
+                                    <td class="text-right align-middle">
+                                        <strong><span t-esc="'{0:,.2f}'.format(total_balance)"/></strong>
+                                    </td>
+                                </tr>-->
+                            </tbody>
+                        </table>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

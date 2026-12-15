@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_payment_tree_approval" model="ir.ui.view">
+        <field name="name">account.payment.tree.approval</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="custom_multi_invoice_payment.inherited_view_account_payment_tree_inherit_custom_multi_invoice_payment"/>
+        <field name="arch" type="xml">
+            <!-- User-facing lifecycle is approval_state; state is internal accounting only -->
+            <xpath expr="//field[@name='state']" position="before">
+                <field name="requires_approval" invisible="1"/>
+                <field name="approval_state"
+                       attrs="{'invisible': [('requires_approval', '=', False)]}"/>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_payment_form_approval" model="ir.ui.view">
+        <field name="name">account.payment.form.approval</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="custom_multi_invoice_payment.account_payment_form_inherit_custom_multi_invoice"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='post'][@states='draft']" position="attributes">
+                <attribute name="states"/>
+                <attribute name="attrs">{'invisible': ['|', ('requires_approval', '=', True), ('state', '!=', 'draft')]}</attribute>
+            </xpath>
+            <xpath expr="//button[@name='cancel'][@states='draft']" position="attributes">
+                <attribute name="states"/>
+                <attribute name="attrs">{'invisible': ['|', ('requires_approval', '=', True), ('state', '!=', 'draft')]}</attribute>
+            </xpath>
+            <!-- SOP payments use approval_state; hide native accounting state -->
+            <xpath expr="//header/field[@name='state'][@widget='statusbar']" position="attributes">
+                <attribute name="attrs">{'invisible': [('requires_approval', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_draft']" position="attributes">
+                <attribute name="attrs">{'invisible': ['|', ('requires_approval', '=', True), ('state', '=', 'draft')]}</attribute>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_submit_for_approval" string="Submit" type="object" class="btn-primary"
+                        attrs="{'invisible': ['|', ('requires_approval', '=', False), ('can_submit', '=', False)]}"/>
+                <button name="action_team_approve" string="Approve" type="object" class="btn-primary"
+                        groups="custom_customer_payment_approval.group_payment_approval_accounts_team,custom_customer_payment_approval.group_payment_approval_support"
+                        attrs="{'invisible': ['|', ('requires_approval', '=', False), ('can_team_approve', '=', False)]}"/>
+                <button name="action_manager_approve" string="Final Approve" type="object" class="btn-primary"
+                        groups="custom_customer_payment_approval.group_payment_approval_accounts_manager,custom_customer_payment_approval.group_payment_approval_support"
+                        attrs="{'invisible': ['|', ('requires_approval', '=', False), ('can_manager_approve', '=', False)]}"/>
+                <button name="action_open_team_return_wizard" string="Return" type="object"
+                        groups="custom_customer_payment_approval.group_payment_approval_accounts_team,custom_customer_payment_approval.group_payment_approval_support"
+                        attrs="{'invisible': ['|', ('requires_approval', '=', False), ('can_team_return', '=', False)]}"/>
+                <button name="action_open_manager_return_wizard" string="Return for Correction" type="object"
+                        groups="custom_customer_payment_approval.group_payment_approval_accounts_manager,custom_customer_payment_approval.group_payment_approval_support"
+                        attrs="{'invisible': ['|', ('requires_approval', '=', False), ('can_manager_return', '=', False)]}"/>
+                <button name="action_open_reject_wizard" string="Reject" type="object"
+                        attrs="{'invisible': ['|', ('requires_approval', '=', False), ('can_reject', '=', False)]}"/>
+                <button name="action_cancel_collection" string="Cancel" type="object"
+                        attrs="{'invisible': ['|', ('requires_approval', '=', False), ('can_cancel', '=', False)]}"/>
+                <field name="approval_state" widget="statusbar"
+                       statusbar_visible="draft,pending_review,pending_approval,approved"
+                       attrs="{'invisible': [('requires_approval', '=', False)]}"/>
+            </xpath>
+            <!-- Declared inside the sheet so they survive views that drop the
+                 header, such as the Register Payment dialog. -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="requires_approval" invisible="1"/>
+                <field name="can_submit" invisible="1"/>
+                <field name="can_team_approve" invisible="1"/>
+                <field name="can_manager_approve" invisible="1"/>
+                <field name="can_team_return" invisible="1"/>
+                <field name="can_manager_return" invisible="1"/>
+                <field name="can_reject" invisible="1"/>
+                <field name="can_cancel" invisible="1"/>
+                <field name="can_edit_collection" invisible="1"/>
+                <field name="collection_user_id" attrs="{'invisible': [('requires_approval', '=', False)]}" readonly="1"/>
+                <field name="balance_at_submission" attrs="{'invisible': [('requires_approval', '=', False)]}" readonly="1"/>
+                <field name="remaining_balance_after_approval" attrs="{'invisible': [('requires_approval', '=', False)]}" readonly="1"/>
+            </xpath>
+            <xpath expr="//notebook/page[@name='invoice_lines']" position="after">
+                <page string="Collection Details" name="collection_details"
+                      attrs="{'invisible': [('requires_approval', '=', False)]}">
+                    <group>
+                        <group>
+                            <field name="collection_payment_method"
+                                   attrs="{'readonly': [('can_edit_collection', '=', False)]}"/>
+                            <field name="cash_submission_type"
+                                   attrs="{'invisible': [('collection_payment_method', '!=', 'cash')], 'readonly': [('can_edit_collection', '=', False)]}"/>
+                            <field name="bank_name"
+                                   attrs="{'readonly': [('can_edit_collection', '=', False)]}"/>
+                            <field name="branch_name"
+                                   attrs="{'readonly': [('can_edit_collection', '=', False)]}"/>
+                            <field name="cheque_number"
+                                   attrs="{'readonly': [('can_edit_collection', '=', False)]}"/>
+                            <field name="cheque_date"
+                                   attrs="{'readonly': [('can_edit_collection', '=', False)]}"/>
+                            <field name="collection_transaction_id"
+                                   attrs="{'readonly': [('can_edit_collection', '=', False)]}"/>
+                            <field name="deposit_slip_number"
+                                   attrs="{'readonly': [('can_edit_collection', '=', False)]}"/>
+                        </group>
+                        <group string="Retailer (Optional)">
+                            <field name="retailer_name" attrs="{'readonly': [('can_edit_collection', '=', False)]}"/>
+                            <field name="retailer_mobile" attrs="{'readonly': [('can_edit_collection', '=', False)]}"/>
+                            <field name="retailer_address" attrs="{'readonly': [('can_edit_collection', '=', False)]}"/>
+                            <field name="mobile_provider"
+                                   attrs="{'invisible': [('cash_submission_type', '!=', 'mobile_banking')], 'readonly': [('can_edit_collection', '=', False)]}"/>
+                            <field name="mobile_account_number"
+                                   attrs="{'invisible': [('cash_submission_type', '!=', 'mobile_banking')], 'readonly': [('can_edit_collection', '=', False)]}"/>
+                            <field name="mobile_amount"
+                                   attrs="{'invisible': [('cash_submission_type', '!=', 'mobile_banking')], 'readonly': [('can_edit_collection', '=', False)]}"/>
+                        </group>
+                    </group>
+                    <group string="Supporting Documents">
+                        <field name="cheque_image_ids" widget="many2many_binary"
+                               attrs="{'invisible': [('collection_payment_method', '!=', 'cheque')], 'readonly': [('can_edit_collection', '=', False)]}"/>
+                        <field name="deposit_slip_ids" widget="many2many_binary"
+                               attrs="{'readonly': [('can_edit_collection', '=', False)]}"/>
+                        <field name="transfer_receipt_ids" widget="many2many_binary"
+                               attrs="{'readonly': [('can_edit_collection', '=', False)]}"/>
+                        <field name="other_document_ids" widget="many2many_binary"
+                               attrs="{'readonly': [('can_edit_collection', '=', False)]}"/>
+                    </group>
+                </page>
+                <page string="Approval History" name="approval_history"
+                      attrs="{'invisible': [('requires_approval', '=', False)]}">
+                    <field name="approval_ids" readonly="1">
+                        <tree>
+                            <field name="date"/>
+                            <field name="user_id"/>
+                            <field name="action"/>
+                            <field name="return_target"/>
+                            <field name="from_state"/>
+                            <field name="to_state"/>
+                            <field name="remarks"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Register Payment dialog: save the payment in draft for the SOP
+         workflow instead of posting it straight away. -->
+    <record id="view_account_payment_invoice_form_approval" model="ir.ui.view">
+        <field name="name">account.payment.invoice.form.approval</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_invoice_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//footer/button[@name='post']" position="replace">
+                <button string="Validate" name="action_register_draft_for_approval"
+                        type="object" class="btn-primary"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_payment_search_approval" model="ir.ui.view">
+        <field name="name">account.payment.search.approval</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_search"/>
+        <field name="arch" type="xml">
+            <!-- Hide accounting state group-by; users group on Approval Status instead -->
+            <xpath expr="//filter[@name='state']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='state']" position="after">
+                <filter string="Approval Status" name="groupby_approval_state"
+                        domain="[]" context="{'group_by': 'approval_state'}"/>
+                <filter string="Collection Payments" name="filter_requires_approval"
+                        domain="[('requires_approval', '=', True)]"/>
+                <filter string="Pending Review" name="filter_pending_review"
+                        domain="[('requires_approval', '=', True), ('approval_state', '=', 'pending_review')]"/>
+                <filter string="Pending Approval" name="filter_pending_approval"
+                        domain="[('requires_approval', '=', True), ('approval_state', '=', 'pending_approval')]"/>
+                <filter string="Returned" name="filter_returned"
+                        domain="[('requires_approval', '=', True), ('approval_state', '=', 'returned')]"/>
+                <filter string="Rejected" name="filter_rejected"
+                        domain="[('requires_approval', '=', True), ('approval_state', '=', 'rejected')]"/>
+                <filter string="Cancelled" name="filter_cancelled"
+                        domain="[('requires_approval', '=', True), ('approval_state', '=', 'cancelled')]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_customer_collection_payment" model="ir.actions.act_window">
+        <field name="name">Customer Collection Payments</field>
+        <field name="res_model">account.payment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('requires_approval', '=', True), ('partner_type', '=', 'customer')]</field>
+        <field name="context">{
+            'default_payment_type': 'inbound',
+            'default_partner_type': 'customer',
+            'default_requires_approval': True,
+            'default_approval_state': 'draft',
+            'search_default_groupby_approval_state': 1,
+        }</field>
+    </record>
+
+    <record id="action_vendor_payment_approval" model="ir.actions.act_window">
+        <field name="name">Vendor Payment Approvals</field>
+        <field name="res_model">account.payment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('requires_approval', '=', True), ('partner_type', '=', 'supplier')]</field>
+        <field name="context">{
+            'default_payment_type': 'outbound',
+            'default_partner_type': 'supplier',
+            'default_requires_approval': True,
+            'default_approval_state': 'draft',
+            'search_default_groupby_approval_state': 1,
+        }</field>
+    </record>
+
+    <record id="action_customer_collection_pending_review" model="ir.actions.act_window">
+        <field name="name">Pending Review</field>
+        <field name="res_model">account.payment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('requires_approval', '=', True), ('approval_state', '=', 'pending_review')]</field>
+    </record>
+
+    <record id="action_customer_collection_pending_approval" model="ir.actions.act_window">
+        <field name="name">Pending Approval</field>
+        <field name="res_model">account.payment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('requires_approval', '=', True), ('approval_state', '=', 'pending_approval')]</field>
+    </record>
+
+    <record id="action_customer_payment_sms_template" model="ir.actions.act_window">
+        <field name="name">SMS Templates</field>
+        <field name="res_model">sms.template</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('model', '=', 'account.payment')]</field>
+        <field name="context">{'default_model': 'account.payment'}</field>
+    </record>
+
+    <!-- Customers → Payments: SOP collection workflow -->
+    <record id="account.action_account_payments" model="ir.actions.act_window">
+        <field name="context">{
+            'default_payment_type': 'inbound',
+            'default_partner_type': 'customer',
+            'default_requires_approval': True,
+            'default_approval_state': 'draft',
+            'search_default_inbound_filter': 1,
+            'search_default_groupby_approval_state': 1,
+            'res_partner_search_mode': 'customer',
+        }</field>
+    </record>
+</odoo>

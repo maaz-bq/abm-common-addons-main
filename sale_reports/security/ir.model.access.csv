@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_daily_sales_report_wizard_user,daily.sales.report.wizard.user,model_daily_sales_report_wizard,base.group_user,1,1,1,1
+access_daily_sales_report_line_user,daily.sales.report.line.user,model_daily_sales_report_line,base.group_user,1,1,1,1
+access_daily_sales_customer_type_user,daily.sales.customer.type.user,model_daily_sales_customer_type,base.group_user,1,0,0,0
+access_daily_sales_customer_type_admin,daily.sales.customer.type.admin,model_daily_sales_customer_type,base.group_system,1,1,1,1
+access_daily_sales_order_state_user,daily.sales.order.state.user,model_daily_sales_order_state,base.group_user,1,0,0,0
+access_daily_sales_order_state_admin,daily.sales.order.state.admin,model_daily_sales_order_state,base.group_system,1,1,1,1
+access_sales_summary_report_wizard_user,sales.summary.report.wizard.user,model_sales_summary_report_wizard,base.group_user,1,1,1,1
+access_project_cost_summary_report_wizard_user,project.cost.summary.report.wizard.user,model_project_cost_summary_report_wizard,base.group_user,1,1,1,1

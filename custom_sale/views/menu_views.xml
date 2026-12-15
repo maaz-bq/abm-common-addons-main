@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!--    <menuitem id="menu_salesman_target_root" name="Salesman Target" parent="sale.sale_menu_root" sequence="4"/>-->
+
+    <record model="ir.ui.menu" id="sale.menu_product">
+        <field name="groups_id" eval="[(6,0,[ref('base.group_system')])]"/>
+    </record>
+
+    <!-- Customer Type Menu -->
+    <menuitem action="custom_common_settings.customer_type_action" id="menu_customer_type"
+        parent="sale.menu_sale_config"
+        sequence="8"
+        name="Customer Types"
+    />
+
+    <!-- Customer Category Menu -->
+    <menuitem id="menu_customer_category_common" name="Customer Category"
+                  parent="sale.menu_sale_config"
+                  action="custom_common_settings.view_customer_category_action" sequence="7"/>
+
+
+        <!-- Customer Upload Wizard menu -->
+    <menuitem id="menu_customer_upload_wizard" name="Customer Upload" parent="sale.sale_order_menu" groups="sales_team.group_sale_manager" action="custom_common_settings.action_customer_upload_wizard" sequence="50"/>
+</odoo>

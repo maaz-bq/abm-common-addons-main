@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_account_account_system,access.account.account.system,model_account_account,account.group_account_manager,1,1,1,1
+access_fr_sum_line_system,access.fr.sum.line.system,model_fr_sum_line,account.group_account_manager,1,1,1,1
+access_account_report_config_line,access.account.report.config.line,model_account_report_config_line,account.group_account_manager,1,1,1,0
+access_account_report_config_line_system,access.account.report.config.line.system,model_account_report_config_line,base.group_system,1,1,1,1
+access_account_books_title,access.account.books.title,model_account_books_title,account.group_account_manager,1,1,1,0
+access_account_books_title_system,access.account.books.title.system,model_account_books_title,base.group_system,1,1,1,1
+
+access_acc_particular_manager,access.acc.particular.manager,model_acc_particular,account.group_account_manager,1,1,1,0
+access_acc_particular_system,access.acc.particular.system,model_acc_particular,base.group_system,1,1,1,1
+access_acc_particular_line,access.acc.particular.line,model_acc_particular_line,account.group_account_manager,1,1,1,0
+access_acc_particular_line_system,access.acc.particular.line.system,model_acc_particular_line,base.group_system,1,1,1,1
+access_acc_particular_line_details,access.acc.particular.line.details,model_acc_particular_line_details,account.group_account_manager,1,1,1,1
+
+access_account_p_report_config_line,access.account.parent.report.config.line,model_parent_account_report_config_line,account.group_account_manager,1,1,1,0
+access_account_p_report_config_line_system,access.account.parent.report.config.line.system,model_parent_account_report_config_line,base.group_system,1,1,1,1

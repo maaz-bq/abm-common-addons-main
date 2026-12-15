@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <data>
+        <record id='view_vat_api_config_form' model='ir.ui.view'>
+            <field name='name'>vat.api.config.form</field>
+            <field name='model'>vat.api.config</field>
+            <field name='arch' type='xml'>
+                <form string='VAT API Configuration'>
+                    <header>
+                        <button name='action_test_connection' type='object' string='Test Connection'/>
+                        <button name='action_release_sync_hold' type='object' string='Release Sync Hold'
+                                attrs="{'invisible': [('sync_hold_active', '=', False)]}"
+                                confirm='Release the global sync hold and re-check the blocking row?'/>
+                    </header>
+                    <sheet>
+                        <div class='alert alert-warning' role='alert' attrs="{'invisible': [('sync_hold_active', '=', False)]}">
+                            Auto sync is paused after a failed POST. Fix the blocking row (see Sync Outbox) or release the hold.
+                        </div>
+                        <div class='alert alert-info' role='alert'>
+                            Each request sends a 6-digit code in the X-TOTP-Code header. The Odoo process reads TOTP_SECRET from its environment. Do not store that secret here. Base URL for this VAT app is https://abm-vat-tax.vercel.app.
+                        </div>
+                        <group>
+                            <field name='name'/>
+                            <field name='base_url' placeholder='https://abm-vat-tax.vercel.app'/>
+                            <field name='endpoint_branch'/>
+                            <field name='endpoint_customer'/>
+                            <field name='endpoint_supplier'/>
+                            <field name='endpoint_product'/>
+                            <field name='endpoint_unit'/>
+                            <field name='endpoint_sale'/>
+                            <field name='endpoint_credit_note'/>
+                            <field name='endpoint_purchase'/>
+                            <field name='endpoint_opening_stock'/>
+                            <field name='endpoint_raw_material'/>
+                            <field name='endpoint_wastage'/>
+                            <field name='timeout'/>
+                            <field name='batch_size'/>
+                            <field name='batch_limit'/>
+                            <field name='http_max_body_bytes'/>
+                            <field name='verify_ssl'/>
+                            <field name='active'/>
+                        </group>
+                        <group string='Auto Sync (Phase 1)'>
+                            <field name='auto_sync_enabled'/>
+                            <field name='auto_sync_unit' attrs="{'invisible': [('auto_sync_enabled', '=', False)]}"/>
+                            <field name='auto_sync_product' attrs="{'invisible': [('auto_sync_enabled', '=', False)]}"/>
+                            <field name='auto_sync_raw_material' attrs="{'invisible': [('auto_sync_enabled', '=', False)]}"/>
+                            <field name='auto_sync_branch' attrs="{'invisible': [('auto_sync_enabled', '=', False)]}"/>
+                            <field name='auto_sync_customer' attrs="{'invisible': [('auto_sync_enabled', '=', False)]}"/>
+                            <field name='auto_sync_supplier' attrs="{'invisible': [('auto_sync_enabled', '=', False)]}"/>
+                            <field name='auto_sync_batch_http' attrs="{'invisible': [('auto_sync_enabled', '=', False)]}"/>
+                            <field name='sync_phase2_enabled'/>
+                            <field name='nightly_master_resync_enabled'/>
+                        </group>
+                        <group string='Phase 2 transaction grains (sale / purchase)' attrs="{'invisible': [('sync_phase2_enabled', '=', False)]}">
+                            <field name='sync_grain_complete_qty'/>
+                            <field name='sync_hold_incomplete_grain'/>
+                            <field name='sync_ok_requires_grain_qty_match'/>
+                            <field name='sync_phase2_grain_states'/>
+                        </group>
+                        <group string='Delivery eligibility (automated)'>
+                            <field name='auto_eligibility_enabled'/>
+                        </group>
+                        <group string='Sync Hold' attrs="{'invisible': [('sync_hold_active', '=', False)]}">
+                            <field name='sync_hold_active'/>
+                            <field name='sync_hold_outbox_id'/>
+                            <field name='sync_hold_date'/>
+                            <field name='sync_hold_reason'/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id='view_vat_api_config_tree' model='ir.ui.view'>
+            <field name='name'>vat.api.config.tree</field>
+            <field name='model'>vat.api.config</field>
+            <field name='arch' type='xml'>
+                <tree string='VAT API Configuration'>
+                    <field name='name'/>
+                    <field name='base_url'/>
+                    <field name='active'/>
+                </tree>
+            </field>
+        </record>
+
+        <record id='action_vat_api_config' model='ir.actions.act_window'>
+            <field name='name'>API Settings</field>
+            <field name='res_model'>vat.api.config</field>
+            <field name='view_mode'>tree,form</field>
+            <field name='view_ids' eval="[(5, 0, 0),
+                (0, 0, {'sequence': 1, 'view_mode': 'tree', 'view_id': ref('view_vat_api_config_tree')}),
+                (0, 0, {'sequence': 2, 'view_mode': 'form', 'view_id': ref('view_vat_api_config_form')}),
+            ]"/>
+        </record>
+
+        <menuitem id='menu_vat_management_configuration' name='Configuration' parent='menu_vat_management_root' groups='vat_management.group_vat_manager' sequence='20'/>
+        <menuitem id='menu_vat_api_config' name='API Settings' parent='menu_vat_management_configuration' action='action_vat_api_config' groups='vat_management.group_vat_manager' sequence='10'/>
+        <menuitem id='menu_vat_backfill_branch_sync_ok'
+                  name='Backfill Branch Sync OK'
+                  parent='menu_vat_management_configuration'
+                  action='action_vat_backfill_branch_sync_ok'
+                  groups='vat_management.group_vat_manager'
+                  sequence='44'/>
+    </data>
+</odoo>

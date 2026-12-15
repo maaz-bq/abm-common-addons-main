@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <report
+            id="product_wise_purchase_report_tmpl"
+            string="Product Wise Purchase Report"
+            model="product.wise.purchase.report.wizard"
+            report_type="qweb-pdf"
+            name="custom_purchase_report.product_wise_purchase_report_qweb"
+            file="custom_purchase_report.product_wise_purchase_report_qweb"
+        />
+
+        <template id="product_wise_purchase_report_qweb">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            table, th, td {
+                                border: 1px solid black !important;
+                                padding: 4px !important;
+                            }
+                            h2 {
+                                text-align: center !important;
+                            }
+                        </style>
+                        <div class="oe_structure"/>
+                        <div class="row">
+                            <div class="col-lg-12 text-center">
+                                <h2>Product Wise Purchase Report</h2>
+                                <p>
+                                    Period:
+                                    <span t-esc="start_date" t-options='{"widget": "date"}'/>
+                                    to
+                                    <span t-esc="end_date" t-options='{"widget": "date"}'/>
+                                </p>
+                                <p>
+                                    Purchase type: <t t-esc="po_type_label"/>
+                                    <t t-if="categ_name"> | Category: <t t-esc="categ_name"/></t>
+                                    <t t-if="last_purchase"> | Last purchase only: Yes</t>
+                                </p>
+                                <t t-if="products_label">
+                                    <p>Products: <t t-esc="products_label"/></p>
+                                </t>
+                            </div>
+                        </div>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Date</th>
+                                    <th>PO Number</th>
+                                    <th>Product Name</th>
+                                    <th class="text-right">Quantity</th>
+                                    <th>Vendor</th>
+                                    <th class="text-center">Type</th>
+                                    <th class="text-right">Unit Cost</th>
+                                    <th class="text-right">Other Cost</th>
+                                    <th class="text-right">Total Cost</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="csr" t-as="line">
+                                    <tr>
+                                        <td class="text-center">
+                                            <span t-esc="line['date']" t-options='{"widget": "date"}'/>
+                                        </td>
+                                        <td><t t-esc="line['po_number']"/></td>
+                                        <td><t t-esc="line['product_name']"/></td>
+                                        <td class="text-right"><t t-esc="line['quantity']"/></td>
+                                        <td><t t-esc="line['vendor']"/></td>
+                                        <td class="text-center"><t t-esc="line['type']"/></td>
+                                        <td class="text-right"><t t-esc="line['unit_cost']"/></td>
+                                        <td class="text-right"><t t-esc="line['other_cost']"/></td>
+                                        <td class="text-right"><t t-esc="line['total_cost']"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <record id='view_vat_sync_state_tree' model='ir.ui.view'>
+        <field name='name'>vat.sync.state.tree</field>
+        <field name='model'>vat.sync.state</field>
+        <field name='arch' type='xml'>
+            <tree string='VAT Sync State' decoration-danger="status == 'held'" decoration-muted="status in ('sent_ok', 'cancel')">
+                <field name='target'/>
+                <field name='record_name'/>
+                <field name='status'/>
+                <field name='hold_code'/>
+                <field name='order_date'/>
+                <field name='doc_key'/>
+                <field name='last_api_code'/>
+                <field name='sent_unit_price' optional='hide'/>
+                <field name='sent_at' optional='hide'/>
+            </tree>
+        </field>
+    </record>
+    <record id='view_vat_sync_state_search' model='ir.ui.view'>
+        <field name='name'>vat.sync.state.search</field>
+        <field name='model'>vat.sync.state</field>
+        <field name='arch' type='xml'>
+            <search string='VAT Sync State'>
+                <field name='record_name' string='Record'
+                       filter_domain="['|', '|', '|', '|',
+                           ('record_name', 'ilike', self),
+                           ('doc_key', 'ilike', self),
+                           ('group_key', 'ilike', self),
+                           ('hold_code', 'ilike', self),
+                           ('sub_key', 'ilike', self)]"/>
+                <field name='res_id' string='Record / Order ID'
+                       filter_domain="['|', ('res_id', '=', self), ('order_id', '=', self)]"/>
+                <field name='doc_key'/>
+                <field name='group_key'/>
+                <field name='res_model'/>
+                <field name='target'/>
+                <field name='hold_code'/>
+                <field name='last_request_id' string='API Request ID'/>
+                <field name='last_api_code'/>
+                <filter name='filter_pending' string='Pending' domain="[('status', '=', 'pending')]"/>
+                <filter name='filter_changed' string='Changed' domain="[('status', '=', 'changed')]"/>
+                <filter name='filter_waiting_dep' string='Waiting Dependency' domain="[('status', '=', 'waiting_dep')]"/>
+                <filter name='filter_held' string='Held' domain="[('status', '=', 'held')]"/>
+                <filter name='filter_cancel' string='Cancelled' domain="[('status', '=', 'cancel')]"/>
+                <filter name='filter_sent_ok' string='Sent OK' domain="[('status', '=', 'sent_ok')]"/>
+                <separator/>
+                <filter name='filter_target_sale' string='Sale' domain="[('target', '=', 'sale')]"/>
+                <filter name='filter_target_purchase' string='Purchase' domain="[('target', '=', 'purchase')]"/>
+                <filter name='filter_open' string='Open (drain queue)'
+                        domain="[('status', 'in', ('pending', 'changed', 'waiting_dep'))]"/>
+                <filter name='filter_target_product' string='Product' domain="[('target', '=', 'product')]"/>
+                <filter name='filter_target_customer' string='Customer' domain="[('target', '=', 'customer')]"/>
+                <group expand='0' string='Group By'>
+                    <filter name='group_target' string='Target' context="{'group_by': 'target'}"/>
+                    <filter name='group_status' string='Status' context="{'group_by': 'status'}"/>
+                    <filter name='group_res_model' string='Odoo Model' context="{'group_by': 'res_model'}"/>
+                    <filter name='group_order_date' string='Order Date' context="{'group_by': 'order_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id='view_vat_sync_state_form' model='ir.ui.view'>
+        <field name='name'>vat.sync.state.form</field>
+        <field name='model'>vat.sync.state</field>
+        <field name='arch' type='xml'>
+            <form string='VAT Sync State'>
+                <header>
+                    <button name='reset_for_retest' type='object' string='Reset for retest'
+                            class='btn-secondary' groups='vat_management.group_vat_manager'
+                            attrs="{'invisible': [('status', '=', 'cancel')]}"
+                            confirm='Clear sent hash and set Pending so the next drain will POST again (testing only).'/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name='target' readonly='1'/>
+                        <field name='res_model' readonly='1'/>
+                        <field name='res_id' readonly='1'/>
+                        <field name='record_name' readonly='1'/>
+                        <field name='status' readonly='1'/>
+                        <field name='hold_code' readonly='1'/>
+                        <field name='hold_detail' readonly='1'/>
+                    </group>
+                    <group string='Audit'>
+                        <field name='payload_hash' readonly='1'/>
+                        <field name='last_sent_hash' readonly='1'/>
+                        <field name='last_request_id' readonly='1'/>
+                        <field name='sent_at' readonly='1'/>
+                    </group>
+                    <group string='Sale send snapshot' attrs="{'invisible': [('target', '!=', 'sale')]}">
+                        <field name='sent_price_snapshot' readonly='1'/>
+                        <field name='sent_unit_price' readonly='1'/>
+                        <field name='sent_product_qty' readonly='1'/>
+                        <field name='sent_line_amount' readonly='1'/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id='action_vat_sync_state' model='ir.actions.act_window'>
+        <field name='name'>Sync State</field>
+        <field name='res_model'>vat.sync.state</field>
+        <field name='view_mode'>tree,form</field>
+    </record>
+    <delete model='ir.actions.server' id='action_vat_sync_state_retire_manual'/>
+    <record id='action_vat_sync_state_cancel_selected' model='ir.actions.server'>
+        <field name='name'>Cancel (exclude from pipeline)</field>
+        <field name='model_id' ref='model_vat_sync_state'/>
+        <field name='binding_model_id' ref='model_vat_sync_state'/>
+        <field name='binding_view_types'>list</field>
+        <field name='groups_id' eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+        <field name='state'>code</field>
+        <field name='code'>
+action = records.action_cancel_selected()
+        </field>
+    </record>
+    <record id='action_vat_sync_state_cancel_target_pipeline' model='ir.actions.server'>
+        <field name='name'>Cancel all non-sent for target(s)</field>
+        <field name='model_id' ref='model_vat_sync_state'/>
+        <field name='binding_model_id' ref='model_vat_sync_state'/>
+        <field name='binding_view_types'>list</field>
+        <field name='groups_id' eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+        <field name='state'>code</field>
+        <field name='code'>
+action = records.action_cancel_all_non_sent_for_targets()
+        </field>
+    </record>
+    <record id='action_vat_sync_state_reset_retest' model='ir.actions.server'>
+        <field name='name'>Reset for retest</field>
+        <field name='model_id' ref='model_vat_sync_state'/>
+        <field name='binding_model_id' ref='model_vat_sync_state'/>
+        <field name='binding_view_types'>list</field>
+        <field name='groups_id' eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+        <field name='state'>code</field>
+        <field name='code'>
+if records:
+    records.filtered(lambda row: row.status != 'cancel').reset_for_retest()
+        </field>
+    </record>
+    <menuitem id='menu_vat_sync_state' name='Sync State' parent='menu_vat_management_root'
+              action='action_vat_sync_state' groups='vat_management.group_vat_manager' sequence='13'/>
+</odoo>

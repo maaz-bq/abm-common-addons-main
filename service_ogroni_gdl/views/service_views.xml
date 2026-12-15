@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <!-- Service Schedule -->
+        <record id="view_service_schedule_filter" model="ir.ui.view">
+            <field name="name">service.schedule.list.select</field>
+            <field name="model">service.schedule</field>
+            <field name="priority" eval="15"/>
+            <field name="arch" type="xml">
+                <search string="Search Service Schedule">
+                    <field name="name" string="Schedule" filter_domain="[('name', 'ilike', self)]"/>
+                    <field name="customer" string="Customer"/>
+                    <field name="early_service_from"/>
+                    <field name="complain_from"/>
+                    <filter string="Pending" name="pending_status" domain="[('state','=','pending')]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_service_schedule_tree_view" model="ir.ui.view">
+            <field name="name">view.service.schedule.list.tree</field>
+            <field name="model">service.schedule</field>
+            <field name="arch" type="xml">
+                <tree string="Service Schedules" decoration-muted="state=='cancel'" delete="0"
+                      default_order="create_date desc">
+                    <field name="name" readonly="1"/>
+                    <field name="service_date"/>
+                    <field name="customer"/>
+                    <field name="payment_type"/>
+                    <field name="technician_name"/>
+                    <field name="gdl_zone"/>
+                    <field name="complain_from"/>
+                    <field name="early_service_from"/>
+                    <field name="state"/>
+                    <field name="start_dtime" optional="hide"/>
+                    <field name="end_dtime" optional="hide"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_service_schedule_form" model="ir.ui.view">
+            <field name="name">view.service.schedule.form</field>
+            <field name="model">service.schedule</field>
+            <field name="arch" type="xml">
+                <form string="Service Schedule" delete="0">
+                    <header>
+                        <button name="service_schedule_confirm" type="object" string="Confirm" class="oe_highlight"
+                                attrs="{'invisible': [('state','in', ('incomplete', 'confirm', 'cancel', 'done'))]}"/>
+                        <button name="service_schedule_cancel" type="object" string="Cancel"
+                                confirm="Are you sure you want to cancel this Service Schedule?"
+                                attrs="{'invisible': [('state','in', ('incomplete', 'confirm', 'cancel', 'done'))]}"/>
+                        <button name="%(action_reschedule_service)d" type="action" string="Early/Extra Service"
+                                attrs="{'invisible': [('state','in', ('incomplete', 'cancel', 'done'))]}"/>
+                        <button name="send_to_tech_notification" type="object" string="Send to Technician"
+                                attrs="{'invisible': [('state','in', ('incomplete', 'confirm', 'cancel', 'done'))]}"/>
+                        <button name="send_to_customer_notification" type="object" string="SMS to Customer"
+                                attrs="{'invisible': [('send_to_customer','=', True)]}"/>
+                        <button name="%(action_mark_as_incomplete_wiz)d" type="action" string="Mark as Incomplete"
+                                attrs="{'invisible': [('state','in', ('incomplete', 'requested', 'pending', 'rescheduled', 'cancel', 'done'))]}"/>
+                        <button name="%(action_mark_as_complete_wiz)d" type="action" string="Mark as Complete"
+                                attrs="{'invisible': [('state','!=', 'confirm')]}" class="oe_highlight"/>
+
+                        <!-- <button name="mark_as_complete" type="object" string="Mark as Complete (old)" attrs="{'invisible': [('state','!=', 'confirm')]}" class="oe_highlight"/> -->
+                        <button name="reset_technician" type="object" string="Reset Technician"
+                                attrs="{'invisible': [('state','in', ['pending', 'incomplete', 'done', 'cancel'])]}"
+                                class="oe_highlight"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="requested,pending,confirm,rescheduled,incomplete,done,cancel"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="customer"
+                                       attrs="{'readonly': ['|', ('state', 'in', ('confirm', 'done', 'cancel')), ('order_no', '!=', False)]}"/>
+                                <field name="installation_address" widget="res_partner_many2one"
+                                       context="{'res_partner_search_mode': 'customer', 'show_address': 1, 'show_vat': True}"
+                                       attrs="{'readonly': ['|', ('state', 'in', ('confirm', 'done', 'cancel')), ('order_no', '!=', False)]}"/>
+                                <field name="delivery_address"
+                                       attrs="{'readonly': ['|', ('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="order_no" readonly="True"/>
+                                <field name="gdl_zone"
+                                       attrs="{'readonly': ['|', ('state', 'in', ('confirm', 'done', 'cancel')), ('order_no', '!=', False)]}"
+                                       options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                <!-- <field name="state" invisible="True"/> -->
+                                <field name="early_service_from"
+                                       attrs="{'readonly': True, 'invisible': [('early_service_from', '=', False)]}"/>
+                            </group>
+                            <group>
+                                <field name="complain_from" attrs="{'readonly': True}"/>
+                                <field name="warranty_expiry_date"
+                                       attrs="{'readonly': [ '|', '|', ('warranty_expiry_date','=', True), ('state', 'in', ('confirm', 'done', 'cancel')), ('order_no', '!=', False)]}"/>
+                                <field name="payment_type"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))], 'required': True}"/>
+                                <field name="service_type"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="create_date" attrs="{'readonly': True}"/>
+                                <field name="service_date"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="technician_name"
+                                       attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}"
+                                       domain="[('technician', '=', True)]"
+                                       options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                <field name="co_technician"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                            </group>
+                        </group>
+                        <group string="Independent Schedule or Complain Order"
+                               attrs="{'invisible': [('independent_order_sc','=', False)]}">
+                            <field name="independent_order_sc" readonly="True"/>
+                        </group>
+                        <group>
+                            <group string="Main Products">
+                                <notebook>
+                                    <page name="ss_products" string="Schedule Products">
+                                        <field name="ss_products"
+                                               attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}">
+                                            <tree string="Schedule Products" editable="bottom" create="true">
+                                                <field name="product" required="1" readonly="False"
+                                                       options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                                <field name="quantity" readonly="False"/>
+                                            </tree>
+                                            <form string="Schedule Products">
+                                                <group>
+                                                    <field name="product" readonly="1"
+                                                           options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                                    <field name="quantity" readonly="1"/>
+                                                </group>
+                                            </form>
+                                        </field>
+                                    </page>
+                                </notebook>
+                            </group>
+                        </group>
+
+                        <group string="Product Problems" col='4'>
+                            <group>
+                                <field name="product_problem1"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem2"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem3"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem4"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem5"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem6"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                            </group>
+                            <group>
+                                <field name="product_problem7"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem8"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem9"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem10"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem11"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem12"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                            </group>
+                            <group>
+                                <field name="product_problem13"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem14"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem15"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem16"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem17"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem18"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                            </group>
+                            <group>
+                                <field name="product_problem19"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem20"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem21"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem22"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem23"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="product_problem24"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="customer_remark"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+
+
+                                <field name="service_detail"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                            </group>
+                            <group string="Complain Images">
+                                <field name="complain_image1" optional="show" widget="image"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="complain_image2" optional="show" widget="image"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                                <field name="complain_image3" optional="show" widget="image"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page name="schedule_line" string="Schedule Lines">
+                                <field name="schedule_line"
+                                       attrs="{'readonly': [('state', 'in', ('confirm', 'done', 'cancel'))]}">
+                                    <tree string="Schedule Lines" editable="bottom" create="true">
+                                        <field name="name" required="1" readonly="False"
+                                               options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                        <field name="quantity" readonly="False"/>
+                                    </tree>
+                                    <form string="Schedule Lines">
+                                        <field name="name" readonly="1"
+                                               options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                        <field name="quantity" readonly="1"/>
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
+
+                        <group>
+                            <group>
+                                <field name="send_to_customer" readonly="True"/>
+                            </group>
+                            <group>
+                                <field name="incomplete_reason"
+                                       attrs="{'invisible': [('incomplete_reason','=', False)], 'readonly': [('state', 'in', ('confirm', 'done', 'cancel', 'incomplete'))]}"/>
+                            </group>
+                        </group>
+
+                        <group attrs="{'invisible': [('confirm_date','=', False)]}">
+                            <group>
+                                <field name="confirm_date" readonly="True"/>
+                                <field name="done_date" readonly="True"/>
+                            </group>
+                            <group>
+                                <field name="start_dtime" readonly="1"/>
+                                <field name="end_dtime" readonly="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="service_schedule_action" model="ir.actions.act_window">
+            <field name="name">Service Schedules</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,kanban,form,pivot,graph,activity</field>
+            <field name="context">{'search_default_pending_status': 1}</field>
+            <field name="res_model">service.schedule</field>
+            <field name="domain">[]</field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="service_schedule_tree_all">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_service_schedule_tree_view"/>
+            <field name="act_window_id" ref="service_schedule_action"/>
+        </record>
+
+        <!-- Sale Order -->
+        <record id="view_new_sale_order" model="ir.ui.view">
+            <field name="name">view.new.sale.order.form.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='preview_sale_order']" position="after">
+                    <field name="so_for" invisible="1"/>
+                    <button name="action_service_time" type="object" class="oe_stat_button" icon="fa-globe icon"
+                            attrs="{'invisible':[('so_for','!=','service_order')]}">
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_text">Service Time</span>
+                        </div>
+                    </button>
+                </xpath>
+
+                <xpath expr="//page[@name='other_information']" position="after">
+                    <page name="service_schedules" string="Service Schedules"
+                          attrs="{'invisible': [('so_for','=','service_order')]}">
+                        <field name="service_schedules" readonly="False" mode="tree">
+                            <tree string="Service Schedules" editable="bottom" create="false" delete="0">
+                                <field name="name" readonly="True"/>
+                                <field name="service_date" readonly="True"/>
+                                <field name="payment_type" readonly="True"/>
+                                <field name="service_type" readonly="True"/>
+                                <field name="technician_name" readonly="False"/>
+                                <field name="state" readonly="True"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+
+                <xpath expr="//field[@name='payment_term_id']" position="after">
+                    <field name="reference_ss" readonly="True" attrs="{'invisible': [('reference_ss','=',False)]}"/>
+                    <field name="reference_so" readonly="True" attrs="{'invisible': [('reference_so','=',False)]}"/>
+                    <field name="service_created" invisible="True"/>
+                    <field name="warranty_expiry_date"
+                           attrs="{'readonly': [ ('state','in', ('sale', 'cancel', 'done'))]}"/>
+                    <field name="payment_type" readonly="True"/>
+                    <field name="eligible_for_warranty"
+                           attrs="{'readonly': [('state','in', ('sale', 'cancel', 'done'))], 'invisible': [('so_for','!=','service_order')]}"/>
+                    <field name="eligible_for_free_service"
+                           attrs="{'readonly': ['|', ('state','in', ('sale', 'cancel', 'done')), ('so_for','=','service_order')], 'invisible': [('so_for','!=','service_order')]}"/>
+                    <field name="so_for" readonly="True" attrs="{'invisible': [('so_for', '=', False)]}"/>
+                    <field name="technician_name" readonly="True"
+                           attrs="{'invisible': [('so_for','!=','service_order')]}"/>
+                    <field name="gdl_zone" attrs="{'readonly': [('service_created', '=', True)]}"
+                           options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                    <field name="brand_set" invisible="True"/>
+                </xpath>
+
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="partner_mobile" readonly="True"/>
+                    <field name="partner_secondary_mobile" readonly="True"/>
+                </xpath>
+
+                <xpath expr="//button[@name='action_cancel']" position="after">
+                    <button name="create_service_schedule" string="Create Service Schedule" type="object"
+                            attrs="{'invisible': ['|', '|', ('service_created','=',True), ('state','in',('draft', 'cancel')), ('eligible_for_free_service', '!=', True)]}"
+                            class="oe_highlight"/>
+                    <!--<button name="create_service_schedule" string="Create Service Schedule" type="object" attrs="{'invisible': ['|',('service_created', '=', True), ('state','in',('draft', 'cancel'))]}"  class="oe_highlight"/>-->
+                    <!--<button name="create_complaint" type="object" string="Create Complaint" confirm="Are you sure you want to Create this Complaint?" attrs="{'invisible': [('state','in',('draft', 'cancel'))]}"/>-->
+                    <button name="create_complaint" type="object" string="Create Complaint"
+                            confirm="Are you sure you want to Create this Complaint?"
+                            attrs="{'invisible': ['|', '|', ('reference_ss', '!=', False), ('state','in',('draft', 'cancel'))]}"/>
+                    <button name="print_pdf_report" type="object" string="Print" class="oe_highlight"
+                            attrs="{'invisible': ['|', ('so_for','!=','service_order'),('reference_ss','=',False)]}"/>
+                    <button name="brand_set_confirm" type="object" string="Set Brands"
+                            confirm="Are you sure you want to set this Brand?"
+                            attrs="{'invisible': ['|', ('so_for','!=','service_order'),('brand_set','=',True)]}"/>
+                </xpath>
+
+                <xpath expr="//field[@name='product_template_id']" position="before">
+                    <!--<field name="parts_label" attrs="{'column_invisible': [('parent.so_for', '!=', 'service_order')]}"/>-->
+                    <field name="parts_label"
+                           attrs="{'column_invisible': [('parent.so_for', '!=', 'service_order')], 'readonly': [('so_for', '=', 'service_order')]}"/>
+                    <field name="so_for" invisible="True"/>
+                </xpath>
+
+                <xpath expr="//form/sheet/notebook/page[4]" position="after">
+                    <page string="Service Products &amp; Problems" name="service_products_problems"
+                          attrs="{'invisible': [('reference_ss','=',False)]}">
+                        <group string="Main Products Name">
+                            <field name="service_products">
+                                <tree>
+                                    <field name="product"/>
+                                </tree>
+                            </field>
+                        </group>
+
+                        <group string="Product Problems" col='4'>
+                            <group>
+                                <field name="product_problem1"/>
+                                <field name="product_problem2"/>
+                                <field name="product_problem3"/>
+                                <field name="product_problem4"/>
+                                <field name="product_problem5"/>
+                                <field name="product_problem6"/>
+                            </group>
+                            <group>
+                                <field name="product_problem7"/>
+                                <field name="product_problem8"/>
+                                <field name="product_problem9"/>
+                                <field name="product_problem10"/>
+                                <field name="product_problem11"/>
+                                <field name="product_problem12"/>
+                            </group>
+                            <group>
+                                <field name="product_problem13"/>
+                                <field name="product_problem14"/>
+                                <field name="product_problem15"/>
+                                <field name="product_problem16"/>
+                                <field name="product_problem17"/>
+                                <field name="product_problem18"/>
+                            </group>
+                            <group>
+                                <field name="product_problem19"/>
+                                <field name="product_problem20"/>
+                                <field name="product_problem21"/>
+                                <field name="product_problem22"/>
+                                <field name="product_problem23"/>
+                                <field name="product_problem24"/>
+                            </group>
+                        </group>
+                        <group string="Service Order Address &amp; Time">
+                            <group>
+                                <field name="so_start_address"/>
+                                <field name="so_end_address"/>
+                            </group>
+                            <group>
+                                <field name="so_start_time"/>
+                                <field name="so_end_time"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

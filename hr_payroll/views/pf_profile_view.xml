@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="view_pf_profile_form" model="ir.ui.view">
+            <field name="name">pf.profile.form</field>
+            <field name="model">pf.profile</field>
+            <field name="arch" type="xml">
+                <form string="PF Profile" create="false" edit="false">
+                    <sheet>
+                        <div class="oe_title" position="before">
+                            <div class="oe_button_box" name="button_box">
+                                <button name="update_balance" string="Update Data" type="object" attrs="{'invisible': [('is_active', '=', False)]}"
+                                        class="oe_state_button" icon="fa fa-circle-o-notch" groups="base.group_user"/>
+                                <button name="settlement_status" string="Settlement Status" type="object" attrs="{'invisible': [('is_active', '=', False)]}"
+                                        class="oe_state_button" icon="fa-bolt" groups="base.group_user"/>
+                                <button name="toggle_active_archive" type="object" class="oe_stat_button"
+                                        icon="fa-archive" groups="bs_provident_fund.group_provident_fund_officer">
+                                    <field name="is_active" widget="boolean_button" options='{"terminology": "archive"}'/>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="o_profile_container">
+                            <div id="o_profile_main">
+                                <field name="image" widget='image' class="oe_avatar"/>
+                                <group string="Basic Information">
+                                    <field name="employee_id" options='{"no_create_edit": True, "no_create": True}'/>
+                                    <field name="pf_board_id" options='{"no_create_edit": True, "no_create": True, "no_open": True}'/>
+                                    <field name="employee_name"/>
+                                    <field name="job_id" options='{"no_create_edit": True, "no_create": True, "no_open": True}'/>
+                                    <field name="join_date"/>
+                                    <field name="left_date"/>
+                                    <field name="membership_date"/>
+                                    <field name="membership_approve_date"/>
+                                    <field name="tax_identification"/>
+                                    <field name="is_interest_free"/>
+                                </group>
+
+                                <group string="Service Period (Months)">
+                                    <field name="service_period"/>
+                                    <field name="membership_period"/>
+                                </group>
+
+                                <group>
+                                    <group string="Balance">
+                                        <field name="employee_current_balance" force_save="1"/>
+                                        <field name="company_current_balance" force_save="1"/>
+                                        <field name="balance_current" force_save="1"/>
+                                    </group>
+                                    <group string="Configuration">
+                                        <field name="percentage_based_on"/>
+                                        <field name="pf_percentage"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page string="Contributions">
+                                        <!--<field name="pf_profile_line">
+                                            <tree string="Profile Line" edit="false" create="false">
+                                                <field name="year_contribution"/>
+                                                <field name="month_contribution"/>
+                                                <field name="employee_id"/>
+&lt;!&ndash;                                                <field name="month_opening_balance" force_save="1"/>&ndash;&gt;
+                                                <field name="contribution_employee" widget="monetary" sum="contribution_employee"/>
+                                                <field name="contribution_company" widget="monetary" sum="contribution_company"/>
+                                                <field name="contribution_type" />
+                                            </tree>
+                                        </field>-->
+                                    </page>
+                                    <page string="Installment Line">
+                                        <!--<field name="installment_lines">
+                                            <tree string="Installment Line" edit="false" create="false">
+                                                <field name="month"/>
+                                                <field name="year"/>
+                                                <field name="opening_balance" widget="monetary"/>
+                                                <field name="new_loan" widget="monetary" sum="new_loan"/>
+                                                <field name="interest" widget="monetary" sum="interest"/>
+                                                <field name="total" widget="monetary"/>
+                                                <field name="bank_deposit" widget="monetary"/>
+                                                <field name="install" widget="monetary" sum="install"/>
+                                                <field name="closing_balance" widget="monetary"/>
+                                            </tree>
+                                        </field>-->
+                                    </page>
+                                </notebook>
+                            </div>
+                        </div>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_pf_profile_tree" model="ir.ui.view">
+            <field name="name">pf.profile.form</field>
+            <field name="model">pf.profile</field>
+            <field name="arch" type="xml">
+                <tree string="PF Profile List" create="false" edit="false">
+                    <field name="employee_id"/>
+                    <field name="employee_name"/>
+                    <field name="job_id"/>
+                    <field name="pf_board_id"/>
+                    <field name="is_interest_free"/>
+                    <field name="is_active"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="pf_profile_action">
+            <field name="name">PF Profile</field>
+            <field name="res_model">pf.profile</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_bs_pf_profile" name="Profile"
+                  parent="hr_payroll.menu_hr_employee_pf_root"
+                  action="pf_profile_action"
+                  groups="base.group_user" sequence="3"/>
+    </data>
+</odoo>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- other settings menu -->
+        <menuitem id="menu_other_settings" name="Other Settings" parent="base.menu_administration"
+                  groups="base.group_system"
+                  sequence="112"/>
+
+        <menuitem id="menu_of_all_menu" name="Menu Items" parent="menu_other_settings" action="base.grant_menu_access"
+                  sequence="11"/>
+
+        <menuitem id="menu_other_settings_languages" name="Languages" parent="menu_other_settings" action="base.res_lang_act_window"
+                  sequence="13"/>
+
+        <menuitem id="menu_scheduled_actions" name="Scheduled Actions" parent="menu_other_settings" action="base.ir_cron_act"
+                  sequence="12"/>
+        <menuitem id="resource_calendar_menu" parent="menu_other_settings" action="resource.action_resource_calendar_form"
+                  sequence="200"/>
+    </data>
+</odoo>

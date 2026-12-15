@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_inherit_bquick_employee_geolocation" model="ir.ui.view">
+        <field name="name">res.company.form.inherit.bquick.employee.geolocation</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="bquick_geolocation.view_company_form_inherit_bquick_geolocation"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='bquick_geocode_cache_ttl_days']" position="after">
+                <field name="bquick_location_track_same_radius_m"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

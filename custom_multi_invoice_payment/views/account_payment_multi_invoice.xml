@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_payment_form_inherit_custom_multi_invoice" model="ir.ui.view">
+        <field name="name">account.payment.form.inherit.multi.invoice</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_draft']" position="after">
+                <button name="action_checked_account" id="account_checked_account_btn"
+                        type="object" class="btn-primary"
+                        attrs="{'invisible': ['|', ('state', '!=', 'posted'), ('is_checked_acc', '!=', False)]}"
+                        string="Check By Account"
+                        groups="account.group_account_manager"/>
+            </xpath>
+            <xpath expr="//field[@name='communication']" position="after">
+                <field name="extra_amount" class="oe_inline" readonly="1" force_save="1"/>
+                <field name="remarks" class="oe_inline" width="100%" placeholder="Remarks"
+                       attrs="{'readonly' : [('state','=','posted')]}"/>
+                <field name="is_checked_acc" readonly="1"
+                       attrs="{'invisible': ['|', ('state', '!=', 'posted'), ('is_checked_acc', '=', False)]}"/>
+            </xpath>
+            <xpath expr="//form[1]/sheet[1]/group[1]/group[@name='partner_group']/field[@name='company_id']"
+                   position="after">
+                <field name="allow_discount"/>
+                <field name="discount_account"
+                       attrs="{&quot;invisible&quot;: [[&quot;allow_discount&quot;,&quot;=&quot;,False]], &quot;required&quot;: [[&quot;allow_discount&quot;,&quot;=&quot;,True]]}"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <label for="partner_balance_amt"/>
+                <div>
+                    <span style="color: green !important;" attrs="{'invisible': [('partner_balance_amt', '&gt;=', 0)]}">
+                        <field name="partner_balance_amt"/>
+                        (Customer Advance)
+                    </span>
+                    <span style="color: red !important;" attrs="{'invisible': [('partner_balance_amt', '&lt;=', 0)]}">
+                        <field name="partner_balance_amt"/>
+                        (Receivable)
+                    </span>
+                    <span attrs="{'invisible': ['|', ('partner_balance_amt', '&lt;', 0), ('partner_balance_amt', '&gt;', 0)]}">
+                        <field name="partner_balance_amt"/>
+                    </span>
+                </div>
+                <field name="credit_account" required="1" attrs="{'readonly' : [('state','=','posted')]}"
+                       options="{'no_open': True,'no_create': True, 'no_create_edit': True}"/>
+            </xpath>
+
+
+            <!--adding payment line in payment-->
+            <xpath expr="//form/sheet" position="inside">
+                <notebook attrs="{'invisible': [('payment_type','=','transfer')]}"
+                          invisible="context.get('default_payment_type') not in ('inbound', 'outbound')">
+                    <page string="Payment Line" name="invoice_lines">
+                        <field name="payment_line_ids" >
+                            <tree string="Invoice" create="false" delete="false">
+                                <field name="move_id" required="1"
+                                       options="{'no_open': True,'no_create': True, 'no_create_edit': True}"/>
+                                <field name="invoice_create_date" widget="date" readonly="1" />
+                                <field name="total_amount" sum="total_amount"/>
+                                <field name="due_amount" sum="due_amount"/>
+                                <field name="paid_amount" sum="paid_amount"/>
+                                <field name="allow_discount" invisible="1"/>
+                                <field name="discount" sum="discount" attrs="{'invisible': [('allow_discount','=',False)]}"/>
+                                <field name="amount" sum="amount"/>
+                                <field name="partner_id" invisible="1"/>
+                            </tree>
+                            <form>
+                                <group>
+                                    <field name="move_id" required="1"/>
+                                    <field name="total_amount"/>
+                                    <field name="due_amount"/>
+                                    <field name="paid_amount"/>
+                                    <field name="allow_discount" invisible="1"/>
+                                    <field name="discount" sum="discount" attrs="{'invisible': [('allow_discount','=',False)]}"/>
+                                    <field name="amount" />
+                                    <field name="partner_id" invisible="1"/>
+                                </group>
+                            </form>
+
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+    <record id="inherited_view_account_payment_tree_inherit_custom_multi_invoice_payment" model="ir.ui.view">
+        <field name="name">inherited.view.account.payment.tree.inherit.custom.multi.invoice.payment</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="decoration-danger">is_checked_acc == False</attribute>
+                <attribute name="decoration-info">is_checked_acc == True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="before">
+                <field name="is_checked_acc"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

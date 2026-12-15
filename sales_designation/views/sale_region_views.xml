@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="sale_region_view_form_inherit_sales_designation" model="ir.ui.view">
+        <field name="name">sale.region.form.inherit.sales.designation</field>
+        <field name="model">sale.region</field>
+        <field name="inherit_id" ref="sales_zone.sale_region_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group/group" position="after">
+                <group string="Designation">
+                    <field name="rsm_employee_id"
+                           options="{'no_create': True, 'no_create_edit': True}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_region_view_tree_inherit_sales_designation" model="ir.ui.view">
+        <field name="name">sale.region.tree.inherit.sales.designation</field>
+        <field name="model">sale.region</field>
+        <field name="inherit_id" ref="sales_zone.sale_region_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="country_id" position="after">
+                <field name="rsm_employee_id" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="sale_region_view_search_inherit_sales_designation" model="ir.ui.view">
+        <field name="name">sale.region.search.inherit.sales.designation</field>
+        <field name="model">sale.region</field>
+        <field name="inherit_id" ref="sales_zone.sale_region_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="rsm_employee_id"/>
+                <filter name="filter_assigned_rsm"
+                        string="With RSM Assigned"
+                        domain="[('rsm_employee_id','!=', False)]"/>
+                <filter name="filter_unassigned_rsm"
+                        string="No RSM"
+                        domain="[('rsm_employee_id','=', False)]"/>
+            </xpath>
+            <xpath expr="//filter[@name='group_cluster']" position="after">
+                <filter name="group_rsm"
+                        string="RSM"
+                        context="{'group_by':'rsm_employee_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

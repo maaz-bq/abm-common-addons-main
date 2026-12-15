@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stock_svl_physical_gap_wizard,stock.svl.physical.gap.wizard,model_stock_svl_physical_gap_wizard,stock.group_stock_manager,1,1,1,1
+access_stock_svl_physical_gap_snapshot_line,stock.svl.physical.gap.snapshot.line,model_stock_svl_physical_gap_snapshot_line,stock.group_stock_manager,1,1,1,1
+access_stock_svl_physical_gap_history_line,stock.svl.physical.gap.history.line,model_stock_svl_physical_gap_history_line,stock.group_stock_manager,1,1,1,1
+access_stock_svl_physical_gap_daily_flow_line,stock.svl.physical.gap.daily.flow.line,model_stock_svl_physical_gap_daily_flow_line,stock.group_stock_manager,1,1,1,1
+access_stock_svl_physical_gap_category_line,stock.svl.physical.gap.category.line,model_stock_svl_physical_gap_category_line,stock.group_stock_manager,1,1,1,1
+access_stock_svl_physical_gap_svl_event_line,stock.svl.physical.gap.svl.event.line,model_stock_svl_physical_gap_svl_event_line,stock.group_stock_manager,1,1,1,1
+access_cost_gap_svl_check_run,cost.gap.svl.check.run,model_cost_gap_svl_check_run,stock.group_stock_manager,1,1,1,1

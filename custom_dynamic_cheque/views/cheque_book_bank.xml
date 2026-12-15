@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Cheque book bank accounts Form View -->
+	<record id="cheque_book_bank_view_tree" model="ir.ui.view">
+         <field name="name">cheque.book.bank.tree</field>
+         <field name="model">cheque.book.bank</field>
+         <field name="arch" type="xml">
+             <tree string="Cheque Book Bank List" editable="bottom">
+             	<field name="name" required="1"/>
+                 <field name="swift_code"/>
+                 <field name="routing"/>
+             </tree>
+         </field>
+     </record>
+
+    <!-- Cheque book bank search View -->
+    <record id="cheque_book_bank_view_search" model="ir.ui.view">
+         <field name="name">cheque.book.bank.search</field>
+         <field name="model">cheque.book.bank</field>
+        <field name="arch" type="xml">
+            <search string="Search Cheque Book Bank">
+                <field name="name"/>
+           </search>
+        </field>
+    </record>
+
+    <!-- Cheque book bank Form window action -->
+	<record id="cheque_book_bank_action" model="ir.actions.act_window">
+        <field name="name">Cheque Book Bank</field>
+        <field name="res_model">cheque.book.bank</field>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Please Create Cheque Book Bank
+            </p>
+        </field>
+    </record>
+
+    <!-- Cheque book bank menu -->
+    <menuitem id="bank_cheque_book_menu" name="Bank" action="cheque_book_bank_action" sequence="1"
+                  parent="bank_and_branch_cheque_book"/>
+
+</odoo>

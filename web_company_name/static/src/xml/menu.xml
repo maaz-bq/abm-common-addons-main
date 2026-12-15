@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-extend="UserMenu">
+        <t t-jquery=".o_user_menu" t-operation="before">
+			<li>
+				<a data-display="static" aria-expanded="false">
+                    <span id="company-name"/>
+				</a>
+			</li>
+        </t>
+    </t>
+</templates>

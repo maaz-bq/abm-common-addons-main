@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_month_wise_profit_loss_dashboard,access.month.wise.profit.loss.dashboard,model_month_wise_profit_loss_dashboard,account.group_account_manager,1,1,1,0
+access_month_wise_profit_loss_dashboard_system,access.month.wise.profit.loss.dashboard.system,model_month_wise_profit_loss_dashboard,base.group_system,1,1,1,1

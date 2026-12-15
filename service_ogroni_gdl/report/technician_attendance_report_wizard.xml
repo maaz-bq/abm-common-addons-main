@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="technician_attendance_report_form" model="ir.ui.view">
+            <field name="name">technician.attendance.report.form</field>
+            <field name="model">technician.attendance.report</field>
+            <field name="arch" type="xml">
+                <form string="Technician Attendance Report">
+                    <group>
+                        <group>
+                            <field name="from_date"/>
+                            <field name="to_date"/>
+                        </group>
+                        <group>
+                            <field name="technician_id" domain="[('technician','=',True)]"
+                                   options="{'no_create':True,'no_edit':True,'no_open':True}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="technician_attendance_report_pdf" string="Download (PDF)" type="object"
+                                class="btn-primary"
+                                context="{'from_date': from_date, 'to_date': to_date,'technician_id':technician_id}"/>
+                        <button name="technician_attendance_report_excel" string="Download (Excel)" type="object"
+                                class="btn-primary"
+                                context="{'from_date': from_date, 'to_date': to_date,'technician_id':technician_id}"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="technician_attendance_report_action" model="ir.actions.act_window">
+            <field name="name">Customer Registered Through Apps</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">technician.attendance.report</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="technician_attendance_report_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Customer Sales Report Menu: Reporting > Customer Sales Report -->
+        <menuitem action="technician_attendance_report_action" id="menu_technician_attendance_report_menu"
+                  parent="menu_reporting"
+                  sequence="20"
+                  name="Technician Attendance Report"/>
+
+        <!-- Service Schedule List: Action > Customer Sales Report -->
+        <act_window
+                name="Technician Attendance Report"
+                res_model="technician.attendance.report"
+                binding_model="service.schedule"
+                binding_views="list"
+                view_mode="form"
+                target="new"
+                view_id="technician_attendance_report_form"
+                id="technician_attendance_report_action"
+        />
+
+        <report
+                id="technician_attendance_report_tmpl"
+                string="Technician Attendance Report (PDF)"
+                model="service.schedule"
+                report_type="qweb-pdf"
+                name="service_ogroni_gdl.technician_attendance_report"
+                file="service_ogroni_gdl.technician_attendance_report"
+        />
+
+
+        <report
+                id="technician_attendance_report_xlsx"
+                model="service.schedule"
+                string="Technician Attendance Report  (XLSX)"
+                report_type="xlsx"
+                name="service_ogroni_gdl.technician_attendance_report_xlsx"
+                file="service_ogroni_gdl.technician_attendance_report_xlsx"
+                attachment_use="False"
+        />
+    </data>
+</odoo>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- sms template Form View -->
+	<record id="sms_template_view_form" model="ir.ui.view">
+        <field name="name">sms.template.custom.form</field>
+        <field name="model">sms.template.custom</field>
+        <field name="arch" type="xml">
+            <form  delete="false" string="SMS Template Form">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="type" required="1"/>
+                            <field name="format_no" required="1"/>
+                            <field name="is_header_sent" />
+							<field name="header_text" />
+							<field name="sms_format" required="1"/>
+							<field name="is_footer_sent" />
+							<field name="footer_text" />
+                            <field name="is_active" required="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- SMS template Tree View -->
+	<record id="sms_template_view_tree" model="ir.ui.view">
+         <field name="name">sms.template.custom.tree</field>
+         <field name="model">sms.template.custom</field>
+         <field name="arch" type="xml">
+             <tree delete="false" string="SMS Template Tree">
+                 <field name="type" />
+                 <field name="format_no" />
+                 <field name="is_header_sent" />
+				 <field name="header_text" />
+                 <field name="sms_format"/>
+                 <field name="is_footer_sent" />
+				 <field name="footer_text" />
+                 <field name="is_active" />
+             </tree>
+         </field>
+     </record>
+
+    <!-- SMS template search View -->
+    <record id="sms_template_view_search" model="ir.ui.view">
+         <field name="name">sms.template.custom.search</field>
+         <field name="model">sms.template.custom</field>
+        <field name="arch" type="xml">
+            <search string="Search Cheque Book Bank">
+                <field name="type"/>
+                <field name="format_no"/>
+                <field name="sms_format"/>
+                <filter string="Active Format" name="active" domain="[('is_active','=',True)]"/>
+                <filter string="Inactive Format" name="active" domain="[('is_active','=',False)]"/>
+           </search>
+        </field>
+    </record>
+
+    <!-- SMS template action window -->
+	<record id="sms_template_action" model="ir.actions.act_window">
+        <field name="name">SMS Template</field>
+        <field name="res_model">sms.template.custom</field>
+        <field name="context">{}</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Please Create SMS Format
+            </p>
+        </field>
+    </record>
+
+    <!-- SMS template parent menu -->
+    <menuitem id="sms_template_parent_menu" name="SMS Template" action="sms_template_action" sequence="111"
+                  parent="custom_common_settings.menu_other_settings"/>
+
+    <menuitem id="menu_sms_gateway_config" name="SMS Gateway Configuration" parent="custom_common_settings.menu_other_settings" action="sms_gateway_custom.sms_mail_server_form_action"
+          sequence="13"/>
+<!--    &lt;!&ndash; SMS template sub menu &ndash;&gt;-->
+<!--    <menuitem id="cheque_book_menu" name="Cheque Book" action="sms_template_action" sequence="1"-->
+<!--                  parent="top_menu_cheque_book"/>-->
+
+</odoo>

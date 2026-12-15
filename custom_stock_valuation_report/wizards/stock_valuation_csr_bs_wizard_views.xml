@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="stock_valuation_csr_bs_wizard_form" model="ir.ui.view">
+            <field name="name">stock.valuation.csr.bs.report.wizard.form</field>
+            <field name="model">stock.valuation.csr.bs.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="CSR vs BS Report">
+                    <group>
+                        <field name="category_id"
+                               widget="many2many_tags"
+                               options="{'no_open': True, 'no_create': 1, 'no_create_edit': 1, 'no_quick_create': True}"
+                               placeholder="All categories"/>
+                    </group>
+                    <footer>
+                        <button name="action_download_excel"
+                                string="Download (Excel)"
+                                type="object"
+                                class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_stock_valuation_csr_bs_report" model="ir.actions.act_window">
+            <field name="name">CSR vs BS Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.valuation.csr.bs.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="stock_valuation_csr_bs_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_stock_valuation_csr_bs_report"
+                  name="CSR vs BS Report"
+                  sequence="5"
+                  action="action_stock_valuation_csr_bs_report"
+                  parent="stock.menu_warehouse_report"/>
+
+        <menuitem id="menu_stock_valuation_csr_bs_report_acc"
+                  name="CSR vs BS Report"
+                  sequence="5"
+                  action="action_stock_valuation_csr_bs_report"
+                  parent="custom_common_settings.submenu_inventory_reporting"/>
+    </data>
+</odoo>

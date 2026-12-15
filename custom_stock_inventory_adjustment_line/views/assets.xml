@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+     <template id="inherited_assets_common_cus_stock_inv_adjst_line" inherit_id="web.assets_common">
+        <xpath  expr="." position="inside">
+            <link rel="stylesheet" type="text/css" href="custom_stock_inventory_adjustment_line/static/src/css/custom_styles.css"/>
+        </xpath>
+     </template>
+    </data>
+</odoo>

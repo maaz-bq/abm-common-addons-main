@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="daily_sales_report_document">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style type="text/css">
+                        th { background: #D9E1F2; }
+                        h4 { text-align: center !important; }
+                        .dsr-num {
+                            text-align: right !important;
+                            white-space: nowrap;
+                        }
+                        .dsr-grand td {
+                            border-top: 2px solid black !important;
+                            background-color: #FFE699 !important;
+                            font-weight: bold;
+                        }
+                    </style>
+
+                    <div class="oe_structure"/>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h4>
+                                <strong>Daily Sales Report (
+                                    <t t-if="start_date">From:
+                                        <t t-esc="start_date" t-options='{"widget": "date"}'/>
+                                    </t>
+                                    <t t-if="end_date">To:
+                                        <t t-esc="end_date" t-options='{"widget": "date"}'/>
+                                    </t>
+                                )</strong>
+                            </h4>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 6px;">
+                        <div class="col-lg-12">
+                            <t t-foreach="applied_filters" t-as="flt">
+                                <t t-if="flt[1]">
+                                    <strong><t t-esc="flt[0]"/>:</strong> <t t-esc="flt[1]"/>
+                                    <t t-if="not flt_last">&amp;nbsp;|&amp;nbsp;</t>
+                                </t>
+                            </t>
+                        </div>
+                    </div>
+
+                    <table class="table table-condensed table-bordered">
+                        <thead>
+                            <tr>
+                                <th class="text-left"><strong>Branch Location</strong></th>
+                                <th class="text-left"><strong>Customer Type</strong></th>
+                                <th class="text-right"><strong>Approved Order Amount</strong></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="rows" t-as="line">
+                                <tr>
+                                    <td class="text-left"><t t-esc="line['shop_name']"/></td>
+                                    <td class="text-left"><t t-esc="line['customer_type_label']"/></td>
+                                    <td class="dsr-num">
+                                        <t t-esc="'{0:,.2f}'.format(line['approved_order_amount'] or 0.0)"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <tr class="dsr-grand">
+                                <td class="text-right" colspan="2"><strong>Grand Total</strong></td>
+                                <td class="dsr-num">
+                                    <t t-esc="'{0:,.2f}'.format(grand_total or 0.0)"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

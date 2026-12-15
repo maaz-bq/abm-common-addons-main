@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_brand,access.product.brand,custom_product_common.model_product_brand,base.group_user,1,1,1,0
+access_sales_price_update,access.sales.price.update,custom_product_common.model_sales_price_update,custom_product_common.group_manager,1,1,1,1
+access_product_category_uom,access.product.category.uom,model_product_category_uom,,1,1,1,1
+
+access_product_item_group,access.product.item.group,model_product_item_group,base.group_user,1,1,1,0
+access_product_style,access.product.style,model_product_style,base.group_user,1,1,1,0
+access_product_color,access.product.color,model_product_color,base.group_user,1,1,1,0
+access_product_size,access.product.size,model_product_size,base.group_user,1,1,1,0
+access_product_cmt_fob,access.product.cmt.fob,model_product_cmt_fob,base.group_user,1,1,1,0
+access_uom_conversion_rate,access.uom.conversion.rate,model_uom_conversion_rate,custom_product_common.group_manager,1,1,1,0
+
+access_product_item_group_type,access.product.item.group.type,model_product_item_group_type,base.group_user,1,1,1,0

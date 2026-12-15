@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extra group (does not imply Billing). Assign with Invoicing / Billing.
+         Day Book / Journal Entries tree then shows only moves this user created. -->
+    <record id="group_account_invoice_own" model="res.groups">
+        <field name="name">Billing: Own Records Only</field>
+        <field name="category_id" ref="base.module_category_accounting_accounting"/>
+        <field name="comment">With Invoicing / Billing, Day Book (Journal Entries) lists only account moves created by this user. Step 1: tree/action filter only; no record rule.</field>
+    </record>
+</odoo>

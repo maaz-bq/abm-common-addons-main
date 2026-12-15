@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!--Dependence Details-->
+        <!--Form View-->
+        <record id="hr_dependence_details_view_form" model="ir.ui.view">
+            <field name="name">hr.employee.form</field>
+            <field name="model">hr.employee.family</field>
+            <field name="arch" type="xml">
+                <form string="Dependence Details">
+                    <sheet>
+                        <group name="main">
+                            <group>
+                                <field name="employee_id" required="1" string="Employee"/>
+                                <field name="member_name" required="1" string="Name"/>
+                                <field name="relation_id" required="1" string="Relation"/>
+                            </group>
+                            <group>
+                                <field name="member_contact" string="Contact No"/>
+                                <field name="birth_date" string="Date of Birth"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--Tree View-->
+        <record id="hr_dependence_details_view_tree" model="ir.ui.view">
+            <field name="name">hr.employee.tree.dependence</field>
+            <field name="model">hr.employee.family</field>
+            <field name="arch" type="xml">
+                <tree string="Dependence Details">
+                    <field name="employee_id" required="1" string="Employee"/>
+                    <field name="member_name" required="1" string="Name"/>
+                    <field name="relation_id" required="1" string="Relation"/>
+                    <field name="member_contact" string="Contact No"/>
+                    <field name="birth_date" string="Date of Birth"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="hr_dependence_details_view_list_action" model="ir.actions.act_window">
+            <field name="name">Dependence Details</field>
+            <field name="res_model">hr.employee.family</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create the first Dependence Details</p>
+            </field>
+        </record>
+
+        <menuitem id="menu_hr_dependence_details" name="Dependence Details" parent="menu_hr_employee_details"
+        sequence="10" action="hr_dependence_details_view_list_action" groups="hr.group_hr_manager"/>
+
+
+
+        <!--Emergency Details-->
+        <!--Form View-->
+        <record id="hr_emergency_details_view_form" model="ir.ui.view">
+            <field name="name">hr.employee.form</field>
+            <field name="model">hr.emergency.contacts</field>
+            <field name="arch" type="xml">
+                <form string="Emergency Details">
+                    <sheet>
+                        <group name="main">
+                            <group>
+                                <field name="employee_id" required="1" string="Employee"/>
+                                <field name="contact_no" />
+                                <field name="contact_rel" />
+                            </group>
+                            <group>
+                                <field name="contact_name" />
+                                <field name="contact_address" />
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--Tree View-->
+        <record id="hr_emergency_details_view_tree" model="ir.ui.view">
+            <field name="name">hr.employee.tree.emergency</field>
+            <field name="model">hr.emergency.contacts</field>
+            <field name="arch" type="xml">
+                <tree string="Emergency Details">
+                    <field name="employee_id" required="1" string="Employee"/>
+                    <field name="contact_name" />
+                    <field name="contact_no" />
+                    <field name="contact_rel" />
+                    <field name="contact_address" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="hr_emergency_details_view_list_action" model="ir.actions.act_window">
+            <field name="name">Emergency Details</field>
+            <field name="res_model">hr.emergency.contacts</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create the first Emergency Details</p>
+            </field>
+        </record>
+
+        <menuitem id="menu_hr_emergency_details" name="Emergency Details" parent="menu_hr_employee_details"
+        sequence="15" action="hr_emergency_details_view_list_action" groups="hr.group_hr_manager"/>
+
+        <!--Dependents Details-->
+        <!--Form View-->
+        <record id="hr_dependents_details_view_form" model="ir.ui.view">
+            <field name="name">hr.employee.form</field>
+            <field name="model">hr.employee.dependent</field>
+            <field name="arch" type="xml">
+                <form string="Dependents Details">
+                    <sheet>
+                        <group name="main">
+                            <group>
+                                <field name="employee_id" required="1" string="Employee"/>
+                                <field name="dependent_name" string="Name"/>
+                            </group>
+                            <group>
+                                <field name="dependent_age" string="Age"/>
+                                <field name="dependent_rel" string="Relationship"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--Tree View-->
+        <record id="hr_dependents_details_view_tree" model="ir.ui.view">
+            <field name="name">hr.employee.tree.dependents</field>
+            <field name="model">hr.employee.dependent</field>
+            <field name="arch" type="xml">
+                <tree string="Dependents Details">
+                    <field name="employee_id" required="1" string="Employee"/>
+                    <field name="dependent_name" string="Name"/>
+                    <field name="dependent_rel" string="Relationship"/>
+                    <field name="dependent_age" widget="Char" string="Age"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="hr_dependents_details_view_list_action" model="ir.actions.act_window">
+            <field name="name">Dependents Details</field>
+            <field name="res_model">hr.employee.dependent</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create the first Dependents Details</p>
+            </field>
+        </record>
+
+        <menuitem id="menu_hr_dependents_details" name="Dependents Details" parent="menu_hr_employee_details"
+        sequence="20" action="hr_dependents_details_view_list_action" groups="hr.group_hr_manager"/>
+
+
+        <!--Siblings Details-->
+        <!--Form View-->
+        <record id="hr_siblings_details_view_form" model="ir.ui.view">
+            <field name="name">hr.employee.form</field>
+            <field name="model">hr.employee.siblings</field>
+            <field name="arch" type="xml">
+                <form string="Siblings Details">
+                    <sheet>
+                        <group name="main">
+                            <group>
+                                <field name="employee_id" required="1" string="Employee"/>
+                                <field name="sibling_name"/>
+                                <field name="sibling_age"/>
+                            </group>
+                            <group>
+                                <field name="sibling_occupation"/>
+                                <field name="sibling_organization"/>
+                                <field name="sibling_contact"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--Tree View-->
+        <record id="hr_siblings_details_view_tree" model="ir.ui.view">
+            <field name="name">hr.employee.tree.siblings</field>
+            <field name="model">hr.employee.siblings</field>
+            <field name="arch" type="xml">
+                <tree string="Siblings Details">
+                    <field name="employee_id" required="1" string="Employee"/>
+                    <field name="sibling_name"/>
+                    <field name="sibling_age"/>
+                    <field name="sibling_occupation"/>
+                    <field name="sibling_organization"/>
+                    <field name="sibling_contact"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="hr_siblings_details_view_list_action" model="ir.actions.act_window">
+            <field name="name">Siblings Details</field>
+            <field name="res_model">hr.employee.siblings</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create the first Siblings Details</p>
+            </field>
+        </record>
+
+        <menuitem id="menu_hr_siblings_details" name="Siblings Details" parent="menu_hr_employee_details"
+        sequence="25" action="hr_siblings_details_view_list_action" groups="hr.group_hr_manager"/>
+
+
+
+        <!--Extra Curricular Activities & Interests Details-->
+        <!--Form View-->
+        <record id="hr_ecaid_details_view_form" model="ir.ui.view">
+            <field name="name">hr.employee.form</field>
+            <field name="model">hr.employee.activities</field>
+            <field name="arch" type="xml">
+                <form string="Extra Curricular Activities &amp; Interests Details">
+                    <sheet>
+                        <group name="main">
+                            <group>
+                                <field name="employee_id" required="1" string="Employee"/>
+                                <field name="activity_name"/>
+                                <field name="award"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--Tree View-->
+        <record id="hr_ecaid_details_view_tree" model="ir.ui.view">
+            <field name="name">hr.employee.tree.ecaid</field>
+            <field name="model">hr.employee.activities</field>
+            <field name="arch" type="xml">
+                <tree string="Extra Curricular Activities &amp; Interests Details">
+                    <field name="employee_id" required="1" string="Employee"/>
+                    <field name="activity_name"/>
+                    <field name="award"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="hr_ecaid_details_view_list_action" model="ir.actions.act_window">
+            <field name="name">Extra Curricular Activities &amp; Interests Details</field>
+            <field name="res_model">hr.employee.activities</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create the first Extra Curricular Activities &amp; Interests Details</p>
+            </field>
+        </record>
+
+        <menuitem id="menu_ecaid_details" name="Extra Curricular Activities &amp; Interests Details" parent="menu_hr_employee_details"
+        sequence="25" action="hr_ecaid_details_view_list_action" groups="hr.group_hr_manager"/>
+
+
+        <!--Relatives Details (This Company)-->
+        <!--Form View-->
+        <record id="hr_employee_relatives_details_view_form" model="ir.ui.view">
+            <field name="name">hr.employee.form</field>
+            <field name="model">hr.employee.relatives</field>
+            <field name="arch" type="xml">
+                <form string="Relatives, Friends &amp; Known Persons Details in This Company">
+                    <sheet>
+                        <group name="main">
+                            <group>
+                                <field name="employee_id" required="1" string="Employee"/>
+                                <field name="name"/>
+                                <field name="designation"/>
+                            </group>
+                            <group>
+                                <field name="department"/>
+                                <field name="organization"/>
+                                <field name="relation"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--Tree View-->
+        <record id="hr_employee_relatives_details_view_tree" model="ir.ui.view">
+            <field name="name">hr.employee.tree.relatives</field>
+            <field name="model">hr.employee.relatives</field>
+            <field name="arch" type="xml">
+                <tree string="Relatives, Friends &amp; Known Persons Details in This Company">
+                    <field name="employee_id" required="1" string="Employee"/>
+                    <field name="name"/>
+                    <field name="designation"/>
+                    <field name="department"/>
+                    <field name="organization"/>
+                    <field name="relation"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="hr_employee_relatives_details_view_list_action" model="ir.actions.act_window">
+            <field name="name">Relatives, Friends &amp; Known Persons Details in This Company</field>
+            <field name="res_model">hr.employee.relatives</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create the first Relatives, Friends &amp; Known Persons Details in This Company</p>
+            </field>
+        </record>
+
+        <menuitem id="hr_employee_relatives_details" name="Relatives, Friends &amp; Known Persons Details in This Company" parent="menu_hr_employee_details"
+        sequence="40" action="hr_employee_relatives_details_view_list_action" groups="hr.group_hr_manager"/>
+
+
+
+        <!--Relatives Details (Outside This Company)-->
+        <!--Form View-->
+        <record id="hr_employee_relatives_details_outside_view_form" model="ir.ui.view">
+            <field name="name">hr.employee.form</field>
+            <field name="model">hr.employee.relatives.outside</field>
+            <field name="arch" type="xml">
+                <form string="Relatives, Friends &amp; Known Persons Details in Other Company">
+                    <sheet>
+                        <group name="main">
+                            <group>
+                                <field name="employee_id" required="1" string="Employee"/>
+                                <field name="name"/>
+                                <field name="designation_department"/>
+                            </group>
+                            <group>
+                                <field name="organization"/>
+                                <field name="org_contact"/>
+                                <field name="relation"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--Tree View-->
+        <record id="hr_employee_relatives_details_outside_view_tree" model="ir.ui.view">
+            <field name="name">hr.employee.tree.relatives.outside</field>
+            <field name="model">hr.employee.relatives.outside</field>
+            <field name="arch" type="xml">
+                <tree string="Relatives, Friends &amp; Known Persons Details in Other Company">
+                    <field name="employee_id" required="1" string="Employee"/>
+                    <field name="name"/>
+                    <field name="designation_department"/>
+                    <field name="organization"/>
+                    <field name="org_contact"/>
+                    <field name="relation"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="hr_employee_relatives_details_outside_view_list_action" model="ir.actions.act_window">
+            <field name="name">Relatives, Friends &amp; Known Persons Details in Other Company</field>
+            <field name="res_model">hr.employee.relatives.outside</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create the first Relatives, Friends &amp; Known Persons Details in Other Company</p>
+            </field>
+        </record>
+
+        <menuitem id="hr_employee_relatives_details_outside" name="Relatives, Friends &amp; Known Persons Details in Other Company" parent="menu_hr_employee_details"
+        sequence="45" action="hr_employee_relatives_details_outside_view_list_action" groups="hr.group_hr_manager"/>
+
+
+        <!--Documents Details-->
+        <!--Form View-->
+        <record id="hr_employee_documents_details_view_form" model="ir.ui.view">
+            <field name="name">hr.employee.form</field>
+            <field name="model">hr.employee.document.line</field>
+            <field name="arch" type="xml">
+                <form string="Documents Details">
+                    <sheet>
+                        <group name="main">
+                            <group>
+                                <field name="master_id" required="1" string="Employee" force_save="1"/>
+                                <field name="doc_type" />
+                            </group>
+                            <group>
+                                <field name="document_name" />
+                                <field name="attachement_file_ids"
+											widget="many2many_binary" />
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--Tree View-->
+        <record id="hr_employee_documents_details_view_tree" model="ir.ui.view">
+            <field name="name">hr.employee.tree.document.line</field>
+            <field name="model">hr.employee.document.line</field>
+            <field name="arch" type="xml">
+                <tree string="Documents Details">
+                    <field name="master_id" required="1" string="Employee" force_save="1"/>
+                    <field name="doc_type" />
+                    <field name="document_name" />
+                    <field name="attachement_file_ids"
+											widget="many2many_binary" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="hr_employee_documents_details_view_list_action" model="ir.actions.act_window">
+            <field name="name">Documents Details</field>
+            <field name="res_model">hr.employee.document.line</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create the first Documents Details</p>
+            </field>
+        </record>
+
+        <menuitem id="hr_employee_documents_details_view_menu" name="Documents Details" parent="menu_hr_employee_details"
+        sequence="50" action="hr_employee_documents_details_view_list_action" groups="hr.group_hr_manager"/>
+
+
+    </data>
+</odoo>

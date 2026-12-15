@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<!-- purchaser-vendor menu -->
+	<record id="vendor_settings_view_tree" model="ir.ui.view">
+         <field name="name">vendor.settings.tree</field>
+         <field name="model">vendor.settings</field>
+         <field name="arch" type="xml">
+             <tree string="Purchaser-Vendor List" editable="top">
+             	 <field name="user_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                 <field name="vendor_id" domain="[('supplier_rank', '>', '0')]" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                 <field name="vendor_type"/>
+             </tree>
+         </field>
+     </record>
+	
+    <record id="vendor_settings_view_search" model="ir.ui.view">
+        <field name="name">vendor.settings.search</field>
+        <field name="model">vendor.settings</field>
+        <field name="arch" type="xml">
+            <search string="Search Purchaser-Vendor">
+                <field name="user_id"/>
+                <field name="vendor_id" domain="[('supplier_rank', '>', '0')]"/>
+                <field name="vendor_type"/>
+           </search>
+        </field>
+    </record>
+	
+	<record id="vendor_settings_action" model="ir.actions.act_window">
+        <field name="name">Purchaser-Vendor</field>
+        <field name="res_model">vendor.settings</field>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Please Create Purchaser-Vendor
+            </p>
+        </field>
+    </record>
+	
+    <!-- Reporting menu -->
+    <menuitem id="menu_vendor_settings" name="Purchaser-Vendor" parent="menu_purchase_root_submenu_vendor" groups="custom_common_settings.group_purchase_controller" action="vendor_settings_action" sequence="3"/>
+	
+	<!-- added from user -->
+	<record id="view_users_form_inherit" model="ir.ui.view">
+        <field name="name">res.users.form.inherit</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet/notebook/page[1]" position="inside">
+                <group>
+                    <group string="Purchaser Vendor List">
+                        <field name="is_purchaser"/>
+                        <field name="vendor_line_ids">
+                            <tree string="Vendors" editable="bottom">
+                                <field name="user_id" invisible="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                <field name="vendor_id" domain="[('supplier_rank', '>', '0')]" options="{'no_create_edit': True,'no_create': True, 'no_quick_create': True}"/>
+                                <field name="vendor_type"/>
+                            </tree>
+                        </field>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+	
+</odoo>

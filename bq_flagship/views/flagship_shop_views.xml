@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_flagship_shop_tree" model="ir.ui.view">
+        <field name="name">flagship.shop.tree</field>
+        <field name="model">flagship.shop</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="warehouse_id"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_flagship_shop_form" model="ir.ui.view">
+        <field name="name">flagship.shop.form</field>
+        <field name="model">flagship.shop</field>
+        <field name="arch" type="xml">
+            <form string="Flagship Shop">
+                <sheet>
+                    <div class="oe_button_box" name="button_box"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" attrs="{'invisible': [('active', '=', True)]}"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="warehouse_id" readonly="1"/>
+                            <field name="location_id" readonly="1"/>
+                            <field name="pricelist_id" readonly="1"/>
+                            <field name="analytic_account_id" readonly="1" groups="analytic.group_analytic_accounting"/>
+                            <field name="analytic_group_id" groups="analytic.group_analytic_accounting"/>
+                        </group>
+                    </group>
+                    <group string="HQ logistics">
+                        <field name="source_location_id"/>
+                        <field name="return_location_id"/>
+                        <field name="transfer_type_id" readonly="1"/>
+                        <field name="return_type_id" readonly="1"/>
+                    </group>
+                    <group string="Sales defaults">
+                        <field name="default_partner_id"/>
+                        <field name="auto_validate_delivery"/>
+                    </group>
+                    <group string="Customer payments &amp; invoicing"
+                           groups="bq_flagship.group_flagship_admin">
+                        <field name="payment_journal_id"/>
+                        <field name="payment_credit_account_id"/>
+                        <field name="auto_create_invoice"/>
+                    </group>
+                    <notebook>
+                        <page string="Users">
+                            <field name="user_ids" widget="many2many_tags"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_flagship_shop" model="ir.actions.act_window">
+        <field name="name">Flagship Shops</field>
+        <field name="res_model">flagship.shop</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

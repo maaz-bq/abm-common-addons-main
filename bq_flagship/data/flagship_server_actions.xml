@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_partner_mark_flagship" model="ir.actions.server">
+        <field name="name">Mark as Flagship customer</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_type">action</field>
+        <field name="groups_id" eval="[(4, ref('group_flagship_admin'))]"/>
+        <field name="state">code</field>
+        <field name="code">
+if records:
+    env.cr.executemany(
+        'UPDATE res_partner SET is_flagship = %s WHERE id = %s',
+        [(True, rec.id) for rec in records],
+    )
+    records.invalidate_cache(['is_flagship'], records.ids)
+        </field>
+    </record>
+
+    <record id="action_product_template_mark_flagship" model="ir.actions.server">
+        <field name="name">Mark as Flagship product</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_type">action</field>
+        <field name="groups_id" eval="[(4, ref('group_flagship_admin'))]"/>
+        <field name="state">code</field>
+        <field name="code">
+tmpl = records
+if tmpl:
+    ids = tuple(tmpl.ids)
+    env.cr.execute(
+        'UPDATE product_template SET is_flagship = %s WHERE id IN %s',
+        (True, ids),
+    )
+    env.cr.execute(
+        'UPDATE product_product SET is_flagship = %s WHERE product_tmpl_id IN %s',
+        (True, ids),
+    )
+    tmpl.invalidate_cache(['is_flagship'])
+    env['product.product'].invalidate_cache(
+        ['is_flagship'],
+        env['product.product'].search([('product_tmpl_id', 'in', ids)]).ids,
+    )
+        </field>
+    </record>
+
+    <record id="action_product_product_mark_flagship" model="ir.actions.server">
+        <field name="name">Mark as Flagship product</field>
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="binding_model_id" ref="product.model_product_product"/>
+        <field name="binding_type">action</field>
+        <field name="groups_id" eval="[(4, ref('group_flagship_admin'))]"/>
+        <field name="state">code</field>
+        <field name="code">
+tmpl = records.mapped('product_tmpl_id')
+if tmpl:
+    ids = tuple(tmpl.ids)
+    env.cr.execute(
+        'UPDATE product_template SET is_flagship = %s WHERE id IN %s',
+        (True, ids),
+    )
+    env.cr.execute(
+        'UPDATE product_product SET is_flagship = %s WHERE product_tmpl_id IN %s',
+        (True, ids),
+    )
+    tmpl.invalidate_cache(['is_flagship'])
+    records.invalidate_cache(['is_flagship'], records.ids)
+        </field>
+    </record>
+
+    <record id="action_stock_location_mark_flagship_store" model="ir.actions.server">
+        <field name="name">Mark as Flagship store location</field>
+        <field name="model_id" ref="stock.model_stock_location"/>
+        <field name="binding_model_id" ref="stock.model_stock_location"/>
+        <field name="binding_type">action</field>
+        <field name="groups_id" eval="[(4, ref('group_flagship_admin'))]"/>
+        <field name="state">code</field>
+        <field name="code">
+records.sudo().write({'flagship_store': True})
+        </field>
+    </record>
+
+</odoo>

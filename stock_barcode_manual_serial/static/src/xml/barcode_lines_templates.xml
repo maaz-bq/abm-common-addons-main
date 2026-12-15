@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <!-- Put In Pack is hidden on the barcode scan page: packages are built ahead
+         of time via Inventory → Operations → Build Package (stock_package_builder).
+         On transfer, scan the package barcode (or individual serials) instead.
+         Re-enable the button below if ad-hoc mid-transfer packing is needed again. -->
+    <t t-extend="stock_barcode_lines_widget">
+        <t t-jquery="button.o_put_in_pack" t-operation="replace"/>
+    </t>
+
+    <t t-extend="stock_barcode_lines_template">
+        <t t-jquery="div.o_barcode_line_actions a.o_edit" t-operation="replace">
+            <a class="o_clear_scan o_hidden text-muted ml-2" href="#" title="Clear serial">
+                <i class="fa fa-trash"/>
+            </a>
+        </t>
+    </t>
+
+</templates>

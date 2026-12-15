@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_route_add_customers_wizard_form" model="ir.ui.view">
+        <field name="name">route.add.customers.wizard.form</field>
+        <field name="model">route.add.customers.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add Customers">
+                <sheet>
+                    <group>
+                        <field name="route_id" readonly="1"/>
+                        <field name="sale_territory_id" readonly="1"/>
+                    </group>
+                    <separator string="Customers"/>
+                    <field name="partner_ids"
+                           nolabel="1"
+                           domain="[('customer_rank', '>', 0), ('sale_territory_id', '=', sale_territory_id), '|', ('route_id', '=', False), ('route_id', '=', route_id)]"
+                           context="{
+                               'tree_view_ref': 'route_management.view_res_partner_tree_route_add',
+                               'search_view_ref': 'route_management.view_res_partner_search_route_add',
+                           }"
+                           options="{'no_create': True, 'no_create_edit': True}">
+                        <tree>
+                            <field name="name"/>
+                            <field name="partner_code" string="Dealer Code"/>
+                            <field name="sale_territory_id"/>
+                            <field name="customer_latitude"/>
+                            <field name="customer_longitude"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_add" string="Add" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

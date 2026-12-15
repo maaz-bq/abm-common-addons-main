@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- mo_scrap_reason Tree View -->
+	<record id="mo_scrap_reason_view_tree" model="ir.ui.view">
+        <field name="name">mo.qc.problem.type.tree</field>
+        <field name="model">mo.qc.problem.type</field>
+        <field name="arch" type="xml">
+             <tree editable="bottom" string="Raw Materials Problem Type">
+                 <field required="1" name="type_name" />
+                 <field  name="active" />
+             </tree>
+        </field>
+     </record>
+
+    <record id="mo_scrap_reason_search_view" model="ir.ui.view">
+        <field name="name">mo.qc.problem.type.search</field>
+        <field name="model">mo.qc.problem.type</field>
+        <field name="arch" type="xml">
+            <search string="Search">
+                <field name="type_name"/>
+                <field name="active"/>
+                <filter string="Archive List" name="un_archive"
+					domain="[('active', '=', False)]" />
+            </search>
+        </field>
+    </record>
+
+    <!-- mo_scrap_reason action window -->
+	<record id="mo_scrap_reason_action" model="ir.actions.act_window">
+        <field name="name">Raw Materials Problem Type</field>
+        <field name="res_model">mo.qc.problem.type</field>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Please Create QC Problem Type
+            </p>
+        </field>
+    </record>
+
+    <!-- Mo qc type menu -->
+    <menuitem id="menu_mo_scrap_reason" name="Raw Materials Problem Type" action="mo_scrap_reason_action" sequence="4"
+                  parent="mrp.menu_mrp_configuration"/>
+
+
+</odoo>

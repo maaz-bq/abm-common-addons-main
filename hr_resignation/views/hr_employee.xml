@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record model="ir.ui.view" id="hr_employee_resign_form_view">
+        <field name="name">hr.employee.form.view</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="custom_hr_employee.inherited_hr_emp_employee_view_form"/>
+        <field name="arch" type="xml">
+            <!--<xpath expr="//field[@name='initial_employment_date']" position="after">
+                <field name="resign_date" attrs="{'invisible': [('resigned', '!=', True)]}"/>
+            </xpath>-->
+
+            <xpath expr="//field[@name='length_of_service']" position="after">
+                <!--<field name="resigned" attrs="{'invisible': [('resigned', '!=', True)]}"/>
+                <field name="resign_date" attrs="{'invisible': [('resigned', '!=', True)]}"/>-->
+
+                <field name="is_separated" readonly="1" force_save="1"/>
+                <field name="separation_date" attrs="{'invisible': [('is_separated', '=', False)]}" readonly="1" force_save="1"/>
+
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="hr_employee_resigned_filter">
+        <field name="name">hr.employee.form.filter</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <field name="job_id" position="after">
+                <filter string="Resigned Employees" name="resigned" domain="['&amp;',('resigned', '=', True),('active', '=', False)]"/>
+                <filter string="Fired Employees" name="fired" domain="['&amp;',('fired', '=', True),('active', '=', False)]"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Sales > Configuration > Designations -->
+    <menuitem id="menu_sale_config_designations"
+              name="Designations"
+              parent="sale.menu_sale_config"
+              sequence="25"/>
+
+    <menuitem id="menu_sales_designation_employees"
+              name="Employees by Designation"
+              parent="menu_sale_config_designations"
+              action="hr_employee_sales_designation_action"
+              sequence="35"/>
+
+    <menuitem id="menu_sales_designation_current"
+              name="Current Assignments"
+              parent="menu_sale_config_designations"
+              action="sales_designation_assignment_current_action"
+              sequence="40"/>
+
+    <menuitem id="menu_sales_designation_history"
+              name="Assignment History"
+              parent="menu_sale_config_designations"
+              action="sales_designation_assignment_history_action"
+              sequence="45"/>
+
+</odoo>

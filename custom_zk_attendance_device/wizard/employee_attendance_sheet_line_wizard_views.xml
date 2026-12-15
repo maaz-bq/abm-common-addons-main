@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_emp_attendance_sheet_line_wizard_form" model="ir.ui.view">
+            <field name="name">employee.attendance.sheet.line.wizard.form</field>
+            <field name="model">employee.attendance.sheet.line.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Employee Attendance Sheet Line Wizard">
+                    <group>
+                        <group>
+                            <field name="start_date" required="1"/>
+                            <field name="end_date" required="1"/>
+                        </group>
+                        <group>
+                            <field name="company_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="work_location_id" placeholder="All" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="department_id" placeholder="All" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="employee_id" placeholder="All" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="generate_attendance" string="Generate Attendance" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_emp_attendance_sheet_line_wizard" model="ir.actions.act_window">
+            <field name="name">Employee Attendance Details Generate</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">employee.attendance.sheet.line.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_emp_attendance_sheet_line_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_emp_attendance_sheet_line_wizard"
+              name="Employee Attendance (Generate)"
+              sequence="24"
+              action="action_emp_attendance_sheet_line_wizard"
+              parent="hr_attendance.menu_hr_attendance_manage_attendances"
+              groups="hr_attendance.group_hr_attendance_manager"
+        />
+    </data>
+</odoo>

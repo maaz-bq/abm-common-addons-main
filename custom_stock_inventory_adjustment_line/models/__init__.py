@@ -1,0 +1,1 @@
+from . import inherited_stock_inventory_inherit_custom_stock_adjustment_line

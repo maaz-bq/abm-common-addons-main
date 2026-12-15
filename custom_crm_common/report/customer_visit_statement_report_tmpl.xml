@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+        <report id="customer_visit_statement_report_id"
+				string="Customer Visit Statement"
+				model="customer.visit.statement.wizard"
+				report_type="qweb-pdf"
+				file="custom_crm_common.customer_visit_statement_report_view"
+				name="custom_crm_common.customer_visit_statement_report_view"
+        />
+
+		<template id="customer_visit_statement_report_view">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            table, th, tr, td{
+                                background: white !important;
+                                border: 1px solid black !important;
+                            }
+                        </style>
+                        <div class="oe_structure"/>
+
+                        <h4 class="text-center">
+                            <strong>Customer Visit Statement</strong>
+                        </h4>
+                        <div class="row">
+                            <div class="col-6">
+                                <div style="color: #000; font-size: 15px;"><strong>From Date:</strong> <t t-esc="form['from_date']" t-options='{"widget": "date"}'/></div>
+                                <div style="color: #000; font-size: 15px;"><strong>To Date:</strong> <t t-esc="form['to_date']" t-options='{"widget": "date"}'/></div>
+                                <div style="color: #000; font-size: 15px;"><strong>Representative:</strong> <t t-esc="representative_name"/></div>
+                            </div>
+                        </div>
+                        <table style="border-collapse: collapse;width: 100%; margin-top: 0.75em; margin-bottom: 0.75em;" class="table table-condensed">
+                            <thead>
+                                <t>
+                                    <tr>
+                                        <th rowspan="2" class="text-center align-middle">Sl.</th>
+                                        <th rowspan="2" class="text-center align-middle">Customer Name</th>
+                                        <th rowspan="2" class="text-center align-middle">Address</th>
+                                        <th rowspan="2" class="text-center align-middle">Mobile No.</th>
+                                        <th rowspan="2" class="text-center align-middle">Expected Profit</th>
+                                        <th rowspan="2" class="text-center align-middle">Expected Products</th>
+                                        <th rowspan="2" class="text-center align-middle">Details</th>
+                                        <th rowspan="2" class="text-center align-middle">Location</th>
+                                        <th rowspan="2" class="text-center align-middle">Check In Time</th>
+                                        <th rowspan="2" class="text-center align-middle">Check Out Time</th>
+                                        <th rowspan="2" class="text-center align-middle">Representative Name</th>
+                                        <th colspan="4" class="text-center align-middle">Attendance</th>
+                                        <th rowspan="2" class="text-center align-middle">Remarks by GM, Sales</th>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-center align-middle">Check-in</th>
+                                        <th class="text-center align-middle">Check-in Location</th>
+                                        <th class="text-center align-middle">Check-out</th>
+                                        <th class="text-center align-middle">Check-out Location</th>
+                                    </tr>
+                                </t>
+                                </thead>
+                            <tbody class="consumed_tbody">
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-foreach="csr" t-as="line">
+<!--                                    <t t-set="address" t-value="[]"/>-->
+<!--                                    <t t-if="line['street']">-->
+<!--                                        <span t-esc="address.append(line['street'])"/>-->
+<!--                                    </t>-->
+<!--                                    <t t-if="line['street2']">-->
+<!--                                        <span t-esc="address.append(line['street2'])"/>-->
+<!--                                    </t>-->
+<!--                                    <t t-if="line['city']">-->
+<!--                                        <span t-esc="address.append(line['city'])"/>-->
+<!--                                    </t>-->
+                                    <tr>
+                                        <td class="text-center">
+                                            <span t-esc="sl_no"/>
+                                        </td>
+                                        <td class="text-left">
+                                            <span t-esc="line['customer_name']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="line['address_str']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="line['customer_mobile']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="line['expected_profit']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="line['expected_products']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="line['details']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="line['location']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="str(line['check_in'])[0:19]" /><!--t-options="{'widget': 'datetime'}"-->
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="str(line['check_out'])[0:19]" /><!--t-options="{'widget': 'datetime'}"-->
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="line['representative_name']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="str(line['att_check_in'])[0:19]" /><!--t-options="{'widget': 'datetime'}"-->
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="line['check_in_location']"/>
+                                        </td>
+                                       <td class="text-center">
+                                            <span t-esc="str(line['att_check_out'])[0:19]" /> <!--t-options="{'widget': 'datetime'}"-->
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="line['check_out_location']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="line['remarks']"/>
+                                        </td>
+
+                                    </tr>
+                                    <t t-set="sl_no" t-value="sl_no + 1"/>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

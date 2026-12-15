@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+ <!-- Manufacturing Reference on Requisition order -->
+
+    <record id="inherit_requisition_form_view" model="ir.ui.view">
+         <field name="name">requisition.requisition.form.inherit</field>
+        <field name="model">requisition.requisition</field>
+        <field name="inherit_id" ref="requisition_management.view_stock_requisition_form"/>
+        <field name="arch" type="xml">
+            <field name="requisition_merge_id" position="before">
+                <field name="is_mrp" readonly="1"/>
+                <field name="mrp_ref_id" readonly="1" attrs="{'invisible': [('is_mrp', '=', False)]}"/>
+            </field>
+
+            <field name="project_name" position="after">
+                <field name="requisition_service_type" readonly="1" force_save="1"/>
+            </field>
+
+        </field>
+    </record>
+
+    <record id="stock_requisition_mo_action" model="ir.actions.server">
+        <field name="name">Material Requisition</field>
+        <field name="type">ir.actions.server</field>
+        <field name="model_id" ref="model_requisition_requisition"/>
+        <field name="state">code</field>
+        <field name="code">
+        action = model.get_mo_requisition_by_user_location()
+        </field>
+    </record>
+
+    <menuitem id="sub_menu_mo_material_requisition" name="Material Requisition" parent="mrp.menu_mrp_manufacturing" sequence="30"
+                 action="stock_requisition_mo_action"/>
+
+</odoo>

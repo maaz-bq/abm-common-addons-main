@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    <record id="view_mark_as_incomplete_form" model="ir.ui.view">
+            <field name="name">Mark as Incomplete</field>
+            <field name="model">mark.as.incomplete.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Mark as Incomplete">
+                    <div>
+                        <h3>
+                            <p class="text-warning text-center">
+                                <!--
+                                <strong>Note: </strong>All other pending service schedules will be rescheduled automatically, associated with this order. 
+                                -->
+                            </p>
+                        </h3>
+                    </div>
+                    <group>
+                        <group>
+                        	<field name="is_allow_new" invisible="1"/>
+                            <field name="incomplete_reason" required="1"/>                            
+                            <field name="is_new_schedule_generate"  attrs="{'invisible': [('is_allow_new','=', False)]}"/>  
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="mark_as_incomplete" string="Mark as Incomplete" type="object" class="oe_highlight" context="{'incomplete_reason': incomplete_reason}"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+             </form>
+            </field>
+        </record>
+        <record id="action_mark_as_incomplete_wiz" model="ir.actions.act_window">
+            <field name="name">Mark as Incomplete</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">mark.as.incomplete.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        
+        
+        <!-- old no need to use -->
+        <record id="view_mark_as_incomplete" model="ir.ui.view">
+            <field name="name">Mark as Incomplete</field>
+            <field name="model">mark.as.incomplete</field>
+            <field name="arch" type="xml">
+                <form string="Mark as Incomplete">
+                    <div>
+                        <h3>
+                            <p class="text-warning text-center">
+                                <!--
+                                <strong>Note: </strong>All other pending service schedules will be rescheduled automatically, associated with this order. 
+                                -->
+                            </p>
+                        </h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="incomplete_reason" required="1"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="mark_as_incomplete" string="Mark as Incomplete" type="object" class="oe_highlight" context="{'incomplete_reason': incomplete_reason}"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+             </form>
+            </field>
+        </record>
+        <record id="action_mark_as_incomplete" model="ir.actions.act_window">
+            <field name="name">Mark as Incomplete</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">mark.as.incomplete</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

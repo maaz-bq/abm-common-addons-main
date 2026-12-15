@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+        <record id="paperformat_team_target_achieve" model="report.paperformat">
+            <field name="name">Team Target Achievement Report Paperformat</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+            <field name="orientation">Landscape</field>
+            <field name="margin_top">30</field>
+            <field name="margin_bottom">20</field>
+            <field name="margin_left">5</field>
+            <field name="margin_right">5</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">25</field>
+            <field name="dpi">90</field>
+        </record>
+
+        <report id="team_target_achievement_report_id"
+				string="Team Target Achievement Report"
+				model="team.target.achievement.report.wizard"
+				report_type="qweb-pdf"
+				file="custom_salesperson_target.team_target_achieve_report_view"
+				name="custom_salesperson_target.team_target_achieve_report_view"
+                paperformat="custom_salesperson_target.paperformat_team_target_achieve"
+        />
+
+		<template id="team_target_achieve_report_view">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            th, tr, td{
+                                background: white !important;
+                            }
+                        </style>
+                        <div class="oe_structure"/>
+                        <div>
+                            <h3 class="text-center head_font_color">
+                                <strong>Sales Report of
+                                    <span t-esc="month"/> - <span t-esc="year"/>
+                                </strong>
+                            </h3>
+                        </div>
+                        <table style="border-collapse: collapse;width: 100%; margin-bottom: 2em;" class="table table-condensed">
+<!--                            <thead>
+                                <tr>
+                                    <th t-att-colspan="len(csr)" class="text-center align-middle">Sales Report of
+                                    <span t-esc="month"/> - <span t-esc="year"/></th>
+                                </tr>
+                            </thead>-->
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle bg_color font_color">Date</th>
+                                    <th class="text-center align-middle bg_color font_color">Sales Banani</th>
+                                    <th class="text-center align-middle bg_color font_color">Sales Factory</th>
+                                    <th class="text-center align-middle bg_color font_color">Sales Mirpur</th>
+                                    <th class="text-center align-middle bg_color font_color">Service Banani</th>
+                                    <th class="text-center align-middle bg_color font_color">Total Sales</th>
+                                    <th class="text-center align-middle bg_color font_color">Budgeted Amount</th>
+                                    <th class="text-center align-middle bg_color font_color">Budgeted Variance</th>
+                                    <th class="text-center align-middle bg_color font_color">Achieved Percentage</th>
+                                    <th class="text-center align-middle bg_color font_color">Cash Collection</th>
+                                    <th class="text-center align-middle bg_color font_color">Bank Received</th>
+                                    <th class="text-center align-middle bg_color font_color">Total Collection</th>
+                                    <th class="text-center align-middle bg_color font_color">Accounts Receivable Position</th>
+                                    <th class="text-center align-middle bg_color font_color">Service Schedule</th>
+                                    <th class="text-center align-middle bg_color font_color">Service Executed</th>
+                                </tr>
+                            </thead>
+                            <tbody class="consumed_tbody">
+                                <t t-set="rec_amt" t-value="op_balance"/>
+                                <t t-set="t_rec_amt" t-value="0"/>
+                                <t t-foreach="csr" t-as="line">
+                                    <tr>
+                                        <td class="text-center align-middle">
+                                            <span t-esc="line['tr_date']"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:,.2f}'.format(line['sales_banani'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:,.2f}'.format(line['sales_factory'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:,.2f}'.format(line['sales_mirpur'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:,.2f}'.format(line['service_banani'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:,.2f}'.format(line['total'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:,.2f}'.format(line['target_amt'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:,.2f}'.format(line['diff_amt'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:.2f}'.format(line['achieve_perc'])"/>%
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:,.2f}'.format(line['cash_amt'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:,.2f}'.format(line['bank_amt'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:,.2f}'.format(line['total_collec'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-set="rec_amt" t-value="rec_amt + line['rec_amt']"/>
+                                            <span t-esc="'{0:,.2f}'.format(rec_amt)"/>
+                                            <t t-set="t_rec_amt" t-value="rec_amt"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="line['service']"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="line['service_exec']"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <tr style="border: 1px solid black;">
+                                    <td class="text-right"><strong>TOTAL</strong></td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['sales_banani'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['sales_factory'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['sales_mirpur'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['service_banani'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['total'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['target_amt'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['diff_amt'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:.2f}'.format(sum(l['achieve_perc'] for l in csr))"/></strong>%
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['cash_amt'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['bank_amt'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['total_collec'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(t_rec_amt)"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="sum(l['service'] for l in csr)"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="sum(l['service_exec'] for l in csr)"/></strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+		</template>
+	</data>
+</odoo>

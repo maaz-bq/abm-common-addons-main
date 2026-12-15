@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Month wise Profit & Loss Dashboard Form View -->
+        <record id="view_month_wise_profit_loss_dashboard_form" model="ir.ui.view">
+            <field name="name">month.wise.profit.loss.dashboard.form</field>
+            <field name="model">month.wise.profit.loss.dashboard</field>
+            <field name="arch" type="xml">
+                <form string="Month wise Profit &amp; Loss Dashboard">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="year"/>
+                                <field name="month"/>
+                                <field name="amount"/>
+                            </group>
+                            <group></group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Month wise Profit & Loss Dashboard Tree View -->
+        <record id="view_month_wise_profit_loss_dashboard_tree" model="ir.ui.view">
+            <field name="name">month.wise.profit.loss.dashboard.tree</field>
+            <field name="model">month.wise.profit.loss.dashboard</field>
+            <field name="arch" type="xml">
+                <tree string="Month wise Profit &amp; Loss Dashboard">
+                    <field name="year" readonly="1"/>
+                    <field name="month" readonly="1"/>
+                    <field name="amount" readonly="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Month wise Profit & Loss Dashboard Action -->
+        <record id="action_month_wise_profit_loss_dashboard" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="name">Month wise Profit &amp; Loss Dashboard </field>
+            <field name="res_model">month.wise.profit.loss.dashboard</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Create Month wise Profit/Loss Dashboard!
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="menu_month_wise_profit_loss_dashboard" name="Month wise Profit &amp; Loss Dashboard" parent="account.account_account_menu" action="action_month_wise_profit_loss_dashboard" sequence="51"/>
+    </data>
+</odoo>

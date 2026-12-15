@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <report id="report_zpl_product_barcode"
+            model="product.product"
+            string="Product Barcode 1(ZPL)"
+            name="bquick_barcode.report_zpl_product_barcode_view"
+            file="bquick_barcode.report_zpl_product_barcode_view"
+            report_type="qweb-text"
+        />
+
+    </data>
+</odoo>

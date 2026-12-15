@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!-- Chart of Accounts Report Config Wizard Form View -->
+        <record id="view_coa_report_config_wizard_form" model="ir.ui.view">
+            <field name="name">view.coa.report.config.wizard.form</field>
+            <field name="model">coa.report.config.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <footer>
+                        <button string="PDF" name="action_pdf" type="object"
+                                class="btn-primary"/>
+<!--                        <button string="XLSX" name="action_xlsx" type="object"
+                                class="btn-primary"/>-->
+                        <button string="VIEW" name="action_html" type="object"
+                                class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary"
+                                special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Chart of Accounts Report Config Wizard Action -->
+        <record id="action_coa_report_config_wizard" model="ir.actions.act_window">
+            <field name="name">Chart of Accounts Report Configuration</field>
+            <field name="res_model">coa.report.config.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_coa_report_config_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_coa_report_config_wizard" sequence="41" action="action_coa_report_config_wizard"
+                  name="Chart of Accounts Report Config." parent="custom_common_settings.submenu_accounting_reporting" groups="account.group_account_manager"/>
+    </data>
+</odoo>

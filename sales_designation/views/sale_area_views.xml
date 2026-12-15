@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="sale_area_view_form_inherit_sales_designation" model="ir.ui.view">
+        <field name="name">sale.area.form.inherit.sales.designation</field>
+        <field name="model">sale.area</field>
+        <field name="inherit_id" ref="sales_zone.sale_area_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group/group" position="after">
+                <group string="Designation">
+                    <field name="asm_employee_id"
+                           options="{'no_create': True, 'no_create_edit': True}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_area_view_tree_inherit_sales_designation" model="ir.ui.view">
+        <field name="name">sale.area.tree.inherit.sales.designation</field>
+        <field name="model">sale.area</field>
+        <field name="inherit_id" ref="sales_zone.sale_area_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="country_id" position="after">
+                <field name="asm_employee_id" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="sale_area_view_search_inherit_sales_designation" model="ir.ui.view">
+        <field name="name">sale.area.search.inherit.sales.designation</field>
+        <field name="model">sale.area</field>
+        <field name="inherit_id" ref="sales_zone.sale_area_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="asm_employee_id"/>
+                <filter name="filter_assigned_asm"
+                        string="With ASM Assigned"
+                        domain="[('asm_employee_id','!=', False)]"/>
+                <filter name="filter_unassigned_asm"
+                        string="No ASM"
+                        domain="[('asm_employee_id','=', False)]"/>
+            </xpath>
+            <xpath expr="//filter[@name='group_division']" position="after">
+                <filter name="group_asm"
+                        string="ASM"
+                        context="{'group_by':'asm_employee_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

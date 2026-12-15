@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_report_configuration,access_all.report.configuration,model_report_configuration,,1,1,1,1
+access_budget_particular_settings,access.budget.particular.settings,model_budget_particular_settings,,1,1,1,0
+access_budget_particular_head,access.budget.particular.head,model_budget_particular_head,,1,1,1,0
+access_budget_particular_line,access.budget.particular.line,model_budget_particular_line,,1,1,1,1
+access_month_wise_account_summary_report_list,access.month.wise.account.summary.report.list,model_month_wise_account_summary_report_list,,1,1,1,0
+
+

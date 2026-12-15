@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	 <record model="ir.ui.view" id="generate_cheque_form">
+	<field name="name">generate.cheque.wizard.form</field>
+	<field name="model">generate.cheque.wizard</field>
+	<field name="type">form</field>
+	<field name="arch" type="xml">
+		<form>
+			<sheet>
+				<group>
+					<field name="bank_id" required="1" options="{'no_open': True,'no_create': True, 'no_create_edit': True}"/>
+					<field name="bank_branch_id" required="1" options="{'no_open': True,'no_create': True, 'no_create_edit': True}"/>
+					<field name="bank_account_id" required="1" options="{'no_open': True,'no_create': True, 'no_create_edit': True}"/>
+					<field name="account_no" readonly="1"/>
+					<field name="account_type_id" readonly="1" options="{'no_open': True,'no_create': True, 'no_create_edit': True}"/>
+					<field name="prefix" required="1" style="text-transform: uppercase;"/>
+					<field name="start_no" required="1"/>
+					<field name="end_no" required="1"/>
+					<field name="length" required="1"/>
+				</group>
+
+			</sheet>
+			
+			<footer>
+				<button id="generate_cheque_number" name="generate_cheque_number" type="object" string="Generate Cheque Number"  class="btn-primary"/>
+				<button string="Close" class="btn-secondary" special="cancel"/>
+			</footer>
+
+		</form>
+	</field>
+	</record>
+</odoo>

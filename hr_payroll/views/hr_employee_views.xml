@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Employee View -->
+    <record id="payroll_hr_employee_view_form" model="ir.ui.view">
+        <field name="name">payroll.hr.employee.view.form</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+                <div name="button_box" position="inside">
+                    <button name="%(act_hr_employee_payslip_list)d"
+                        class="oe_stat_button"
+                        icon="fa-money"
+                        type="action"
+                        groups="hr_payroll.group_hr_payroll_user">
+                        <field name="payslip_count" widget="statinfo" string="Payslips"/>
+                    </button>
+                </div>
+                <xpath expr="//field[@name='user_id']" position="after">
+                    <field name="registration_number"/>
+                </xpath>
+
+        </field>
+    </record>
+
+
+    <record id="view_inherited_hr_employee_inherit_employee_pf" model="ir.ui.view">
+        <field name="name">HR Employee PF</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='hr_settings']" position="after">
+                <field name="is_pf_user"/>
+                <page name="hr_employee_pf" string="PF Information">
+<!--                    <button id="batch_pf_update" name="batch_pf_update" type="object" string="Batch PF Update"  class="btn-primary"/>-->
+                    <separator string="PF Information" colspan="2"/>
+                    <group name="employee_pf" colspan="2">
+                        <field name="employee_pf_ids" context="{'default_employee_id': active_id}" >
+                            <tree string="Employee PF" editable="bottom" create="0" delete="0" edit="0">
+                                <field name="year" readonly="1"/>
+                                <field name="month" readonly="1"/>
+                                <field name="pf_amount" sum="Total"/>
+                                <field name="cpf_amount" sum="Total"/>
+                                <field name="profit_amount" sum="Total"/>
+                                <field name="total_pf_amount" sum="Total"/>
+                                <field name="state" readonly="1" force_save="1"/>
+                            </tree>
+                            <form string="Employee PF">
+                                <group name="employee_pf">
+                                    <group>
+                                        <field name="year"/>
+                                        <field name="month"/>
+                                    </group>
+                                    <group>
+                                        <field name="pf_amount"/>
+                                        <field name="cpf_amount"/>
+                                        <field name="profit_amount"/>
+                                        <field name="total_pf_amount"/>
+                                    </group>
+                                </group>
+                            </form>
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

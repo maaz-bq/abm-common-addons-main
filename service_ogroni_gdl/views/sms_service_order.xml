@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+  <record id='sale_order_inherit' model='ir.ui.view'>
+    <field name='name'>SMS Service Order</field>
+    <field name='model'>sale.order</field>
+    <field name='inherit_id' ref='sale.view_order_form'/>
+    <field name='arch' type='xml'>
+      <xpath expr="//form/header/button[@name='action_cancel']" position="after">
+        <button name="service_order_sms_notification" type="object" string="SMS Service Order to Customer" attrs="{'invisible': ['|', ('sms_service_order_sent','=',True), ('reference_ss','=',False)]}"/>
+      </xpath>
+      <xpath expr="//form/sheet/group/group[1]/field[@name='partner_shipping_id']" position="after">
+        <field name="sms_service_order_sent"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

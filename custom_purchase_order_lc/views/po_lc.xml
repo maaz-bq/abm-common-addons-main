@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<record id="purchase_order_lc_view_form" model="ir.ui.view">
+        <field name="name">purchase.order.lc.form</field>
+        <field name="model">purchase.order.lc</field>
+        <field name="arch" type="xml">
+            <form delete="false" string="Purchase Order LC Form">
+                <header>
+                    <button context="{'button_name': 'confirm'}" name="action_state_change" id="action_confirm" class="btn-primary" type="object" string="Confirm"
+                            attrs="{'invisible': [('state', 'in', ['confirm','approve','done','cancel'])]}" confirm="Are you Sure you want to Confirm?"/>
+                    <button context="{'button_name': 'approve'}" name="action_state_change" id="action_approve" class="btn-primary" type="object" string="Approve"
+                            attrs="{'invisible': [('state', 'in', ['draft','approve','done','cancel'])]}" confirm="Are you Sure you want to Approve?"/>
+                    <button context="{'button_name': 'done'}" name="action_state_change" id="action_done" class="btn-primary" type="object" string="All Done"
+                            attrs="{'invisible': [('state', 'in', ['draft','confirm','done','cancel'])]}" confirm="Are you Sure you want to Done?"/>
+                    <button context="{'button_name': 'draft'}" name="action_state_change" id="action_reset_to_draft" class="btn-secondary" type="object" string="Reset to Draft"
+                            attrs="{'invisible': [('state', 'in', ['draft','approve','done','cancel'])]}"/>
+                    <button context="{'button_name': 'cancel'}" name="action_state_change" id="action_cancel" class="btn-secondary" type="object" string="Cancel"
+                            attrs="{'invisible': [('state', 'in', ['confirm','approve','cancel'])]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirm,approve,done"/>
+                </header>
+                <sheet>
+                     <div attrs="{'invisible': [('po_id', '=', False)]}"  class="oe_button_box" name="button_box">
+                        <button name="action_purchase_order"
+                                class="oe_stat_button"
+                                icon="fa-money"
+                                type="object"
+                                string="Purchase Order">
+                        </button>
+                        <button name="action_account_move_journal"
+                                class="oe_stat_button"
+                                icon="fa-bars"
+                                type="object"
+                                string="Journal Entries">
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                        	<field name="id" invisible="1"/>
+                            <field name="po_id" options="{'no_open': True,'no_create': 1, 'no_create_edit': 1}" required="1" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="lc_no" required="1" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="vendor_id" options="{'no_open': True,'no_create': 1, 'no_create_edit': 1}" force_save="1"/>
+                            <field name="vendor_address" force_save="1"/>
+                            <field name="date_order" force_save="1"/>
+                            <field name="amount_total" force_Save="1"/>
+                            <field name="item_name" readonly="1" force_save="1"/>
+                            <field name="bank_id" required="1" options="{'no_open': True,'no_create': 1, 'no_create_edit': 1}" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="bank_branch_id" required="1" options="{'no_open': True,'no_create': 1, 'no_create_edit': 1}" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="currency_id"  attrs="{'readonly': [('state', 'not in', ['draft'])]}" options="{'no_open': True,'no_create': 1, 'no_create_edit': 1}"/>
+                            <field name="payable_amount"  attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                        </group>
+                        <group>
+                            <field name="lc_opening_date" required="1" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="lc_payment_date" required="1" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="lc_value" required="1" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="lc_margin" required="1" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="shipment_eta_date" required="1" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="shipment_eta_remarks" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            
+                            <field name="shipment_delivery_date" required="1" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>                            
+                            <field name="shipment_delivery_remarks" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Shipment Start" name="lc_shipment">
+                            <group>
+                                <field name="shipment_state" widget="radio"/>
+                                 <field attrs="{'readonly': [('state', 'in', ['done','cancel'])]}" name="lc_line_shipment_ids" >
+                                    <tree editable="bottom" delete="0">
+                                        <field name="shipment_no" required="1" width="0.5"/>
+                                        <field name="shipment_date" required="1" width="0.5"/>
+                                        <field name="shipment_amount" required="1"/>
+                                        <field name="shipment_qty" required="1"/>
+                                        <field name="shipment_note"/>
+                                    </tree>
+                                </field>
+                            </group>
+                        </page>
+                        <page string="Arrival In Port" name="lc_arrival">
+                            <group>
+                                <field name="arrival_state" widget="radio"/>
+                                 <field attrs="{'readonly': [('state', 'in', ['done','cancel'])]}" name="lc_line_arrival_ids" >
+                                    <tree editable="bottom" delete="0">
+                                        <field name="shipment_id" required="1" domain="[('head_id','=',parent.id)]" options="{'no_open': True,'no_create': 1, 'no_create_edit': 1}"/>
+                                        <field name="shipment_arrival_date" required="1"/>
+                                        <field name="shipment_arrival_amount" required="1"/>
+                                        <field name="shipment_arrival_qty" required="1"/>
+                                        <field name="shipment_arrival_note"/>
+                                    </tree>
+                                </field>
+                            </group>
+                        </page>
+                        <page string="Received In Warehouse" name="lc_received">
+                            <group>
+                                 <field name="received_state" widget="radio"/>
+                                 <field attrs="{'readonly': [('state', 'in', ['done','cancel'])]}" name="lc_line_received_ids" >
+                                    <tree editable="bottom" delete="0">
+                                        <field name="head_id" invisible="1"/>
+                                        <field name="shipment_id" required="1" domain="[('head_id','=',parent.id)]" options="{'no_open': True,'no_create': 1, 'no_create_edit': 1}"/>
+                                        <field name="warehouse_received_date" required="1"/>
+                                        <field name="warehouse_received_amount" required="1"/>
+                                        <field name="warehouse_received_qty" required="1"/>
+                                        <field name="warehouse_received_note"/>
+                                    </tree>
+                                </field>
+                            </group>
+                        </page>
+                    </notebook>
+
+                    <separator string="Attachments" colspan="2"/>
+                    <group>
+                        <field attrs="{'readonly': [('state', 'not in', ['draft'])]}" name="original_lc_file" filename="original_lc_name"/>
+                        <field attrs="{'readonly': [('state', 'not in', ['draft'])]}" name="vendor_po_file" filename="vendor_po_name"/>
+                        <field attrs="{'readonly': [('state', 'not in', ['draft'])]}" name="bank_related_file" filename="bank_related_name"/>
+                        <field attrs="{'readonly': [('state', 'not in', ['draft'])]}" name="other_documents_file" filename="other_documents_name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+	<record id="purchase_order_lc_view_tree" model="ir.ui.view">
+         <field name="name">purchase.order.lc.tree</field>
+         <field name="model">purchase.order.lc</field>
+         <field name="arch" type="xml">
+             <tree decoration-success="(state in ('done'))"
+                decoration-info="(state in ('confirm'))"
+                decoration-muted="state in ('cancel')" delete="false" string="Purchase Order LC List">
+                 <field name="lc_no"/>
+                 <field name="po_id"/>
+                 <field name="vendor_id"/>
+                 <field name="bank_id"/>
+                 <field name="bank_branch_id"/>
+                 <field name="amount_total"/>
+                 <field name="lc_value"/>
+                 <field name="lc_margin"/>
+                 <field name="payable_amount"/>
+                 <field name="lc_opening_date"/>
+                 <field name="lc_payment_date"/>
+                 <field name="shipment_state"/>
+                 <field name="arrival_state"/>
+                 <field name="received_state"/>
+                 <field name="state"/>
+             </tree>
+         </field>
+     </record>
+
+    <record id="purchase_order_lc_search" model="ir.ui.view">
+         <field name="name">purchase.order.lc.search</field>
+         <field name="model">purchase.order.lc</field>
+        <field name="arch" type="xml">
+            <search string="Purchase Order LC">
+                 <field name="vendor_id"/>
+                 <field name="lc_no"/>
+                 <field name="bank_id"/>
+                 <field name="bank_branch_id"/>
+                 <field name="lc_value"/>
+                 <field name="po_value"/>
+                 <field name="lc_margin"/>
+                 <field name="payable_amount"/>
+                 <field name="lc_opening_date"/>
+                 <field name="lc_payment_date"/>
+                 <field name="shipment_state"/>
+                 <field name="arrival_state"/>
+                 <field name="received_state"/>
+                 <field name="state"/>
+           </search>
+        </field>
+    </record>
+
+	<record id="purchase_order_lc_action" model="ir.actions.act_window">
+        <field name="name">Purchase Order LC</field>
+        <field name="res_model">purchase.order.lc</field>
+        <field name="context">{}</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create Purchase Order LC
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="purchase_order_lc_menu" name="PO LC" action="purchase_order_lc_action" sequence="3"
+                  parent="purchase.menu_purchase_root"/>
+
+</odoo>

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <report
+        id="product_wise_service_report_tmpl"
+        string="Product Wise Customer Service Report"
+        model="product.wise.service.report.wizard"
+        report_type="qweb-pdf"
+        name="service_ogroni_gdl.product_wise_service_report"
+        file="service_ogroni_gdl.product_wise_service_report"
+        />
+
+    <template id="product_wise_service_report">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style type="text/css">
+                        table {
+                            font-family: arial, sans-serif;
+                            border-collapse: collapse;
+                            width: 100%;
+                        }
+
+                        td, th {
+                            border: 1px solid #dddddd;
+                            padding: 5px;
+                        }
+
+                        th{
+                            background: #90ee90;
+                            text-align: center;
+                        }
+
+                        <!--
+                        tr:nth-child(even) {
+                            background-color: #dddddd;
+                        }
+                        -->
+
+                    </style>
+
+                    <div class="oe_structure"/>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2 style="color: green; text-align: center;">Product Wise Customer Service Report: (From: <t t-esc="start_date"/> To: <t t-esc="end_date"/>)</h2>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="align-middle"><strong>Customer</strong></th>
+                                    <th class="align-middle"><strong>Date</strong></th>
+                                    <th class="align-middle"><strong>Invoice</strong></th>
+                                    <th class="align-middle"><strong>Salesperson</strong></th>
+                                    <th class="align-middle"><strong>Description</strong></th>
+                                    <th class="align-middle"><strong>Qty</strong></th>
+                                    <th class="align-middle"><strong>Unit Price</strong></th>
+                                    <th class="align-middle"><strong>Total Price</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="old_partner_name" t-value=""/>
+                                <t t-set="invoice_name" t-value=""/>
+                                <t t-foreach="csr" t-as="o">
+                                    <t t-if="old_partner_name != o['customer_name']">
+                                        <tr>
+                                            <td class="text-left" style="border-style:none !important; background-color: #dddddd;">
+                                                <strong><t t-esc="o['customer_name']"/></strong>
+                                            </td>
+                                            <td class="text-center" style="border-style:none !important; background-color: #dddddd;">
+                                            </td>
+                                            <td class="text-center" style="border-style:none !important; background-color: #dddddd;">
+                                            </td>
+                                            <td class="text-center" style="border-style:none !important; background-color: #dddddd;">
+                                            </td>
+                                            <td style="border-style:none !important; background-color: #dddddd;">
+                                            </td>
+                                            <td class="text-center" style="border-style:none !important; background-color: #dddddd;">
+                                            </td>
+                                            <td class="text-center" style="border-style:none !important; background-color: #dddddd;">
+                                            </td>
+                                            <td class="text-center" style="border-style:none !important; background-color: #dddddd;">
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <t t-if="invoice_name != o['invoice_name']">
+                                        <tr>
+                                            <td class="text-center" style="border-style:none !important;">
+                                            </td>
+                                            <td class="text-center" style="border-style:none !important;">
+                                                <t t-esc="o['invoice_date']"/>
+                                            </td>
+                                            <td class="text-center" style="border-style:none !important;">
+                                                <t t-esc="o['invoice_name']"/>
+                                            </td>
+                                            <td class="text-center" style="border-style:none !important;">
+                                                <t t-esc="o['salesperson']"/>
+                                            </td>
+                                            <td style="border-style:none !important;">
+                                            </td>
+                                            <td class="text-center" style="border-style:none !important;">
+                                            </td>
+                                            <td class="text-center" style="border-style:none !important;">
+                                            </td>
+                                            <td class="text-center" style="border-style:none !important;">
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <t t-if="invoice_name != o['invoice_name'] or invoice_name == o['invoice_name']">
+                                        <tr>
+                                            <td class="text-center" style="border-style:none !important;">
+                                            </td>
+                                            <td class="text-center" style="border-style:none !important;">
+                                            </td>
+                                            <td class="text-center" style="border-style:none !important;">
+                                            </td>
+                                            <td class="text-center" style="border-style:none !important;">
+                                            </td>
+                                            <td style="border-style:none !important;">
+                                                <t t-esc="o['product_name']"/>
+                                            </td>
+                                            <td class="text-center" style="border-style:none !important;">
+                                                <t t-esc="o['quantity']"/> <t t-esc="o['uom']"/>
+                                            </td>
+                                            <td class="text-center" style="border-style:none !important;">
+                                                <t t-esc="o['price_unit']"/>
+                                            </td>
+                                            <td class="text-center" style="border-style:none !important;">
+                                                <t t-esc="o['total_price']"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <t t-set="old_partner_name" t-value="o['customer_name']"/>
+                                    <t t-set="invoice_name" t-value="o['invoice_name']"/>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

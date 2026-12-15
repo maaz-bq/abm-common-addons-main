@@ -1,0 +1,7 @@
+from . import po_lc
+from . import po_cost_particulars,inherited_purchase_order_inherit_custom_po_lc,inherited_product_inherit_custom_po_lc,inherited_stock_quant_inherit_custom_po_lc
+from . import inherited_account_move_inherit_custom_po_lc
+from . import inherited_stock_picking_inherit_custom_po_lc
+from . import inherited_stock_valuation_layer_inherit_custom_stock
+from . import inherited_stock_move_line_inherit_custom_po_lc
+

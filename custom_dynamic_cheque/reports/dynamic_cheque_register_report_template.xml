@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+		 <record id="paperformat_register_cheque_report_view_qweb" model="report.paperformat">
+            <field name="name">Dynamic cheque</field>
+            <field name="default" eval="True"/>
+            <field name="format">custom</field>
+			<field name="page_height">87</field>
+            <field name="page_width">187</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">0</field>
+            <field name="margin_bottom">10</field>
+            <field name="margin_left">10</field>
+            <field name="margin_right">10</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">3</field>
+            <field name="dpi">90</field>
+        </record>
+
+		<report id="dynamic_cheque_register_print_report_action"
+				model="dynamic.cheque.register.report.wizard"
+			    string="Print Dynamic Cheque"
+                name="custom_dynamic_cheque.report_dynamic_check_register_print"
+			    file="custom_dynamic_cheque.report_dynamic_check_register_print"
+                paperformat="custom_dynamic_cheque.paperformat_register_cheque_report_view_qweb"
+                report_type="qweb-pdf" />
+
+
+		<template id="assests_backend" name="report_assest" inherit_id="web.assets_frontend">
+			<xpath expr="." position="inside">
+				<link rel="stylesheet" href="/custom_dynamic_cheque/static/src/css/custom.css"/>
+			</xpath>
+		</template>
+
+		<template id = "dynamic_check_print_wizard">
+			 <t t-call="web.basic_layout">
+	            <style type="text/css">
+	                @font-face {
+		                font-family: 'MICR';
+		                src: local('MICR'),
+		                url(/custom_dynamic_cheque/static/src/fonts/MICR.otf)format('truetype');
+	                }
+	                .font_class {
+	                	font-family: "MICR";
+	                }
+	            </style>
+
+				 <t t-set="cheque_format" t-value="cheque_format"/>
+				<div style="margin-top:0px; position:absolute;font-family:Times New Roman, Times, serif;">
+					<br/>
+					<div t-att-style="'margin-left:' + str(cheque_format['left_margin']) + 'px;' + 'width:100%;' + 'margin-top:8px;'">
+						<div style="text-align: left; margin-left: 100px; font-size:35px">
+							<b>
+								<span t-esc="cheque_info['cheque_number']"/>
+							</b>
+						</div>
+					</div>
+					<br/>
+					<div class="row col-12" t-att-style="'font-weight: bold;' + 'text-transform:uppercase;'+'margin-top:' + str(cheque_format['fl_top_margin']) + 'px;' + 'margin-left:65px;'" >
+						<div class="col-8 ac_pay" style="margin-top:87px;margin-left:5px" >
+                            <!--vendor name-->
+                            <div>
+                                <span t-esc="partner_name"
+                                      t-att-style="'font-size:' + str(cheque_format['sc_font_size']) + 'px;'+'margin-top:' + str(cheque_format['fl_top_margin']) +
+                                       'px;'+ 'px;'+'width:' + str(cheque_format['fl_width']) + 'px;'"/>
+                            </div>
+                             <!--amount in word-->
+                            <div  style="margin-top:35px;margin-left:45px">
+                                <span  t-esc="symbol_name" t-att-style="'font-size:' + str(cheque_format['af_font_size']) + 'px;'+'margin-top:' + str(cheque_format['fl_top_margin']) + 'px;'+'margin-left:' + str(cheque_format['fl_left_margin']) + 'px;'"/>
+                                <span t-esc="amount_in_word"
+                                      t-att-style="'font-size:' + str(cheque_format['sc_font_size']) + 'px;'+'margin-top:' + str(cheque_format['fl_top_margin']) +
+                                       'px;'+ 'px;'+'width:' + str(cheque_format['fl_width']) + 'px;'"/>
+                                <span t-att-style="'font-size:' + str(cheque_format['sc_font_size']) + 'px;'+'margin-top:' + str(cheque_format['fl_top_margin']) + 'px;'+ 'px;'+'width:' + str(cheque_format['fl_width']) + 'px;'"/>
+                            </div>
+						</div>
+						<div class="col-4" style="margin-bottom:25px;margin-top:160px;margin-left:100px;font-size:40px" >
+							<span t-esc="'{:,.2f}'.format(cheque_info['amount'])"/>
+						</div>
+					</div>
+					<br/>
+				</div>
+	        </t>
+		</template>
+
+		<template id="report_dynamic_check_register_print">
+			<t t-call="web.html_container">
+				<div class="page">
+					<t t-call="custom_dynamic_cheque.dynamic_check_print_wizard"/>
+				</div>
+			</t>
+		</template>
+
+
+
+        <!-- previous code for backup ============================-->
+<!--		<record id="dynamic_cheque_register_print_report_action" model="ir.actions.report">-->
+<!--	        <field name="name">Print Dynamic Cheque</field>-->
+<!--	        <field name="model">cheque.book.account.details</field>-->
+<!--	        <field name="report_type">qweb-pdf</field>-->
+<!--	        <field name="report_name">custom_dynamic_cheque.report_dynamic_check_register_print</field>-->
+<!--	        <field name="report_file">custom_dynamic_cheque.report_dynamic_check_register_print</field>-->
+<!--	        <field name="binding_model_id" ref=""/>-->
+<!--	    </record>-->
+<!--		<template id="assests_backend" name="report_assest" inherit_id="web.assets_frontend">-->
+<!--			<xpath expr="." position="inside">-->
+<!--				<link rel="stylesheet" href="/custom_dynamic_cheque/static/src/css/custom.css"/>-->
+<!--			</xpath>-->
+<!--		</template>-->
+<!--		<template id = "dynamic_check_print_wizard">-->
+<!--			 <t t-call="web.basic_layout">-->
+<!--	            <style type="text/css">-->
+<!--	                @font-face {-->
+<!--		                font-family: 'MICR';-->
+<!--		                src: local('MICR'),-->
+<!--		                url(/custom_dynamic_cheque/static/src/fonts/MICR.otf)format('truetype');-->
+<!--	                }-->
+<!--	                .font_class {-->
+<!--	                	font-family: "MICR";-->
+<!--	                }-->
+<!--	            </style>-->
+
+<!--&lt;!&ndash;				 <span t-esc="cheque_format['name']"/>&ndash;&gt;-->
+<!--				 <t t-set="cheque_format" t-value="cheque_format"/>-->
+<!--&lt;!&ndash;				 <span t-esc="cheque_format['name']" />&ndash;&gt;-->
+<!--&lt;!&ndash;				 <span t-esc="cheque_format['id']" />&ndash;&gt;-->
+<!--&lt;!&ndash;				 <span t-esc="cheque_format" />&ndash;&gt;-->
+<!--&lt;!&ndash;	            <table class="table" style="margin-top:50px; position:absolute;font-family:Times New Roman, Times, serif;font-size:20px;">&ndash;&gt;-->
+<!--&lt;!&ndash;	                <tbody class="sale_tbody">&ndash;&gt;-->
+<!--&lt;!&ndash;	                    <t t-foreach="get_account_invoice(payment)" t-as="line">&ndash;&gt;-->
+<!--&lt;!&ndash;	                        <tr>&ndash;&gt;-->
+<!--&lt;!&ndash;	                            <td class="text-right" style="width:12%;font-family:Times New Roman, Times, serif;">&#160;</td>&ndash;&gt;-->
+<!--&lt;!&ndash;	                            <td class="text-left" style="width:12%;font-family:Times New Roman, Times, serif;">&ndash;&gt;-->
+<!--&lt;!&ndash;	                            	<span t-esc="line.ref" />&ndash;&gt;-->
+<!--&lt;!&ndash;	                            </td>&ndash;&gt;-->
+<!--&lt;!&ndash;	                            <td class="text-left" style="width:17%;font-family:Times New Roman, Times, serif;">&ndash;&gt;-->
+<!--&lt;!&ndash;	                            	<span t-esc="line.name" />&ndash;&gt;-->
+<!--&lt;!&ndash;	                            </td>&ndash;&gt;-->
+<!--&lt;!&ndash;	                            <td class="text-left" style="width:12%;font-family:Times New Roman, Times, serif;">&ndash;&gt;-->
+<!--&lt;!&ndash;	                            	<span t-esc="line.invoice_date" />&ndash;&gt;-->
+<!--&lt;!&ndash;	                            </td>&ndash;&gt;-->
+<!--&lt;!&ndash;	                            <td class="text-center" style="width:17%;font-family:Times New Roman, Times, serif;">&ndash;&gt;-->
+<!--&lt;!&ndash;	                            	<span t-esc="'{:,.2f}'.format(line.amount_total)" />&ndash;&gt;-->
+<!--&lt;!&ndash;	                            </td>&ndash;&gt;-->
+<!--&lt;!&ndash;	                            <td class="text-right" style="width:12%;font-family:Times New Roman, Times, serif;">&#160;</td>&ndash;&gt;-->
+<!--&lt;!&ndash;	                            <td class="text-right" style="width:18%;font-family:Times New Roman, Times, serif;">&#160;</td>&ndash;&gt;-->
+<!--&lt;!&ndash;	                        </tr>&ndash;&gt;-->
+<!--&lt;!&ndash;	                    </t>&ndash;&gt;-->
+<!--&lt;!&ndash;	                </tbody>&ndash;&gt;-->
+<!--&lt;!&ndash;	            </table>&ndash;&gt;-->
+<!--				<div style="margin-top:10px; position:absolute;font-family:Times New Roman, Times, serif;">-->
+<!--&lt;!&ndash;					<div style="padding:10px;max-width:10%;float:left;">&ndash;&gt;-->
+<!--&lt;!&ndash;						<img t-att-src="'data:image/png;base64,%s' % to_text(cheque_format['company_image_medium'])" style="max-width:120%;height:100px;"/>&ndash;&gt;-->
+<!--&lt;!&ndash;					</div>&ndash;&gt;-->
+<!--					<div style="float:left;margin-top:10px;">-->
+<!--						<t t-if="cheque_format['comapny_name'] == True">-->
+<!--							<b><span t-esc="cheque_format['cn_company_name']" t-att-style="'font-size:' + str(cheque_format['comp_font_size']) + 'px;'+'margin-left:' + str(cheque_format['comp_left_margin']) + 'px;'+ 'margin-bottom: 50px;' + 'align:left;'" /></b>-->
+<!--							<br/>-->
+<!--							<span t-esc="cheque_format['cn_street']" t-att-style="'font-size:' + str(cheque_format['comp_font_size']) + 'px;'+'margin-top:' + str(cheque_format['comp_top_margin']) + 'px;'+'margin-left:' + str(cheque_format['comp_left_margin']) + 'px;'" />-->
+<!--							<br/>-->
+<!--							<span t-esc="cheque_format['cn_street2']" t-att-style="'font-size:' + str(cheque_format['comp_font_size']) + 'px;'+'margin-top:' + str(cheque_format['comp_top_margin']) + 'px;'+'margin-left:' + str(cheque_format['comp_left_margin']) + 'px;'" />-->
+<!--							<br/>-->
+<!--							<span t-esc="cheque_format['cn_phone']" t-att-style="'font-size:' + str(cheque_format['comp_font_size']) + 'px;'+'margin-top:' + str(cheque_format['comp_top_margin']) + 'px;'+'margin-left:' + str(cheque_format['comp_left_margin']) + 'px;'" />-->
+<!--							<br/>-->
+<!--							<span t-esc="cheque_format['cn_fax']" t-att-style="'font-size:' + str(cheque_format['comp_font_size']) + 'px;'+'margin-top:' + str(cheque_format['comp_top_margin']) + 'px;'+'margin-left:' + str(cheque_format['comp_left_margin']) + 'px;'" />-->
+<!--							<br/>-->
+<!--						</t>-->
+<!--					</div>-->
+<!--					<br/>-->
+<!--					<div t-att-style="'margin-left:' + str(cheque_format['left_margin']) + 'px;' + 'width:100%;' + 'margin-top:30px;'">-->
+<!--						<div style="text-align: left; margin-left: 220px; font-size:35px">-->
+<!--							<b>-->
+<!--								<span t-esc="cheque_info['cheque_number']"/>-->
+<!--							</b>-->
+<!--						</div>-->
+
+<!--&lt;!&ndash;						<table>&ndash;&gt;-->
+<!--&lt;!&ndash;							<tbody>&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;								<td style="padding-left:20px;text-align:right;">&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;									<b>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;										<span t-esc="cheque_info['cheque_date']" t-att-style="'font-size:' + str(cheque_format['font_size']) + 'px;'+'margin-top:' + str(cheque_format['top_margin']) + 'px;' + 'display: inline-block' + 'margin: 0px;' + 'margin-left:2px;'"></span>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;									</b>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;								</td>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;								<td style="padding-left:165px;text-align:right;">&ndash;&gt;-->
+<!--&lt;!&ndash;									<b>&ndash;&gt;-->
+<!--&lt;!&ndash;										<span t-esc="cheque_info['cheque_number']" t-att-style="'font-size:' + str(cheque_format['font_size']) + 'px;'+'margin-top:' + str(cheque_format['top_margin']) +'px;' + 'display: inline-block'+ 'margin: 0px;'" />&ndash;&gt;-->
+<!--&lt;!&ndash;									</b>&ndash;&gt;-->
+<!--&lt;!&ndash;								</td>&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;								<td style="padding-left:125px;max-width: 40em;text-align:center;">&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;									<b>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;	 									<t t-if="cheque_format['af_currency_symbol'] == True and cheque_format['af_currency_symbol_position'] == 'before'">&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;											<span t-esc="symbol" />&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;										</t>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;										<span t-esc="'{:,.2f}'.format(cheque_info['amount'])" t-att-style="'font-size:' + str(cheque_format['font_size']) + 'px;'+'margin-top:' + str(cheque_format['af_top_margin']) + 'px;'+'margin-left:' + str(cheque_format['af_left_margin']) + 'px;'+'width:' + str(cheque_format['af_width']) + 'px;'"/>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;										<t t-if="cheque_format['af_currency_symbol'] == True and cheque_format['af_currency_symbol_position'] == 'after'">&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;											<span t-esc="symbol" />&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;										</t>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;									</b>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;								</td>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;							</tbody>&ndash;&gt;-->
+<!--&lt;!&ndash;						</table>&ndash;&gt;-->
+<!--					</div>-->
+<!--&lt;!&ndash;					<div class="row" t-att-style="'margin-top:' + str(cheque_format['ac_top_margin']) + 'px;'+ 'px;'+'margin-bottom :'+'0 px;'">&ndash;&gt;-->
+<!--&lt;!&ndash;						<div class="col-12">&ndash;&gt;-->
+<!--&lt;!&ndash;							<t t-if="cheque_format['ac_pay'] == True">&ndash;&gt;-->
+<!--&lt;!&ndash;							<span t-att-style="'font-size:' + str(cheque_format['ac_font_size']) + 'px;'+'margin-top:' + str(cheque_format['ac_top_margin']) + 'px;'+'margin-left:' + str(cheque_format['ac_left_margin']) + 'px;'+'text-decoration: underline overline;'+'font-family: Palatino, serif;' + 'px;'"> A/C Pay </span>&ndash;&gt;-->
+<!--&lt;!&ndash;							</t>&ndash;&gt;-->
+<!--&lt;!&ndash;						</div>&ndash;&gt;-->
+<!--&lt;!&ndash;					</div>&ndash;&gt;-->
+<!--					<br/>-->
+<!--					<div class="row col-12" t-att-style="'font-weight: bold;' + 'text-transform:uppercase;'+'margin-top:' + str(cheque_format['fl_top_margin']) + 'px;' + 'margin-left:65px;'" >-->
+<!--						<div class="col-8 ac_pay" style="margin-bottom:25px;margin-top:190px;margin-left:60px" >-->
+<!--							<t t-if="cheque_format['sc_currency_name'] == True and cheque_format['sc_currency_name_position'] == 'before'">-->
+<!--								<span  t-esc="symbol_name" t-att-style="'font-size:' + str(cheque_format['af_font_size']) + 'px;'+'margin-top:' + str(cheque_format['fl_top_margin']) + 'px;'+'margin-left:' + str(cheque_format['fl_left_margin']) + 'px;'"/>-->
+<!--								<span t-esc="amount_in_word"-->
+<!--									  t-att-style="'font-size:' + str(cheque_format['sc_font_size']) + 'px;'+'margin-top:' + str(cheque_format['fl_top_margin']) +-->
+<!--									   'px;'+ 'px;'+'width:' + str(cheque_format['fl_width']) + 'px;'"/>-->
+<!--							</t>-->
+<!--&lt;!&ndash;							<span t-if="get_amount_in_word_line(payment,cheque_format)">&ndash;&gt;-->
+<!--&lt;!&ndash;								<span t-esc="get_amount_in_word_line(payment,cheque_format)['first_line'] or ''"  t-att-style="'font-size:' + str(cheque_format['sc_font_size']) + 'px;'+'margin-top:' + str(cheque_format['fl_top_margin']) + 'px;'+ 'px;'+'width:' + str(cheque_format['fl_width']) + 'px;'"/>&ndash;&gt;-->
+<!--&lt;!&ndash;								<t t-if="cheque_format['sc_currency_name'] == True and cheque_format['sc_currency_name_position'] == 'after'">&ndash;&gt;-->
+<!--&lt;!&ndash;									<span  t-esc="symbol_name" t-att-style="'font-size:' + str(cheque_format['af_font_size']) + 'px;'+'margin-top:' + str(cheque_format['fl_top_margin']) + 'px;'+'margin-left:' + str(cheque_format['fl_left_margin']) + 'px;'"/>&ndash;&gt;-->
+<!--&lt;!&ndash;								</t>&ndash;&gt;-->
+<!--&lt;!&ndash;								<br/><br/>&ndash;&gt;-->
+<!--&lt;!&ndash;								<t t-if="get_amount_in_word_line(payment,cheque_format)['second_line']">&ndash;&gt;-->
+<!--&lt;!&ndash;									<span t-esc="get_amount_in_word_line(payment,cheque_format)['second_line']" t-att-style="'font-size:' + str(cheque_format['sc_font_size']) + 'px;'+'margin-top:' + str(cheque_format['sc_top_margin']) + 'px;'+'margin-left:' + str(cheque_format['sc_left_margin']) + 'px;'+'width:' + str(cheque_format['sc_width']) + 'px;'" />&ndash;&gt;-->
+<!--&lt;!&ndash;									<t t-if="cheque_format['sc_currency_name'] == True and cheque_format['sc_currency_name_position'] == 'after'">&ndash;&gt;-->
+<!--&lt;!&ndash;										<span  t-esc="symbol_name" t-att-style="'font-size:' + str(cheque_format['af_font_size']) + 'px;'+'margin-top:' + str(cheque_format['fl_top_margin']) + 'px;'+'margin-left:' + str(cheque_format['fl_left_margin']) + 'px;'"/>&ndash;&gt;-->
+<!--&lt;!&ndash;									</t>&ndash;&gt;-->
+<!--&lt;!&ndash;								</t>&ndash;&gt;-->
+<!--&lt;!&ndash;							</span>&ndash;&gt;-->
+<!--							<span t-att-style="'font-size:' + str(cheque_format['sc_font_size']) + 'px;'+'margin-top:' + str(cheque_format['fl_top_margin']) + 'px;'+ 'px;'+'width:' + str(cheque_format['fl_width']) + 'px;'"/>-->
+<!--						</div>-->
+<!--						<div class="col-4" style="margin-bottom:25px;margin-top:200px;margin-left:60px;font-size:40px" >-->
+<!--							<span t-esc="'{:,.2f}'.format(cheque_info['amount'])"/>-->
+<!--						</div>-->
+<!--					</div>-->
+<!--&lt;!&ndash;					<div class="row" t-att-style="'margin-top:' + str(cheque_format['payee_top_margin']) + 'px;'+ 'font-weight: bold;'" >&ndash;&gt;-->
+<!--&lt;!&ndash;						<div class="col-12">&ndash;&gt;-->
+<!--&lt;!&ndash;							<span t-esc="partner_record['name']" t-att-style="'font-size:' + str(cheque_format['payee_font_size']) + 'px;'+'margin-top:' + str(cheque_format['payee_top_margin']) + 'px;'+'margin-left:' + str(cheque_format['payee_left_margin']) + 'px;'+'width:' + str(cheque_format['payee_width']) + 'px;'"/><br />&ndash;&gt;-->
+<!--&lt;!&ndash;							<span t-esc="partner_record['street']" t-att-style="'font-size:' + str(cheque_format['payee_font_size']) + 'px;'+'margin-top:' + str(cheque_format['payee_top_margin']) + 'px;'+'margin-left:' + str(cheque_format['payee_left_margin']) + 'px;'+'width:' + str(cheque_format['payee_width']) + 'px;'"/>&ndash;&gt;-->
+<!--&lt;!&ndash;							<span t-if="partner_record['street2']">&ndash;&gt;-->
+<!--&lt;!&ndash;								<br />&ndash;&gt;-->
+<!--&lt;!&ndash;								<span t-esc="partner_record['street2']" t-att-style="'font-size:' + str(cheque_format['payee_font_size']) + 'px;'+'margin-top:' + str(cheque_format['payee_top_margin']) + 'px;'+'margin-left:' + str(cheque_format['payee_left_margin']) + 'px;'+'width:' + str(cheque_format['payee_width']) + 'px;'"/>&ndash;&gt;-->
+<!--&lt;!&ndash;							</span>&ndash;&gt;-->
+<!--&lt;!&ndash;							<br />&ndash;&gt;-->
+<!--&lt;!&ndash;							<span t-esc="partner_record['city']" t-att-style="'font-size:' + str(cheque_format['payee_font_size']) + 'px;'+'margin-top:' + str(cheque_format['payee_top_margin']) + 'px;'+'margin-left:' + str(cheque_format['payee_left_margin']) + 'px;'+'width:' + str(cheque_format['payee_width']) + 'px;'"/>&#160;,&ndash;&gt;-->
+<!--&lt;!&ndash;							<span t-esc="partner_record['zip']" t-att-style="'font-size:' + str(cheque_format['payee_font_size']) + 'px;'"/>&ndash;&gt;-->
+<!--&lt;!&ndash;							<br />&ndash;&gt;-->
+<!--&lt;!&ndash;							<span t-esc="country_name" t-att-style="'font-size:' + str(cheque_format['payee_font_size']) + 'px;'+'margin-top:' + str(cheque_format['payee_top_margin']) + 'px;'+'margin-left:' + str(cheque_format['payee_left_margin']) + 'px;'+'width:' + str(cheque_format['payee_width']) + 'px;'"/>&ndash;&gt;-->
+<!--&lt;!&ndash;						</div>&ndash;&gt;-->
+<!--&lt;!&ndash;					</div>&ndash;&gt;-->
+<!--					<br/>-->
+<!--&lt;!&ndash;					<div t-att-style="'margin-left:' + str(cheque_format['sb_left_margin']) + 'px;' + ' width: 40%;' + 'margin-top:-70px;'">&ndash;&gt;-->
+<!--&lt;!&ndash;						<img t-att-src="'data:image/png;base64,%s' % to_text(cheque_format['sign_image_medium'])" style="height:auto; max-width:40%;"/>&ndash;&gt;-->
+<!--&lt;!&ndash;					</div>&ndash;&gt;-->
+<!--&lt;!&ndash;					<div class="font_class" style="width:100%;text-align:center;margin-top:20px;">&ndash;&gt;-->
+<!--&lt;!&ndash;						<span class="font_value" t-esc="get_check_micr_font(cheque_format, payment)['first_line']" style="width: 100%;text-align: center;font-size:40px;"/>&ndash;&gt;-->
+<!--&lt;!&ndash;						<span class="font_value" t-esc="get_check_micr_font(cheque_format, payment)['second_line']" style="margin-left:-10px;width: 100%;text-align: center;font-size:40px;"/>&ndash;&gt;-->
+<!--&lt;!&ndash;					</div>&ndash;&gt;-->
+<!--				</div>-->
+<!--	        </t>-->
+<!--		</template>-->
+<!--		<template id="report_dynamic_check_register_print">-->
+<!--			<t t-call="web.html_container">-->
+<!--				<div class="page">-->
+<!--					<t t-call="custom_dynamic_cheque.dynamic_check_print_wizard"/>-->
+<!--				</div>-->
+<!--			</t>-->
+<!--		</template>-->
+
+
+
+    </data>
+</odoo>

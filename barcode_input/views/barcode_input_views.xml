@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_barcode_input_scan_page" model="ir.actions.client">
+        <field name="name">Barcode Input</field>
+        <field name="tag">barcode_input.scan_page</field>
+        <field name="target">fullscreen</field>
+    </record>
+
+    <menuitem
+        id="menu_barcode_input"
+        action="action_barcode_input_scan_page"
+        name="Barcode Input"
+        sequence="50"
+        parent="mrp.menu_mrp_manufacturing" />
+
+    <record id="action_barcode_input_qc_check_page" model="ir.actions.client">
+        <field name="name">QC Check</field>
+        <field name="tag">barcode_input.qc_check_page</field>
+        <field name="target">fullscreen</field>
+    </record>
+
+    <menuitem
+        id="menu_barcode_input_qc_check"
+        action="action_barcode_input_qc_check_page"
+        name="QC Check"
+        sequence="51"
+        parent="mrp.menu_mrp_manufacturing" />
+
+</odoo>

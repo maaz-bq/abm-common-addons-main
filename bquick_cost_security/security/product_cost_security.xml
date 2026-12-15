@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <!-- security groups -->
+    <record model="res.groups" id="group_stock_cost_manager">
+        <field name="name">Stock Cost Manager</field>
+        <field name="category_id" ref="base.module_category_hidden" />
+        <field name="users" eval="[(4, ref('base.user_root'))]" />
+    </record>
+
+    <record model="res.groups" id="group_purchase_cost_manager">
+        <field name="name">Purchase Cost Manager</field>
+        <field name="category_id" ref="base.module_category_hidden" />
+        <field name="users" eval="[(4, ref('base.user_root'))]" />
+    </record>
+
+    <record model="res.groups" id="group_mrp_cost_manager">
+        <field name="name">Manufacturing Cost Manager</field>
+        <field name="category_id" ref="base.module_category_hidden" />
+        <field name="users" eval="[(4, ref('base.user_root'))]" />
+    </record>
+</odoo>

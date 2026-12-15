@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="partner_movement_report_id" model="ir.actions.report">
+            <field name="name">Partner Movement Report</field>
+            <field name="model">partner.movement.report.wizard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">custom_hr_report.partner_movement_report</field>
+            <field name="report_file">custom_hr_report.partner_movement_report</field>
+            <field name="binding_model_id" ref="custom_hr_report.model_partner_movement_report_wizard" />
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="partner_movement_report">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            table, th, tr, td{
+                            background: white !important;
+                            border: 1px solid black !important;
+                            }
+                        </style>
+                        <div class="oe_structure" />
+                        <div>
+                            <h4 class="text-center head_font_color">
+                                <strong>Partner Movement Report</strong>
+                            </h4>
+                            <p>
+                                <span>Date: </span>
+                                <span t-esc="date" />
+                            </p>
+                        </div>
+                        <table
+                            style="border-collapse: collapse;width: 100%; margin-top: 0.75em; margin-bottom: 0.75em;">
+                            <tbody class="consumed_body">
+                                <t t-if="csr">
+                                <t t-set="current_partner_id" t-value="csr[0]['employee_id'][0]" />
+                                <tr>
+                                    <td colspan="3"></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center align-middle" colspan="2">
+                                        <span t-esc="csr[0]['employee_id'][1]" />
+                                    </td>
+                                    <td class="text-center align-middle">
+                                        <span t-esc="date" />
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="text-center align-middle bg_color font_color fw-bold">
+                                        <span>Time</span></td>
+                                    <td class="text-center align-middle bg_color font_color fw-bold">
+                                        <span>Area</span></td>
+                                    <td class="text-center align-middle bg_color font_color fw-bold">
+                                        <span>Notes</span></td>
+                                </tr>
+                                <t t-foreach="csr" t-as="line">
+                                    <t t-if="line['employee_id'][0] != current_partner_id">
+                                        <tr>
+                                            <td colspan="3"></td>
+                                        </tr>
+                                        <t t-set="current_partner_id" t-value="line['employee_id'][0]" />
+                                        <tr>
+                                            <td class="text-center align-middle" colspan="2">
+                                                <span t-esc="line['employee_id'][1]" />
+                                                <span> #</span>
+                                                <span t-esc="line['employee_id'][0]" />
+                                            </td>
+                                            <td class="text-center align-middle">
+                                                <span t-esc="date" />
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center align-middle bg_color font_color fw-bold">
+                                                <span>Time</span></td>
+                                            <td class="text-center align-middle bg_color font_color fw-bold">
+                                                <span>Area</span></td>
+                                            <td class="text-center align-middle bg_color font_color fw-bold">
+                                                <span>Notes</span></td>
+                                        </tr>
+                                    </t>
+                                    <tr>
+                                        <td class="text-center align-middle">
+                                            <span t-esc="datetime.datetime.strptime(line['record_time'], '%Y-%m-%d %H:%M:%S').strftime('%H:%M')" />
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <span t-esc="line['area']" />
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <span t-esc="line['notes']" />
+                                        </td>
+                                    </tr>
+                                </t>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+dynamic_cheque,dynamic_cheque_user,custom_dynamic_cheque.model_dynamic_cheque,,1,1,1,1
+access_dynamic_cheque_wizard,access_dynamic_cheque_wizard,model_dynamic_cheque_wizard,,1,1,1,1
+access_dynamic_cheque_report_wizard,access_dynamic_cheque_report_wizard,model_dynamic_cheque_report_wizard,,1,1,1,1
+access_report_paperformat_cheque,access.report.paperformat.cheque,base.model_report_paperformat,,1,1,1,1
+access_cheque_book_account_type,access.cheque.book.account.type,model_cheque_book_account_type,,1,1,1,1
+access_cheque_book_accounts,access.cheque.book.accounts,model_cheque_book_accounts,,1,1,1,1
+access_cheque_book_account_details,access.cheque.book.account.details,model_cheque_book_account_details,,1,1,1,1
+access_cheque_book_history,access.cheque.book.history,model_cheque_book_history,,1,1,1,1
+access_receipt_cheque_book,access.receipt.cheque.book,model_receipt_cheque_book,,1,1,1,1
+access_receipt_cheque_book_line,access.receipt.cheque.book.line,model_receipt_cheque_book_line,,1,1,1,1
+access_dynamic_cheque,access.dynamic.cheque,model_dynamic_cheque,,1,1,1,1
+
+
+
+
+

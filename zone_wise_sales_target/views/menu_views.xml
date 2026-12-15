@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Sales Management (sale.sale_menu_root) -->
+    <menuitem id="menu_zone_wise_sales_target_root"
+              name="Zone Wise Sales Targets"
+              parent="sale.sale_menu_root"
+              sequence="65"
+              groups="zone_wise_sales_target.group_zone_sales_target_user"/>
+
+    <!-- Targets -->
+    <menuitem id="menu_zone_wise_sales_target_sales"
+              name="Sales Targets"
+              parent="menu_zone_wise_sales_target_root"
+              action="action_sales_zone_target_sales"
+              sequence="10"
+              groups="zone_wise_sales_target.group_zone_sales_target_user"/>
+
+    <menuitem id="menu_zone_wise_sales_target_collection"
+              name="Collection Targets"
+              parent="menu_zone_wise_sales_target_root"
+              action="action_sales_zone_target_collection"
+              sequence="20"
+              groups="zone_wise_sales_target.group_zone_sales_target_user"/>
+
+    <menuitem id="menu_zone_wise_sales_target_all"
+              name="All Targets"
+              parent="menu_zone_wise_sales_target_root"
+              action="action_sales_zone_target_all"
+              sequence="30"
+              groups="zone_wise_sales_target.group_zone_sales_target_user"/>
+
+    <!-- Dashboard (hidden until wizard feature is finalized)
+    <menuitem id="menu_zone_wise_sales_target_dashboard"
+              name="Achievement Dashboard"
+              parent="menu_zone_wise_sales_target_root"
+              action="action_achievement_dashboard_wizard"
+              sequence="40"
+              groups="zone_wise_sales_target.group_zone_sales_target_user"/>
+    -->
+
+    <!-- Reporting -->
+    <menuitem id="menu_zone_wise_sales_target_reporting"
+              name="Reporting"
+              parent="menu_zone_wise_sales_target_root"
+              sequence="50"
+              groups="zone_wise_sales_target.group_zone_sales_target_user"/>
+
+    <menuitem id="menu_zone_wise_sales_target_lines_by_zone"
+              name="Target Lines by Zone"
+              parent="menu_zone_wise_sales_target_reporting"
+              action="action_sales_zone_target_line_by_zone"
+              sequence="10"
+              groups="zone_wise_sales_target.group_zone_sales_target_user"/>
+
+    <menuitem id="menu_zone_wise_sales_target_lines_by_salesperson"
+              name="Target Lines by Salesperson"
+              parent="menu_zone_wise_sales_target_reporting"
+              action="action_sales_zone_target_line_by_salesperson"
+              sequence="20"
+              groups="zone_wise_sales_target.group_zone_sales_target_user"/>
+
+    <!-- Configuration -->
+    <menuitem id="menu_zone_wise_sales_target_config"
+              name="Configuration"
+              parent="menu_zone_wise_sales_target_root"
+              sequence="90"
+              groups="zone_wise_sales_target.group_zone_sales_target_manager"/>
+
+    
+
+</odoo>

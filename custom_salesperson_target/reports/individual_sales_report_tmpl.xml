@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+        <report id="individual_sales_report_id"
+				string="Individual Sales Report"
+				model="individual.sales.report.wizard"
+				report_type="qweb-pdf"
+				file="custom_salesperson_target.individual_sales_report_view"
+				name="custom_salesperson_target.individual_sales_report_view"
+        />
+
+		<template id="individual_sales_report_view">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            table, th, tr, td{
+                                background: white !important;
+                                border: 1px solid black !important;
+                                padding: 5px !important;
+                            }
+                        </style>
+                        <div class="oe_structure"/>
+                        <div class="text-center">
+                            <h5 class="text-center head_font_color">
+                                <strong><span>Top Sheet for Individual Sales</span></strong>
+                            </h5>
+                            <span><strong>Period: </strong><span t-esc="form['start_date']" t-options='{"widget": "date"}'/> to <span t-esc="form['end_date']" t-options='{"widget": "date"}'/></span>
+                        </div>
+                        <br/>
+                        <table style="border-collapse: collapse;width: 100%;" class="table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle bg_color font_color">Sl. No.</th>
+                                    <th class="text-center align-middle bg_color font_color">Name</th>
+                                    <th class="text-center align-middle bg_color font_color">Number of Invoices</th>
+                                    <th class="text-center align-middle bg_color font_color">Sales Value</th>
+                                </tr>
+                            </thead>
+                            <tbody class="consumed_tbody">
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-set="total_sales_value" t-value="0"/>
+                                <t t-foreach="sales_summary_list" t-as="line">
+                                    <tr>
+                                        <td class="text-center align-middle">
+                                            <span t-esc="sl_no"/>
+                                        </td>
+                                        <td class="text-left align-middle">
+                                            <span t-esc="line['salesperson']"/>
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <span t-esc="line['no_of_invoices']"/>
+                                        </td>
+                                        <td class="text-right align-middle">
+                                            <span t-esc="'{0:,.2f}'.format(line['sales_value'])"/>
+                                            <t t-set="total_sales_value" t-value="total_sales_value + line['sales_value']"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="sl_no" t-value="sl_no + 1"/>
+                                </t>
+                                <tr>
+                                    <td colspan="3" class="text-right"><strong>Total</strong></td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(total_sales_value)"/></strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p style="page-break-after: always;"/>
+                        <div class="text-center">
+                            <h5 class="text-center">
+                                <strong><span>Individual Sales Report</span></strong>
+                            </h5>
+                            <span><strong>Period: </strong><span t-esc="form['start_date']" t-options='{"widget": "date"}'/> to <span t-esc="form['end_date']" t-options='{"widget": "date"}'/></span>
+                        </div>
+                        <br/>
+                        <table style="border-collapse: collapse;width: 100%;" class="table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle bg_color font_color">Sl. No.</th>
+                                    <th class="text-center align-middle bg_color font_color">Particulars</th>
+                                    <th class="text-center align-middle bg_color font_color">Ref. Person</th>
+                                    <th class="text-center align-middle bg_color font_color">Inv. Number</th>
+                                    <th class="text-center align-middle bg_color font_color">Date</th>
+                                    <th class="text-center align-middle bg_color font_color">Total Sales</th>
+                                </tr>
+                            </thead>
+                            <tbody class="consumed_tbody">
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-set="salesperson_id" t-value="0"/>
+                                <t t-set="total_sales_value" t-value="0"/>
+                                <t t-set="grand_sales_value" t-value="0"/>
+                                <t t-foreach="sales_details_list" t-as="line">
+                                    <t t-if="salesperson_id != 0 and salesperson_id != line['salesperson_id']">
+                                        <tr>
+                                            <td colspan="5" class="text-right align-middle">
+                                                <strong>Total</strong>
+                                            </td>
+                                            <td class="text-right">
+                                                <span t-esc="'{0:,.2f}'.format(total_sales_value)"/>
+                                            </td>
+                                        </tr>
+                                        <t t-set="total_sales_value" t-value="0"/>
+                                    </t>
+                                    <tr>
+                                        <td class="text-center align-middle">
+                                            <span t-esc="sl_no"/>
+                                        </td>
+                                        <td class="text-left align-middle">
+                                            <span t-esc="line['partner_name']"/>
+                                        </td>
+                                        <td class="text-left align-middle">
+                                            <span t-esc="line['salesperson']"/>
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <span t-esc="line['invoice_name']"/>
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <span t-esc="line['date']" t-options='{"widget": "date"}'/>
+                                        </td>
+                                        <td class="text-right align-middle">
+                                            <span t-esc="'{0:,.2f}'.format(line['sales_value'])"/>
+                                            <t t-set="total_sales_value" t-value="total_sales_value + line['sales_value']"/>
+                                            <t t-set="grand_sales_value" t-value="grand_sales_value + line['sales_value']"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="sl_no" t-value="sl_no + 1"/>
+                                    <t t-set="salesperson_id" t-value="line['salesperson_id']"/>
+                                </t>
+                                <tr>
+                                    <td colspan="5" class="text-right align-middle">
+                                        <strong>Total</strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="'{0:,.2f}'.format(total_sales_value)"/>
+                                    </td>
+                                </tr>
+                                <t t-set="total_sales_value" t-value="0"/>
+                                <tr>
+                                    <td colspan="5" class="text-right"><strong>Grand Total</strong></td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(grand_sales_value)"/></strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p style="page-break-after: always;"/>
+                        <div class="text-center">
+                            <h5 class="text-center">
+                                <strong><span>Individual Salesperson Ranking</span></strong>
+                            </h5>
+                            <span><strong>Period: </strong><span t-esc="form['start_date']" t-options='{"widget": "date"}'/> to <span t-esc="form['end_date']" t-options='{"widget": "date"}'/></span>
+                        </div>
+                        <br/>
+                        <table style="border-collapse: collapse;width: 100%;" class="table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle bg_color font_color">Salesperson</th>
+                                    <th class="text-center align-middle bg_color font_color">Target</th>
+                                    <th class="text-center align-middle bg_color font_color">Sale</th>
+                                    <th class="text-center align-middle bg_color font_color">Variance</th>
+                                    <th class="text-center align-middle bg_color font_color">Percentage</th>
+                                    <th class="text-center align-middle bg_color font_color">Total Collection</th>
+                                    <th class="text-center align-middle bg_color font_color">Total Due</th>
+                                    <th class="text-center align-middle bg_color font_color">Collection Percentage</th>
+                                </tr>
+                            </thead>
+                            <tbody class="consumed_tbody">
+                                <t t-foreach="salesperson_details_sales_list" t-as="line">
+                                    <tr>
+                                        <td class="text-left align-middle">
+                                            <span t-esc="line['salesperson']"/>
+                                        </td>
+                                        <td class="text-right align-middle">
+                                            <span t-esc="'{0:,.2f}'.format(line['target_amt'])"/>
+                                        </td>
+                                        <td class="text-right align-middle">
+                                            <span t-esc="'{0:,.2f}'.format(line['sales_value'])"/>
+                                        </td>
+                                        <td class="text-right align-middle">
+                                            <span t-esc="'{0:,.2f}'.format(line['variance'])"/>
+                                        </td>
+                                        <td class="text-right align-middle">
+                                            <span t-esc="'{0:,.2f}'.format(line['sale_perc'])"/>%
+                                        </td>
+                                        <td class="text-right align-middle">
+                                            <span t-esc="'{0:,.2f}'.format(line['total_collec'])"/>
+                                        </td>
+                                        <td class="text-right align-middle">
+                                            <span t-esc="'{0:,.2f}'.format(line['total_due'])"/>
+                                        </td>
+                                        <td class="text-right align-middle">
+                                            <span t-esc="'{0:,.2f}'.format(line['collec_perc'])"/>%
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+		</template>
+	</data>
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<record id="po_cost_particulars_view_tree" model="ir.ui.view">
+         <field name="name">purchase.order.cost.particulars.tree</field>
+         <field name="model">purchase.order.cost.particulars</field>
+         <field name="arch" type="xml">
+             <tree string="PO Cost Particulars List" editable="bottom">
+             	<field name="sequence" widget="handle"/>
+                 <field name="product_id" options="{'no_create': True,'no_open': True}"/>
+                 <field name="particular_type"/>
+                 <field name="daybook_acc_id" options="{'no_open':True,'no_create':1}"/>
+                 <field name="apply_cost_acc_id" options="{'no_open':True,'no_create':1}"/>
+                 <field name="is_calculate"/>
+             </tree>
+         </field>
+     </record>
+
+    <record id="po_cost_particulars_view_search" model="ir.ui.view">
+        <field name="name">purchase.order.cost.particulars.search</field>
+        <field name="model">purchase.order.cost.particulars</field>
+        <field name="arch" type="xml">
+            <search string="Search PO Cost Particulars">
+                <field name="product_id"/>
+                <field name="particular_type"/>
+           </search>
+        </field>
+    </record>
+	
+	<record id="po_cost_particulars_action" model="ir.actions.act_window">
+        <field name="name">PO Cost Particulars</field>
+        <field name="res_model">purchase.order.cost.particulars</field>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Please Create PO Cost Particulars
+            </p>
+        </field>
+    </record>
+
+
+    <!-- Reporting menu -->
+    <menuitem id="menu_po_cost_particulars" name="PO Cost Particulars" parent="purchase.menu_purchase_config" action="po_cost_particulars_action" sequence="3"/>
+
+
+</odoo>

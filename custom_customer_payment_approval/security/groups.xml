@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_customer_payment_approval" model="ir.module.category">
+        <field name="name">Customer Payment Approval</field>
+        <field name="sequence">26</field>
+    </record>
+
+    <record id="group_payment_approval_sales_officer" model="res.groups">
+        <field name="name">Sales Officer</field>
+        <field name="category_id" ref="module_category_customer_payment_approval"/>
+        <field name="implied_ids" eval="[(5, 0, 0)]"/>
+        <field name="comment">Create and submit customer collection payments for approval.</field>
+    </record>
+
+    <record id="group_payment_approval_accounts_team" model="res.groups">
+        <field name="name">Accounts Team</field>
+        <field name="category_id" ref="module_category_customer_payment_approval"/>
+        <field name="comment">Review customer collection payments and forward for manager approval.</field>
+    </record>
+
+    <record id="group_payment_approval_accounts_manager" model="res.groups">
+        <field name="name">Accounts Manager</field>
+        <field name="category_id" ref="module_category_customer_payment_approval"/>
+        <field name="comment">Final approval of customer collection payments and ledger posting.</field>
+    </record>
+
+    <record id="group_payment_approval_support" model="res.groups">
+        <field name="name">Approval Support</field>
+        <field name="category_id" ref="module_category_customer_payment_approval"/>
+        <field name="comment">Submit and approve collection payments for any customer territory (full workflow).</field>
+    </record>
+</odoo>

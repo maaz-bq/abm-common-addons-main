@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!--Form View-->
+        <record id="employee_letter_template_view_form" model="ir.ui.view">
+			<field name="name">employee.letter.template.form</field>
+			<field name="model">employee.letter.template</field>
+			<field name="arch" type="xml">
+				<form string="Letter Template Form">
+					<sheet>
+						<group>
+							<group>							
+								<field name="type" />
+								<field name="template_type" />
+							</group>
+                            <group>
+								<field name="name" />
+								<field name="active" />
+							</group>
+						</group>
+						<separator string="Letter Template" colspan="4" />
+						<field name="description" />
+					</sheet>
+				</form>
+			</field>
+		</record>
+
+        <!--Tree View-->
+        <record id="employee_letter_template_view_tree" model="ir.ui.view">
+			<field name="name">employee.letter.template.tree</field>
+			<field name="model">employee.letter.template</field>
+			<field name="arch" type="xml">
+				<tree string="Letter Template">
+					<field name="name" />
+					<field name="template_type" />
+					<field name="type" />
+					<field name="active" />
+				</tree>
+			</field>
+		</record>
+
+        <!--Search View-->
+<!--        <record id="employee_letter_template_view_search" model="ir.ui.view">-->
+<!--			<field name="name">employee.letter.template.search</field>-->
+<!--			<field name="model">employee.letter.template</field>-->
+<!--			<field name="arch" type="xml">-->
+<!--				<search>-->
+<!--					<field name="name" />-->
+<!--					<field name="template_type" />-->
+<!--					<field name="type" />-->
+<!--					<field name="active" />-->
+<!--					<filter string="Active" name="active" domain="[('active','=',True)]" help="Filtered by Active Status" />-->
+<!--                    <filter string="Inactive" name="inactive" domain="[('active','=',False)]" help="Filtered by Inactive Status" />-->
+<!--                    <filter string="Type" domain="[]" context="{'group_by':'type'}"/>-->
+<!--					<filter string="Letter Type" domain="[]" context="{'group_by':'template_type'}"/>-->
+<!--					<separator />-->
+<!--				</search>-->
+<!--			</field>-->
+<!--		</record>-->
+
+        <!--List Action-->
+        <record id="employee_letter_template_list_action" model="ir.actions.act_window">
+			<field name="name">Letter Template</field>
+			<field name="res_model">employee.letter.template</field>
+<!--			<field name="view_type">form</field>-->
+<!--			<field name="view_mode">tree,form</field>-->
+			<field name="help" type="html">
+				<p class="oe_view_nocontent_create">Create Letter Template</p>
+			</field>
+		</record>
+
+        <!--Menu Item-->
+        <menuitem id="menu_employee_letter_template_config" name="Letter Templates"
+			parent="custom_hr_employee.menu_hr_employee_settings_root" action="employee_letter_template_list_action"
+			sequence="40" groups="hr.group_hr_manager,hr.group_hr_user"/>
+
+    </data>
+</odoo>

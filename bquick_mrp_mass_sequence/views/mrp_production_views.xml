@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mrp_production_form_inherit_mass_serial" model="ir.ui.view">
+        <field name="name">mrp.production.form.inherit.mass.serial</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="show_assign_mass_serial" invisible="1"/>
+                <field name="hide_produce_button" invisible="1"/>
+            </xpath>
+            <xpath expr="//button[@name='button_mark_done']" position="before">
+                <button name="action_assign_mass_serial" 
+                        type="object" 
+                        string="Assign Mass Serial"
+                        class="oe_highlight"
+                        attrs="{
+                            'invisible': [
+                                '|',
+                                ('show_assign_mass_serial', '=', False),
+                                ('state', 'in', ['draft', 'cancel', 'done'])
+                            ]
+                        }"/>
+            </xpath>
+            <xpath expr="//button[@name='open_produce_product' and @class='oe_highlight']" position="attributes">
+                <attribute name="attrs">{'invisible': ['|', '|', '|', '|', ('state', '=', 'to_close'), ('is_locked', '=', False), ('reservation_state', '!=', 'assigned'), ('routing_id', '!=', False), ('hide_produce_button', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//button[@name='open_produce_product' and not(@class='oe_highlight')]" position="attributes">
+                <attribute name="attrs">{'invisible': ['|', '|', '|', '|', ('state', '=', 'to_close'), ('is_locked', '=', False), ('reservation_state', 'not in', ('confirmed', 'waiting')), ('routing_id', '!=', False), ('hide_produce_button', '=', True)]}</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

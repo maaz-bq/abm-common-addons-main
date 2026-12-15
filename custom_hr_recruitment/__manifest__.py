@@ -1,0 +1,21 @@
+{
+    'name': 'Custom HR Recruitment',
+    'version': "1.0.0",
+    'category': "Human Resources Recruitment",
+    'sequence': 1,
+    'summary': "Inherited HR Recruitment (Inherited HR Applicant). HR Recruitment module designed to customize the whole recruitment process for Odoo v13",
+    'description': """Inherited HR Recruitment (Inherited HR Applicant). HR Recruitment module designed to customize the whole recruitment process for Odoo v13""",
+    'author': "Ogroni Informatix Limited",
+    'company': "Ogroni Informatix Limited",
+    'maintainer': "Ogroni Informatix Limited",
+    'website': 'https://ogroni.net/',
+    'depends': ['custom_hr_employee', 'hr_recruitment'],
+    'data': [
+        'security/ir.model.access.csv',
+        'reports/hr_application_form_report_view.xml',
+        'views/inherited_hr_applicant.xml',
+    ],
+    'demo': [],
+    'installable': True,
+    'application': True,
+}

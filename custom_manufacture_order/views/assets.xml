@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Append CSS to main-->
+    <template id="custom_assets_backend_slmo" name="Custom css in mo" inherit_id="web.assets_backend">
+         <xpath expr="link[last()]" position="after">
+            <link rel="stylesheet" type="text/scss" href="/custom_manufacture_order/static/src/scss/style.scss" />
+         </xpath>
+    </template>
+</odoo>

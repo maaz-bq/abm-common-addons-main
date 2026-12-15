@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <data>
+        <record id='view_vat_data_send_wizard_form' model='ir.ui.view'>
+            <field name='name'>vat.data.send.wizard.form.vat.management</field>
+            <field name='model'>vat.data.send.wizard</field>
+            <field name='arch' type='xml'>
+                <form string='Send Data to VAT App'>
+                    <sheet>
+                        <div class='oe_title'>
+                            <h1>Send data to the VAT app</h1>
+                        </div>
+                        <div class='alert alert-info' role='alert'>
+                            Send approved products that have a tag marked VAT - Finished Goods.
+                            Send approved products that have a tag marked VAT - Raw Materials to the raw-material route.
+                            A tag can have only one of those flags. A repeated key in one batch is dropped. Posting the same key again updates the VAT row.
+                            Send Data runs in the background (queue job channel vat_manual_bulk). Total rows are split into queue jobs of Queue Job Batch Limit; each job POSTs in slices of HTTP Batch Size. Change both under VAT Management → Configuration → API Settings. Use Bulk send runs for results.
+                        </div>
+                        <group>
+                            <group>
+                                <field name='target_model'/>
+                                <field name='available_count'/>
+                            </group>
+                            <group>
+                                <field name='send_limit'/>
+                                <field name='config_batch_limit'/>
+                                <field name='config_batch_size'/>
+                            </group>
+                        </group>
+                        <group string='Picking date done window'
+                               attrs="{'invisible': [('target_model', 'not in', ('sale', 'purchase'))]}">
+                            <field name='sale_date_from'
+                                   attrs="{'required': [('target_model', 'in', ('sale', 'purchase'))]}"/>
+                            <field name='sale_date_to'
+                                   attrs="{'required': [('target_model', 'in', ('sale', 'purchase'))]}"/>
+                        </group>
+                        <p class="text-muted" attrs="{'invisible': [('target_model', '!=', 'sale')]}">
+                            Only move lines on eligible done outgoing deliveries whose
+                            <strong>date done</strong> falls in this range (inclusive) are
+                            counted and sent.
+                        </p>
+                        <p class="text-muted" attrs="{'invisible': [('target_model', '!=', 'purchase')]}">
+                            Only FG move lines on eligible done incoming purchase receipts whose
+                            <strong>date done</strong> falls in this range (inclusive) are
+                            counted and sent.
+                        </p>
+                        <group attrs="{'invisible': ['|', ('result_message', '=', False), ('result_message', '=', '')]}">
+                            <div class='alert alert-secondary mb-0' role='alert'>
+                                <field name='result_message' nolabel='1' readonly='1'/>
+                            </div>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name='action_send_data' type='object' string='Send Data'
+                                class='btn-primary' close="1"/>
+                        <button string='Close' class='btn-secondary' special='cancel'/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id='action_vat_data_send_wizard' model='ir.actions.act_window'>
+            <field name='name'>Send Data to VAT App</field>
+            <field name='res_model'>vat.data.send.wizard</field>
+            <field name='view_mode'>form</field>
+            <field name='view_id' ref='view_vat_data_send_wizard_form'/>
+            <field name='target'>new</field>
+        </record>
+
+        <menuitem id='menu_vat_management_root' name='VAT Management' groups='vat_management.group_vat_manager' sequence='100'/>
+        <menuitem id='menu_vat_data_send_wizard' name='Send Data to VAT App' parent='menu_vat_management_root' action='action_vat_data_send_wizard' groups='vat_management.group_vat_manager' sequence='15'/>
+    </data>
+</odoo>

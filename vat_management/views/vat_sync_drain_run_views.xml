@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <record id='view_vat_sync_drain_run_tree' model='ir.ui.view'>
+        <field name='name'>vat.sync.drain.run.tree</field>
+        <field name='model'>vat.sync.drain.run</field>
+        <field name='arch' type='xml'>
+            <tree string='VAT Sync Drain Runs'>
+                <field name='name'/>
+                <field name='target'/>
+                <field name='state'/>
+                <field name='sent_ok_count'/>
+                <field name='held_count'/>
+                <field name='skipped_unchanged'/>
+            </tree>
+        </field>
+    </record>
+    <record id='view_vat_sync_drain_run_form' model='ir.ui.view'>
+        <field name='name'>vat.sync.drain.run.form</field>
+        <field name='model'>vat.sync.drain.run</field>
+        <field name='arch' type='xml'>
+            <form string='VAT Sync Drain Run'>
+                <header>
+                    <button name='action_download_failure_csv' type='object' string='Download Failure CSV'
+                            attrs="{'invisible': [('failure_csv', '=', False)]}"/>
+                </header>
+                <sheet>
+                    <div class='alert alert-warning' role='alert' attrs="{'invisible': [('state', '!=', 'blocked')]}">
+                        This drain run blocked the target gate. Review failure lines and resume the gate when fixed.
+                    </div>
+                    <group>
+                        <field name='name' readonly='1'/>
+                        <field name='target' readonly='1'/>
+                        <field name='state' readonly='1'/>
+                        <field name='gate_id' readonly='1'/>
+                    </group>
+                    <group>
+                        <field name='sent_ok_count' readonly='1'/>
+                        <field name='held_count' readonly='1'/>
+                        <field name='skipped_unchanged' readonly='1'/>
+                    </group>
+                    <field name='result_message' readonly='1' nolabel='1' colspan='2'/>
+                    <field name='failure_line_ids' readonly='1' nolabel='1' colspan='2'>
+                        <tree>
+                            <field name='identifier'/>
+                            <field name='error_code'/>
+                            <field name='rule'/>
+                            <field name='field_name'/>
+                            <field name='reason'/>
+                            <field name='dependencies'/>
+                            <field name='api_request_id'/>
+                        </tree>
+                    </field>
+                    <field name='failure_csv' invisible='1'/>
+                    <field name='failure_csv_name' invisible='1'/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id='action_vat_sync_drain_run' model='ir.actions.act_window'>
+        <field name='name'>Sync Drain Runs</field>
+        <field name='res_model'>vat.sync.drain.run</field>
+        <field name='view_mode'>tree,form</field>
+    </record>
+    <menuitem id='menu_vat_sync_drain_run' name='Sync Drain Runs' parent='menu_vat_management_root'
+              action='action_vat_sync_drain_run' groups='vat_management.group_vat_manager' sequence='5'/>
+</odoo>

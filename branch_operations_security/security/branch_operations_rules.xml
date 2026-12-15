@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Record rules for the same group are combined with OR per operation,
+        but only rules flagged for a given operation apply to that operation:
+        - Read   -> own draft quotations OR done orders at own branch.
+        - Write  -> own draft quotations OR done orders at own branch.
+                    Branch (done) orders must be writable because delivery
+                    validation (stock.picking.button_validate) writes back to
+                    the order, and custom_sale confirms orders directly into
+                    the 'done' state.
+        - Create -> own draft quotations only.
+
+        NOTE: This makes 'done' branch orders writable at the record level
+        (required for the delivery/invoice cascade). If you still want them to
+        appear read-only in the UI, enforce that with view-level readonly attrs
+        for group_branch_officer rather than by tightening this rule.
+    -->
+
+    <!-- Sale Order: own draft quotations (read / write / create) -->
+    <record id="sale_order_rule_branch_officer_draft" model="ir.rule">
+        <field name="name">Sale Order: Branch Officer own draft quotations</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="groups" eval="[(4, ref('branch_operations_security.group_branch_officer'))]"/>
+        <field name="domain_force">[
+            ('state', '=', 'draft'),
+            ('create_uid', '=', user.id)
+        ]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <!--
+        Sale Order: done orders at user's branch (read / write).
+        In this deployment custom_sale confirms orders straight into the 'done'
+        state (see custom_sale: self.write({'state': 'done', ...})), so the
+        orders that receive deliveries are 'done', not 'sale'. Delivery
+        validation (stock.picking.button_validate) must therefore be able to
+        write back to 'done' orders at the branch: core recompute of stored
+        fields (qty_delivered, invoice_status, ...) plus the custom invoice
+        bookkeeping in custom_stock (invoice_ids / invoice_status /
+        invoice_count / is_service_invoice / order_reserve_stock).
+        Scoped to the user's own branch (shop_id == work_location_id);
+        create/unlink stay disabled.
+    -->
+    <record id="sale_order_rule_branch_officer_done" model="ir.rule">
+        <field name="name">Sale Order: Branch Officer done orders at branch (read/write)</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="groups" eval="[(4, ref('branch_operations_security.group_branch_officer'))]"/>
+        <field name="domain_force">[
+            ('state', '=', 'done'),
+            ('shop_id', '=', user.work_location_id.id)
+        ]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <!-- Sale Order Line: lines of own draft quotations -->
+    <record id="sale_order_line_rule_branch_officer_draft" model="ir.rule">
+        <field name="name">Sale Order Line: Branch Officer own draft quotation lines</field>
+        <field name="model_id" ref="sale.model_sale_order_line"/>
+        <field name="groups" eval="[(4, ref('branch_operations_security.group_branch_officer'))]"/>
+        <field name="domain_force">[
+            ('order_id.state', '=', 'draft'),
+            ('order_id.create_uid', '=', user.id)
+        ]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+    <!-- Sale Order Line: lines of done orders at user's branch (read / write) -->
+    <record id="sale_order_line_rule_branch_officer_done" model="ir.rule">
+        <field name="name">Sale Order Line: Branch Officer done order lines at branch (read/write)</field>
+        <field name="model_id" ref="sale.model_sale_order_line"/>
+        <field name="groups" eval="[(4, ref('branch_operations_security.group_branch_officer'))]"/>
+        <field name="domain_force">[
+            ('order_id.state', '=', 'done'),
+            ('order_id.shop_id', '=', user.work_location_id.id)
+        ]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <!--
+        Stock Picking: transfers at the user's branch (read / write / create).
+        group_branch_officer implies stock.group_stock_user (Inventory access),
+        but stock defines no group-level "see all pickings" rule (only global
+        multi-company rules). This non-global rule therefore genuinely restricts
+        branch officers to transfers touching their own work location, covering
+        all picking types (internal transfers, outgoing deliveries, incoming
+        receipts) where location_id OR location_dest_id == work_location_id.
+        Unlink stays disabled.
+    -->
+    <record id="stock_picking_rule_branch_officer_location" model="ir.rule">
+        <field name="name">Stock Picking: Branch Officer transfers at branch</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="groups" eval="[(4, ref('branch_operations_security.group_branch_officer'))]"/>
+        <field name="domain_force">[
+            '|',
+            ('location_id', '=', user.work_location_id.id),
+            ('location_dest_id', '=', user.work_location_id.id)
+        ]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+</odoo>

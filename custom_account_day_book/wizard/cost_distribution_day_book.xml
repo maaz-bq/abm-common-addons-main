@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	 <record model="ir.ui.view" id="cost_distribution_form">
+	<field name="name">po.cost.distribution.wizard.form</field>
+	<field name="model">po.cost.distribution.day.book.wizard</field>
+    <field name="priority">10</field>
+	<field name="type">form</field>
+	<field name="arch" type="xml">
+		<form>
+			<sheet>
+				<group>
+					<field name="partner_id" readonly="1" options="{'no_create': True,'no_open': True}"/>
+					<field name="po_id" options="{'no_create': True,'no_open': True}"/>
+					<field name="po_lc_id" invisible="1"  force_save="1"/>
+<!--					<field name="warning_msg" nolabel="0" attrs="{'invisible': [('warning_msg', '=', '')]}"/>-->
+					<field name="cost_partner_id" options="{'no_create': True,'no_open': True}"/>
+					<field name="purchase_type" invisible="1"/>
+				</group>
+<!--				<h4 class="text-center">-->
+<!--					<strong><field name="warning_msg" style="color:red ! important;" readonly="1"/></strong>-->
+<!--				</h4>-->
+                 <field name="po_cost_ref_ids" >
+                    <tree editable="bottom">
+                        <field name="po_cost_particular_id" options="{'no_create': True,'no_open': True}" domain="[('particular_type','in', [parent.purchase_type, 'both'])]"/>
+                        <field name="vendor_id" required="1" options="{'no_create': True,'no_open': True}"/>
+                        <field name="debit_acc_id" required="1" options="{'no_create': True,'no_open': True}"/>
+                        <field name="apply_cost_acc_id" options="{'no_create': True,'no_open': True}"/>
+                        <field name="total_amount" required="1" sum="Total Amount"/>
+                        <field name="narration" required="1"/>
+                        <field name="purchase_type" invisible="1"/>
+                    </tree>
+                    <form>
+                        <group>
+                        	<field name="po_cost_particular_id" readonly="1" />
+                        	<field name="vendor_id" readonly="1" options="{'no_create': True,'no_open': True}" />
+                        	<field name="debit_acc_id" readonly="1" options="{'no_create': True,'no_open': True}" />
+                            <field name="total_amount" readonly="1" />
+							<field name="purchase_type" invisible="1"/>
+                        </group>
+                    </form>
+                 </field>
+
+				<group>
+					<group>
+						<field name="account_id" options="{'no_create': True,'no_open': True}" />
+						<field name="credit_narration" options="{'no_create': True,'no_open': True}" />
+					</group>
+					<group>
+						<field name="credit_partner_id" options="{'no_create': True,'no_open': True}"/>
+					</group>
+				</group>
+			</sheet>
+			
+			<footer>
+				<button id="action_day_book_line_creation"
+						confirm="Are you sure you want to Confirm?"
+						name="action_day_book_line_creation" type="object" string="Confirm &amp; Save"  class="btn-primary"/>
+				<button string="Cancel" class="btn-secondary" special="cancel"/>
+			</footer>
+
+		</form>
+	</field>
+	</record>
+</odoo>

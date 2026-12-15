@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_vat_eligible_sale_preview_report_wizard_form" model="ir.ui.view">
+        <field name="name">vat.eligible.sale.preview.report.wizard.form</field>
+        <field name="model">vat.eligible.sale.preview.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Eligible Sale Lines (preview)">
+                <group>
+                    <group>
+                        <field name="date_from" string="Start Date"/>
+                    </group>
+                    <group>
+                        <field name="date_to" string="End Date"/>
+                    </group>
+                </group>
+                <p class="text-muted">
+                    One row per delivery + product code (FG qty summed), same rules as
+                    SALESINFO send: <strong>vat_api_eligible</strong>, done outgoing,
+                    VAT finished goods tag. Prices from product list price.
+                </p>
+                <footer>
+                    <button name="action_print_xlsx"
+                            string="Download Excel"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_vat_eligible_sale_preview_report_wizard" model="ir.actions.act_window">
+        <field name="name">Eligible Sale Lines</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">vat.eligible.sale.preview.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_vat_eligible_sale_preview_report_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_vat_eligible_sale_preview_report"
+              name="Eligible Sale Lines"
+              parent="menu_vat_management_reporting"
+              action="action_vat_eligible_sale_preview_report_wizard"
+              groups="vat_management.group_vat_manager"
+              sequence="12"/>
+
+    <report
+        id="action_vat_eligible_sale_preview_xlsx"
+        string="Eligible Sale Lines"
+        model="vat.eligible.sale.preview.report.wizard"
+        report_type="xlsx"
+        name="vat_management_report.vat_eligible_sale_preview_xlsx"
+        file="VAT Eligible Sale Lines"
+        attachment_use="False"
+    />
+
+</odoo>

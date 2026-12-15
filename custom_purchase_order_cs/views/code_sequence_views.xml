@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+	<data noupdate="1">
+		<record id="cs_code_sequence" model="ir.sequence">
+			<field name="name">CS Sequence</field>
+			<field name="code">cs_code</field>
+			<field name="implementation">no_gap</field>
+			<field name="prefix">CS</field>
+			<field name="padding">6</field>
+		</record>
+
+	</data>
+</odoo>

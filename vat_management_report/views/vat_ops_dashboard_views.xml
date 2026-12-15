@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_vat_sale_ops_dashboard" model="ir.actions.client">
+        <field name="name">VAT Sales Dashboard</field>
+        <field name="tag">vat_sale_ops_dashboard</field>
+    </record>
+
+    <record id="action_vat_purchase_ops_dashboard" model="ir.actions.client">
+        <field name="name">VAT Purchase Dashboard</field>
+        <field name="tag">vat_purchase_ops_dashboard</field>
+    </record>
+
+    <menuitem id="menu_vat_ops_dashboards"
+              name="Dashboards"
+              parent="vat_management.menu_vat_management_root"
+              groups="vat_management.group_vat_manager"
+              sequence="5"/>
+
+    <menuitem id="menu_vat_sale_ops_dashboard"
+              name="VAT Sales Dashboard"
+              parent="menu_vat_ops_dashboards"
+              action="action_vat_sale_ops_dashboard"
+              groups="vat_management.group_vat_manager"
+              sequence="10"/>
+
+    <menuitem id="menu_vat_purchase_ops_dashboard"
+              name="VAT Purchase Dashboard"
+              parent="menu_vat_ops_dashboards"
+              action="action_vat_purchase_ops_dashboard"
+              groups="vat_management.group_vat_manager"
+              sequence="20"/>
+
+    <!-- Keep this template early in assets so action_registry is populated
+         before users open VAT Management → Dashboards. -->
+    <template id="assets_backend_vat_ops_dashboard"
+              name="VAT Ops Dashboard assets"
+              inherit_id="web.assets_backend"
+              priority="1">
+        <xpath expr="." position="inside">
+            <link rel="stylesheet"
+                  type="text/css"
+                  href="/vat_management_report/static/src/css/vat_ops_dashboard.css"/>
+            <script type="text/javascript"
+                    src="/vat_management_report/static/src/js/vat_ops_dashboard.js"/>
+        </xpath>
+    </template>
+
+</odoo>

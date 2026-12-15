@@ -1,0 +1,252 @@
+<odoo>
+    <!-- register payment user Group -->
+    <record model="res.groups" id="group_purchase_controller">
+       <field name="name">Purchase Controller</field>
+    </record>
+    <record model="res.groups" id="group_inventory_controller">
+       <field name="name">Inventory Controller</field>
+    </record>
+	<record model="res.groups" id="group_sale_controller">
+       <field name="name">Sale Controller</field>
+    </record>
+    <record model="res.groups" id="group_customer_controller">
+       <field name="name">Allow Customer Type</field>
+    </record>
+    <record model="res.groups" id="group_account_controller">
+       <field name="name">Accounts Controller</field>
+    </record>
+    <record model="res.groups" id="group_hr_controller">
+       <field name="name">HR Controller</field>
+    </record>
+    <!--Credit Limit Approver-->
+    <record model="res.groups" id="group_credit_limit_approver">
+       <field name="name">Credit Limit Approver</field>
+    </record>
+
+    <!-- financial report access -->
+    <record id="group_financial_report_analyzer" model="res.groups">
+        <field name="name">Financial Report Analyzer</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_journal_entry_editor" model="res.groups">
+        <field name="name">Journal Entry Editor</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_account_previous_date_entry" model="res.groups">
+        <field name="name">Account Previous Date Entry</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- SALES -->
+    <record id="group_can_sales_return" model="res.groups">
+        <field name="name">Can Sales Return</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- PURCHASE -->
+    <record id="group_can_purchase_return" model="res.groups">
+        <field name="name">Can Purchase Return</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    
+    <record id="group_can_purchase_cancel" model="res.groups">
+        <field name="name">Can Purchase Cancel</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Internal Transfer -->
+    <record id="group_can_internal_transfer_return" model="res.groups">
+        <field name="name">Can Internal Transfer Return</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Manufacturing Conversion Standard -->
+    <record id="group_can_mc_set_to_draft" model="res.groups">
+        <field name="name">Can Manufacturing Conversion Set to Draft</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- branch manager access -->
+    <record id="group_branch_manager" model="res.groups">
+        <field name="name">Branch Manager</field>
+<!--        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>-->
+    </record>
+
+    <record id="group_reporting_dashboard" model="res.groups">
+        <field name="name">Reporting Dashboard</field>
+<!--        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>-->
+    </record>
+
+    <record id="group_inventory_adjustment_auditor" model="res.groups">
+        <field name="name">Inventory Adjustment Audit Manager</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_product_cost_price_controller" model="res.groups">
+        <field name="name">Product Cost Price Controller</field>
+    </record>
+    <record id="group_coa_controller" model="res.groups">
+        <field name="name">Chart of Accounts Controller</field>
+    </record>
+    <record id="group_mobile_apps_controller" model="res.groups">
+        <field name="name">Mobile Apps Controller</field>
+    </record>
+
+
+    <!-- added from user: Root menu access-->
+    <record model="ir.module.category" id="root_menu_access_group_category">
+        <field name="name">Root Menu Access</field>
+        <field name="description">Root Menu Access Category</field>
+        <field name="sequence">110</field>
+    </record>
+    <!-- ======1nd part======== -->
+    <record id="group_accounting_finance_root_menu" model="res.groups">
+        <field name="name">Accounting &amp; Finance</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_cash_incentive_root_menu" model="res.groups">
+        <field name="name">Cash Incentive</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_hr_employee_root_menu" model="res.groups">
+        <field name="name">HR- Employees</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_hr_attendance_root_menu" model="res.groups">
+        <field name="name">HR- Attendances</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_hr_timeoff_root_menu" model="res.groups">
+        <field name="name">HR- Time Off</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_hr_payroll_root_menu" model="res.groups">
+        <field name="name">HR- Payroll</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_hr_loan_advance_root_menu" model="res.groups">
+        <field name="name">HR- Employee Loan &amp; Advance</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_hr_separation_root_menu" model="res.groups">
+        <field name="name">HR- Separation</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_hr_appraisal_root_menu" model="res.groups">
+        <field name="name">HR- Appraisal</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_hr_travelling_conv_root_menu" model="res.groups">
+        <field name="name">HR- Travelling &amp; Conveyance</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_hr_recruitment_root_menu" model="res.groups">
+        <field name="name">HR- Recruitment</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_pm_clock_root_menu" model="res.groups">
+        <field name="name">PM- Clock</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_pm_scrum_root_menu" model="res.groups">
+        <field name="name">PM- Scrum</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_pm_project_root_menu" model="res.groups">
+        <field name="name">PM- Project</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+
+   <!-- ======2nd part======== -->
+    <record id="group_requisition_manage_root_menu" model="res.groups">
+        <field name="name">Requisition Management</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_purchase_manage_root_menu" model="res.groups">
+        <field name="name">Purchase Management</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_inventory_manage_root_menu" model="res.groups">
+        <field name="name">Inventory &amp; Warehouse</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_crm_root_menu" model="res.groups">
+        <field name="name">CRM</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_sales_manage_root_menu" model="res.groups">
+        <field name="name">Sales Management</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_service_manage_root_menu" model="res.groups">
+        <field name="name">Service &amp; Maintenance</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_manufacturing_root_menu" model="res.groups">
+        <field name="name">Manufacturing</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_surveys_root_menu" model="res.groups">
+        <field name="name">Surveys</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_link_tracker_root_menu" model="res.groups">
+        <field name="name">Link Tracker</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_timesheets_root_menu" model="res.groups">
+        <field name="name">Timesheets</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_events_root_menu" model="res.groups">
+        <field name="name">Events</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_expense_root_menu" model="res.groups">
+        <field name="name">Expenses</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_lunch_root_menu" model="res.groups">
+        <field name="name">Lunch</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_fleet_root_menu" model="res.groups">
+        <field name="name">Fleet</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_notes_root_menu" model="res.groups">
+        <field name="name">Notes</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_calendar_root_menu" model="res.groups">
+        <field name="name">Calendar</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_announcements_root_menu" model="res.groups">
+        <field name="name">Announcements</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_user_audit_root_menu" model="res.groups">
+        <field name="name">User Audit</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_apps_root_menu" model="res.groups">
+        <field name="name">Apps</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_settings_root_menu" model="res.groups">
+        <field name="name">Settings</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_fdr_root_menu" model="res.groups">
+        <field name="name">FDR Management</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+    <record id="group_stock_market_root_menu" model="res.groups">
+        <field name="name">Stock Market Management</field>
+        <field name="category_id" ref="custom_common_settings.root_menu_access_group_category"/>
+    </record>
+
+</odoo>

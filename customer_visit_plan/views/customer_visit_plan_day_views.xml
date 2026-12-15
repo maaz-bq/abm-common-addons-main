@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_customer_visit_plan_day_tree" model="ir.ui.view">
+        <field name="name">customer.visit.plan.day.tree</field>
+        <field name="model">customer.visit.plan.day</field>
+        <field name="arch" type="xml">
+            <tree string="Plan Days">
+                <field name="visit_date"/>
+                <field name="employee_id"/>
+                <field name="plan_id" optional="hide"/>
+                <field name="line_id" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_customer_visit_plan_day_search" model="ir.ui.view">
+        <field name="name">customer.visit.plan.day.search</field>
+        <field name="model">customer.visit.plan.day</field>
+        <field name="arch" type="xml">
+            <search string="Plan Days">
+                <field name="employee_id"/>
+                <field name="visit_date"/>
+                <field name="plan_id"/>
+                <filter string="My visits" name="my_visits" domain="[('employee_id.user_id', '=', uid)]"/>
+                <filter string="Today" name="today" domain="[('visit_date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_customer_visit_plan_day_form" model="ir.ui.view">
+        <field name="name">customer.visit.plan.day.form</field>
+        <field name="model">customer.visit.plan.day</field>
+        <field name="arch" type="xml">
+            <form string="Plan Day">
+                <group>
+                    <group>
+                        <field name="line_id" readonly="1"/>
+                        <field name="employee_id" readonly="1"/>
+                        <field name="visit_date" readonly="1"/>
+                        <field name="line_count" invisible="1"/>
+                        <field name="plan_state" invisible="1"/>
+                    </group>
+                </group>
+                <group string="Customers &amp; visit info">
+                    <field name="line_ids" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="partner_id" options="{'no_create': True}"/>
+                            <field name="partner_company_type" string="Type" optional="hide"/>
+                            <field name="partner_contact_address"
+                                   string="Address"
+                                   optional="hide"
+                                   style="max-width:220px;width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"/>
+                            <field name="partner_phone" string="Phone" optional="show"/>
+                            <field name="start_time" widget="float_time"/>
+                            <field name="end_time" widget="float_time"/>
+                            <field name="start_latitude" optional="hide"/>
+                            <field name="start_longitude" optional="hide"/>
+                            <field name="end_latitude" optional="hide"/>
+                            <field name="end_longitude" optional="hide"/>
+                            <field name="start_address" optional="hide"/>
+                            <field name="end_address" optional="hide"/>
+                            <field name="start_geocode_state" optional="hide"/>
+                            <field name="end_geocode_state" optional="hide"/>
+                            <field name="state"/>
+                            <field name="notes"/>
+                            <field name="start_image"
+                                   widget="image"
+                                   optional="hide"
+                                   attrs="{'readonly': [('start_image','!=',False)]}"/>
+                            <field name="end_image"
+                                   widget="image"
+                                   optional="hide"
+                                   attrs="{'readonly': [('end_image','!=',False)]}"/>
+                        </tree>
+                    </field>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_my_daily_visits" model="ir.actions.act_window">
+        <field name="name">Daily Visits</field>
+        <field name="res_model">customer.visit.plan.day</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_customer_visit_plan_day_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No visits planned for today</p>
+            <p>Plan days assigned to you. Open a day to add customers and record start/end time and status per customer.</p>
+        </field>
+    </record>
+</odoo>

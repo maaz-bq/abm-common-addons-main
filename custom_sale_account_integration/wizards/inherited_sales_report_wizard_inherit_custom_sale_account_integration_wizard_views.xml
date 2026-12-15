@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="inherited_sales_report_wizard_inh_custom_sale_account_integration_form" model="ir.ui.view">
+        <field name="name">inherited.sales.report.wizard.inh.custom.sale.account.integration</field>
+        <field name="model">sales.report.wizard</field>
+        <field name="inherit_id" ref="custom_sale.sales_report_wizard_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="before">
+                <field name="marketing_team_lead_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'invisible': [('report_type', 'in', ('04', '05'))]}"/>
+                <field name="sales_representative_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'invisible': [('report_type', 'in', ('04', '05'))]}"/>
+            </xpath>
+            <xpath expr="//field[@name='salesperson_id']" position="after">
+                <field name="sale_payment_method" attrs="{'invisible': [('report_type', '!=', '01')]}"/>
+                <field name="is_service_income"/>
+                <field name="is_contracting_income"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sale_order_gm,sale.order.gm,sale.model_sale_order,group_sale_gm,1,1,0,0
+access_sale_order_line_gm,sale.order.line.gm,sale.model_sale_order_line,group_sale_gm,1,1,0,0

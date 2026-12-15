@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_route_management_root"
+              name="Route Management"
+              parent="sale.sale_menu_root"
+              sequence="48"
+              groups="route_management.group_route_management_user"/>
+
+    <menuitem id="menu_route_management_routes"
+              name="Routes"
+              parent="menu_route_management_root"
+              action="action_route_route"
+              sequence="10"
+              groups="route_management.group_route_management_manager"/>
+
+    <menuitem id="menu_route_management_officer_assignments"
+              name="Route Assignments by Officer"
+              parent="menu_route_management_root"
+              action="action_route_assignment_by_officer"
+              sequence="15"
+              groups="route_management.group_route_management_manager"/>
+
+    <menuitem id="menu_route_management_schedules"
+              name="Route Schedules"
+              parent="menu_route_management_root"
+              action="action_route_schedule"
+              sequence="20"
+              groups="route_management.group_route_management_user"/>
+
+    <menuitem id="menu_route_management_customer_visits"
+              name="Route Customer Visits"
+              parent="menu_route_management_root"
+              action="action_route_schedule_visit"
+              sequence="30"
+              groups="route_management.group_route_management_user"/>
+
+    <menuitem id="menu_route_management_partner_route_add"
+              name="New Customers — Route Assignment"
+              parent="menu_route_management_root"
+              action="action_res_partner_route_add_pending"
+              sequence="35"
+              groups="route_management.group_route_management_manager"/>
+
+</odoo>

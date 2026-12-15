@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<record model="ir.actions.act_window" id="action_cost_distribution">
+		<field name="name">PO Cost Distribution</field>
+		<field name="res_model">po.cost.distribution.wizard</field>
+		<field name="view_mode">form</field>
+		<field name="target">new</field>
+	</record>
+
+    <!--  po cost line notebook added-->
+    <record id="po_cost_particular_view" model="ir.ui.view">
+        <field name="name">purchase.order.view</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='button_cancel']" position="after">
+                    <button name="button_create_lc" type="object" string="Create LC" class="oe_highlight" id="button_create_lc"
+                          attrs="{'invisible': ['|',('po_type', '!=', 'foreign'),('po_lc_id', '!=', False)]}"/>
+                </xpath>
+
+                <xpath expr="//button[@name='button_cancel']" position="attributes">
+                    <attribute name="groups">custom_common_settings.group_can_purchase_cancel</attribute>
+                </xpath>
+
+                <xpath expr="//notebook[last()]" position="inside">
+                   <page string="Other Cost">
+                      <group>
+<!--                         <group attrs="{'invisible': [('is_other_cost_apply',  '=', True)]}">-->
+                         <group attrs="{'invisible': [('is_other_cost_apply',  '=', True)]}" >
+                             <field name="is_other_cost_apply" readonly="1" force_save="1"/>
+                             <field name="is_cost_distribution_apply" readonly="1" force_save="1"/>
+                         </group>
+                         <group style="color:red" attrs="{'invisible': [('is_other_cost_apply',  '=', False)]}">
+                             <field name="is_other_cost_apply" readonly="1" force_save="1"/>
+                         </group>
+                         <group>
+                             <div style="float: right;">
+                                  <button context="{'button_name': 'apply'}" attrs="{'invisible': [('is_cost_distribution_apply',  '=', False)]}"
+                                          style="margin-right:10px" name ="action_cost_apply" id="action_cost_apply" class="btn-primary" type="object" string="Apply Cost"
+                                          confirm="Are you sure you want to apply cost?"/>
+                                  <button  name="%(action_cost_distribution)d" id="action_button" string="Cost Distribution" class="btn-primary" type="action"/>
+                             </div>
+                        </group>
+                      </group>
+                    <field name="po_cost_line_ids" attrs="{'readonly': ['|',('is_other_cost_apply',  '=', True),('state', 'in', ('done','cancel'))]}" >
+                        <tree editable="bottom">
+                            <field name="po_cost_particular_id" required="1" options="{'no_create': True,'no_open': True}" />
+                            <field name="vendor_id" options="{'no_create': True,'no_open': True}"/>
+                            <field name="debit_acc_id" options="{'no_create': True,'no_open': True}"/>
+                            <field name="total_amount" sum="Total" required="1"/>
+                            <field name="actual_amount" invisible="1"/>
+                            <field name="is_calculate"/>
+                            <field name="is_other_cost_apply" readonly="1" force_save="1"/>
+                            <field name="reference"/>
+                            <field name="note"/>
+                            <field name="po_id" invisible="1"/>
+                            <field name="purchase_type" invisible="1"/>
+                        </tree>
+                        <form>
+                            <group>
+                                <field name="po_cost_particular_id" readonly="1" options="{'no_create': True,'no_open': True}"/>
+                                <field name="vendor_id" options="{'no_create': True,'no_open': True}"/>
+                                <field name="debit_acc_id" readonly="1" options="{'no_create': True,'no_open': True}"/>
+                                 <field name="total_amount"/>
+                                <field name="is_calculate"/>
+                                <field name="reference"/>
+                                <field name="note"/>
+                                <field name="po_id" invisible="1"/>
+                                <field name="purchase_type" invisible="1"/>
+                            </group>
+                        </form>
+                    </field>
+                   </page>
+                  <page string="LC Details" attrs="{'invisible': [('po_lc_id',  '=', False)]}">
+                      <group>
+                          <group>
+                             <field name="bank_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                             <field name="bank_branch_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                             <field name="lc_value" />
+                             <field name="po_value" />
+                             <field name="lc_margin" />
+                             <field name="payable_amount" />
+                         </group>
+                         <group>
+                             <field name="lc_opening_date" />
+                             <field name="lc_payment_date" />
+                             <field name="po_date" />
+                             <field name="shipment_eta_date" />
+                             <field name="shipment_delivery_date" />
+                             <field name="shipment_eta_remarks" />
+                             <field name="shipment_delivery_remarks" />
+                         </group>
+                      </group>
+                  </page>
+              </xpath>
+
+              <xpath expr="//form/sheet/group/group[1]/field[@name='currency_id']" position="after">
+                 <field name="ref_no" attrs="{'readonly': [('state', 'in', ('purchase','done'))]}" placeholder="Add a Reference Number"/>
+<!--                 <field name="lc_no" placeholder="Add a LC Number" attrs="{'invisible': [('po_type',  '!=', 'foreign')],'readonly': [('state', 'in', ('purchase','done'))]}"/>-->
+              </xpath>
+
+              <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='product_qty']" position="attributes">
+                 <attribute name="sum">Qty</attribute>
+                  <attribute name="attrs">{'readonly':[('state','=','purchase')]}</attribute>
+              </xpath>
+
+<!--              <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='product_id']" position="replace">
+                 <field style="width: 200px !important;max-width: 200px !important;" name="product_id" string="    Product     " />
+              </xpath>-->
+              <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='sequence']" position="replace"/>
+
+              <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='price_unit']" position="attributes">
+                  <attribute name="attrs">{'readonly':[('state','=','purchase')]}</attribute>
+              </xpath>
+
+              <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='name']" position="attributes">
+                  <attribute name="attrs">{'readonly':[('state','=','purchase')]}</attribute>
+              </xpath>
+
+              <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='price_unit']" position="after">
+                <field class = "custom_column"  style="width: 400px !important;max-width: 400px !important;" name="other_cost"
+                       sum="other_cost" readonly="1" force_save="1"/>
+                <field name="total_unit_price" sum="other_cost" readonly="1" force_save="1"/>
+                <field name="fixed_cost" invisible="1"/>
+              </xpath>
+
+              <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='price_subtotal']" position="after">
+                <field name="net_total"  readonly="1" force_save="1"/>
+              </xpath>
+              <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='product_qty']" position="before">
+                <field name="is_bonus_product" attrs="{'readonly': [('state',  '=', 'purchase')]}"/>
+              </xpath>
+              <xpath expr="//form/sheet/group/group[1]/field[@name='partner_id']" position="after">
+                  <field name="po_lc_id" attrs="{'invisible': ['|',('po_type', '!=', 'foreign'),('po_lc_id', '=', False)],'readonly': [('state',  'in', ['purchase', 'done', 'cancel'])]}" />
+<!--                <field name="po_lc_id" placeholder="Add a LC Number" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"-->
+<!--                       attrs="{'readonly': ['|',('is_pre_confirmed', '=', True),('state', 'in', ('purchase','done'))],'invisible': [('po_type', '!=', 'foreign')]}"-->
+<!--                       domain="[('vendor_id', '=', partner_id),('state','in',['confirm','approve']),('po_id','=',False)]"/>-->
+             </xpath>
+<!--              <xpath expr="//form/sheet/group/group[1]/field[@name='usd_rate']" position="after">-->
+<!--                 <field name="po_lc_id" attrs="{'invisible': ['|',('po_type', '!=', 'foreign'),('po_lc_id', '=', False)]}" />-->
+<!--             </xpath>-->
+
+<!--              <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='sequence']" position="attributes">-->
+<!--                <attribute name="invisible">1</attribute>-->
+<!--              </xpath>-->
+<!--               <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='sequence']" position="after">-->
+<!--                <field name="sequence"/>-->
+<!--              </xpath>-->
+        </field>
+    </record>
+
+    <record id="inherit_purchase_order_ref_tree_view" model="ir.ui.view">
+        <field name="name">purchase.order.tree.inherit.custom_po</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_tree"/>
+        <field name="arch" type="xml">
+             <xpath expr="//tree" position="attributes">
+                 <attribute name="decoration-success">(is_other_cost_apply == True) or (state in ('purchase','done'))</attribute>
+                 <attribute name="decoration-muted">state == 'cancel'</attribute>
+            </xpath>
+            <!-- Added PO Type in Purchase Order Tree -->
+             <xpath expr="//field[@name='origin']" position="after">
+                 <field name="ref_no" />
+                 <field name="is_other_cost_apply" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="inherit_purchase_order_lc_tree_view" model="ir.ui.view">
+        <field name="name">purchase.order.tree.lc.inherit.custom_po</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="custom_purchase_order.purchase_order_foreign_tree"/>
+        <field name="arch" type="xml">
+             <xpath expr="//field[@name='origin']" position="after">
+                 <field name="ref_no" />
+                 <field name="po_lc_id"/>
+<!--                 <field name="lc_no"/>-->
+                 <field name="is_other_cost_apply" invisible="1"/>
+            </xpath>
+             <xpath expr="//tree" position="attributes">
+                 <attribute name="decoration-success">is_other_cost_apply==True</attribute>
+            </xpath>
+        </field>
+    </record>
+
+     <record id="view_custom_purchase_lc_tree_search" model="ir.ui.view">
+        <field name="name">purchase.order.tree.search</field>
+        <field name="model">purchase.order</field>
+        <field eval="3" name="priority"/>
+        <field name="inherit_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="arch" type="xml">
+            <!-- Filter by customer mobile -->
+            <xpath expr="//search/field[@name='name']" position="after">
+                <field name="ref_no" string="Reference No"/>
+                <field name="po_lc_id" string="LC No"/>
+            </xpath>
+        </field>
+    </record>
+
+<!--    <record id="action_purchase_rfq_from_inventory" model="ir.actions.act_window">-->
+<!--        <field name="name">PO - Receipts</field>-->
+<!--        <field name="type">ir.actions.act_window</field>-->
+<!--        <field name="res_model">purchase.order</field>-->
+<!--        <field name="view_mode">tree,form</field>-->
+<!--        <field name="domain">[('is_pre_confirmed', '=', True)]</field>-->
+<!--        <field name="context">{'search_default_state': 'draft'}</field>-->
+<!--        <field name="search_view_id" ref="purchase.view_purchase_order_filter"/>-->
+<!--        <field name="context">{'quotation_only': True}</field>-->
+<!--        <field name="help" type="html">-->
+<!--          <p class="o_view_nocontent_smiling_face">-->
+<!--            Create a request for quotation-->
+<!--          </p><p>-->
+<!--            The quotation contains the history of the discussion-->
+<!--            you had with your vendor.-->
+<!--          </p>-->
+<!--        </field>-->
+<!--    </record>-->
+
+      <!--	 Request for Quotation (from inventory menu) Action -->
+     <record id="purchase_order_inventory_tree" model="ir.ui.view">
+        <field name="name">purchase.order.tree</field>
+        <field name="model">purchase.order</field>
+        <field name="arch" type="xml">
+            <tree create="false" string="Purchase Order" multi_edit="1" decoration-bf="message_unread==True"
+                  decoration-muted="state=='cancel'" decoration-info="state in ('wait','confirmed')" class="o_purchase_order">
+                <field name="message_unread" invisible="1"/>
+                <field name="partner_ref" optional="hide"/>
+                <field name="name" string="Reference" readonly="1"/>
+                <field name="po_type" string="Purchase Type" readonly="1"/>
+                <field name="date_order" invisible="not context.get('quotation_only', False)" optional="show"/>
+                <field name="date_approve" invisible="context.get('quotation_only', False)" optional="show"/>
+                <field name="partner_id" readonly="1"/>
+                <field name="company_id" readonly="1" options="{'no_create': True}"
+                    groups="base.group_multi_company" optional="show"/>
+                <field name="date_planned" invisible="context.get('quotation_only', False)" optional="show"/>
+                <field name="user_id" optional="show"/>
+                <field name="origin" optional="show"/>
+                <field name="amount_untaxed" sum="Total Untaxed amount" string="Untaxed" widget="monetary" optional="hide"/>
+                <field name="amount_total" sum="Total amount" widget="monetary" optional="show"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="state" optional="show"/>
+                <field name="invoice_status" optional="hide"/>
+                <field name="activity_exception_decoration" widget="activity_exception"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="purchase_order_inventory" model="ir.actions.act_window">
+        <field name="name">PO - Receipts</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="custom_purchase_order_lc.purchase_order_inventory_tree"/>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+            Create a request for quotation
+          </p><p>
+             The quotation contains the history of the discussion
+            you had with your vendor.
+          </p>
+        </field>
+    </record>
+
+
+    <!-- Request for Quotation (from inventory menu) Menu -->
+    <record id="menu_purchase_rfq_from_inventory" model="ir.ui.menu" >
+        <field name="name">PO - Receipts</field>
+        <field name="sequence" eval="1"/>
+        <field name="action" ref="purchase_order_inventory"/>
+        <field name="parent_id" ref="stock.menu_stock_warehouse_mgmt"/>
+        <field name="groups_id" eval="[(6, 0, [ref('stock.group_stock_manager')]), (6, 0, [ref('custom_purchase_order.group_batch_product_in_po')])]"/>
+<!--        <field name="groups_id" eval="[(4,ref('custom_purchase_order.group_po_user_foreign')), (4,ref('purchase.group_purchase_manager'))]"/>-->
+    </record>    
+</odoo>

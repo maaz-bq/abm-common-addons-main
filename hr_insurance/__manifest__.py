@@ -1,0 +1,23 @@
+{
+    'name': 'Custom HR Employee Insurance',
+    'version': "1.0.0",
+    'category': "Human Resources",
+    'sequence': 1,
+    'summary': "Employee Insurance Management for Odoo v13",
+    'description': """Manages insurance amounts for employees to be deducted from salary for Odoo v13""",
+    'author': "Ogroni Informatix Limited",
+    'company': "Ogroni Informatix Limited",
+    'maintainer': "Ogroni Informatix Limited",
+    'website': 'https://ogroni.net/',
+    'depends': ['hr_payroll'],
+    'data': [
+        'security/ir.model.access.csv',
+        'security/hr_insurance_security.xml',
+        'views/employee_insurance_view.xml',
+        'views/insurance_salary_stucture.xml',
+        'views/policy_management.xml',
+    ],
+    'installable': True,
+    'auto_install': False,
+    'application': True,
+}

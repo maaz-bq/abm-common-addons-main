@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sale_order_rsm,sale.order.rsm,model_sale_order,group_sale_rsm,1,1,0,0
+access_sale_order_line_rsm,sale.order.line.rsm,model_sale_order_line,group_sale_rsm,1,1,0,0
+access_sale_order_agm,sale.order.agm,model_sale_order,group_sale_agm,1,1,0,0
+access_sale_order_line_agm,sale.order.line.agm,model_sale_order_line,group_sale_agm,1,1,0,0
+access_sale_order_accounting,sale.order.accounting,model_sale_order,sales_security.group_sale_order_accounting_clearance,1,1,0,0
+access_sale_order_line_accounting,sale.order.line.accounting,model_sale_order_line,sales_security.group_sale_order_accounting_clearance,1,1,0,0
+access_sale_order_approval_support,sale.order.approval.support,model_sale_order,group_sale_approval_support,1,1,0,0
+access_sale_order_line_approval_support,sale.order.line.approval.support,model_sale_order_line,group_sale_approval_support,1,1,1,1

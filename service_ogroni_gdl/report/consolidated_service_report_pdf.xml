@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="consolidated_service_report_pdf_form" model="ir.ui.view">
+            <field name="name">consolidated.service.report.pdf.form</field>
+            <field name="model">consolidated.service.report.pdf</field>
+            <field name="arch" type="xml">
+                <form string="Consolidated Service Report">
+                    <group>
+                        <group>
+                            <field name="from_date" required="1"/>
+                            <field name="technician" required="0" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="to_date" required="1"/>
+
+                        </group>
+                    </group>
+                    <footer>
+<!--                        <button name="consolidated_service_report_pdf" string="Download (PDF)" type="object" class="btn-primary" context="{'from_date': from_date, 'to_date': to_date, 'technician': technician}"/>-->
+                        <button name="new_consolidated_service_report_pdf" string="Download (PDF)" type="object" class="btn-primary"/>
+                        <button name="new_consolidated_service_report_excel" string="Download (Excel-New)" type="object" class="btn-primary"/>
+                        <!--<button name="consolidated_service_report_excel" string="Download (Excel-Old)" type="object" class="btn-primary" context="{'from_date': from_date, 'to_date': to_date, 'technician': technician}"/>-->
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="consolidated_service_report_pdf_action" model="ir.actions.act_window">
+            <field name="name">Consolidated Service Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">consolidated.service.report.pdf</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="consolidated_service_report_pdf_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Report Menu: Reporting > Service Maintaining Report (PDF) -->
+        <menuitem action="consolidated_service_report_pdf_action" id="menu_consolidated_service_report_pdf"
+            parent="menu_reporting"
+            sequence="3"
+            name="Consolidated Service Report"
+        />
+
+        <!-- Service Schedule List: Action > Consolidated Service Report -->
+        <act_window
+            name="Consolidated Service Report"
+            res_model="consolidated.service.report.pdf"
+            binding_model="service.schedule"
+            binding_views="list"
+            view_mode="form"
+            target="new"
+            view_id="consolidated_service_report_pdf_form"
+            id="action_consolidated_service_report_pdf"
+        />
+
+        <report
+            id="consolidated_service_report_pdf_tmpl"
+            string="Consolidated Service Report (PDF)"
+            model="service.schedule"
+            report_type="qweb-pdf"
+            name="service_ogroni_gdl.consolidated_service_report_pdf"
+            file="service_ogroni_gdl.consolidated_service_report_pdf"
+            />
+
+        <report
+            id="consolidated_service_report_pdf_tmpl_id"
+            string="Consolidated Service Report (PDF)"
+            model="consolidated.service.report.pdf"
+            report_type="qweb-pdf"
+            name="service_ogroni_gdl.consolidated_service_report_view"
+            file="service_ogroni_gdl.consolidated_service_report_view"
+            />
+
+        <!-- Print Menu -->
+        <report
+            id="report_feedback_xlsx"
+            model="customer.feedback"
+            string="Feedback to XLSX"
+            report_type="xlsx"
+            name="service_ogroni_gdl.report_print_feedback"
+            file="service_ogroni_gdl.report_print_feedback"
+            attachment_use="False"
+        />
+
+    </data>
+</odoo>

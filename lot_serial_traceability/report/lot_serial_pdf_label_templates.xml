@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_lot_label_pdf_1x2">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page" t-att-style="'font-size:%spx; line-height:1.1;' % (sticker_format and (sticker_format.product_font_h or 10) or 10)">
+                        <div style="word-wrap: break-word; overflow: hidden;">
+                            <span t-field="o.product_id.display_name"/>
+                        </div>
+                        <div t-att-style="'margin-top:%smm; font-size:%spx;' % ((sticker_format and (sticker_format.pdf_margin_top or 1) or 1), (sticker_format and (sticker_format.serial_font_h or 9) or 9))">
+                            <t t-esc="sticker_format and (sticker_format.serial_prefix or 'LN/SN:') or 'LN/SN:'"/> <span t-field="o.name"/>
+                        </div>
+                        <div style="margin-top: 1mm; text-align: center;">
+                            <img t-if="o.name" t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', o.name, 240, 60)" style="width: 100%; max-height: 12mm;"/>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+        <template id="report_lot_label_pdf_1_5x1">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page" t-att-style="'font-size:%spx; line-height:1.1;' % (sticker_format and (sticker_format.product_font_h or 10) or 10)">
+                        <div style="word-wrap: break-word; overflow: hidden;">
+                            <span t-field="o.product_id.display_name"/>
+                        </div>
+                        <div t-att-style="'margin-top:%smm; font-size:%spx;' % ((sticker_format and (sticker_format.pdf_margin_top or 1) or 1), (sticker_format and (sticker_format.serial_font_h or 9) or 9))">
+                            <t t-esc="sticker_format and (sticker_format.serial_prefix or 'LN/SN:') or 'LN/SN:'"/> <span t-field="o.name"/>
+                        </div>
+                        <div style="margin-top: 1mm; text-align: center;">
+                            <img t-if="o.name" t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', o.name, 320, 72)" style="width: 100%; max-height: 10mm;"/>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+        <template id="report_lot_label_pdf_4x3">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page" t-att-style="'font-size:%spx;' % (sticker_format and (sticker_format.product_font_h or 14) or 14)">
+                        <div style="word-wrap: break-word;">
+                            <strong><span t-field="o.product_id.display_name"/></strong>
+                        </div>
+                        <div t-att-style="'margin-top:%smm; font-size:%spx;' % ((sticker_format and (sticker_format.pdf_margin_top or 2) or 2), (sticker_format and (sticker_format.serial_font_h or 12) or 12))">
+                            <t t-esc="sticker_format and (sticker_format.serial_prefix or 'LN/SN:') or 'LN/SN:'"/> <span t-field="o.name"/>
+                        </div>
+                        <div style="margin-top: 3mm; text-align: center;">
+                            <img t-if="o.name" t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', o.name, 600, 150)" style="width: 100%; max-height: 35mm;"/>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>
+

@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="inherited_sale_order_form" model="ir.ui.view">
+        <field name="name">inherited.sale.order.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+<!--            <xpath expr="//button[@name='action_unlock']" position="attributes">-->
+<!--                <attribute name="groups">sales_team.group_sale_manager</attribute>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//button[@name='%(sale.action_view_sale_advance_payment_inv)d']" position="attributes">-->
+<!--                <attribute name="groups">sales_team.group_sale_manager</attribute>-->
+<!--            </xpath>-->
+
+            <xpath expr="//form/header/button[@name='action_confirm']" position="after">
+                <button name="skip_credit_limit" id="skip_credit_limit"
+                        string="Skip Credit Limit" type="object" class="btn-secondary" groups="custom_common_settings.group_credit_limit_approver"
+                        attrs="{'invisible': ['|',('sale_payment_method', 'not in', ['credit']),('state', 'not in', ['draft','sent', 'sale'])]}"/>
+            </xpath>
+            <xpath expr="//form/header/button[@name='action_confirm']" position="before">
+                <field name="is_reserved_stock" invisible="1"/>
+                <button name="action_reserve_stock" id="action_reserve_stock"
+                        string="Reserve Stock" type="object"
+                        attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                <button name="action_unreserve_stock" id="action_unreserve_stock"
+                        string="Unreserve Stock" type="object"
+                        attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                <button name="action_check_availability" id="action_check_availability"
+                        string="Check Availability" type="object"
+                        attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="before">
+                <field name="customer_reference_id" attrs="{'readonly': [('state',  '!=', 'draft')]}" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+<!--                <field name="customer_reference_id" attrs="{'readonly': [('state',  '!=', 'draft')]}" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>-->
+                <field name="sale_payment_method" readonly="1" force_save="1" attrs="{'invisible': [('sale_payment_method', 'not in', ['credit'])]}"/>
+                <field name="credit_amount" readonly="1" force_save="1" attrs="{'invisible': [('sale_payment_method', 'not in', ['credit'])]}"/>
+                <label for="partner_balance_amt"/>
+                <div>
+                    <span style="color: green !important;" attrs="{'invisible': [('partner_balance_amt', '&gt;=', 0)]}">
+                        <field name="partner_balance_amt"/> (Customer Advance)
+                    </span>
+                    <span style="color: red !important;" attrs="{'invisible': [('partner_balance_amt', '&lt;=', 0)]}">
+                        <field name="partner_balance_amt"/> (Receivable)
+                    </span>
+                    <span attrs="{'invisible': ['|', ('partner_balance_amt', '&lt;', 0), ('partner_balance_amt', '&gt;', 0)]}">
+                        <field name="partner_balance_amt"/>
+                    </span>
+                </div>
+                <field name="credit_diff" readonly="1" force_save="1" attrs="{'invisible': [('sale_payment_method', 'not in', ['credit'])]}"/>
+                <field name="credit_days" readonly="1" force_save="1" attrs="{'invisible': [('sale_payment_method', 'not in', ['credit'])]}"/>
+                <field name="limit_approver_id" readonly="1" force_save="1" attrs="{'invisible': [('limit_approver_id', '=', False)]}"
+                       options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                <field name="limit_approver_date" readonly="1" force_save="1" attrs="{'invisible': [('limit_approver_id', '=', False)]}"/>
+            </xpath>
+
+            <xpath expr="//field[@name='pricelist_id']" position="after">
+               <field name="courier_id" attrs="{'readonly': [('state',  '=', 'done')]}" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+               <field name="courier_payment_type" attrs="{'readonly': [('state',  '=', 'done')]}"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='team_id']" position="attributes">
+                <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='pricelist_id']" position="before">
+                <field name="user_id" required="1" attrs="{'readonly': [('state',  '=', 'done')]}" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                <field name="team_id" kanban_view_ref="%(sales_team.crm_team_view_kanban)s" attrs="{'readonly': [('state',  '=', 'done')]}" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                <label for="commitment_date" string="Delivery Date"/>
+                <div class="o_row">
+                    <field name="commitment_date"/> <span class="text-muted">Expected: <field name="expected_date" widget="date"/></span>
+                </div>
+                <field name="credit_tenor_date"  attrs="{'readonly': [('state',  '=', 'done')]}"/>
+            </xpath>
+
+            <xpath expr="//button[@name='%(sale.action_view_sale_advance_payment_inv)d']" position="replace"/>
+            <xpath expr="//button[@name='%(sale.action_view_sale_advance_payment_inv)d']" position="replace"/>
+
+            <xpath expr="//form/sheet/group[1]/group[1]/field[@name='partner_id']" position="attributes">
+                <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/group[1]/group[1]/field[@name='partner_invoice_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state',  '=', 'done')]}</attribute>
+                <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/group[1]/group[1]/field[@name='partner_shipping_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state',  '=', 'done')]}</attribute>
+                <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/notebook/page[@name='order_lines']/field[@name='order_line']/tree/field[@name='product_id']" position="replace">
+                <field name="product_id" attrs="{'readonly': [('product_updatable', '=', False)], 'required': [('display_type', '=', False)]}"
+                    options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" force_save="1"
+                    context="{
+                        'partner_id': parent.partner_id,
+                        'quantity': product_uom_qty,
+                        'pricelist': parent.pricelist_id,
+                        'uom':product_uom,
+                        'company_id': parent.company_id,
+                        'default_lst_price': price_unit,
+                        'default_description_sale': name
+                    }"
+                    domain="[('sale_ok', '=', True), ('state', '=', 'approve'), '|', ('company_id', '=', False), ('company_id', '=', parent.company_id)]"
+                    widget="product_configurator"
+                />
+            </xpath>
+            <xpath expr="//form/sheet/notebook/page[@name='order_lines']/field[@name='order_line']/tree/field[@name='product_template_id']" position="replace">
+                <field name="product_template_id"
+                  string="Product"
+                  invisible="1"
+                  attrs="{
+                      'readonly': [('product_updatable', '=', False)],
+                      'required': [('display_type', '=', False)],
+                  }"
+                  options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"
+                  context="{
+                      'partner_id': parent.partner_id,
+                      'quantity': product_uom_qty,
+                      'pricelist': parent.pricelist_id,
+                      'uom':product_uom,
+                      'company_id': parent.company_id,
+                      'default_list_price': price_unit,
+                      'default_description_sale': name
+                  }"
+                    domain="[('sale_ok', '=', True), ('state', '=', 'approve'), '|', ('company_id', '=', False), ('company_id', '=', parent.company_id)]"
+                  widget="product_configurator"/>
+            </xpath>
+            <xpath expr="//form/sheet/notebook/page[@name='order_lines']/field[@name='order_line']/tree/field[@name='product_uom_qty']" position="after">
+                <field name="minimum_stock_qty" readonly="1" force_save="1"/>
+                <field name="available_stock" readonly="1" force_save="1"/>
+                <field name="act_available_stock" readonly="1" sum="Total"/>
+                <field name="previous_sales_price" readonly="1" force_save="1"/>
+            </xpath>
+            <xpath expr="//form/sheet/notebook/page[@name='order_lines']/field[@name='order_line']/tree" position="attributes">
+                <attribute name="decoration-danger">(act_available_stock &lt; product_uom_qty) and (product_type != 'service')</attribute>
+            </xpath>
+             <xpath expr="//form/sheet/group/group/field[@name='date_order']" position="after">
+                <field name="ref_no" string="Order Reference No." placeholder="Add a Reference Number"/>
+            </xpath>
+            <xpath expr="//form/sheet/notebook/page[@name='order_lines']/field[@name='order_line']/tree/field[@name='discount']" position="after">
+                <field name="pricelist_discount" string="Pricelist Disc.(%)" readonly="1" optional="show"/>
+            </xpath>
+<!--            <xpath expr="//form/sheet/notebook/page[@name='other_information']/group[1]/group[1]/field[@name='user_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state',  '=', 'done')]}</attribute>
+                <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+            </xpath>-->
+<!--            <xpath expr="//form/sheet/notebook/page[@name='other_information']/group[1]/group[1]/field[@name='team_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state',  '=', 'done')]}</attribute>
+                <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+            </xpath>-->
+            <xpath expr="//form/sheet/notebook/page[@name='other_information']/group[1]/group[1]/field[@name='company_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state',  '=', 'done')]}</attribute>
+                <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/notebook/page[@name='other_information']/group[1]/group[2]/field[@name='fiscal_position_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state',  '=', 'done')]}</attribute>
+                <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/notebook/page[@name='other_information']/group[1]/group[2]/field[@name='analytic_account_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state',  '=', 'done')]}</attribute>
+                <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/group[1]/group[1]/field[@name='partner_shipping_id']" position="after">
+                <field name="shop_id" required="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'readonly': [('state',  '=', 'done')]}"/>
+                <field name="work_order_ref" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                <field name="delivery_address" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                <field name="is_reserved_stock" readonly="1"/>
+                <field name="reserve_stock_user_id" readonly="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'invisible':[('reserve_stock_user_id', '=', False)]}"/>
+                <field name="unreserve_stock_user_id" readonly="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'invisible':[('unreserve_stock_user_id', '=', False)]}"/>
+            </xpath>
+            <xpath expr="//group[@name='sale_shipping']" position="inside">
+                <field name="vehicle_no" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                <field name="vehicle_contact_no" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                <field name="vehicle_details" attrs="{'readonly': [('state', '=', 'done')]}"/>
+            </xpath>
+            <xpath expr="//div[@name='invoice_lines']" position="after">
+                <label for="fg_line_ids" string="FG Lines" />
+                <field name="fg_line_ids" attrs="{'readonly': 1}">
+                    <tree string="FG Lines" editable="0">
+                        <field name="head_id" />
+                        <field name="qty" />
+                        <field name="product_uom_id" />
+                    </tree>
+                </field>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="inherited_sale_order_unlock_button" model="ir.ui.view">
+        <field name="name">inherited.sale.order.button.unlock</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_auto_done_setting"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form//header//button[@name='action_unlock']" position="attributes">
+                <attribute name="groups">custom_common_settings.group_sale_controller</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="inherited_view_quotation_inherit_custom_sale_tree" model="ir.ui.view">
+        <field name="name">inherited.view.quotation.inherit.custom.sale.tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='name']" position="before">
+                <field name="shop_id" readonly="1"/>
+            </xpath>
+
+            <xpath expr="//tree/field[@name='user_id']" position="after">
+                <field name="ref_no" string="Order Reference No." optional="hide"/>
+                <field name="date_order" string="Order Date" optional="hide"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- Filter by sale order -->
+    <record id="view_sale_order_search_inherit" model="ir.ui.view">
+        <field name="name">account.sale.order.list.search.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_view_search_inherit_sale"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/field[@name='partner_id']" position="after">
+                <field name="partner_code"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Filter by sale order -->
+    <record id="inherited_view_sales_order_filter_inherit_custom_sale" model="ir.ui.view">
+        <field name="name">inherited.sales.order.filter.inherit.custom.sale</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/field[@name='order_line']" position="after">
+                <field name="ref_no" string="Order Reference No."/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="inherited_view_order_inherit_custom_sale_tree" model="ir.ui.view">
+        <field name="name">inherited.view.order.inherit.custom.sale.tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='name']" position="before">
+                <field name="shop_id" readonly="1"/>
+            </xpath>
+            <xpath expr="//tree/field[@name='user_id']" position="after">
+                <field name="ref_no" string="Order Reference No." optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+<!--    <template id="inherited_sale_order_line_view_list_inherit_custom_sale" inherit_id="sale_stock.sale_order_line_view_list">
+        <xpath expr="//script" position="replace">
+        </xpath>
+    </template>-->
+</odoo>

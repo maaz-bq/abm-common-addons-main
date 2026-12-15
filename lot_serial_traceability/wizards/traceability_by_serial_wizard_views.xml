@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="traceability_by_serial_wizard_form" model="ir.ui.view">
+        <field name="name">traceability.by.serial.wizard.form</field>
+        <field name="model">traceability.by.serial.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Traceability by Serial/Lot">
+                <group>
+                    <field name="serial_lot_name" placeholder="Enter serial or lot number..."/>
+                </group>
+                <footer>
+                    <button name="action_search" string="Search" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

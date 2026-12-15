@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="hr_employee_pf_details_view_form" model="ir.ui.view">
+            <field name="name">hr.employee.pf.form</field>
+            <field name="model">hr.employee.pf</field>
+            <field name="arch" type="xml">
+                <form string="Employee PF">
+                    <sheet>
+                        <group name="employee_pf">
+                            <group>
+                                <field name="employee_id" required="1" options="{'no_open': True,'no_create': True, 'no_create_edit': True}"/>
+                                <field name="year" required="1"/>
+                                <field name="month" required="1"/>
+                            </group>
+                            <group>
+                                <field name="pf_amount" required="1"/>
+                                <field name="cpf_amount" readonly="1" force_save="1"/>
+                                <!--<field name="profit_amount" readonly="1" force_save="1"/>-->
+                                <field name="total_pf_amount" readonly="1"/>
+                                <field name="contribution_type" readonly="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--Tree View-->
+        <record id="hr_employee_pf_details_tree_form" model="ir.ui.view">
+            <field name="name">hr.employee.pf.tree</field>
+            <field name="model">hr.employee.pf</field>
+            <field name="arch" type="xml">
+                <tree string="Employee Provident Fund Information" decoration-success="state=='done'" decoration-info="state=='draft'">
+                    <field name="employee_id" readonly="1"/>
+                    <field name="year"/>
+                    <field name="month"/>
+                    <field name="pf_amount" sum="Total"/>
+                    <field name="cpf_amount" sum="Total"/>
+                    <!--<field name="profit_amount" sum="Total"/>-->
+                    <field name="total_pf_amount" sum="Total"/>
+                    <field name="contribution_type" readonly="1"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="hr_employee_pf_details_tree_search" model="ir.ui.view">
+         <field name="name">hr.employee.pf.search</field>
+         <field name="model">hr.employee.pf</field>
+        <field name="arch" type="xml">
+            <search string="Search Cheque Book Bank">
+                <field name="employee_id" readonly="1"/>
+                <field name="year"/>
+                <field name="month"/>
+                <field name="contribution_type"/>
+                <field name="state"/>
+
+                <filter string="Draft" name="draft" domain="[('state','=','draft')]"/>
+                <filter string="Done" name="done" domain="[('state','=','done')]"/>
+                <separator/>
+                <filter string="Salary" name="salary" domain="[('contribution_type','=','salary')]"/>
+                <filter string="Profit" name="profit" domain="[('contribution_type','=','profit')]"/>
+                <separator/>
+
+                <group expand="1" string="Group By">
+                    <filter string="Year" name="year" context="{'group_by':'year'}"/>
+                    <filter string="Month" name="month" context="{'group_by':'month'}"/>
+                    <filter string="State" name="state" context="{'group_by':'state'}"/>
+                    <filter string="Contribution Type" name="contribution_type" context="{'group_by':'contribution_type'}"/>
+                </group>
+           </search>
+        </field>
+    </record>
+
+        <record id="hr_employee_pf_details_action" model="ir.actions.act_window">
+            <field name="name">Employee PF Contribution</field>
+            <field name="res_model">hr.employee.pf</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create the First Employee Provident Fund</p>
+            </field>
+        </record>
+
+        <menuitem id="menu_hr_employee_pf_root" name="HR- Provident Fund" sequence="26" web_icon="hr_payroll,static/description/pf_icon.png"/>
+
+<!--        <menuitem id="menu_hr_employee_pf_root"-->
+<!--              name="Provident Fund"-->
+<!--              sequence="90"-->
+<!--        />-->
+
+        <!--parent="hr_payroll.menu_hr_payroll_root"-->
+
+        <menuitem id="menu_hr_employee_pf_root_sub"
+          name="Contribution"
+          sequence="1"
+          parent="hr_payroll.menu_hr_employee_pf_root" />
+
+        <menuitem id="menu_hr_employee_pf_root_sub_pf"
+          name="PF Contribution"
+          sequence="1"
+          action="hr_employee_pf_details_action"
+          parent="hr_payroll.menu_hr_employee_pf_root_sub" />
+
+    </data>
+</odoo>

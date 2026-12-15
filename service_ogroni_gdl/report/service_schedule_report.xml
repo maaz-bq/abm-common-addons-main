@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="service_schedule_report_form" model="ir.ui.view">
+            <field name="name">service.schedule.report.form</field>
+            <field name="model">service.schedule.report</field>
+            <field name="arch" type="xml">
+                <form string="Service Schedule Report (Excel)">
+                    <group>
+                        <group>
+                            <field name="from_date" required="1"/>
+                        </group>
+                        <group>
+                            <field name="to_date" required="1"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="service_schedule_report" string="Download (Excel)" type="object" class="btn-primary" context="{'from_date': from_date, 'to_date': to_date}"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="service_schedule_report_action" model="ir.actions.act_window">
+            <field name="name">Service Schedule Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">service.schedule.report</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="service_schedule_report_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Service Schedule Report Menu: Reporting > Service Schedule -->
+        <!--
+        <menuitem action="service_schedule_report_action" id="menu_service_schedule_report"
+            parent="menu_reporting"
+            sequence="1"
+            name="Service Schedule Report (Excel)"
+        />
+        -->
+
+        <!-- Service Schedule List: Action > Service Schedule -->
+        <act_window
+            name="Service Schedules"
+            res_model="service.schedule.report"
+            binding_model="service.schedule"
+            binding_views="list"
+            view_mode="form"
+            target="new"
+            view_id="service_schedule_report_form"
+            id="action_service_schedule_report"
+        />
+
+        <!-- Print Menu -->
+        <report
+            id="report_ss_xlsx"
+            model="service.schedule"
+            string="SS to XLSX"
+            report_type="xlsx"
+            name="service_ogroni_gdl.report_print_ss"
+            file="service_ogroni_gdl.report_print_ss"
+            attachment_use="False"
+        />
+
+    </data>
+</odoo>

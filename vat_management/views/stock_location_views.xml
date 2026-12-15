@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <data>
+        <record id='view_stock_location_vat_branch_sync' model='ir.ui.view'>
+            <field name='name'>stock.location.form.vat.branch.sync</field>
+            <field name='model'>stock.location</field>
+            <field name='inherit_id' ref='custom_stock.inherited_stock_location_inh_custom_stock_view_form'/>
+            <field name='arch' type='xml'>
+                <xpath expr="//sheet" position='inside'>
+                    <group string='VAT Branch' groups='vat_management.group_vat_manager'>
+                        <field name='vat_sale_branch'/>
+                        <field name='branch_sync_ok' readonly='1'/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <record id='view_stock_location_vat_branch_sync_tree' model='ir.ui.view'>
+            <field name='name'>stock.location.tree.vat.branch.sync</field>
+            <field name='model'>stock.location</field>
+            <field name='inherit_id' ref='custom_stock.inherited_stock_location_inh_custom_stock_view_tree'/>
+            <field name='arch' type='xml'>
+                <xpath expr="//tree/field[@name='login_lock']" position='after'>
+                    <field name='vat_sale_branch' groups='vat_management.group_vat_manager'/>
+                    <field name='branch_sync_ok' readonly='1' groups='vat_management.group_vat_manager'/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Ensure form view is registered on Store Location (avoids web client load_views gaps). -->
+        <record id='view_inherited_stock_location_action_form_link' model='ir.actions.act_window.view'>
+            <field name='sequence' eval='2'/>
+            <field name='view_mode'>form</field>
+            <field name='view_id' ref='custom_stock.inherited_stock_location_inh_custom_stock_view_form'/>
+            <field name='act_window_id' ref='custom_stock.inherited_stock_location_inh_custom_stock_action'/>
+        </record>
+
+        <record id='view_stock_location_search_vat_branch_sync' model='ir.ui.view'>
+            <field name='name'>stock.location.search.vat.branch.sync</field>
+            <field name='model'>stock.location</field>
+            <field name='inherit_id' ref='custom_stock.inherited_stock_location_inh_custom_stock_search'/>
+            <field name='arch' type='xml'>
+                <xpath expr="//search" position='inside'>
+                    <separator/>
+                    <filter string='VAT Sale Branch' name='vat_sale_branch'
+                            domain="[('vat_sale_branch', '=', True)]"
+                            groups='vat_management.group_vat_manager'/>
+                    <filter string='VAT Branch Sync OK' name='vat_branch_sync_ok'
+                            domain="[('vat_sale_branch', '=', True), ('branch_sync_ok', '=', True)]"
+                            groups='vat_management.group_vat_manager'/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id='action_vat_set_sale_branch_true' model='ir.actions.server'>
+            <field name='name'>Set VAT Sale Branch</field>
+            <field name='model_id' ref='stock.model_stock_location'/>
+            <field name='binding_model_id' ref='stock.model_stock_location'/>
+            <field name='binding_view_types'>list,form</field>
+            <field name='groups_id' eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+            <field name='state'>code</field>
+            <field name='code'>action = records.action_vat_set_sale_branch_true()</field>
+        </record>
+
+        <record id='action_vat_set_sale_branch_false' model='ir.actions.server'>
+            <field name='name'>Clear VAT Sale Branch</field>
+            <field name='model_id' ref='stock.model_stock_location'/>
+            <field name='binding_model_id' ref='stock.model_stock_location'/>
+            <field name='binding_view_types'>list,form</field>
+            <field name='groups_id' eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+            <field name='state'>code</field>
+            <field name='code'>action = records.action_vat_set_sale_branch_false()</field>
+        </record>
+
+        <record id='action_vat_reset_branch_sync_ok' model='ir.actions.server'>
+            <field name='name'>Reset VAT Branch Sync OK</field>
+            <field name='model_id' ref='stock.model_stock_location'/>
+            <field name='binding_model_id' ref='stock.model_stock_location'/>
+            <field name='binding_view_types'>list,form</field>
+            <field name='groups_id' eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+            <field name='state'>code</field>
+            <field name='code'>action = records.action_open_vat_reset_branch_sync_ok()</field>
+        </record>
+
+        <record id='action_vat_backfill_branch_sync_ok' model='ir.actions.server'>
+            <field name='name'>Backfill VAT Branch Sync OK</field>
+            <field name='model_id' ref='stock.model_stock_location'/>
+            <field name='groups_id' eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+            <field name='state'>code</field>
+            <field name='code'>action = env['stock.location'].action_vat_backfill_branch_sync_ok()</field>
+        </record>
+    </data>
+</odoo>

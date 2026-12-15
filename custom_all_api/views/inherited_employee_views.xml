@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="view_employee_form_inherit_custom_api" model="ir.ui.view">
+            <field name="name">hr.employee.form.inherit.custom.api</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='parent_id']" position="after">
+                    <field name="is_allow_app"/>
+                    <field name="technician"/>
+                    <field name="is_crm_user"/>
+                    <field name="is_track_location"/>
+                    <field name="is_service_user"/>
+                    <field name="is_manager"/>
+                    <field name="is_management"/>
+                    <field name="is_dashboard_user" groups="base.group_system"/>
+                    <field name="approver"/>
+                    <field name="password" groups="base.group_system"/>
+                    <field name="is_attendance_image"/>
+                    <field name="is_checkout_check"/>
+                </xpath>
+
+                <xpath expr="//field[@name='parent_id']" position="after">
+                    <field name="registration_time"/>
+                </xpath>
+
+                <xpath expr="//page[@name='hr_settings']" position="after">
+                    <page name="technician_locations" string="Mobile Att.Locations">
+                        <field name="location_ids" readonly="1" mode="tree">
+                            <tree string="Mobile Att.Locations" create="0" edit="0" delete="0">
+                                <field name="date"/>
+                                <field name="in_time"/>
+                                <field name="in_address"/>
+                                <field name="out_time"/>
+                                <field name="out_address"/>
+                                <field name="in_image1"/>
+                                <field name="out_image1"/>
+                                <field name="out_count"/>
+                            </tree>
+                            <form string="Mobile Att.Locations">
+                                <group>
+                                    <field name="date"/>
+                                    <field name="in_time"/>
+                                    <!--<field name="in_dtime_n" />-->
+                                    <field name="in_address"/>
+                                    <field name="out_time"/>
+                                    <!--<field name="out_dtime_n" />-->
+                                    <field name="out_address"/>
+                                    <field name="out_count"/>
+                                </group>
+                                <group>
+                                    <field name="in_image1" widget="image" optional="show" readonly="1"/>
+                                    <field name="out_image1" widget="image" optional="show" readonly="1"/>
+                                </group>
+                            </form>
+                        </field>
+
+                        <group>
+                            <group>
+                                <field name="latitude" invisible="1"/>
+                                <field name="longitude" invisible="1"/>
+                                <field name="map_address" readonly="1"/>
+                            </group>
+                            <group></group>
+                        </group>
+
+                    </page>
+                    <page name="partner.movement" string="Technician Movement Locations"
+                          attrs="{'invisible': [('technician', '=', False)]}">
+                        <field name="technician_movement_ids" readonly="1" mode="tree">
+                            <tree string="Technician Movement Locations" editable="bottom" create="0" edit="0"
+                                  delete="0" default_order='record_time desc'>
+                                <field name="record_time"/>
+                                <field name="latitude"/>
+                                <field name="longitude"/>
+                                <field name="area"/>
+                                <field name="notes"/>
+                            </tree>
+                        </field>
+                    </page>
+
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

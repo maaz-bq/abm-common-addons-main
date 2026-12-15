@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	<data>
+		<!--Form View-->
+        <record id="employee_job_separation_type_form_view" model="ir.ui.view">
+            <field name="name">employee.job.separation.type.form.view</field>
+            <field name="model">hr.employee.job.separation.type</field>
+            <field name="arch" type="xml">
+                <form string="Job Separation Type">
+                    <sheet>
+                        <group name="main">
+                            <group>
+                                <field name="name"/>
+                                <field name="employee_archive"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_employee_job_separation_type_tree" model="ir.ui.view">
+            <field name="name">hr.employee.job.separation.type.tree</field>
+            <field name="model">hr.employee.job.separation.type</field>
+            <field name="arch" type="xml">
+                <tree string="Job Separation Type">
+                    <field name="name"/>
+                    <field name="employee_archive"/>
+                </tree>
+            </field>
+        </record>
+
+		<!--Action View-->
+        <record id="employee_job_separation_type_list_action" model="ir.actions.act_window">
+            <field name="name">Job Separation Type</field>
+            <field name="res_model">hr.employee.job.separation.type</field>
+<!--            <field name="view_type">form</field>-->
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_hr_employee_job_separation_type_tree"/>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create the first Job Separation Type</p>
+            </field>
+        </record>
+
+		<!--Add Menu Item-->
+<!--        parent="hr.menu_human_resources_configuration"-->
+        <menuitem id="menu_hr_job_separation_type" name="Job Separation Type" parent="custom_hr_employee.menu_hr_employee_settings_root"
+        sequence="30" action="employee_job_separation_type_list_action" groups="hr.group_hr_manager,hr.group_hr_user"/>
+
+	</data>
+</odoo>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+        <record id="stock_input_report_wizard_form" model="ir.ui.view">
+            <field name="name">stock.input.report.wizard.form</field>
+            <field name="model">stock.input.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Stock Input/Output Report">
+                    <group>
+                        <group>
+                            <field name="report_type" widget="radio"/>
+                        </group>
+                        <group>
+                            <field name="location_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" widget="many2many_tags" />
+                            <field name="date_from" />
+                            <field name="date_to" />
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="stock_input_report_excel" string="Download (Excel)" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="stock_input_report_action" model="ir.actions.act_window">
+            <field name="name">Stock Input/Output Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.input.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="stock_input_report_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+		
+        <menuitem id="menu_stock_input_report_wizard"
+              name="Stock Input/Output Report"
+              sequence="1"
+              action="stock_input_report_action"
+              parent="stock.menu_warehouse_report"
+        />
+        <menuitem id="menu_stock_input_report_wizard_acc_module"
+              name="Stock Input/Output Report"
+              sequence="2"
+              action="stock_input_report_action"
+              parent="custom_common_settings.submenu_inventory_reporting"
+        />
+    </data>
+</odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_branch_operations" model="ir.module.category">
+        <field name="name">Branch Operations</field>
+        <field name="description">Branch officer operational access for sale orders</field>
+        <field name="sequence">25</field>
+    </record>
+
+    <record id="group_branch_officer" model="res.groups">
+        <field name="name">Branch Officer</field>
+        <field name="category_id" ref="branch_operations_security.module_category_branch_operations"/>
+        <field name="comment">Branch officers: view/edit own draft quotations and view/operate sale orders and stock transfers at their own branch (work location).</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('stock.group_stock_user'))]"/>
+    </record>
+</odoo>

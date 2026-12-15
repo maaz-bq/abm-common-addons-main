@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+        <record id="view_invoice_tree_print_wizard_form" model="ir.ui.view">
+            <field name="name">invoice.tree.print.wizard.form</field>
+            <field name="model">invoice.tree.print.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Customer Ledger">
+                    <group>
+                        <h3>Are you sure you want to print?</h3>
+                    </group>
+                    <footer>
+                        <button name="print_invoice_tree_report_pdf" string="Download (PDF)" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

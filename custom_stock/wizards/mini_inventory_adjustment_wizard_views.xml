@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	<data>
+		<record id="mini_inventory_adjustment_wizard_view_form"
+			model="ir.ui.view">
+			<field name="name">mini.inventory.adjustment.wizard.view.form</field>
+			<field name="model">mini.inventory.adjustment.wizard</field>
+			<field name="arch" type="xml">
+				<form string="Inventory Adjustment">
+					<group>
+						<group>
+                            <field name="upload_csv_file" help="CSV format with columns(Barcode, Sale Price)"/>
+                            <field required='1' name="location_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                        </group>
+                    </group>
+					<group>
+						<field name="upload_des" attrs="{'invisible':[('upload_des','=',False)]}" readonly="1"/>
+					</group>
+					<footer>
+                    <button name="action_adjustment_file_upload" type="object" string=" Upload"
+                        class="oe_highlight fa fa-upload" confirm="Are you sure you want to upload?"/>
+                    <button name="action_sample_download" class="oe_highlight fa fa-download" type="object" string=" Sample"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+					</footer>
+				</form>
+			</field>
+		</record>
+
+		<record id="mini_inventory_adjustment_action" model="ir.actions.act_window">
+            <field name="name">Inventory Adjustment (Qty .1 - Qty .99)</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">mini.inventory.adjustment.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="mini_inventory_adjustment_wizard_view_form"/>
+            <field name="target">new</field>
+        </record>
+
+		<menuitem id="menu_mini_inventory_adjustment"
+                 name="Inventory Adjustment (Qty .1 - Qty .99)"
+                 sequence="35"
+				 groups="custom_stock.group_pos_inventory_adjustment"
+                 action="mini_inventory_adjustment_action"
+                 parent="stock.menu_stock_warehouse_mgmt"/>
+
+	</data>
+</odoo>

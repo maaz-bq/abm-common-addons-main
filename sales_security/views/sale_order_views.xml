@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_form_confirm_restriction" model="ir.ui.view">
+        <field name="name">sale.order.form.confirm.restriction</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+             <xpath expr="//button[@name='action_confirm'][1]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_confirm'][2]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record> 
+
+    <record id="view_order_form_unit_price_readonly_create_so" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.readonly.create_so</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="groups_id"
+            eval="[(6, 0, [ref('sales_security.group_create_so')])]"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page/field[@name='order_line']/tree/field[@name='price_unit']"
+                position="attributes">
+                <!-- Make readonly if state is not draft -->
+                <attribute name="attrs">{'readonly': [('state', '!=', 'draft')]}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_order_form_cancel_states_accounting_clearance" model="ir.ui.view">
+        <field name="name">sale.order.form.cancel.states.accounting.clearance</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="groups_id"
+            eval="[(6, 0, [ref('sales_security.group_sale_order_accounting_clearance')])]"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_cancel']" position="attributes">
+                <attribute name="states">draft,sent,sale,done,approve1</attribute>
+            </xpath>
+        </field>
+    </record>   
+    
+    <record id="view_order_form_cancel_states_create_so" model="ir.ui.view">
+        <field name="name">sale.order.form.cancel.states.create.so</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="groups_id"
+            eval="[(6, 0, [ref('sales_security.group_create_so')])]"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_cancel']" position="attributes">
+                <attribute name="states">draft</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_order_form_partner_territory_create_so" model="ir.ui.view">
+        <field name="name">sale.order.form.partner.territory.create.so</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="groups_id" eval="[(6, 0, [ref('sales_security.group_create_so')])]"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="domain">[
+                    ('sale_territory_id.so_employee_id.user_id', '=', uid)
+                ]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_invoice_id']" position="attributes">
+                <attribute name="domain">[
+                    '|',
+                    ('sale_territory_id.so_employee_id.user_id', '=', uid),
+                    ('commercial_partner_id.sale_territory_id.so_employee_id.user_id', '=', uid)
+                ]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_shipping_id']" position="attributes">
+                <attribute name="domain">[
+                    '|',
+                    ('sale_territory_id.so_employee_id.user_id', '=', uid),
+                    ('commercial_partner_id.sale_territory_id.so_employee_id.user_id', '=', uid)
+                ]</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Pricelist editable only for Accounting Clearance group -->
+    <record id="view_order_form_pricelist_control" model="ir.ui.view">
+        <field name="name">sale.order.form.pricelist.control</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- Editable for Accounting Clearance -->
+            <xpath expr="//field[@name='pricelist_id']" position="replace">
+                <field name="pricelist_id"
+                       groups="sales_security.group_sale_order_accounting_clearance"/>
+                
+                <!-- Readonly for everyone else -->
+                <field name="pricelist_id"
+                       readonly="1"
+                       groups="!sales_security.group_sale_order_accounting_clearance"/>
+            </xpath>
+    
+        </field>
+    </record>
+    
+</odoo>

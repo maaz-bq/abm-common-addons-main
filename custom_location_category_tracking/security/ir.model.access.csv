@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_category_user,product.category.user,product.model_product_category,base.group_user,1,0,0,0
+access_product_category_manager,product.category.manager,product.model_product_category,base.group_system,1,1,1,1
+access_stock_location_partner_manager,cat.loc.acc.settings.partner.manager,model_cat_loc_acc_settings,base.group_partner_manager,1,0,0,0
+access_cat_loc_acc_settings_manager,cat.loc.acc.settings.manager,model_cat_loc_acc_settings,stock.group_stock_manager,1,1,1,1
+access_cat_loc_acc_settings_user,cat.loc.acc.settings.user,model_cat_loc_acc_settings,base.group_user,1,0,0,0

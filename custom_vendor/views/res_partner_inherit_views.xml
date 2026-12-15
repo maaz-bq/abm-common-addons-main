@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_inherit_vedor_modifiation_form_view" model="ir.ui.view">
+            <field name="name">vendor.modification.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='category_id']" position="after">
+                    <field name="vat_exempted"/>
+                    <field name="tin_number"/>
+                    <field name="bin_no"/>
+                    <field name="trade_license_nd_authority"/>
+                    <br/>
+                    <field name="business_type"/>
+                    <field name="credit_limit" invisible="1"/>
+                </xpath>
+            </field>
+    </record>
+
+    <record id="res_partner_inherit_bin_tin_tree" model="ir.ui.view">
+            <field name="name">tin.no.bin.no.inherited</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='phone']" position="after">
+                    <field name="tin_number"/>
+                    <field name="bin_no"/>
+                </xpath>
+            </field>
+    </record>
+
+    <record id="view_bank_info_form" model="ir.ui.view">
+        <field name="name">res.partner.bank.info.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook[last()]" position="inside">
+                <page string="Bank Info">
+                    <field name="bank_ids_new">
+                        <form>
+                            <group>
+                                <field name="bank_name" required="1"/>
+                                <field name="branch" />
+                                <field name="acc_name"/>
+                                <field name="acc_no"/>
+                                <field name="routing_no" />
+                            </group>
+                        </form>
+                        <tree string="Bank Info" editable="bottom" >
+                            <field name="bank_name" required="1"/>
+                            <field name="branch"/>
+                            <field name="acc_name"/>
+                            <field name="acc_no"/>
+                            <field name="routing_no"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Cheque Info">
+                    <field name="cheque_ids_new">
+                        <form>
+                            <group>
+                                <field name="bank_details"/>
+                                <field name="cheque_no" />
+                                <field name="credit_limit"/>
+                                <field name="responsible_person" />
+                                <field name="scanned_copy" widget="many2many_binary"/>
+                            </group>
+                        </form>
+                        <tree string="Cheque Info" editable="bottom" >
+                            <field name="bank_details"/>
+                            <field name="cheque_no"/>
+                            <field name="credit_limit"/>
+                            <field name="responsible_person"/>
+                            <field name="scanned_copy" widget="many2many_binary"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_partner_inherit_vendor_code" model="ir.ui.view">
+        <field name="name">res.partner.inherit.purchase.vendor.code</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet/group/group[1]/field[@name='type']" position="before">
+                <field name="vendor_code"/>
+                <field name="supplier_rank" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
+
+
+
+
+

@@ -1,0 +1,82 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_flagship_shop_user,flagship.shop user,model_flagship_shop,group_flagship_user,1,0,0,0
+access_flagship_shop_manager,flagship.shop manager,model_flagship_shop,group_flagship_manager,1,0,0,0
+access_flagship_shop_admin,flagship.shop admin,model_flagship_shop,group_flagship_admin,1,1,1,1
+access_stock_warehouse_fs_user,stock.warehouse fs user,stock.model_stock_warehouse,group_flagship_user,1,0,0,0
+access_stock_warehouse_fs_manager,stock.warehouse fs manager,stock.model_stock_warehouse,group_flagship_manager,1,0,0,0
+access_stock_location_fs_user,stock.location fs user,stock.model_stock_location,group_flagship_user,1,0,0,0
+access_stock_location_fs_manager,stock.location fs manager,stock.model_stock_location,group_flagship_manager,1,0,0,0
+access_stock_picking_type_fs_user,stock.picking.type fs user,stock.model_stock_picking_type,group_flagship_user,1,0,0,0
+access_stock_picking_type_fs_manager,stock.picking.type fs manager,stock.model_stock_picking_type,group_flagship_manager,1,0,0,0
+access_stock_picking_fs_user,stock.picking fs user,stock.model_stock_picking,group_flagship_user,1,1,1,0
+access_stock_picking_fs_manager,stock.picking fs manager,stock.model_stock_picking,group_flagship_manager,1,1,1,0
+access_stock_move_fs_user,stock.move fs user,stock.model_stock_move,group_flagship_user,1,1,1,0
+access_stock_move_fs_manager,stock.move fs manager,stock.model_stock_move,group_flagship_manager,1,1,1,0
+access_stock_move_line_fs_user,stock.move.line fs user,stock.model_stock_move_line,group_flagship_user,1,1,1,0
+access_stock_move_line_fs_manager,stock.move.line fs manager,stock.model_stock_move_line,group_flagship_manager,1,1,1,0
+access_stock_quant_fs_user,stock.quant fs user,stock.model_stock_quant,group_flagship_user,1,0,0,0
+access_stock_quant_fs_manager,stock.quant fs manager,stock.model_stock_quant,group_flagship_manager,1,0,0,0
+access_stock_production_lot_fs_user,stock.production.lot fs user,stock.model_stock_production_lot,group_flagship_user,1,0,0,0
+access_stock_production_lot_fs_manager,stock.production.lot fs manager,stock.model_stock_production_lot,group_flagship_manager,1,0,0,0
+access_sale_order_fs_user,sale.order fs user,sale.model_sale_order,group_flagship_user,1,1,1,1
+access_sale_order_fs_manager,sale.order fs manager,sale.model_sale_order,group_flagship_manager,1,1,1,1
+access_sale_order_line_fs_user,sale.order.line fs user,sale.model_sale_order_line,group_flagship_user,1,1,1,1
+access_sale_order_line_fs_manager,sale.order.line fs manager,sale.model_sale_order_line,group_flagship_manager,1,1,1,1
+access_product_pricelist_fs_user,product.pricelist fs user,product.model_product_pricelist,group_flagship_user,1,0,0,0
+access_product_pricelist_fs_manager,product.pricelist fs manager,product.model_product_pricelist,group_flagship_manager,1,1,0,0
+access_product_pricelist_item_fs_user,product.pricelist.item fs user,product.model_product_pricelist_item,group_flagship_user,1,0,0,0
+access_product_pricelist_item_fs_manager,product.pricelist.item fs manager,product.model_product_pricelist_item,group_flagship_manager,1,1,1,1
+access_res_partner_fs_user,res.partner fs user,base.model_res_partner,group_flagship_user,1,1,1,0
+access_res_partner_fs_manager,res.partner fs manager,base.model_res_partner,group_flagship_manager,1,1,1,0
+access_procurement_group_fs_user,procurement.group fs user,stock.model_procurement_group,group_flagship_user,1,1,1,0
+access_procurement_group_fs_manager,procurement.group fs manager,stock.model_procurement_group,group_flagship_manager,1,1,1,0
+access_stock_rule_fs_user,stock.rule fs user,stock.model_stock_rule,group_flagship_user,1,0,0,0
+access_stock_rule_fs_manager,stock.rule fs manager,stock.model_stock_rule,group_flagship_manager,1,0,0,0
+access_stock_route_fs_user,stock.route fs user,stock.model_stock_location_route,group_flagship_user,1,0,0,0
+access_stock_route_fs_manager,stock.route fs manager,stock.model_stock_location_route,group_flagship_manager,1,0,0,0
+access_account_tax_fs_user,account.tax fs user,account.model_account_tax,group_flagship_user,1,0,0,0
+access_account_tax_fs_manager,account.tax fs manager,account.model_account_tax,group_flagship_manager,1,0,0,0
+access_account_payment_term_fs_user,account.payment.term fs user,account.model_account_payment_term,group_flagship_user,1,0,0,0
+access_account_payment_term_fs_manager,account.payment.term fs manager,account.model_account_payment_term,group_flagship_manager,1,0,0,0
+access_crm_team_fs_user,crm.team fs user,sales_team.model_crm_team,group_flagship_user,1,0,0,0
+access_crm_team_fs_manager,crm.team fs manager,sales_team.model_crm_team,group_flagship_manager,1,0,0,0
+access_product_category_fs_user,product.category fs user,product.model_product_category,group_flagship_user,1,0,0,0
+access_product_category_fs_manager,product.category fs manager,product.model_product_category,group_flagship_manager,1,0,0,0
+access_uom_uom_fs_user,uom.uom fs user,uom.model_uom_uom,group_flagship_user,1,0,0,0
+access_uom_uom_fs_manager,uom.uom fs manager,uom.model_uom_uom,group_flagship_manager,1,0,0,0
+access_res_currency_fs_user,res.currency fs user,base.model_res_currency,group_flagship_user,1,0,0,0
+access_res_currency_fs_manager,res.currency fs manager,base.model_res_currency,group_flagship_manager,1,0,0,0
+access_mrp_bom_fs_user,mrp.bom fs user,mrp.model_mrp_bom,group_flagship_user,1,0,0,0
+access_mrp_bom_line_fs_user,mrp.bom.line fs user,mrp.model_mrp_bom_line,group_flagship_user,1,0,0,0
+access_product_template_fs_user,product.template fs user,product.model_product_template,group_flagship_user,1,0,0,0
+access_product_template_fs_manager,product.template fs manager,product.model_product_template,group_flagship_manager,1,0,0,0
+access_product_product_fs_user,product.product fs user,product.model_product_product,group_flagship_user,1,0,0,0
+access_product_product_fs_manager,product.product fs manager,product.model_product_product,group_flagship_manager,1,0,0,0
+access_account_payment_fs_user,account.payment fs user,account.model_account_payment,group_flagship_user,1,1,1,0
+access_account_payment_fs_manager,account.payment fs manager,account.model_account_payment,group_flagship_manager,1,1,1,0
+access_account_journal_fs_user,account.journal fs user,account.model_account_journal,group_flagship_user,1,0,0,0
+access_account_journal_fs_manager,account.journal fs manager,account.model_account_journal,group_flagship_manager,1,0,0,0
+access_account_payment_method_fs_user,account.payment.method fs user,account.model_account_payment_method,group_flagship_user,1,0,0,0
+access_account_payment_method_fs_manager,account.payment.method fs manager,account.model_account_payment_method,group_flagship_manager,1,0,0,0
+access_account_account_fs_user,account.account fs user,account.model_account_account,group_flagship_user,1,0,0,0
+access_account_account_fs_manager,account.account fs manager,account.model_account_account,group_flagship_manager,1,0,0,0
+access_account_account_type_fs_user,account.account.type fs user,account.model_account_account_type,group_flagship_user,1,0,0,0
+access_account_account_type_fs_manager,account.account.type fs manager,account.model_account_account_type,group_flagship_manager,1,0,0,0
+access_service_schedule_fs,service.schedule fs,service_ogroni_gdl.model_service_schedule,group_flagship_user,1,0,0,0
+access_service_schedule_line_fs,service.schedule.line fs,service_ogroni_gdl.model_service_schedule_line,group_flagship_user,1,0,0,0
+access_service_schedule_product_line_fs,service.schedule.product.line fs,service_ogroni_gdl.model_service_schedule_product_line,group_flagship_user,1,0,0,0
+access_gdl_zone_fs,gdl.zone fs,service_ogroni_gdl.model_gdl_zone,group_flagship_user,1,0,0,0
+access_parts_label_fs,parts.label fs,service_ogroni_gdl.model_parts_label,group_flagship_user,1,0,0,0
+access_hr_employee_fs,hr.employee fs,hr.model_hr_employee,group_flagship_user,1,0,0,0
+access_product_attribute_fs,product.attribute fs,product.model_product_attribute,group_flagship_user,1,0,0,0
+access_product_attribute_value_fs,product.attribute.value fs,product.model_product_attribute_value,group_flagship_user,1,0,0,0
+access_product_template_attribute_value_fs,product.template.attribute.value fs,product.model_product_template_attribute_value,group_flagship_user,1,0,0,0
+access_product_attribute_custom_value_fs,product.attribute.custom.value fs,sale.model_product_attribute_custom_value,group_flagship_user,1,0,0,0
+access_product_supplierinfo_fs,product.supplierinfo fs,product.model_product_supplierinfo,group_flagship_user,1,0,0,0
+access_account_tax_group_fs,account.tax.group fs,account.model_account_tax_group,group_flagship_user,1,0,0,0
+access_account_analytic_account_fs,account.analytic.account fs,analytic.model_account_analytic_account,group_flagship_user,1,0,0,0
+access_account_analytic_group_fs,account.analytic.group fs,analytic.model_account_analytic_group,group_flagship_user,1,0,0,0
+access_account_analytic_tag_fs,account.analytic.tag fs,analytic.model_account_analytic_tag,group_flagship_user,1,0,0,0
+access_ir_property_fs,ir.property fs,base.model_ir_property,group_flagship_user,1,0,0,0
+access_account_move_fs,account.move fs,account.model_account_move,group_flagship_user,1,0,0,0
+access_account_move_line_fs,account.move.line fs,account.model_account_move_line,group_flagship_user,1,0,0,0

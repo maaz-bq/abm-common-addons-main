@@ -1,0 +1,1535 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="inherited_sales_report_view_inherit_custom_sale_account_integration"
+              inherit_id="custom_sale.sales_report_view">
+        <xpath expr="//div[@class='page']" position="replace">
+            <div class="page">
+                <style type="text/css">
+                    table {
+                    font-family: arial, sans-serif;
+                    border-collapse: collapse;
+                    width: 100%;
+                    }
+
+                    td, th {
+                    border: 1px solid #dddddd;
+                    padding: 5px;
+                    }
+
+                    th{
+                    background: #90ee90;
+                    text-align: center;
+                    }
+
+                    <!--
+                    tr:nth-child(even) {
+                        background-color: #dddddd;
+                    }
+                    -->
+
+                </style>
+
+                <div class="oe_structure"/>
+
+                <t t-if="form['report_type'] in ('01', '02', '08')">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2 style="color: green; text-align: center;">
+                                <strong>Sales Report: (
+                                    <t t-if="start_date!='2000-01-01'">From:
+                                        <span t-esc="time.strftime('%d-%b-%y', time.strptime(start_date,'%Y-%m-%d'))"/>
+                                    </t>
+                                    <t t-if="end_date">To:
+                                        <span t-esc="time.strftime('%d-%b-%y', time.strptime(end_date,'%Y-%m-%d'))"/>
+                                    </t>
+                                    )
+                                </strong>
+                            </h2>
+                            <br/>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <h6 style="text-align: left;">
+                                <strong>
+                                    Categories:
+                                    <t t-if="categ_name">
+                                        <span t-esc="categ_name"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span>All Categories</span>
+                                    </t>
+                                </strong>
+                            </h6>
+                        </div>
+                        <div class="col-6">
+                            <h6 style="text-align: right;">
+                                <strong>
+                                    Customer Type:
+                                    <t t-if="partner_type">
+                                        <span t-esc="partner_type"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span>All</span>
+                                    </t>
+                                </strong>
+                            </h6>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Partner Code</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Customer</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Customer Type</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Date</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Invoice</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Marketing Team Lead</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Sales Representative</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Branch Location</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Bill Person</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Item Code</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Description</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Unit</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Qty</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Unit Price</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Pricelist Discount (%)</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Manual Discount (%)</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Total Discount amount</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Total Price after Deduct all Discount</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Debit</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Credit</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Balance</strong>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="invoice_name" t-value=""/>
+                                <t t-set="total_debit_amt" t-value="0"/>
+                                <t t-set="total_credit_amt" t-value="0"/>
+                                <t t-set="total_balance_amt" t-value="0"/>
+                                <t t-set="total_quantity" t-value="0"/>
+                                <t t-set="total_discount_col" t-value="0"/>
+                                <t t-set="total_after_discount" t-value="0"/>
+                                <t t-foreach="csr" t-as="o">
+                                    <tr t-if="o['line_list']">
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                            <strong>
+                                                <t t-esc="o['partner_code']"/>
+                                            </strong>
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                            <strong>
+                                                <t t-esc="o['customer_name']"/>
+                                            </strong>
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                            <strong>
+                                                <t t-esc="o['customer_type']"/>
+                                            </strong>
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center align-middle"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                            <strong>
+                                                <t t-esc="'{0:,.2f}'.format(o['total_debit'])"/>
+                                            </strong>
+                                            <t t-set="total_debit_amt" t-value="total_debit_amt + o['total_debit']"/>
+                                        </td>
+                                        <td class="text-center align-middle"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                            <strong>
+                                                <t t-esc="'{0:,.2f}'.format(o['total_credit'])"/>
+                                            </strong>
+                                            <t t-set="total_credit_amt" t-value="o['total_credit'] + total_credit_amt"/>
+                                        </td>
+                                        <td class="text-center align-middle"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                            <strong>
+                                                <t t-esc="'{0:,.2f}'.format(o['total_balance'])"/>
+                                            </strong>
+                                            <t t-set="total_balance_amt"
+                                               t-value="o['total_balance'] + total_balance_amt"/>
+                                        </td>
+                                    </tr>
+                                    <t t-foreach="o['line_list']" t-as="line">
+                                        <t t-if="(invoice_name != line['invoice_name'] or invoice_name == line['invoice_name']) and form['report_type']=='01' or '08'">
+                                            <tr>
+                                                <td class="text-center align-middle"
+                                                    style="border-style:none !important;">
+
+                                                    <t t-esc="o['partner_code']"/>
+
+                                                </td>
+                                                <td class="text-center align-middle"
+                                                    style="border-style:none !important;">
+
+                                                    <t t-esc="o['customer_name']"/>
+
+                                                </td>
+                                                <td class="text-center align-middle"
+                                                    style="border-style:none !important;">
+
+                                                    <t t-esc="o['customer_type']"/>
+
+                                                </td>
+                                                <td class="text-center align-middle"
+                                                    style="border-style:none !important;">
+                                                    <t t-esc="line['invoice_date']"/>
+                                                </td>
+                                                <td class="text-center align-middle"
+                                                    style="border-style:none !important;">
+                                                    <t t-esc="line['invoice_name']"/>
+                                                </td>
+                                                <td class="text-center align-middle"
+                                                    style="border-style:none !important;">
+                                                    <t t-esc="line['marketing_team_lead']"/>
+                                                </td>
+                                                <td class="text-center align-middle"
+                                                    style="border-style:none !important;">
+                                                    <t t-esc="line['sales_representative']"/>
+                                                </td>
+                                                <td class="text-center align-middle"
+                                                    style="border-style:none !important;">
+                                                    <t t-esc="line['sales_team']"/>
+                                                </td>
+                                                <td class="text-center align-middle"
+                                                    style="border-style:none !important;">
+                                                    <t t-esc="line['salesperson_id']"/>
+                                                </td>
+                                                <td class="text-center align-middle"
+                                                    style="border-style:none !important;">
+                                                    <t t-esc="line['product_code']"/>
+                                                </td>
+                                                <td class="text-center align-middle"
+                                                    style="border-style:none !important;">
+                                                    <t t-esc="line['product_name']"/>
+                                                </td>
+                                                <td class="text-center align-middle"
+                                                    style="border-style:none !important;">
+                                                    <t t-esc="line['unit_id']"/>
+                                                </td>
+                                                <td class="text-center align-middle"
+                                                    style="border-style:none !important;">
+                                                    <t t-if="line['is_refund']">
+                                                        <t t-esc="-line['quantity']"/>
+                                                        <t t-set="total_quantity"
+                                                           t-value="total_quantity - line['quantity']"/>
+                                                        <t t-set="total_discount_col"
+                                                           t-value="total_discount_col - line['total_discount_amount']"/>
+                                                        <t t-set="total_after_discount"
+                                                           t-value="total_after_discount - line['total_price_after_discount']"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <t t-esc="line['quantity']"/>
+                                                        <t t-set="total_quantity"
+                                                           t-value="total_quantity + line['quantity']"/>
+                                                        <t t-set="total_discount_col"
+                                                           t-value="total_discount_col + line['total_discount_amount']"/>
+                                                        <t t-set="total_after_discount"
+                                                           t-value="total_after_discount + line['total_price_after_discount']"/>
+                                                    </t>
+                                                </td>
+
+                                                <td class="text-center align-middle"
+                                                    style="border-style:none !important;">
+                                                    <t t-esc="'{0:,.2f}'.format(line['price_unit'])"/>
+                                                </td>
+                                                <td class="text-center align-middle"
+                                                    style="border-style:none !important;">
+                                                    <t t-esc="'{0:,.2f}'.format(line['pricelist_discount'])"/>
+                                                </td>
+                                                <td class="text-center align-middle"
+                                                    style="border-style:none !important;">
+                                                    <t t-esc="'{0:,.2f}'.format(line['manual_discount'])"/>
+                                                </td>
+                                                <td class="text-center align-middle"
+                                                    style="border-style:none !important;">
+                                                    <t t-if="line['is_refund']">
+                                                        <t t-esc="'-{0:,.2f}'.format(float(line['total_discount_amount']))"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <t t-esc="'{0:,.2f}'.format(line['total_discount_amount'])"/>
+                                                    </t>
+                                                </td>
+                                                <td class="text-center align-middle"
+                                                    style="border-style:none !important;">
+                                                    <t t-if="line['is_refund']">
+                                                        <t t-esc="'-{0:,.2f}'.format(float(line['total_price_after_discount']))"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <t t-esc="'{0:,.2f}'.format(line['total_price_after_discount'])"/>
+                                                    </t>
+                                                </td>
+
+                                                <t t-if="(invoice_name != line['invoice_name'])">
+                                                    <td class="text-center align-middle"
+                                                        style="border-style:none !important;">
+                                                        <strong>
+                                                            <t t-esc="'{0:,.2f}'.format(line['debit'])"/>
+                                                        </strong>
+                                                    </td>
+                                                    <td class="text-center align-middle"
+                                                        style="border-style:none !important;">
+                                                        <strong>
+                                                            <t t-esc="'{0:,.2f}'.format(line['credit'])"/>
+                                                        </strong>
+                                                    </td>
+                                                    <td class="text-center align-middle"
+                                                        style="border-style:none !important;">
+                                                    </td>
+                                                </t>
+                                            </tr>
+                                        </t>
+
+                                        <t t-set="invoice_name" t-value="line['invoice_name']"/>
+                                    </t>
+                                </t>
+                                <tr>
+                                    <td class="text-center" style="border-style:none !important;">
+                                    </td>
+                                    <td class="text-center" style="border-style:none !important;">
+                                    </td>
+
+                                    <td class="text-center" style="border-style:none !important;" colspan="10">
+                                        <strong>Total</strong>
+                                    </td>
+                                    <td class="text-center" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(total_quantity)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-center" style="border-style:none !important;">
+                                    </td>
+                                    <td class="text-center" style="border-style:none !important;">
+                                    </td>
+                                    <td class="text-center" style="border-style:none !important;">
+                                    </td>
+                                    <td class="text-center" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(total_discount_col)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-center" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(total_after_discount)"/>
+                                        </strong>
+                                    </td>
+
+                                    <td class="text-center" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(total_debit_amt)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-center" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(total_credit_amt)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-center" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(total_balance_amt)"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+
+                <t t-if="form['report_type']=='07'">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2 style="color: green; text-align: center;">
+                                <strong>Sales Report: (
+                                    <t t-if="start_date!='2000-01-01'">From:
+                                        <span t-esc="time.strftime('%d-%b-%y', time.strptime(start_date,'%Y-%m-%d'))"/>
+                                    </t>
+                                    <t t-if="end_date">To:
+                                        <span t-esc="time.strftime('%d-%b-%y', time.strptime(end_date,'%Y-%m-%d'))"/>
+                                    </t>
+                                    )
+                                </strong>
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                        </div>
+                        <div class="col-6">
+                            <h6 style="text-align: right;">
+                                <strong>
+                                    Customer Type:
+                                    <t t-if="partner_type">
+                                        <span t-esc="partner_type"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span>All</span>
+                                    </t>
+                                </strong>
+                            </h6>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-left align-middle bg_color font_color">
+                                        <strong>Date</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Customer</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Invoice</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Marketing Team Lead</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Sales Representative</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Branch Location</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Bill Person</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Debit</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Credit</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Balance</strong>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="invoice_name" t-value=""/>
+                                <t t-set="total_debit_amt" t-value="0"/>
+                                <t t-set="total_credit_amt" t-value="0"/>
+                                <t t-set="total_balance_amt" t-value="0"/>
+                                <t t-foreach="csr" t-as="o">
+                                    <tr t-if="o['line_list']">
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                            <strong>
+                                                <t t-esc="o['invoice_date']" t-options='{"widget": "date"}'/>
+                                            </strong>
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-right"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                            <strong>
+                                                <t t-esc="'{0:,.2f}'.format(o['total_debit'])"/>
+                                            </strong>
+                                            <t t-set="total_debit_amt" t-value="total_debit_amt + o['total_debit']"/>
+                                        </td>
+                                        <td class="text-right"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                            <strong>
+                                                <t t-esc="'{0:,.2f}'.format(o['total_credit'])"/>
+                                            </strong>
+                                            <t t-set="total_credit_amt" t-value="o['total_credit'] + total_credit_amt"/>
+                                        </td>
+                                        <td class="text-right"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                            <strong>
+                                                <t t-esc="'{0:,.2f}'.format(o['total_balance'])"/>
+                                            </strong>
+                                            <t t-set="total_balance_amt"
+                                               t-value="o['total_balance'] + total_balance_amt"/>
+                                        </td>
+                                    </tr>
+                                    <t t-foreach="o['line_list']" t-as="line">
+                                        <t t-if="invoice_name != line['invoice_name']">
+                                            <tr>
+                                                <td class="text-center" style="border-style:none !important;">
+                                                </td>
+                                                <td class="text-left" style="border-style:none !important;">
+                                                    <t t-esc="line['customer_name']"/>
+                                                </td>
+                                                <td class="text-center" style="border-style:none !important;">
+                                                    <t t-esc="line['invoice_name']"/>
+                                                </td>
+                                                <td class="text-left" style="border-style:none !important;">
+                                                    <t t-esc="line['marketing_team_lead']"/>
+                                                </td>
+                                                <td class="text-left" style="border-style:none !important;">
+                                                    <t t-esc="line['sales_representative']"/>
+                                                </td>
+                                                <td class="text-left" style="border-style:none !important;">
+                                                    <t t-esc="line['sales_team']"/>
+                                                </td>
+                                                <td class="text-left" style="border-style:none !important;">
+                                                    <t t-esc="line['salesperson_id']"/>
+                                                </td>
+                                                <td class="text-right" style="border-style:none !important;">
+                                                    <strong>
+                                                        <t t-esc="'{0:,.2f}'.format(line['debit'])"/>
+                                                    </strong>
+                                                </td>
+                                                <td class="text-right" style="border-style:none !important;">
+                                                    <strong>
+                                                        <t t-esc="'{0:,.2f}'.format(line['credit'])"/>
+                                                    </strong>
+                                                </td>
+                                                <td class="text-right" style="border-style:none !important;"/>
+                                            </tr>
+                                        </t>
+                                        <t t-set="invoice_name" t-value="line['invoice_name']"/>
+                                    </t>
+                                </t>
+                                <tr>
+                                    <td class="text-right" style="border-style:none !important;" colspan="6">
+                                        <strong>Total</strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(total_debit_amt)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(total_credit_amt)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(total_balance_amt)"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+
+                <t t-if="form['report_type'] == '03'">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2 style="color: green; text-align: center;">
+                                <strong>Sales Report: (
+                                    <t t-if="start_date!='2000-01-01'">From:
+                                        <span t-esc="time.strftime('%d-%b-%y', time.strptime(start_date,'%Y-%m-%d'))"/>
+                                    </t>
+                                    <t t-if="end_date">To:
+                                        <span t-esc="time.strftime('%d-%b-%y', time.strptime(end_date,'%Y-%m-%d'))"/>
+                                    </t>
+                                    )
+                                </strong>
+                            </h2>
+                            <br/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <h6 style="text-align: left;">
+                                <strong>
+                                    Customer Type:
+                                    <t t-if="partner_type">
+                                        <span t-esc="partner_type"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span>All</span>
+                                    </t>
+                                </strong>
+                            </h6>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-left align-middle bg_color font_color">
+                                        <strong>Customer</strong>
+                                    </th>
+                                    <th class="text-left align-middle bg_color font_color">
+                                        <strong>Marketing Team Lead</strong>
+                                    </th>
+                                    <th class="text-left align-middle bg_color font_color">
+                                        <strong>Sales Representative</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Date</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Debit</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Credit</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Balance</strong>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="total_debit_amt" t-value="0"/>
+                                <t t-set="total_credit_amt" t-value="0"/>
+                                <t t-set="total_balance_amt" t-value="0"/>
+                                <t t-foreach="customer_record_list" t-as="customer_rec">
+                                    <tr t-if="customer_rec['line_list']">
+                                        <td class="text-left"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                            <strong>
+                                                <t t-esc="customer_rec['customer_name']"/>
+                                            </strong>
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                        </td>
+                                        <td class="text-right"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                            <strong>
+                                                <t t-esc="'{0:,.2f}'.format(customer_rec['total_debit'])"/>
+                                            </strong>
+                                            <t t-set="total_debit_amt"
+                                               t-value="total_debit_amt + customer_rec['total_debit']"/>
+                                        </td>
+                                        <td class="text-right"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                            <strong>
+                                                <t t-esc="'{0:,.2f}'.format(customer_rec['total_credit'])"/>
+                                            </strong>
+                                            <t t-set="total_credit_amt"
+                                               t-value="customer_rec['total_credit'] + total_credit_amt"/>
+                                        </td>
+                                        <td class="text-right"
+                                            style="border-style:none !important; background-color: #dddddd;">
+                                            <strong>
+                                                <t t-esc="'{0:,.2f}'.format(customer_rec['total_balance'])"/>
+                                            </strong>
+                                            <t t-set="total_balance_amt"
+                                               t-value="customer_rec['total_balance'] + total_balance_amt"/>
+                                        </td>
+                                    </tr>
+                                    <t t-foreach="customer_rec['line_list']" t-as="line">
+                                        <tr>
+                                            <td class="text-center" style="border-style:none !important;">
+                                            </td>
+                                            <td class="text-left" style="border-style:none !important;">
+                                                <t t-esc="line['marketing_team_lead']"/>
+                                            </td>
+                                            <td class="text-left" style="border-style:none !important;">
+                                                <t t-esc="line['sales_representative']"/>
+                                            </td>
+                                            <td class="text-center" style="border-style:none !important;">
+                                                <t t-esc="line['invoice_date']"/>
+                                            </td>
+                                            <td class="text-right" style="border-style:none !important;">
+                                                <strong>
+                                                    <t t-esc="'{0:,.2f}'.format(line['debit'])"/>
+                                                </strong>
+                                            </td>
+                                            <td class="text-right" style="border-style:none !important;">
+                                                <strong>
+                                                    <t t-esc="'{0:,.2f}'.format(line['credit'])"/>
+                                                </strong>
+                                            </td>
+                                            <td class="text-right" style="border-style:none !important;">
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </t>
+                                <tr>
+                                    <td class="text-right" style="border-style:none !important;" colspan="3">
+                                        <strong>Total</strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(total_debit_amt)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(total_credit_amt)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(total_balance_amt)"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+
+                <t t-if="form['report_type']=='01'or '08'">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2 style="color: green; text-align: center;">
+                                <strong>Product Sales Summary: (
+                                    <t t-if="start_date!='2000-01-01'">From:
+                                        <span t-esc="time.strftime('%d-%b-%y', time.strptime(start_date,'%Y-%m-%d'))"/>
+                                    </t>
+                                    <t t-if="end_date">To:
+                                        <span t-esc="time.strftime('%d-%b-%y', time.strptime(end_date,'%Y-%m-%d'))"/>
+                                    </t>
+                                    )
+                                </strong>
+                            </h2>
+                            <br/>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle bg_color font_color">
+                                        <strong>Sl.</strong>
+                                    </th>
+                                    <th class="text-left align-middle bg_color font_color">
+                                        <strong>Product</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Out Qty</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Return Qty</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Sold Qty</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Out Amount</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Return Amount</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Sold Amount</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Sales Discount</strong>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-set="t_sold_qty" t-value="0"/>
+                                <t t-set="t_ret_qty" t-value="0"/>
+                                <t t-set="t_net_qty" t-value="0"/>
+                                <t t-set="t_sold_amt" t-value="0"/>
+                                <t t-set="t_ret_amt" t-value="0"/>
+                                <t t-set="t_net_amt" t-value="0"/>
+                                <t t-set="t_sales_discount" t-value="0"/>
+                                <t t-foreach="product_list" t-as="product">
+                                    <tr>
+                                        <td class="text-center" style="border-style:none !important;">
+                                            <t t-esc="sl_no"/>
+                                        </td>
+                                        <td class="text-left" style="border-style:none !important;">
+                                            <t t-esc="product['product_name']"/>
+                                        </td>
+                                        <td class="text-center" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.3f}'.format(product['sold_qty'])"/>
+                                            <t t-set="t_sold_qty" t-value="t_sold_qty + product['sold_qty']"/>
+                                        </td>
+                                        <td class="text-center" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.3f}'.format(product['ret_qty'])"/>
+                                            <t t-set="t_ret_qty" t-value="t_ret_qty + product['ret_qty']"/>
+                                        </td>
+                                        <td class="text-center" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.3f}'.format(product['sold_qty'] - product['ret_qty'])"/>
+                                            <t t-set="t_net_qty"
+                                               t-value="t_net_qty + (product['sold_qty'] - product['ret_qty'])"/>
+                                        </td>
+                                        <td class="text-right" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.2f}'.format(product['sold_amt'])"/>
+                                            <t t-set="t_sold_amt" t-value="t_sold_amt + product['sold_amt']"/>
+                                        </td>
+                                        <td class="text-right" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.2f}'.format(product['ret_amt'])"/>
+                                            <t t-set="t_ret_amt" t-value="t_ret_amt + product['ret_amt']"/>
+                                        </td>
+                                        <td class="text-right" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.2f}'.format(product['net_amt'])"/>
+                                            <t t-set="t_net_amt" t-value="t_net_amt + product['net_amt']"/>
+                                        </td>
+                                        <td class="text-right" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.2f}'.format(product.get('sales_discount', 0))"/>
+                                            <t t-set="t_sales_discount"
+                                               t-value="t_sales_discount + product.get('sales_discount', 0)"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="sl_no" t-value="sl_no + 1"/>
+                                </t>
+                                <tr>
+                                    <td class="text-right" style="border-style:none !important;" colspan="2">
+                                        <strong>Total</strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.3f}'.format(t_sold_qty)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.3f}'.format(t_ret_qty)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.3f}'.format(t_net_qty)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(t_sold_amt)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(t_ret_amt)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(t_net_amt)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(t_sales_discount)"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+
+                <t t-if="form['report_type'] in ('01', '02', '07','08')">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2 style="color: green; text-align: center;">
+                                <strong>Sales Team Summary: (
+                                    <t t-if="start_date!='2000-01-01'">From:
+                                        <span t-esc="time.strftime('%d-%b-%y', time.strptime(start_date,'%Y-%m-%d'))"/>
+                                    </t>
+                                    <t t-if="end_date">To:
+                                        <span t-esc="time.strftime('%d-%b-%y', time.strptime(end_date,'%Y-%m-%d'))"/>
+                                    </t>
+                                    )
+                                </strong>
+                            </h2>
+                            <br/>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle bg_color font_color">
+                                        <strong>Sl.</strong>
+                                    </th>
+                                    <th class="text-left align-middle bg_color font_color">
+                                        <strong>Branch Location</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Out Amount</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Return Amount</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Sales Discount</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Sold Amount</strong>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-set="t_sold_amt" t-value="0"/>
+                                <t t-set="t_ret_amt" t-value="0"/>
+                                <t t-set="t_sales_discount" t-value="0"/>
+                                <t t-set="t_net_amt" t-value="0"/>
+                                <t t-set="t_paid_amt" t-value="0"/>
+                                <t t-set="t_due_amt" t-value="0"/>
+                                <t t-foreach="salesteam_list" t-as="salesteam_line">
+                                    <tr>
+                                        <td class="text-center" style="border-style:none !important;">
+                                            <t t-esc="sl_no"/>
+                                        </td>
+                                        <td class="text-left" style="border-style:none !important;">
+                                            <t t-esc="salesteam_line['team_name']"/>
+                                        </td>
+                                        <td class="text-right" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.2f}'.format(salesteam_line['sold_amt'])"/>
+                                            <t t-set="t_sold_amt" t-value="t_sold_amt + salesteam_line['sold_amt']"/>
+                                        </td>
+                                        <td class="text-right" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.2f}'.format(salesteam_line['ret_amt'])"/>
+                                            <t t-set="t_ret_amt" t-value="t_ret_amt + salesteam_line['ret_amt']"/>
+                                        </td>
+                                        <td class="text-right" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.2f}'.format(salesteam_line.get('sales_discount', 0))"/>
+                                            <t t-set="t_sales_discount"
+                                               t-value="t_sales_discount + salesteam_line.get('sales_discount', 0)"/>
+                                        </td>
+                                        <td class="text-right" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.2f}'.format(salesteam_line['net_amt'])"/>
+                                            <t t-set="t_net_amt" t-value="t_net_amt + salesteam_line['net_amt']"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="sl_no" t-value="sl_no + 1"/>
+                                </t>
+                                <tr>
+                                    <td class="text-right" style="border-style:none !important;" colspan="2">
+                                        <strong>Total</strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.3f}'.format(t_sold_amt)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.3f}'.format(t_ret_amt)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(t_sales_discount)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.3f}'.format(t_net_amt)"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2 style="color: green; text-align: center;">
+                                <strong>Bill Person Ranking Summary: (
+                                    <t t-if="start_date!='2000-01-01'">From:
+                                        <span t-esc="time.strftime('%d-%b-%y', time.strptime(start_date,'%Y-%m-%d'))"/>
+                                    </t>
+                                    <t t-if="end_date">To:
+                                        <span t-esc="time.strftime('%d-%b-%y', time.strptime(end_date,'%Y-%m-%d'))"/>
+                                    </t>
+                                    )
+                                </strong>
+                            </h2>
+                            <br/>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle bg_color font_color">
+                                        <strong>Sl.</strong>
+                                    </th>
+                                    <th class="text-left align-middle bg_color font_color">
+                                        <strong>Bill Person</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Total</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Percentage</strong>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-set="t_total_amt" t-value="0"/>
+                                <t t-set="t_percent" t-value="0"/>
+                                <t t-foreach="salesperson_data_list" t-as="salesperson_line">
+                                    <tr>
+                                        <td class="text-center" style="border-style:none !important;">
+                                            <t t-esc="sl_no"/>
+                                        </td>
+                                        <td class="text-left" style="border-style:none !important;">
+                                            <t t-esc="salesperson_line['salesperson_name']"/>
+                                        </td>
+                                        <td class="text-right" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.2f}'.format(salesperson_line['net_sold_amt'])"/>
+                                            <t t-set="t_total_amt"
+                                               t-value="t_total_amt + salesperson_line['net_sold_amt']"/>
+                                        </td>
+                                        <td class="text-right" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.2f}'.format(salesperson_line['achieve_perc'])"/>
+                                            %
+                                            <t t-set="t_percent"
+                                               t-value="t_percent + salesperson_line['achieve_perc']"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="sl_no" t-value="sl_no + 1"/>
+                                </t>
+                                <tr>
+                                    <td class="text-right" style="border-style:none !important;" colspan="2">
+                                        <strong>Total</strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(t_total_amt)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(t_percent)"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+
+                <t t-if="form['report_type']=='04'">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2 style="color: green; text-align: center;">
+                                <strong>Category wise Product Sales Summary: (
+                                    <t t-if="start_date!='2000-01-01'">From:
+                                        <span t-esc="start_date" t-options='{"widget": "date"}'/>
+                                    </t>
+                                    <t t-if="end_date">To:
+                                        <span t-esc="end_date" t-options='{"widget": "date"}'/>
+                                    </t>
+                                    )
+                                </strong>
+                            </h2>
+                            <br/>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <h6 style="text-align: left;">
+                                <strong>
+                                    Categories:
+                                    <t t-if="categ_name">
+                                        <span t-esc="categ_name"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span>All Categories</span>
+                                    </t>
+                                </strong>
+                            </h6>
+                        </div>
+                        <div class="col-6">
+                            <h6 style="text-align: right;">
+                                <strong>
+                                    Customer Type:
+                                    <t t-if="partner_type">
+                                        <span t-esc="partner_type"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span>All</span>
+                                    </t>
+                                </strong>
+                            </h6>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle bg_color font_color">
+                                        <strong>Sl.</strong>
+                                    </th>
+                                    <th class="text-left align-middle bg_color font_color" t-if="categ_name==''">
+                                        <strong>Product Category</strong>
+                                    </th>
+                                    <th class="text-left align-middle bg_color font_color">
+                                        <strong>Product</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Out Qty</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Return Qty</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Sold Qty</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Out Amount</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Return Amount</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Sold Amount</strong>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-set="t_sold_qty" t-value="0"/>
+                                <t t-set="t_ret_qty" t-value="0"/>
+                                <t t-set="t_net_qty" t-value="0"/>
+                                <t t-set="t_sold_amt" t-value="0"/>
+                                <t t-set="t_ret_amt" t-value="0"/>
+                                <t t-set="t_net_amt" t-value="0"/>
+                                <t t-foreach="product_list" t-as="product">
+                                    <tr>
+                                        <td class="text-center" style="border-style:none !important;">
+                                            <t t-esc="sl_no"/>
+                                        </td>
+                                        <td class="text-left" t-if="categ_name==''"
+                                            style="border-style:none !important;">
+                                            <t t-esc="product['category_name']"/>
+                                        </td>
+                                        <td class="text-left" style="border-style:none !important;">
+                                            <t t-esc="product['product_name']"/>
+                                        </td>
+                                        <td class="text-center" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.3f}'.format(product['sold_qty'])"/>
+                                            <t t-set="t_sold_qty" t-value="t_sold_qty + product['sold_qty']"/>
+                                        </td>
+                                        <td class="text-center" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.3f}'.format(product['ret_qty'])"/>
+                                            <t t-set="t_ret_qty" t-value="t_ret_qty + product['ret_qty']"/>
+                                        </td>
+                                        <td class="text-center" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.3f}'.format(product['sold_qty'] - product['ret_qty'])"/>
+                                            <t t-set="t_net_qty"
+                                               t-value="t_net_qty + (product['sold_qty'] - product['ret_qty'])"/>
+                                        </td>
+                                        <td class="text-right" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.2f}'.format(product['sold_amt'])"/>
+                                            <t t-set="t_sold_amt" t-value="t_sold_amt + product['sold_amt']"/>
+                                        </td>
+                                        <td class="text-right" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.2f}'.format(product['ret_amt'])"/>
+                                            <t t-set="t_ret_amt" t-value="t_ret_amt + product['ret_amt']"/>
+                                        </td>
+                                        <td class="text-right" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.2f}'.format(product['net_amt'])"/>
+                                            <t t-set="t_net_amt" t-value="t_net_amt + product['net_amt']"/>
+                                        </td>
+                                        <!--                                            <td class="text-right" style="border-style:none !important;">
+                                                                                    <t t-esc="'{0:,.2f}'.format(product['paid_amt'])"/>
+                                                                                </td>
+                                                                                <td class="text-right" style="border-style:none !important;">
+                                                                                    <t t-esc="'{0:,.2f}'.format(product['due_amt'])"/>
+                                                                                </td>-->
+                                    </tr>
+                                    <t t-set="sl_no" t-value="sl_no + 1"/>
+                                </t>
+                                <tr>
+                                    <td t-if="categ_name==''" class="text-right" style="border-style:none !important;"
+                                        colspan="3">
+                                        <strong>Total</strong>
+                                    </td>
+                                    <td t-else="" class="text-right" style="border-style:none !important;" colspan="2">
+                                        <strong>Total</strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.3f}'.format(t_sold_qty)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.3f}'.format(t_ret_qty)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.3f}'.format(t_net_qty)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(t_sold_amt)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(t_ret_amt)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(t_net_amt)"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+
+                <t t-if="form['report_type']=='05'">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2 style="color: green; text-align: center;">
+                                <strong>Summarized Category wise Product Sales Report</strong>
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <h6 style="text-align: left;">
+                                <strong>
+                                    <t t-if="start_date!='2000-01-01'">From:
+                                        <span t-esc="start_date" t-options='{"widget": "date"}'/>
+                                    </t>
+                                </strong>
+                            </h6>
+                        </div>
+                        <div class="col-6">
+                            <h6 style="text-align: right;">
+                                <strong>
+                                    <t t-if="end_date">To:
+                                        <span t-esc="end_date" t-options='{"widget": "date"}'/>
+                                    </t>
+                                </strong>
+                            </h6>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <h6 style="text-align: left;">
+                                <strong>
+                                    Categories:
+                                    <t t-if="categ_name">
+                                        <span t-esc="categ_name"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span>All Categories</span>
+                                    </t>
+                                </strong>
+                            </h6>
+                        </div>
+                        <div class="col-6">
+                            <h6 style="text-align: right;">
+                                <strong>
+                                    Customer Type:
+                                    <t t-if="partner_type">
+                                        <span t-esc="partner_type"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span>All</span>
+                                    </t>
+                                </strong>
+                            </h6>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle bg_color font_color">
+                                        <strong>Sl.</strong>
+                                    </th>
+                                    <th class="text-left align-middle bg_color font_color">
+                                        <strong>Product Category</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Out Qty</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Return Qty</strong>
+                                    </th>
+                                    <th class="align-middle bg_color font_color">
+                                        <strong>Sold Qty</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Out Amount</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Return Amount</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Sold Amount</strong>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-set="t_sold_qty" t-value="0"/>
+                                <t t-set="t_ret_qty" t-value="0"/>
+                                <t t-set="t_net_qty" t-value="0"/>
+                                <t t-set="t_sold_amt" t-value="0"/>
+                                <t t-set="t_ret_amt" t-value="0"/>
+                                <t t-set="t_net_amt" t-value="0"/>
+                                <t t-foreach="categ_summary_list" t-as="line">
+                                    <tr>
+                                        <td class="text-center" style="border-style:none !important;">
+                                            <t t-esc="sl_no"/>
+                                        </td>
+                                        <td class="text-left" style="border-style:none !important;">
+                                            <t t-esc="line['categ_name']"/>
+                                        </td>
+                                        <td class="text-center" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.3f}'.format(line['sold_qty'])"/>
+                                            <t t-set="t_sold_qty" t-value="t_sold_qty + line['sold_qty']"/>
+                                        </td>
+                                        <td class="text-center" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.3f}'.format(line['ret_qty'])"/>
+                                            <t t-set="t_ret_qty" t-value="t_ret_qty + line['ret_qty']"/>
+                                        </td>
+                                        <td class="text-center" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.3f}'.format(line['sold_qty'] - line['ret_qty'])"/>
+                                            <t t-set="t_net_qty"
+                                               t-value="t_net_qty + (line['sold_qty'] - line['ret_qty'])"/>
+                                        </td>
+                                        <td class="text-right" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.2f}'.format(line['sold_amt'])"/>
+                                            <t t-set="t_sold_amt" t-value="t_sold_amt + line['sold_amt']"/>
+                                        </td>
+                                        <td class="text-right" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.2f}'.format(line['ret_amt'])"/>
+                                            <t t-set="t_ret_amt" t-value="t_ret_amt + line['ret_amt']"/>
+                                        </td>
+                                        <td class="text-right" style="border-style:none !important;">
+                                            <t t-esc="'{0:,.2f}'.format(line['net_amt'])"/>
+                                            <t t-set="t_net_amt" t-value="t_net_amt + line['net_amt']"/>
+                                        </td>
+                                        <!--                                            <td class="text-right" style="border-style:none !important;">
+                                                                                    <t t-esc="'{0:,.2f}'.format(line['paid_amt'])"/>
+                                                                                </td>
+                                                                                <td class="text-right" style="border-style:none !important;">
+                                                                                    <t t-esc="'{0:,.2f}'.format(line['due_amt'])"/>
+                                                                                </td>-->
+                                    </tr>
+                                    <t t-set="sl_no" t-value="sl_no + 1"/>
+                                </t>
+                                <tr>
+                                    <td class="text-right" style="border-style:none !important;" colspan="2">
+                                        <strong>Total</strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.3f}'.format(t_sold_qty)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.3f}'.format(t_ret_qty)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.3f}'.format(t_net_qty)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(t_sold_amt)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(t_ret_amt)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <strong>
+                                            <t t-esc="'{0:,.2f}'.format(t_net_amt)"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+                <t t-if="form['report_type'] in ('01', '02','08')">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2 style="color: green; text-align: center;">
+                                <strong>Income Summary: (
+                                    <t t-if="start_date!='2000-01-01'">From:
+                                        <span t-esc="start_date" t-options='{"widget": "date"}'/>
+                                    </t>
+                                    <t t-if="end_date">To:
+                                        <span t-esc="end_date" t-options='{"widget": "date"}'/>
+                                    </t>
+                                    )
+                                </strong>
+                            </h2>
+                            <br/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-left align-middle bg_color font_color">
+                                        <strong>Particular</strong>
+                                    </th>
+                                    <th class="text-right align-middle bg_color font_color">
+                                        <strong>Balance</strong>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="grand_total_income" t-value="0"/>
+                                <tr>
+                                    <td class="text-left" style="border-style:none !important;">
+                                        Sales Income
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <t t-esc="'{0:,.2f}'.format(total_balance_amt)"/>
+                                        <t t-set="grand_total_income" t-value="grand_total_income + total_balance_amt"/>
+                                    </td>
+                                </tr>
+                                <tr t-if="form['is_service_income']">
+                                    <td class="text-left" style="border-style:none !important;">
+                                        Service Income
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <t t-esc="'{0:,.2f}'.format(service_income)"/>
+                                        <t t-set="grand_total_income" t-value="grand_total_income + service_income"/>
+                                    </td>
+                                </tr>
+                                <tr t-if="form['is_contracting_income']">
+                                    <td class="text-left" style="border-style:none !important;">
+                                        Contracting Income
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <t t-esc="'{0:,.2f}'.format(contract_income)"/>
+                                        <t t-set="grand_total_income" t-value="grand_total_income + contract_income"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left" style="border-style:none !important;">
+                                        Total
+                                    </td>
+                                    <td class="text-right" style="border-style:none !important;">
+                                        <t t-esc="'{0:,.2f}'.format(grand_total_income)"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </div>
+        </xpath>
+    </template>
+</odoo>

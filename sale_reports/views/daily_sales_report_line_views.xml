@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="daily_sales_report_line_tree" model="ir.ui.view">
+            <field name="name">daily.sales.report.line.tree</field>
+            <field name="model">daily.sales.report.line</field>
+            <field name="arch" type="xml">
+                <tree string="Daily Sales Report" create="false" delete="false" edit="false">
+                    <field name="shop_id" string="Branch Location"/>
+                    <field name="customer_type_label" string="Customer Type"/>
+                    <field name="approved_order_amount" sum="Total" string="Approved Order Amount"/>
+                    <field name="currency_id" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="daily_sales_report_line_action" model="ir.actions.act_window">
+            <field name="name">Daily Sales Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">daily.sales.report.line</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="daily_sales_report_line_tree"/>
+            <field name="target">current</field>
+        </record>
+    </data>
+</odoo>

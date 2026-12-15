@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Receipt Cheque book Form View -->
+	<record id="receipt_cheque_book_view_form" model="ir.ui.view">
+        <field name="name">receipt.cheque.book.form</field>
+        <field name="model">receipt.cheque.book</field>
+        <field name="arch" type="xml">
+            <form delete="false" string="Cheque Book Account Details Form" >
+                <sheet>
+                    <group>
+                        <group attrs="{'readonly': [('is_used',  '=', True)]}">
+                            <field name="bank_id" attrs="{'readonly': [('is_used',  '=', True)]}" options="{'no_open': True,'no_create': True, 'no_create_edit': True}"/>
+                            <field name="bank_branch_id" attrs="{'readonly': [('is_used',  '=', True)]}" options="{'no_open': True,'no_create': True, 'no_create_edit': True}"/>
+                            <field name="cheque_book_account_id" attrs="{'readonly': [('is_used',  '=', True)]}" options="{'no_open': True,'no_create': True, 'no_create_edit': True}"/>
+                            <field name="account_type_id" readonly="1"/>
+                            <field name="account_no" attrs="{'readonly': [('is_used',  '=', True)]}"/>
+                            <field name="cheque_no" required="1" attrs="{'readonly': [('is_used',  '=', True)]}"/>
+                            <field name="partner_id" required="1" attrs="{'readonly': [('is_used',  '=', True)]}" options="{'no_open': True,'no_create': True, 'no_create_edit': True}"/>
+                        </group>
+                        <group>
+                            <field name="is_used" readonly="1" attrs="{'readonly': [('is_used',  '=', True)]}"/>
+                            <field name="issue_date" attrs="{'readonly': [('is_used',  '=', True)]}"/>
+                            <field name="cheque_date" attrs="{'readonly': [('is_used',  '=', True)]}"/>
+                            <field name="honour_date" attrs="{'readonly': [('is_used',  '=', True)]}"/>
+                            <field name="amount" required="1" attrs="{'readonly': [('is_used',  '=', True)]}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Invoice" name="receipt_lines">
+                            <field name="receipt_cheque_line_ids"  attrs="{'readonly': [('is_used',  '=', True)]}">
+                                <form>
+                                    <group>
+                                        <field name="move_id" required="1"/>
+                                        <field name="head_id" invisible="1"/>
+                                        <field name="partner_id" invisible="1"/>
+                                        <field name="amount" readonly="1" force_save="1"/>
+                                        <field name="paid_amount" readonly="1" force_save="1"/>
+                                        <field name="due_amount" readonly="1" force_save="1"/>
+                                    </group>
+                                </form>
+                                <tree string="Invoice" create="false"  delete="false" >
+                                    <field name="move_id" required="1" options="{'no_open': True,'no_create': True, 'no_create_edit': True}"/>
+                                    <field name="head_id" invisible="1"/>
+                                    <field name="partner_id" invisible="1"/>
+                                    <field name="amount" readonly="1" force_save="1"/>
+                                    <field name="paid_amount" readonly="1" force_save="1"/>
+                                    <field name="due_amount" readonly="1" force_save="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Receipt Cheque book Tree View -->
+	<record id="receipt_cheque_book_view_tree" model="ir.ui.view">
+         <field name="name">receipt.cheque.book.tree</field>
+         <field name="model">receipt.cheque.book</field>
+         <field name="arch" type="xml">
+             <tree  delete="false" string="Cheque Book Account Details List">
+                 <field name="bank_id"/>
+                 <field name="bank_branch_id"/>
+                 <field name="account_type_id"/>
+                 <field name="cheque_book_account_id"/>
+                 <field name="account_no"/>
+                 <field name="cheque_no"/>
+                 <field name="cheque_date"/>
+                 <field name="partner_id"/>
+                 <field name="amount"/>
+                 <field name="is_used"/>
+             </tree>
+         </field>
+     </record>
+
+    <!-- Receipt Cheque book search View -->
+    <record id="receipt_cheque_book_view_search" model="ir.ui.view">
+         <field name="name">receipt.cheque.book.search</field>
+         <field name="model">receipt.cheque.book</field>
+        <field name="arch" type="xml">
+            <search string="Search Cheque Book Bank">
+                <field name="bank_branch_id"/>
+                <field name="cheque_book_account_id"/>
+                <field name="account_type_id"/>
+                 <field name="partner_id"/>
+                <filter string="Used Cheque" name="is_used" domain="[('is_used','=',True)]"/>
+                <filter string="Unused Cheque" name="is_used" domain="[('is_used','=',False)]"/>
+           </search>
+        </field>
+    </record>
+
+    <!-- Receipt Cheque book action window -->
+	<record id="receipt_cheque_book_action" model="ir.actions.act_window">
+        <field name="name">Receipt Cheque Book</field>
+        <field name="res_model">receipt.cheque.book</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Please Create Receipt Cheque Book
+            </p>
+        </field>
+    </record>
+
+    <!-- Receipt Cheque book menu -->
+    <menuitem id="receipt_cheque_book_menu" name="Receipt Cheque Book" action="receipt_cheque_book_action" sequence="1"
+                  parent="top_receipt_menu_cheque"/>
+
+</odoo>

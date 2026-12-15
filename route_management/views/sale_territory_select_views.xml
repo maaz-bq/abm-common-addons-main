@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sale_territory_tree_route_pick" model="ir.ui.view">
+        <field name="name">sale.territory.tree.route.pick</field>
+        <field name="model">sale.territory</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <tree string="Sales Territories" create="false" edit="false" delete="false">
+                <button name="action_pick_for_route"
+                        type="object"
+                        string="Select"
+                        icon="fa-check"
+                        class="oe_highlight"/>
+                <field name="name"/>
+                <field name="sale_area_id"/>
+                <field name="sale_region_id"/>
+                <field name="sale_division_id"/>
+                <field name="sale_cluster_id"/>
+                <field name="country_id"/>
+                <field name="so_employee_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_sale_territory_tree_route_select" model="ir.ui.view">
+        <field name="name">sale.territory.tree.route.select</field>
+        <field name="model">sale.territory</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <tree string="Sales Territories" create="false">
+                <field name="name"/>
+                <field name="sale_area_id"/>
+                <field name="sale_region_id"/>
+                <field name="sale_division_id"/>
+                <field name="sale_cluster_id"/>
+                <field name="country_id"/>
+                <field name="so_employee_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_sale_territory_search_route_select" model="ir.ui.view">
+        <field name="name">sale.territory.search.route.select</field>
+        <field name="model">sale.territory</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <search string="Sales Territories">
+                <field name="name"/>
+                <field name="so_employee_id"/>
+                <field name="sale_area_id"/>
+                <field name="sale_region_id"/>
+                <field name="sale_division_id"/>
+                <field name="sale_cluster_id"/>
+                <field name="country_id"/>
+                <group expand="1" string="Group By">
+                    <filter name="group_area" string="Sales Area"
+                            context="{'group_by': 'sale_area_id'}"/>
+                    <filter name="group_region" string="Sales Region"
+                            context="{'group_by': 'sale_region_id'}"/>
+                    <filter name="group_division" string="Sales Division"
+                            context="{'group_by': 'sale_division_id'}"/>
+                    <filter name="group_cluster" string="Cluster"
+                            context="{'group_by': 'sale_cluster_id'}"/>
+                    <filter name="group_country" string="Country"
+                            context="{'group_by': 'country_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo>

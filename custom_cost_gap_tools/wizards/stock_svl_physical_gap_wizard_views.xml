@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="stock_svl_physical_gap_wizard_form" model="ir.ui.view">
+            <field name="name">stock.svl.physical.gap.wizard.form</field>
+            <field name="model">stock.svl.physical.gap.wizard</field>
+            <field name="arch" type="xml">
+                <form string="SVL vs Physical Gap Analysis">
+                    <header>
+                        <button name="action_analyze"
+                                string="Analyze"
+                                type="object"
+                                class="btn-primary"
+                                attrs="{'invisible': [('state', '=', 'done')]}"/>
+                        <button name="action_analyze"
+                                string="Re-run"
+                                type="object"
+                                class="btn-secondary"
+                                attrs="{'invisible': [('state', '!=', 'done')]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group string="Scope">
+                                <field name="company_id" groups="base.group_multi_company"/>
+                                <field name="as_of_datetime"/>
+                                <field name="date_from"/>
+                                <field name="date_to"/>
+                                <field name="product_id"
+                                       options="{'no_create': True}"
+                                       attrs="{'readonly': [('state', '=', 'done')]}"/>
+                                <field name="categ_ids"
+                                       widget="many2many_tags"
+                                       options="{'no_create': True}"
+                                       placeholder="All categories"/>
+                            </group>
+                            <group string="Filters">
+                                <field name="only_average_cost"/>
+                                <field name="only_critical"/>
+                                <field name="min_gap_qty"/>
+                                <field name="include_zero_physical"/>
+                            </group>
+                        </group>
+                        <field name="result_note" nolabel="1"
+                               attrs="{'invisible': [('state', '!=', 'done')]}"/>
+                        <notebook attrs="{'invisible': [('state', '!=', 'done')]}">
+                            <page string="Product snapshot" name="snapshot">
+                                <field name="snapshot_line_ids" nolabel="1">
+                                    <tree decoration-danger="critical_flag"
+                                          decoration-muted="abs_qty_gap == 0"
+                                          create="0" edit="0" delete="0">
+                                        <field name="critical_flag" invisible="1"/>
+                                        <field name="default_code"/>
+                                        <field name="product_id"/>
+                                        <field name="categ_id"/>
+                                        <field name="physical_qty"/>
+                                        <field name="quantity_svl"/>
+                                        <field name="qty_gap"/>
+                                        <field name="abs_qty_gap"/>
+                                        <field name="value_svl"/>
+                                        <field name="implied_svl_unit_cost"/>
+                                        <field name="master_standard_price"/>
+                                        <field name="negative_svl"/>
+                                        <field name="currency_id" invisible="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Product daily history" name="history">
+                                <p class="text-muted"
+                                   attrs="{'invisible': [('product_id', '!=', False)]}">
+                                    Select a product above and re-run to see cumulative
+                                    physical vs SVL by day in the date range.
+                                </p>
+                                <field name="history_line_ids" nolabel="1">
+                                    <tree create="0" edit="0" delete="0">
+                                        <field name="day"/>
+                                        <field name="physical_qty"/>
+                                        <field name="quantity_svl"/>
+                                        <field name="qty_gap"/>
+                                        <field name="net_physical"/>
+                                        <field name="net_svl"/>
+                                        <field name="net_gap_delta"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Daily flow (portfolio)" name="daily_flow">
+                                <field name="daily_flow_line_ids" nolabel="1">
+                                    <tree create="0" edit="0" delete="0">
+                                        <field name="day"/>
+                                        <field name="net_physical"/>
+                                        <field name="net_svl"/>
+                                        <field name="flow_mismatch"/>
+                                        <field name="cum_gap_end"
+                                               attrs="{'invisible': [('parent.product_id', '=', False)]}"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="By category" name="category">
+                                <field name="category_line_ids" nolabel="1">
+                                    <tree create="0" edit="0" delete="0">
+                                        <field name="categ_id"/>
+                                        <field name="product_count"/>
+                                        <field name="critical_count"/>
+                                        <field name="physical_qty"/>
+                                        <field name="quantity_svl"/>
+                                        <field name="qty_gap"/>
+                                        <field name="abs_total_gap"/>
+                                        <field name="value_svl"/>
+                                        <field name="currency_id" invisible="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="SVL events (period)" name="svl_events">
+                                <field name="svl_event_line_ids" nolabel="1">
+                                    <tree decoration-info="is_revaluation"
+                                          create="0" edit="0" delete="0"
+                                          limit="200">
+                                        <field name="is_revaluation" invisible="1"/>
+                                        <field name="create_date"/>
+                                        <field name="default_code"/>
+                                        <field name="product_id"/>
+                                        <field name="quantity"/>
+                                        <field name="unit_cost"/>
+                                        <field name="value"/>
+                                        <field name="description"/>
+                                        <field name="stock_move_id"/>
+                                        <field name="currency_id" invisible="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_stock_svl_physical_gap_analysis" model="ir.actions.server">
+            <field name="name">SVL vs Physical Gap Analysis</field>
+            <field name="model_id" ref="model_stock_svl_physical_gap_wizard"/>
+            <field name="state">code</field>
+            <field name="code">action = model.action_open_analysis()</field>
+        </record>
+
+        <menuitem id="menu_stock_svl_physical_gap_analysis"
+                  name="SVL vs Physical Gap Analysis"
+                  sequence="6"
+                  action="action_stock_svl_physical_gap_analysis"
+                  parent="stock.menu_warehouse_report"
+                  groups="stock.group_stock_manager"/>
+
+        <menuitem id="menu_stock_svl_physical_gap_analysis_acc"
+                  name="SVL vs Physical Gap Analysis"
+                  sequence="6"
+                  action="action_stock_svl_physical_gap_analysis"
+                  parent="custom_common_settings.submenu_inventory_reporting"
+                  groups="stock.group_stock_manager"/>
+    </data>
+</odoo>

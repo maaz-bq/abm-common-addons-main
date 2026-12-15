@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <record id="comparative_statement_view_form" model="ir.ui.view">
+        <field name="name">comparative.statement.form</field>
+        <field name="model">comparative.statement</field>
+        <field name="arch" type="xml">
+            <form string="Comparative Statement Form">
+                 <header>
+                    <button name="action_confirm" id="action_confirm" class="btn-primary" type="object" string="Confirm" attrs="{'invisible': [('state', 'in', ['done','cancel','confirm'])]}" />
+                    <button name="action_sent_to_draft" id="action_sent_to_draft" class="btn-secondary" type="object" string="Sent to Draft" attrs="{'invisible': [('state', 'in', ['draft','done','cancel'])]}" />
+                    <button name="action_done" id="action_done" class="btn-primary" type="object" string="Done" attrs="{'invisible': [('state', 'in', ['draft','done','cancel'])]}"/>
+                    <button name="action_cancel" id="action_cancel" class="btn-secondary" type="object" string="Cancel" attrs="{'invisible': [('state', 'in', ['done','cancel'])]}" />
+                    <button name="cs_report_pdf_download" id="cs_report_pdf_download" class="btn-primary fa fa-download" type="object" string=" Download CS report"
+                            attrs="{'invisible': [('state', 'in', ['draft'])]}" />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirm,done,cancel"/>
+                </header>
+                <sheet>
+                     <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="cs_date" readonly="1"/>
+                            <field name="is_cs_generate" readonly="1"/>
+                        </group>
+                        <group>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="RFQ Lines" name="RFQ List" >
+                            <field name="rfq_ids" required="1" attrs="{'readonly': [('state', 'in', ['done', 'confirm', 'cancel'])]}">
+	                            <tree string="Requisition Order Lines" editable="bottom">
+	                                 <field name="purchase_rfq_id" required="1"/>
+	                                 <field name="vendor_id" required="1"/>
+	                            </tree>
+	                            <form>
+	                                <group>
+	                                    <field name="purchase_rfq_id"/>
+	                                    <field name="vendor_id"/>
+	                                </group>
+	                            </form>
+                            </field>
+                        </page>
+
+                         <page string="Details" name="Details">
+                            <field name="line_ids" readonly="1">
+	                            <tree create="false" delete="false" edit="false" string="Details Lines" editable="bottom">
+	                                 <field name="product_id"/>
+	                                 <field name="product_details"/>
+	                                 <field name="vendor_id"/>
+	                                 <field name="price_unit"/>
+	                            </tree>
+	                            <form>
+	                                <group>
+	                                     <field name="product_id"/>
+	                                     <field name="product_details"/>
+		                                 <field name="vendor_id"/>
+		                                 <field name="price_unit"/>
+	                                </group>
+	                            </form>
+                            </field>
+                        </page>
+                    </notebook>
+
+                    <footer  attrs="{'invisible': [('state', 'in', ['confirm','done','cancel'])]}">
+                        <button name="action_generate_cs" id="action_generate_cs" class="btn-primary" type="object"
+                                string="Generate CS" style="margin-right:5px;" confirm="Generate CS for these Purchase RFQ?" />
+                        <button name="action_delete_cs_details" id="action_delete_cs_details" class="btn-danger" type="object"
+                                string="Delete CS" confirm="Are you sure you want to delete these details?"/>
+                    </footer>
+                    
+                </sheet>
+            </form>
+        </field>
+    </record>
+	
+	<record id="comparative_statement_view_tree" model="ir.ui.view">
+         <field name="name">comparative.statement.tree</field>
+         <field name="model">comparative.statement</field>
+         <field name="arch" type="xml">
+             <tree string="Comparative Statement List" decoration-muted="state=='cancel'">
+                 <field name="name"/>
+                 <field name="cs_date"/>
+                 <field name="vendors"/>
+                 <field name="state" string="State"/>
+             </tree>
+         </field>
+     </record>
+
+    <record id="comparative_statement_view_search" model="ir.ui.view">
+        <field name="name">comparative.statement.search</field>
+        <field name="model">comparative.statement</field>
+        <field name="priority" eval="15"/>
+        <field name="arch" type="xml">
+            <search string="Search Comparative Statement">
+                <field name="vendors"/>
+                 <field name="state" string="State"/>
+           </search>
+        </field>
+    </record>
+	
+	<record id="comparative_statement_action" model="ir.actions.act_window">
+        <field name="name">Comparative Statement</field>
+        <field name="res_model">comparative.statement</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Please Create Comparative Statement
+            </p>
+        </field>
+    </record>
+
+    <report
+            id="cs_report"
+            string="Comparative Statement (CS)"
+            model="comparative.statement"
+            report_type="qweb-pdf"
+            name="custom_purchase_order_cs.cs_reports"
+            file="custom_purchase_order_cs.cs_reports"
+            menu="False"
+            />
+	
+    <!-- Reporting menu -->
+    <menuitem id="menu_comparative_statement" name="Comparative Statement (CS)" parent="purchase.menu_purchase_root" action="comparative_statement_action" sequence="32"/>
+    
+</odoo>

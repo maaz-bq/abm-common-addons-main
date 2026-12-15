@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Root menu -->
+    <menuitem name="Requisition Management" groups="custom_common_settings.group_requisition_manage_root_menu" id="menu_requisition_root" sequence="58" web_icon="requisition_management,static/description/icon.png"/>
+
+    <!-- Requisition menu -->
+    <menuitem id="sub_menu_requisition" name="Material Requisition" parent="menu_requisition_root" sequence="1"/>
+
+    <!-- Cash Requisition menu -->
+    <menuitem id="sub_menu_cash_requisition" name="Cash Requisition" parent="menu_requisition_root" sequence="1"/>
+
+    <!-- reporting menu -->
+    <menuitem id="sub_menu_requisition_reporting" name="Reporting" parent="menu_requisition_root" sequence="3"/>
+
+<!--    &lt;!&ndash; Reporting menu &ndash;&gt;
+    <menuitem id="menu_reporting" name="Reporting" parent="menu_requisition_root" sequence="2"/>-->
+
+<!--
+    &lt;!&ndash; Configuration menu &ndash;&gt;
+    <menuitem id="menu_config" name="Configuration" parent="menu_requisition_root" sequence="3" groups="requisition_management.group_manager"/>
+
+    &lt;!&ndash; Operation types menu &ndash;&gt;
+    <menuitem id="menu_operation_types" name="Operation Types" parent="menu_config" action="stock.action_picking_type_list" sequence="1" groups="requisition_management.group_manager"/>
+-->
+
+</odoo>

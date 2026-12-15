@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+	<data>
+        <report id="monthly_production_report_tmpl"
+				string="Monthly Production Report"
+				model="monthly.production.report.wizard"
+				report_type="qweb-pdf"
+				file="custom_manufacturing_reports.monthly_production_report_view"
+				name="custom_manufacturing_reports.monthly_production_report_view"/>
+
+		<template id="monthly_production_report_view">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            th, tr, td{
+                                background: white !important;
+                                border: 1px solid black;
+                            }
+                        </style>
+                        <div class="oe_structure"/>
+                        <div>
+                            <h4 class="text-center">
+                                <strong>Monthly Production Report</strong>
+                            </h4>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-6">
+                                <div style="color: #000; font-size: 15px;"><strong>From Date:</strong> <t t-esc="form['start_date']" t-options='{"widget": "date"}'/></div>
+                                <div style="color: #000; font-size: 15px;"><strong>To Date:</strong> <t t-esc="form['end_date']" t-options='{"widget": "date"}'/></div>
+                            </div>
+                            <div class="col-6 text-right">
+                                <div style="color: #000; font-size: 15px;"><strong>Finish Product Qty: <span t-esc="'{0:,.2f}'.format(sum([rec['total_qty'] for rec in fg_data_res]))"/></strong> </div>
+                                <div style="color: #000; font-size: 15px;"><strong>Production Cost(RM): <span t-esc="'{0:,.2f}'.format(sum([rec['production_cost_amt'] for rec in rm_data_res]))"/></strong> </div>
+                                <div style="color: #000; font-size: 15px;"><strong>Production Cost (FG): <span t-esc="'{0:,.2f}'.format(sum([rec['total_cost_amt'] for rec in fg_data_res]))"/></strong> </div>
+                                <div style="color: #000; font-size: 15px;"><strong>Cost Diff.(RM-FG): <span t-esc="'{0:,.2f}'.format(sum([rec['production_cost_amt'] for rec in rm_data_res]) - sum([rec['total_cost_amt'] for rec in fg_data_res]))"/></strong> </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="text-left">
+                                <strong>Finished Product</strong>
+                            </h5>
+                        </div>
+                       <table style="border-collapse: collapse;width: 100%; margin-bottom: 2em;" class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle text-wrap">Sl. No.</th>
+                                    <th class="text-left align-middle text-wrap">Product</th>
+                                    <th class="text-center align-middle text-wrap">UOM</th>
+                                    <th class="text-left align-middle text-wrap">Stock Account</th>
+                                    <th class="text-right align-middle text-wrap">Quantity</th>
+                                    <th class="text-right align-middle text-wrap">Unit Cost</th>
+                                    <th class="text-right align-middle text-wrap">Production Cost</th>
+                                </tr>
+                            </thead>
+                            <tbody class="consumed_tbody">
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-set="grand_total_qty" t-value="0"/>
+                                <t t-set="total_avg_cost_price" t-value="0"/>
+                                <t t-set="total_total_cost_amt" t-value="0"/>
+                                <t t-foreach="fg_data_res" t-as="line">
+                                    <tr>
+                                        <td class="text-center align-middle text-wrap">
+                                            <span t-esc="sl_no"/>
+                                        </td>
+                                        <td class="text-left align-middle text-wrap">
+                                            <span t-esc="line['product_name']"/>
+                                        </td>
+                                        <td class="text-center align-middle text-wrap">
+                                            <span t-esc="line['uom_name']"/>
+                                        </td>
+                                        <td class="text-left align-middle text-wrap">
+                                            <span t-esc="line['acc_name']"/>
+                                        </td>
+                                        <td class="text-right align-middle text-wrap">
+                                            <span t-esc="'{0:,.2f}'.format(line['total_qty'])"/>
+                                            <t t-set="grand_total_qty" t-value="grand_total_qty + line['total_qty']"/>
+                                        </td>
+                                        <td class="text-right align-middle text-wrap">
+                                            <span t-esc="'{0:,.2f}'.format(line['avg_cost_price'])"/>
+                                            <t t-set="total_avg_cost_price" t-value="total_avg_cost_price + line['avg_cost_price']"/>
+                                        </td>
+                                        <td class="text-right align-middle text-wrap">
+                                            <span t-esc="'{0:,.2f}'.format(line['total_cost_amt'])"/>
+                                            <t t-set="total_total_cost_amt" t-value="total_total_cost_amt + line['total_cost_amt']"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="sl_no" t-value="sl_no + 1"/>
+                                </t>
+                                <tr style="border: 1px solid black;">
+                                    <td class="text-right text-wrap" colspan="4"><strong>TOTAL</strong></td>
+                                    <td class="text-right text-wrap">
+                                        <strong><t t-esc="'{0:,.2f}'.format(grand_total_qty)"/></strong>
+                                    </td>
+                                    <td class="text-right text-wrap">
+                                        <strong><t t-esc="'{0:,.2f}'.format(total_avg_cost_price)"/></strong>
+                                    </td>
+                                    <td class="text-right text-wrap">
+                                        <strong><t t-esc="'{0:,.2f}'.format(total_total_cost_amt)"/></strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                       <div>
+                        <h5 class="text-left">
+                                <strong>Raw Materials</strong>
+                            </h5>
+                        </div>
+                       <table style="border-collapse: collapse;width: auto; margin-bottom: 2em;" class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle text-wrap">Sl. No.</th>
+                                    <th class="text-left align-middle text-wrap">Product</th>
+                                    <th class="text-center align-middle text-wrap">UOM</th>
+                                    <th class="text-left align-middle text-wrap">Stock Account</th>
+                                    <th class="text-left align-middle text-wrap">Unit Cost</th>
+                                    <th class="text-right align-middle text-wrap">Other Cost</th>
+                                    <th class="text-right align-middle text-wrap">Consume Qty.</th>
+                                    <th class="text-right align-middle text-wrap">Consume Cost</th>
+                                    <th class="text-right align-middle text-wrap">Production Qty.</th>
+                                    <th class="text-right align-middle text-wrap">Production Cost</th>
+                                    <th class="text-right align-middle text-wrap">Damage Qty.</th>
+                                    <th class="text-right align-middle text-wrap">Damage Cost</th>
+                                </tr>
+                            </thead>
+                            <tbody class="consumed_tbody">
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-set="total_avg_unit_cost" t-value="0"/>
+                                <t t-set="total_avg_other_cost" t-value="0"/>
+                                <t t-set="total_consume_qty" t-value="0"/>
+                                <t t-set="total_consume_cost" t-value="0"/>
+                                <t t-set="total_production_qty" t-value="0"/>
+                                <t t-set="total_production_cost_amt" t-value="0"/>
+                                <t t-set="total_damage_qty" t-value="0"/>
+                                <t t-set="total_damage_cost_amt" t-value="0"/>
+                                <t t-foreach="rm_data_res" t-as="line">
+                                    <tr>
+                                        <td class="text-center align-middle text-wrap">
+                                            <span t-esc="sl_no"/>
+                                        </td>
+                                        <td class="text-left align-middle text-wrap">
+                                            <span t-esc="line['product_name']"/>
+                                        </td>
+                                        <td class="text-center align-middle text-wrap">
+                                            <span t-esc="line['uom_name']"/>
+                                        </td>
+                                        <td class="text-left align-middle text-wrap">
+                                            <span t-esc="line['acc_name']"/>
+                                        </td>
+                                        <td class="text-right align-middle text-wrap">
+                                            <span t-esc="'{0:,.2f}'.format(line['avg_unit_cost'])"/>
+                                            <t t-set="total_avg_unit_cost" t-value="total_avg_unit_cost + line['avg_unit_cost']"/>
+                                        </td>
+                                        <td class="text-right align-middle text-wrap">
+                                            <span t-esc="'{0:,.2f}'.format(line['avg_other_cost'])"/>
+                                            <t t-set="total_avg_other_cost" t-value="total_avg_other_cost + line['avg_other_cost']"/>
+                                        </td>
+                                        <td class="text-right align-middle text-wrap">
+                                            <span t-esc="'{0:,.2f}'.format(line['consume_qty'])"/>
+                                            <t t-set="total_consume_qty" t-value="total_consume_qty + line['consume_qty']"/>
+                                        </td>
+                                        <td class="text-right align-middle text-wrap">
+                                            <span t-esc="'{0:,.2f}'.format(line['consume_cost'])"/>
+                                            <t t-set="total_consume_cost" t-value="total_consume_cost + line['consume_cost']"/>
+                                        </td>
+                                        <td class="text-right align-middle text-wrap">
+                                            <span t-esc="'{0:,.2f}'.format(line['production_qty'])"/>
+                                            <t t-set="total_production_qty" t-value="total_production_qty + line['production_qty']"/>
+                                        </td>
+                                        <td class="text-right align-middle text-wrap">
+                                            <span t-esc="'{0:,.2f}'.format(line['production_cost_amt'])"/>
+                                            <t t-set="total_production_cost_amt" t-value="total_production_cost_amt + line['production_cost_amt']"/>
+                                        </td>
+                                        <td class="text-right align-middle text-wrap">
+                                            <span t-esc="'{0:,.2f}'.format(line['damage_qty'])"/>
+                                            <t t-set="total_damage_qty" t-value="total_damage_qty + line['damage_qty']"/>
+                                        </td>
+                                        <td class="text-right align-middle text-wrap">
+                                            <span t-esc="'{0:,.2f}'.format(line['damage_cost_amt'])"/>
+                                            <t t-set="total_damage_cost_amt" t-value="total_damage_cost_amt + line['damage_cost_amt']"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="sl_no" t-value="sl_no + 1"/>
+                                </t>
+                                <tr style="border: 1px solid black;">
+                                    <td class="text-right text-wrap" colspan="4"><strong>TOTAL</strong></td>
+                                    <td class="text-right text-wrap">
+                                        <strong><t t-esc="'{0:,.2f}'.format(total_avg_unit_cost)"/></strong>
+                                    </td>
+                                    <td class="text-right text-wrap">
+                                        <strong><t t-esc="'{0:,.2f}'.format(total_avg_other_cost)"/></strong>
+                                    </td>
+                                    <td class="text-right text-wrap">
+                                        <strong><t t-esc="'{0:,.2f}'.format(total_consume_qty)"/></strong>
+                                    </td>
+                                    <td class="text-right text-wrap">
+                                        <strong><t t-esc="'{0:,.2f}'.format(total_consume_cost)"/></strong>
+                                    </td>
+                                    <td class="text-right text-wrap">
+                                        <strong><t t-esc="'{0:,.2f}'.format(total_production_qty)"/></strong>
+                                    </td>
+                                    <td class="text-right text-wrap">
+                                        <strong><t t-esc="'{0:,.2f}'.format(total_production_cost_amt)"/></strong>
+                                    </td>
+                                    <td class="text-right text-wrap">
+                                        <strong><t t-esc="'{0:,.2f}'.format(total_damage_qty)"/></strong>
+                                    </td>
+                                    <td class="text-right text-wrap">
+                                        <strong><t t-esc="'{0:,.2f}'.format(total_damage_cost_amt)"/></strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+		</template>
+	</data>
+</odoo>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_move_form_vat_management" model="ir.ui.view">
+        <field name="name">account.move.form.vat.management</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="vat_api_eligible" invisible="1"/>
+                <field name="vat_api_sent" invisible="1"/>
+                <button name="action_toggle_vat_api_eligible"
+                        type="object"
+                        class="oe_stat_button o_vat_api_eligible_false"
+                        icon="fa-check-circle-o"
+                        groups="vat_management.group_vat_manager"
+                        attrs="{'invisible': ['|', '|', ('state', '!=', 'posted'), ('vat_api_sent', '=', True), ('vat_api_eligible', '=', True)]}">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">VAT API<br/>Eligible</span>
+                    </div>
+                </button>
+                <button name="action_toggle_vat_api_eligible"
+                        type="object"
+                        class="oe_stat_button o_vat_api_eligible_true"
+                        icon="fa-check-circle"
+                        groups="vat_management.group_vat_manager"
+                        attrs="{'invisible': ['|', '|', ('state', '!=', 'posted'), ('vat_api_sent', '=', True), ('vat_api_eligible', '=', False)]}">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">VAT API<br/>Eligible</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='journal_id']" position="after">
+                <field name="vat_api_sent"
+                       readonly="1"
+                       force_save="1"
+                       groups="vat_management.group_vat_manager"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_move_tree_vat_management" model="ir.ui.view">
+        <field name="name">account.move.tree.vat.management</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="vat_api_eligible" readonly="1" optional="hide" groups="vat_management.group_vat_manager"/>
+                <field name="vat_api_sent" readonly="1" optional="hide" groups="vat_management.group_vat_manager"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_invoice_tree_vat_management" model="ir.ui.view">
+        <field name="name">account.invoice.tree.vat.management</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="vat_api_eligible" readonly="1" optional="hide" groups="vat_management.group_vat_manager"/>
+                <field name="vat_api_sent" readonly="1" optional="hide" groups="vat_management.group_vat_manager"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_move_filter_vat_management" model="ir.ui.view">
+        <field name="name">account.move.search.vat.management</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_move_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='posted']" position="after">
+                <separator groups="vat_management.group_vat_manager"/>
+                <filter string="VAT API Eligible" name="vat_api_eligible"
+                        domain="[('vat_api_eligible', '=', True)]"
+                        groups="vat_management.group_vat_manager"/>
+                <filter string="VAT API Sent" name="vat_api_sent"
+                        domain="[('vat_api_sent', '=', True)]"
+                        groups="vat_management.group_vat_manager"/>
+                <filter string="Eligible, Not Sent" name="vat_api_eligible_not_sent"
+                        domain="[('vat_api_eligible', '=', True), ('vat_api_sent', '=', False)]"
+                        groups="vat_management.group_vat_manager"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_invoice_filter_vat_management" model="ir.ui.view">
+        <field name="name">account.invoice.search.vat.management</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='posted']" position="after">
+                <separator groups="vat_management.group_vat_manager"/>
+                <filter string="VAT API Eligible" name="vat_api_eligible"
+                        domain="[('vat_api_eligible', '=', True)]"
+                        groups="vat_management.group_vat_manager"/>
+                <filter string="VAT API Sent" name="vat_api_sent"
+                        domain="[('vat_api_sent', '=', True)]"
+                        groups="vat_management.group_vat_manager"/>
+                <filter string="Eligible, Not Sent" name="vat_api_eligible_not_sent"
+                        domain="[('vat_api_eligible', '=', True), ('vat_api_sent', '=', False)]"
+                        groups="vat_management.group_vat_manager"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_mark_vat_api_eligible" model="ir.actions.server">
+        <field name="name">Mark VAT API Eligible</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_set_vat_api_eligible()</field>
+    </record>
+
+    <record id="action_unmark_vat_api_eligible" model="ir.actions.server">
+        <field name="name">Unmark VAT API Eligible</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_unmark_vat_api_eligible()</field>
+    </record>
+
+</odoo>

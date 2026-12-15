@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record model="ir.cron" id="app_image_delete_scheduler">
+            <field name="name">App Image delete scheduler</field>
+            <field name="model_id" ref="model_technician_location"/>
+            <field name="state">code</field>
+            <field name="code">model._app_image_delete_cron()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
+        </record>
+    </data>
+</odoo>

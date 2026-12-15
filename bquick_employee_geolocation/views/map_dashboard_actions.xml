@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_bquick_sr_current_location_dashboard" model="ir.actions.client">
+        <field name="name">SR Current Location</field>
+        <field name="tag">bquick_sr_current_location_dashboard</field>
+    </record>
+
+    <record id="action_bquick_sr_movement_dashboard" model="ir.actions.client">
+        <field name="name">SR Movement</field>
+        <field name="tag">bquick_sr_movement_dashboard</field>
+    </record>
+</odoo>
+

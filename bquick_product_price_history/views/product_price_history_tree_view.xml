@@ -1,0 +1,68 @@
+<odoo>
+    <!-- product.cost.history -->
+    <record id="view_product_cost_history_tree" model="ir.ui.view">
+        <field name="name">product.cost.history.tree</field>
+        <field name="model">product.cost.history</field>
+        <field name="arch" type="xml">
+            <tree string="Product Cost History" default_order="id desc">
+                <field name="product_id"/>
+                <field name="operation_type"/>
+                <field name="old_standard_price"/>
+                <field name="new_standard_price"/>
+                <field name="old_other_cost"/>
+                <field name="new_other_cost"/>
+                <field name="total_old_cost"/>
+                <field name="total_new_cost"/>
+                <field name="cost_change_prcnt" string="Cost Change %"/>
+                <field name="old_quantity"/>
+                <field name="new_quantity"/>
+                <field name="purchase_ref"/>
+                <field name="origin_ref"/>
+                <field name="date_ext"/>
+                <field name="source_create_date"/>
+            </tree>
+        </field>
+    </record>
+
+     <record id="view_product_cost_history_search" model="ir.ui.view">
+        <field name="name">product.cost.history.search</field>
+        <field name="model">product.cost.history</field>
+        <field name="arch" type="xml">
+            <search string="Search Cost History">
+                <field name="product_id"/>
+                <field name="operation_type"/>
+
+                
+                <filter string="Stock In" name="incoming" domain="[('operation_type','=','incoming')]"/>
+                <filter string="Other Cost Apply" name="other_cost" domain="[('operation_type','=','other_cost_apply')]"/>
+                <filter string="Stock Out" name="outgoing" domain="[('operation_type','=','outgoing')]"/>
+                <filter string="Manufacture" name="mrp_operation" domain="[('operation_type','=','mrp_operation')]"/>
+                <filter string="Internal Transfer" name="internal" domain="[('operation_type','=','internal')]"/>
+                <filter string="Manual Cost Price Update" name="manual_cost" domain="[('operation_type','=','manual_cost')]"/>
+                <filter string="Manual Other Cost Update" name="manual_other" domain="[('operation_type','=','manual_other')]"/>
+                <separator/>
+                <filter string="Above Threshold" name="threshold_exceeded"
+                        domain="[('threshold_exceeded', '=', True)]"/>
+
+                <filter string="Product" name="group_by_product" context="{'group_by': 'product_id'}"/>
+                <filter string="Operation Type" name="group_by_operation" context="{'group_by': 'operation_type'}"/>
+                <filter string="Product Category" name="group_by_category" context="{'group_by': 'categ_id'}"/>
+                
+            </search>
+        </field>
+    </record>
+
+    <record id="action_product_cost_history" model="ir.actions.act_window">
+        <field name="name">Product Cost History</field>
+        <field name="res_model">product.cost.history</field>
+        <field name="view_id" ref="view_product_cost_history_tree"/>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <menuitem id="menu_product_cost_history"
+              name="Product Cost History"
+              sequence="2"
+              action="action_product_cost_history"
+              parent="stock.menu_warehouse_report"
+        />
+</odoo>

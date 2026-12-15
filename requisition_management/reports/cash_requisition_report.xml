@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+	<data>
+        <report id="cash_requisition_report_id"
+				string="Print Cash Requisition"
+				model="cash.requisition"
+				report_type="qweb-html"
+				file="requisition_management.cash_requisition_report_template_id"
+				name="requisition_management.cash_requisition_report_template_id"
+                attachment="object.name + '.pdf'"
+                print_report_name="object.name"/>
+
+		<template id="cash_requisition_report_view">
+			<t t-call="web.external_layout">
+                <div class="page">
+                    <style type="text/css">
+                        th, tr, td{
+                            background: white !important;
+                        }
+                    </style>
+                    <div class="oe_structure"/>
+                    <div>
+                        <h3 class="text-center head_font_color">
+                            <strong>Cash Requisition</strong>
+                        </h3>
+                    </div>
+                    <table style="border-collapse: collapse;width: 100%; margin-bottom: 2em;" class="table table-condensed">
+                        <tbody class="consumed_tbody">
+                            <tr>
+                                <td>
+                                    <strong>Project Name</strong>
+                                </td>
+                                <td colspan="2"><span t-field="o.project_name"/></td>
+                                <td>
+                                    <strong>Work Station</strong>
+                                </td>
+                                <td colspan="2"><span t-field="o.work_station"/></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Company</strong>
+                                </td>
+                                <td colspan="2">
+                                    <span t-field="o.company_id"/>
+                                </td>
+                                <td>
+                                    <strong>Date</strong>
+                                </td>
+                                <td colspan="2">
+                                    <span t-field="o.created_date"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Requisition By</strong>
+                                </td>
+                                <td colspan="2">
+                                    <span t-field="o.user_id"/>
+                                </td>
+                                <td>
+                                    <strong>Designation</strong>
+                                </td>
+                                <td colspan="2"><span t-field="o.designation"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <br/>
+                    <table style="border-collapse: collapse;width: 100%; margin-bottom: 2em;" class="table table-condensed">
+                        <thead>
+                            <tr>
+                                <th class="text-center bg_color font_color">S/N</th>
+                                <th class="text-center bg_color font_color">Purpose</th>
+                                <th class="text-center bg_color font_color">Quantity</th>
+                                <th class="text-center bg_color font_color">Demand Amount</th>
+                                <th class="text-center bg_color font_color">Issued Amount</th>
+                                <th class="text-center bg_color font_color">Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody class="consumed_tbody">
+                            <t t-set="line_no" t-value="1"/>
+                            <t t-foreach="o.cash_requisition_line_ids" t-as="line">
+                                <tr>
+                                    <td class="text-center">
+                                        <span t-esc="line_no"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.purpose"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.particular_qty"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-field="line.demand_amount"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-field="line.issued_amount"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.remarks"/>
+                                    </td>
+                                </tr>
+                                <t t-set="line_no" t-value="line_no+1"/>
+                            </t>
+                            <tr style="border: 1px solid black;">
+                                <td colspan="3" class="text-right"><strong>TOTAL</strong></td>
+                                <td class="text-right">
+                                    <strong>BDT <t t-esc="'{0:,.2f}'.format(sum(l.demand_amount for l in o.cash_requisition_line_ids))"/></strong>
+                                </td>
+                                <td class="text-right">
+                                    <strong>BDT <t t-esc="'{0:,.2f}'.format(sum(l.issued_amount for l in o.cash_requisition_line_ids))"/></strong>
+                                </td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="row" style="margin: 6em auto 0 auto !important;">
+                        <div class="col-4 text-center">
+                            <div>
+                                <p style="padding-top: 120px;text-align:center;text-decoration: overline; margin-bottom:0 !important;"><strong>Requisition by</strong></p>
+                            </div>
+                            <div>
+                                <span t-field="o.user_id"/>
+                            </div>
+                        </div>
+                        <div class="col-4 text-center">
+                            <div>
+                                <p style="padding-top: 120px;text-align:center;text-decoration: overline;"><strong>Account</strong></p>
+                            </div>
+                        </div>
+                        <div class="col-4 text-center">
+                            <div>
+                                <p style="padding-top: 120px;text-align:center;text-decoration: overline;"><strong>Approved by</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+		</template>
+
+		<template id="cash_requisition_report_template_id">
+			<t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+					<t t-call="requisition_management.cash_requisition_report_view"/>
+				</t>
+			</t>
+		</template>
+
+	</data>
+</odoo>

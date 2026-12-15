@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sale_order_create_so,sale.order.create.so,sale.model_sale_order,sales_security.group_create_so,1,1,1,0
+access_sale_order_line_create_so,sale.order.line.create.so,sale.model_sale_order_line,sales_security.group_create_so,1,1,1,0
+access_res_partner_create_so,res.partner.create.so,base.model_res_partner,sales_security.group_create_so,1,1,1,0
+access_service_schedule_create_so,service.schedule.create.so,service_ogroni_gdl.model_service_schedule,sales_security.group_create_so,1,0,0,0
+access_service_schedule_line_create_so,service.schedule.line.create.so,service_ogroni_gdl.model_service_schedule_line,sales_security.group_create_so,1,0,0,0
+access_service_schedule_product_line_create_so,service.schedule.product.line.create.so,service_ogroni_gdl.model_service_schedule_product_line,sales_security.group_create_so,1,0,0,0
+access_gdl_zone_create_so,gdl.zone.create.so,service_ogroni_gdl.model_gdl_zone,sales_security.group_create_so,1,0,0,0
+access_hr_employee_create_so,hr.employee.create.so,hr.model_hr_employee,sales_security.group_create_so,1,0,0,0
+access_parts_label_create_so,parts.label.create.so,service_ogroni_gdl.model_parts_label,sales_security.group_create_so,1,0,0,0
+access_product_template_create_so,product.template.create.so,product.model_product_template,sales_security.group_create_so,1,0,0,0
+access_product_product_create_so,product.product.create.so,product.model_product_product,sales_security.group_create_so,1,0,0,0
+access_uom_uom_create_so,uom.uom.create.so,uom.model_uom_uom,sales_security.group_create_so,1,0,0,0

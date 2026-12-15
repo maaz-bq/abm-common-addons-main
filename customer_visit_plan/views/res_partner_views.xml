@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_customer_visit_coords" model="ir.ui.view">
+        <field name="name">res.partner.form.customer.visit.coords</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Visit Location" name="customer_visit_location">
+                    <group>
+                        <field name="customer_latitude"/>
+                        <field name="customer_longitude"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="serial_lot_rule_form_view" model="ir.ui.view">
+        <field name="name">serial.lot.rule.form</field>
+        <field name="model">serial.lot.rule</field>
+        <field name="arch" type="xml">
+            <form string="Serial/Lot Rule">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="prefix"/>
+                            <field name="sequence_id" options="{'no_create': False}"/>
+                            <field name="suffix"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Products">
+                        <field name="product_ids" nolabel="1" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="serial_lot_rule_tree_view" model="ir.ui.view">
+        <field name="name">serial.lot.rule.tree</field>
+        <field name="model">serial.lot.rule</field>
+        <field name="arch" type="xml">
+            <tree string="Serial/Lot Rules" editable="bottom">
+                <field name="name"/>
+                <field name="prefix"/>
+                <field name="sequence_id"/>
+                <field name="suffix"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Add Serial/Lot Rule to product.template form (Inventory tab is in stock) -->
+    <record id="product_template_form_serial_lot_rule" model="ir.ui.view">
+        <field name="name">product.template.form.serial.lot.rule</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="stock.view_template_property_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='inventory']" position="inside">
+                <group string="Serial/Lot Generation" groups="stock.group_production_lot">
+                    <field name="serial_lot_rule_id" options="{'no_create': False}" attrs="{'invisible': [('tracking', '=', 'none')]}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

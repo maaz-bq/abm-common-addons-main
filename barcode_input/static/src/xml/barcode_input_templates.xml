@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="barcode_input_scan_page">
+        <div class="o_barcode_input_scan_page container-fluid py-5">
+            <div class="row justify-content-center ">
+                <div class="col-12 col-md-8 col-lg-6 text-center">
+                    <h1 class="mb-4">Barcode Input For Material Conversion Standard</h1>
+                    <p class="text-muted mb-4">Scan a barcode with your barcode scanner. The result will be shown below.</p>
+                    <div class="o_barcode_input_scan_area border rounded p-4 bg-light">
+                        <span class="fa fa-barcode fa-9x text-muted mb-2"/>
+                        <p class="mb-0 small text-muted">Scan the barcode of your Material Conversion Standard</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="barcode_input_result_page">
+        <div class="o_barcode_input_result_page container-fluid py-5">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-10 col-lg-8">
+                    <t t-set="main" t-value="widget.records and widget.records[0] or {}"/>
+                    <h1 class="mb-2 text-center display-4">
+                        <t t-esc="main.display_name"/>
+                    </h1>
+                    <h3 class="mb-4 text-center text-muted">
+                        <t t-esc="main.code"/>
+                    </h3>
+                    <t t-if="widget.std_head_id">
+                        <!-- Create Next / End Session buttons can be re-added here; handlers remain
+                        in JS -->
+                        <div class="o_barcode_input_actions text-center mb-4 d-none"></div>
+                        <h2 class="h5 mt-4 mb-2 text-center">Raw materials (track in assembly)</h2>
+                        <p class="text-muted small mb-3 text-center">
+                            Scan raw material barcodes or lot/serial numbers. Only products in this
+                            Conversion Standard with Track in Assembly are accepted.
+                        </p>
+                        <table class="table table-striped mb-3 o_raw_material_scan_table"
+                               style="width:100%; font-size:2.2rem;">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Scanned barcode</th>
+                                    <th scope="col">Product name</th>
+                                    <th scope="col" class="text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="o_raw_material_scan_lines"></tbody>
+                        </table>
+                    </t>
+                    <div class="text-center mt-4">
+                        <button type="button"
+                                class="btn btn-secondary o_barcode_input_scan_again"
+                                style="width:25%; font-size:35px; height:70px; border-radius:6px; background-color:#e9ecef; color:#444; font-weight:600;">
+                            Exit
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="barcode_input_qc_check_page">
+        <div class="o_barcode_input_qc_check_page container-fluid py-5">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 col-lg-6 text-center">
+                    <h1 class="mb-4">QC Check</h1>
+                    <t t-if="widget.step === 'scan_assembly'">
+                        <p class="text-muted mb-4">Scan the assembly code (barcode).</p>
+                        <div class="o_barcode_input_scan_area border rounded p-4 bg-light">
+                            <span class="fa fa-barcode fa-9x text-muted mb-2"/>
+                            <p class="mb-0 small text-muted">Scan assembly code</p>
+                        </div>
+                    </t>
+                    <t t-if="widget.step === 'scan_fg'">
+                        <p class="text-muted mb-4">Scan the Finished Product serial number.</p>
+                        <div class="o_barcode_input_scan_area border rounded p-4 bg-light">
+                            <span class="fa fa-barcode fa-9x text-muted mb-2"/>
+                            <p class="mb-0 small text-muted o_barcode_input_qc_instruction">
+                                Scan Finished Product (<t t-esc="widget.product_name"/>) serial number
+                            </p>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="barcode_input_raw_material_lines">
+        <t t-foreach="lines" t-as="line" t-foreach-index="idx">
+            <tr>
+                <td style="padding:24px 20px; font-size:2.2rem;">
+                    <t t-esc="line.barcode"/>
+                </td>
+                <td style="padding:24px 20px; font-size:2.2rem;">
+                    <t t-esc="line.product_name"/>
+                </td>
+                <td class="text-right" style="padding:24px 20px;">
+                    <button type="button"
+                            class="btn btn-sm btn-outline-danger o_barcode_input_rm_delete"
+                            style="font-size:1.1rem; padding:0.5rem 1rem;"
+                            t-att-data-barcode="line.barcode">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        </t>
+    </t>
+
+</templates>

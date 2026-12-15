@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_vat_suppliers_on_purchase_receipt_report_wizard_form" model="ir.ui.view">
+        <field name="name">vat.suppliers.on.purchase.receipt.report.wizard.form</field>
+        <field name="model">vat.suppliers.on.purchase.receipt.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Suppliers on Purchase Receipts">
+                <group>
+                    <group>
+                        <field name="date_from" string="Start Date"/>
+                    </group>
+                    <group>
+                        <field name="date_to" string="End Date"/>
+                    </group>
+                </group>
+                <p class="text-muted">
+                    One row per done purchase receipt in the period: supplier approve
+                    status, <strong>supplier_sync_ok</strong>, receipt eligible/sent.
+                </p>
+                <footer>
+                    <button name="action_print_xlsx"
+                            string="Download Excel"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_vat_suppliers_on_purchase_receipt_report_wizard" model="ir.actions.act_window">
+        <field name="name">Suppliers on Purchase Receipts</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">vat.suppliers.on.purchase.receipt.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_vat_suppliers_on_purchase_receipt_report_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_vat_suppliers_on_purchase_receipt_report"
+              name="Suppliers on Purchase Receipts"
+              parent="menu_vat_management_reporting"
+              action="action_vat_suppliers_on_purchase_receipt_report_wizard"
+              groups="vat_management.group_vat_manager"
+              sequence="26"/>
+
+    <report
+        id="action_vat_suppliers_on_purchase_receipt_xlsx"
+        string="Suppliers on Purchase Receipts"
+        model="vat.suppliers.on.purchase.receipt.report.wizard"
+        report_type="xlsx"
+        name="vat_management_report.vat_suppliers_po_receipt_xlsx"
+        file="VAT Suppliers on Purchase Receipts"
+        attachment_use="False"
+    />
+
+</odoo>

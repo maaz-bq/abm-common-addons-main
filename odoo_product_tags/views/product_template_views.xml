@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="product_template_tag_form_view">
+        <field name="name">product.template.product.tags.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_policy']" position="after">
+                <field name="product_tags_ids"
+                       widget="many2many_tags"
+                       options="{'color_field': 'tag_color', 'no_create_edit': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="product_template_tag_tree_view">
+        <field name="name">product.template.product.tags.tree</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='default_code']" position="after">
+                <field name="product_tags_ids"
+                       widget="many2many_tags"
+                       options="{'color_field': 'tag_color', 'no_create_edit': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="product_template_tag_kanban_view">
+        <field name="name">product.template.product.tags.kanban</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='tags'][1]" position="inside">
+                <field name="product_tags_ids"
+                       widget="many2many_tags"
+                       options="{'color_field': 'tag_color', 'no_create_edit': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_search_view" model="ir.ui.view">
+        <field name="name">product.template.search.product.tags</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='services']" position="after">
+                <filter name="product_tags" string="Product Tags"
+                        context="{'group_by': 'product_tags_ids'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_apply_product_tags_server" model="ir.actions.server">
+        <field name="name">Apply Product Tag</field>
+        <field name="type">ir.actions.server</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_apply_tags()</field>
+    </record>
+</odoo>

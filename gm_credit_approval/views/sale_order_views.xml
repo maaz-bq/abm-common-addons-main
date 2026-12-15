@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_form_gm_credit_approval" model="ir.ui.view">
+        <field name="name">sale.order.form.gm.credit.approval</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_request_credit_approval"
+                        string="Request CR Approval"
+                        type="object"
+                        class="btn-secondary"
+                        attrs="{'invisible': [('can_request_credit_approval', '=', False)]}"/>
+                <button name="action_credit_approve"
+                        string="Credit Approve"
+                        type="object"
+                        class="btn-primary"
+                        attrs="{'invisible': [('can_credit_approve', '=', False)]}"/>
+                <button name="action_credit_reject"
+                        string="Credit Reject"
+                        type="object"
+                        class="btn-secondary"
+                        attrs="{'invisible': [('can_credit_reject', '=', False)]}"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="can_request_credit_approval" invisible="1"/>
+                <field name="can_credit_approve" invisible="1"/>
+                <field name="can_credit_reject" invisible="1"/>
+                <field name="credit_check_blocked" invisible="1"/>
+                <field name="credit_approval_state"
+                       attrs="{'invisible': [('sale_payment_method', 'not in', ['credit'])]}"
+                       readonly="1"/>
+                <field name="credit_request_user_id"
+                       attrs="{'invisible': [('credit_request_user_id', '=', False)]}"/>
+                <field name="credit_request_date"
+                       attrs="{'invisible': [('credit_request_user_id', '=', False)]}"/>
+                <field name="credit_approver_id"
+                       attrs="{'invisible': [('credit_approver_id', '=', False)]}"/>
+                <field name="credit_approval_date"
+                       attrs="{'invisible': [('credit_approver_id', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

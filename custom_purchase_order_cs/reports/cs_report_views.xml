@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+
+        <template id="cs_reports">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style type="text/css">
+                        th{
+                            background: #90ee90;
+                            text-align: center;
+                        }
+
+                        tr:nth-child(even) {
+                            background-color: #dddddd;
+                        }
+
+                        h2 {
+                            color:teal;
+                            text-align:center !important;
+                        }
+
+                        .total-row{
+                            background-color: #ffffff !important;
+                            text-align: center !important;
+                            border: 1px solid #000; !important
+                        }
+
+
+                    </style>
+
+                    <div class="oe_structure"/>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2 class="head_font_color">Comparative Statement Report</h2>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        <table class="table">
+                            <thead >
+                                <tr>
+                                    <th rowspan="2" class="align-middle bg_color font_color"><strong>Product</strong></th>
+                                    <th rowspan="2" class="align-middle bg_color font_color"><strong>Description</strong></th>
+                                    <th t-att-colspan="vendor_len" class="align-middle bg_color font_color"><strong>Vendors</strong></th>
+                                </tr>
+                                <tr>
+                                    <t t-foreach="vendors" t-as="ven">
+                                        <th class="align-middle bg_color font_color">
+                                            <strong><t t-esc="ven['vname']"/></strong>
+                                        </th>
+                                    </t>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="csr" t-as="o">
+                                    <tr style="border: 1px solid #000;">
+                                        <td class="text-center" >
+                                           <t t-esc="o['pro_name']"/>
+                                        </td>
+                                         <td class="text-center" >
+                                           <t t-esc="o['pro_description']"/>
+                                        </td>
+                                        <t t-foreach="o['quantity']" t-as="q">
+                                            <td class="text-center" >
+                                                <strong><t t-esc="q['price_unit']"/></strong>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+    </data>
+</odoo>

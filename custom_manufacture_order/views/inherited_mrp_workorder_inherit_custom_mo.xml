@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="inherit_mrp_workorder_inherit_custom_mo_tree_view" model="ir.ui.view">
+        <field name="name">mrp.workorder.tree.view</field>
+        <field name="model">mrp.workorder</field>
+        <field name="inherit_id" ref="mrp.mrp_production_workorder_tree_view_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='workcenter_id']" position="after">
+                <field name="step"/>
+                <field name="is_qc"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

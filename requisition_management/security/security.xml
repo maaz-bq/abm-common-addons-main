@@ -1,0 +1,53 @@
+<odoo>
+    <!-- Requisition Management Access Category -->
+    <record model="ir.module.category" id="requisition_management_group_category">
+        <field name="name">Requisition Management</field>
+        <field name="description">Requisition Management Group Category</field>
+        <field name="sequence">4</field>
+    </record>
+
+    <!-- User Group -->
+    <record id="group_user" model="res.groups">
+        <field name="name">Requisition Management/User</field>
+        <field name="category_id" ref="requisition_management.requisition_management_group_category"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Approver Group -->
+    <record id="group_approver" model="res.groups">
+        <field name="name">Requisition Management/Approver</field>
+        <field name="category_id" ref="requisition_management.requisition_management_group_category"/>
+        <field name="implied_ids" eval="[(4, ref('requisition_management.group_user'))]"/>
+    </record>
+
+    <!-- Manager Group -->
+    <record id="group_manager" model="res.groups">
+        <field name="name">Requisition Management/Manager</field>
+        <field name="category_id" ref="requisition_management.requisition_management_group_category"/>
+        <field name="implied_ids" eval="[(4, ref('stock.group_stock_manager')), (4, ref('requisition_management.group_user')), (4, ref('requisition_management.group_approver'))]"/>
+    </record>
+
+    <!-- Show the work location from user on requisition destination location -->
+    <record id="requisition_view_rule_user" model="ir.rule">
+        <field name="name">Requisition View Rule User</field>
+        <field name="model_id" ref="model_requisition_requisition"/>
+        <field name="domain_force">[('destination_location.id','=',user.work_location_id.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+        <field name="groups" eval="[(4, ref('requisition_management.group_user'))]"/>
+    </record>
+
+    <!-- Show all the work location on requisition destination location when no work location is set on user -->
+    <record id="requisition_view_rule_manager" model="ir.rule">
+        <field name="name">Requisition View Rule Manager</field>
+        <field name="model_id" ref="model_requisition_requisition"/>
+        <field name="domain_force">[]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+        <field name="groups" eval="[(4, ref('requisition_management.group_manager')), (4, ref('requisition_management.group_approver'))]"/>
+    </record>
+</odoo>

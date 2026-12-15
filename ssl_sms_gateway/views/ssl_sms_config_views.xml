@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_ssl_sms_config_form" model="ir.ui.view">
+        <field name="name">ssl.sms.config.form</field>
+        <field name="model">ssl.sms.config</field>
+        <field name="arch" type="xml">
+            <form string="SSL SMS Gateway Configuration">
+                <sheet>
+                    <group>
+                        <group string="SSL Wireless API (v3)">
+                            <field name="active"/>
+                            <field name="base_url" placeholder="https://smsplus.sslwireless.com"/>
+                            <field name="api_path" placeholder="/api/v3/send-sms"/>
+                            <field name="api_token" password="True"/>
+                            <field name="sid" placeholder="e.g. ENGINEERING"/>
+                        </group>
+                        <group string="Testing">
+                            <field name="test_mobile" placeholder="e.g. 01810033588 or +8801810033588"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="test_connection" string="Test Connection" type="object" class="btn-primary"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ssl_sms_config_tree" model="ir.ui.view">
+        <field name="name">ssl.sms.config.tree</field>
+        <field name="model">ssl.sms.config</field>
+        <field name="arch" type="xml">
+            <tree string="SSL SMS Config">
+                <field name="active"/>
+                <field name="sid"/>
+                <field name="base_url"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_ssl_sms_config" model="ir.actions.act_window">
+        <field name="name">SSL SMS Gateway</field>
+        <field name="res_model">ssl.sms.config</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a configuration record</p>
+            <p>Set the Base URL, API Token and Sender ID (SID) provided by SSL Wireless. Then use Test Connection to send a test SMS to your mobile.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_ssl_sms_config"
+        name="SSL SMS Gateway"
+        parent="phone_validation.phone_menu_main"
+        action="action_ssl_sms_config"
+        sequence="50"/>
+
+</odoo>

@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <record id="module_category_route_management" model="ir.module.category">
+            <field name="name">Route Management</field>
+            <field name="sequence">35</field>
+        </record>
+
+        <record id="group_route_management_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="category_id" ref="module_category_route_management"/>
+            <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+            <field name="comment">View route schedules assigned to them as sales officer.</field>
+        </record>
+
+        <record id="group_route_management_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="category_id" ref="module_category_route_management"/>
+            <field name="implied_ids" eval="[(4, ref('group_route_management_user'))]"/>
+            <field name="comment">Create and manage routes and schedules within assigned sales zones (area and above).</field>
+        </record>
+
+        <record id="group_route_management_admin" model="res.groups">
+            <field name="name">Admin</field>
+            <field name="category_id" ref="module_category_route_management"/>
+            <field name="implied_ids" eval="[(4, ref('group_route_management_manager'))]"/>
+            <field name="comment">Full access to all routes and schedules.</field>
+        </record>
+
+        <record id="base.user_admin" model="res.users">
+            <field name="groups_id" eval="[(4, ref('group_route_management_admin'))]"/>
+        </record>
+
+        <!-- Routes: managers see routes in their assigned zone tree -->
+        <record id="rule_route_route_manager" model="ir.rule">
+            <field name="name">Route: manager zone assignment</field>
+            <field name="model_id" ref="model_route_route"/>
+            <field name="domain_force">[
+                '|',
+                    '&amp;',
+                        ('sale_territory_id', '=', False),
+                        ('create_uid', '=', user.id),
+                    '|', '|', '|', '|', '|',
+                    ('sale_territory_id.so_employee_id.user_id', '=', user.id),
+                    ('sale_area_id.asm_employee_id.user_id', '=', user.id),
+                    ('sale_region_id.rsm_employee_id.user_id', '=', user.id),
+                    ('sale_division_id.dsm_employee_id.user_id', '=', user.id),
+                    ('sale_cluster_id.agm_employee_id.user_id', '=', user.id),
+                    ('country_id.gm_employee_id.user_id', '=', user.id)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_route_management_manager'))]"/>
+        </record>
+
+        <record id="rule_route_route_admin" model="ir.rule">
+            <field name="name">Route: admin all</field>
+            <field name="model_id" ref="model_route_route"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_route_management_admin'))]"/>
+        </record>
+
+        <record id="rule_route_point_manager" model="ir.rule">
+            <field name="name">Route point: manager zone assignment</field>
+            <field name="model_id" ref="model_route_point"/>
+            <field name="domain_force">[
+                '|',
+                    '&amp;',
+                        ('route_id.sale_territory_id', '=', False),
+                        ('route_id.create_uid', '=', user.id),
+                    '|', '|', '|', '|', '|',
+                    ('route_id.sale_territory_id.so_employee_id.user_id', '=', user.id),
+                    ('route_id.sale_area_id.asm_employee_id.user_id', '=', user.id),
+                    ('route_id.sale_region_id.rsm_employee_id.user_id', '=', user.id),
+                    ('route_id.sale_division_id.dsm_employee_id.user_id', '=', user.id),
+                    ('route_id.sale_cluster_id.agm_employee_id.user_id', '=', user.id),
+                    ('route_id.country_id.gm_employee_id.user_id', '=', user.id)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_route_management_manager'))]"/>
+        </record>
+
+        <record id="rule_route_point_admin" model="ir.rule">
+            <field name="name">Route point: admin all</field>
+            <field name="model_id" ref="model_route_point"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_route_management_admin'))]"/>
+        </record>
+
+        <!-- Schedules: users only see their own (SO) schedules; managers zone-scoped -->
+        <record id="rule_route_schedule_user" model="ir.rule">
+            <field name="name">Route schedule: own sales officer only</field>
+            <field name="model_id" ref="model_route_schedule"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_route_management_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_route_schedule_manager" model="ir.rule">
+            <field name="name">Route schedule: manager zone assignment</field>
+            <field name="model_id" ref="model_route_schedule"/>
+            <field name="domain_force">[
+                '|', '|', '|', '|', '|', '|',
+                ('employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.so_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.sale_area_id.asm_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.sale_region_id.rsm_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.sale_division_id.dsm_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.sale_cluster_id.agm_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.country_id.gm_employee_id.user_id', '=', user.id)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_route_management_manager'))]"/>
+        </record>
+
+        <record id="rule_route_schedule_admin" model="ir.rule">
+            <field name="name">Route schedule: admin all</field>
+            <field name="model_id" ref="model_route_schedule"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_route_management_admin'))]"/>
+        </record>
+
+        <record id="rule_route_schedule_line_user" model="ir.rule">
+            <field name="name">Route schedule line: own sales officer only</field>
+            <field name="model_id" ref="model_route_schedule_line"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_route_management_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_route_schedule_line_manager" model="ir.rule">
+            <field name="name">Route schedule line: manager zone assignment</field>
+            <field name="model_id" ref="model_route_schedule_line"/>
+            <field name="domain_force">[
+                '|', '|', '|', '|', '|', '|',
+                ('employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.so_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.sale_area_id.asm_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.sale_region_id.rsm_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.sale_division_id.dsm_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.sale_cluster_id.agm_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.country_id.gm_employee_id.user_id', '=', user.id)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_route_management_manager'))]"/>
+        </record>
+
+        <record id="rule_route_schedule_line_admin" model="ir.rule">
+            <field name="name">Route schedule line: admin all</field>
+            <field name="model_id" ref="model_route_schedule_line"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_route_management_admin'))]"/>
+        </record>
+
+        <record id="rule_route_schedule_visit_user" model="ir.rule">
+            <field name="name">Route schedule visit: own sales officer only</field>
+            <field name="model_id" ref="model_route_schedule_visit"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_route_management_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_route_schedule_visit_manager" model="ir.rule">
+            <field name="name">Route schedule visit: manager zone assignment</field>
+            <field name="model_id" ref="model_route_schedule_visit"/>
+            <field name="domain_force">[
+                '|', '|', '|', '|', '|', '|',
+                ('employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.so_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.sale_area_id.asm_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.sale_region_id.rsm_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.sale_division_id.dsm_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.sale_cluster_id.agm_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.country_id.gm_employee_id.user_id', '=', user.id)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_route_management_manager'))]"/>
+        </record>
+
+        <record id="rule_route_schedule_visit_admin" model="ir.rule">
+            <field name="name">Route schedule visit: admin all</field>
+            <field name="model_id" ref="model_route_schedule_visit"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_route_management_admin'))]"/>
+        </record>
+
+        <!-- Sales territories visible when picking zones for routes -->
+        <record id="rule_sale_territory_manager" model="ir.rule">
+            <field name="name">Sales territory: route manager zone assignment</field>
+            <field name="model_id" ref="sales_zone.model_sale_territory"/>
+            <field name="domain_force">[
+                '|', '|', '|', '|', '|',
+                ('so_employee_id.user_id', '=', user.id),
+                ('sale_area_id.asm_employee_id.user_id', '=', user.id),
+                ('sale_region_id.rsm_employee_id.user_id', '=', user.id),
+                ('sale_division_id.dsm_employee_id.user_id', '=', user.id),
+                ('sale_cluster_id.agm_employee_id.user_id', '=', user.id),
+                ('country_id.gm_employee_id.user_id', '=', user.id)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_route_management_manager'))]"/>
+        </record>
+
+        <record id="rule_sale_territory_admin" model="ir.rule">
+            <field name="name">Sales territory: route admin all</field>
+            <field name="model_id" ref="sales_zone.model_sale_territory"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_route_management_admin'))]"/>
+        </record>
+
+        <record id="rule_route_officer_assignment_log_manager" model="ir.rule">
+            <field name="name">Route assignment log: manager zone</field>
+            <field name="model_id" ref="model_route_officer_assignment_log"/>
+            <field name="domain_force">[
+                ('employee_id.current_designation', '=', 'so'),
+                '|', '|', '|', '|', '|', '|',
+                ('employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.so_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.sale_area_id.asm_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.sale_region_id.rsm_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.sale_division_id.dsm_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.sale_cluster_id.agm_employee_id.user_id', '=', user.id),
+                ('employee_id.sale_territory_ids.country_id.gm_employee_id.user_id', '=', user.id)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_route_management_manager'))]"/>
+        </record>
+
+        <record id="rule_route_officer_assignment_log_admin" model="ir.rule">
+            <field name="name">Route assignment log: admin all</field>
+            <field name="model_id" ref="model_route_officer_assignment_log"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_route_management_admin'))]"/>
+        </record>
+
+    </data>
+</odoo>

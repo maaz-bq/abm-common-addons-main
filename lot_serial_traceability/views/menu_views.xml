@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Actions -->
+    <record id="action_serial_lot_rule" model="ir.actions.act_window">
+        <field name="name">Serial/Lot Rules</field>
+        <field name="res_model">serial.lot.rule</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a serial/lot generation rule</p>
+            <p>Define prefix, sequence and suffix for generating serial or lot numbers. Assign products to the rule or set the rule on the product form.</p>
+        </field>
+    </record>
+
+    <record id="action_pregenerate_serials" model="ir.actions.act_window">
+        <field name="name">Generate Serials</field>
+        <field name="res_model">serial.lot.pregenerate.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_traceability_by_serial" model="ir.actions.act_window">
+        <field name="name">Traceability by Serial</field>
+        <field name="res_model">traceability.by.serial.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_assembly_traceability" model="ir.actions.act_window">
+        <field name="name">Assembly Traceability</field>
+        <field name="res_model">assembly.traceability</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No traceability records yet</p>
+            <p>Assembly traceability is created automatically when you mark a manufacturing order as done. Use "Traceability by Serial" to search by serial or lot number.</p>
+        </field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_serial_lot_rule"
+        name="Serial/Lot Rules"
+        parent="mrp.menu_mrp_configuration"
+        action="action_serial_lot_rule"
+        sequence="50"/>
+
+    <menuitem id="menu_pregenerate_serials"
+        name="Generate Serials"
+        parent="mrp.menu_mrp_manufacturing"
+        action="action_pregenerate_serials"
+        sequence="15"/>
+
+    <menuitem id="menu_pregenerate_serials_stock"
+        name="Generate Serials"
+        parent="stock.menu_stock_warehouse_mgmt"
+        action="action_pregenerate_serials"
+        sequence="15"/>
+
+    <menuitem id="menu_traceability_root"
+        name="Traceability"
+        parent="mrp.menu_mrp_root"
+        sequence="30"/>
+
+    <menuitem id="menu_traceability_by_serial"
+        name="By Serial"
+        parent="menu_traceability_root"
+        action="action_traceability_by_serial"
+        sequence="10"/>
+
+    <menuitem id="menu_assembly_traceability_list"
+        name="Assembly Traceability"
+        parent="menu_traceability_root"
+        action="action_assembly_traceability"
+        sequence="20"/>
+</odoo>

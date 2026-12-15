@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	<data>
+		<record id="add_multi_vendor_wizard_view_form" model="ir.ui.view">
+			<field name="name">add.multi.vendor.wizard.form</field>
+			<field name="model">add.multi.vendor.wizard</field>
+			<field name="arch" type="xml">
+				<form string="Add Multi Vendor Wizard Form">
+					<group>
+						<group>
+             	            <field name="user_id" required="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+						</group>
+						<group colspan="4">
+							<separator string="Vendor" colspan="4"/>
+							<newline/>
+							<field name="vendor_ids" required="1" nolabel="1" widget="many2many_tags" domain="[('supplier_rank', '>', '0')]" options="{'no_open': True,'no_create': 1,
+								'no_create_edit': 1}"/>
+						</group>
+					</group>
+
+					<footer>
+						<button name="save_multi_vendor_line" type="object"
+							string="Save and Confirm" class="oe_highlight"/>
+						<button string="Cancel" class="btn btn-secondary" special="cancel"/>
+					</footer>
+				</form>
+			</field>
+		</record>
+	</data>
+</odoo>

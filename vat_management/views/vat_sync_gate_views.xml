@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <record id='view_vat_sync_gate_tree' model='ir.ui.view'>
+        <field name='name'>vat.sync.gate.tree</field>
+        <field name='model'>vat.sync.gate</field>
+        <field name='arch' type='xml'>
+            <tree string='VAT Sync Gates'>
+                <field name='target'/>
+                <field name='status'/>
+                <field name='reason_code'/>
+                <field name='blocked_since'/>
+                <field name='api_request_id'/>
+            </tree>
+        </field>
+    </record>
+    <record id='view_vat_sync_gate_form' model='ir.ui.view'>
+        <field name='name'>vat.sync.gate.form</field>
+        <field name='model'>vat.sync.gate</field>
+        <field name='arch' type='xml'>
+            <form string='VAT Sync Gate'>
+                <header>
+                    <button name='action_resume' type='object' string='Resume Gate'
+                            class='btn-primary' attrs="{'invisible': [('status', '=', 'open')]}"
+                            context="{'resume_note': 'Resumed from gate form'}"/>
+                    <button name='action_open_retest_reset_wizard' type='object'
+                            string='Reset for retest'
+                            class='btn-secondary'
+                            groups='vat_management.group_vat_manager'
+                            confirm='Reset sync state for this target so Send Data will POST again. Use for testing only.'/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name='target' readonly='1'/>
+                        <field name='status' readonly='1'/>
+                        <field name='reason_code' readonly='1'/>
+                        <field name='blocked_since' readonly='1'/>
+                        <field name='api_request_id' readonly='1'/>
+                        <field name='drain_run_id' readonly='1'/>
+                    </group>
+                    <group>
+                        <field name='last_error_detail' readonly='1' nolabel='1' colspan='2'/>
+                        <field name='resumed_at' readonly='1' attrs="{'invisible': [('resumed_at', '=', False)]}"/>
+                        <field name='resume_note' readonly='1' attrs="{'invisible': [('resumed_at', '=', False)]}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id='action_vat_sync_gate' model='ir.actions.act_window'>
+        <field name='name'>Sync Gates</field>
+        <field name='res_model'>vat.sync.gate</field>
+        <field name='view_mode'>tree,form</field>
+    </record>
+    <menuitem id='menu_vat_sync_gate' name='Sync Gates' parent='menu_vat_management_root'
+              action='action_vat_sync_gate' groups='vat_management.group_vat_manager' sequence='12'/>
+</odoo>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!--  Account Particular Report Wizard Form View -->
+        <record id="view_acc_particular_report_wizard_form" model="ir.ui.view">
+            <field name="name">view.acc.particular.report.wizard.form</field>
+            <field name="model">acc.particular.report.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="type" required="1"/>
+                            <field name="currency" required="1" widget="radio"/>
+                            <field name="rate" required="1" attrs="{'invisible':[('currency','=', 'bdt')]}"/>
+                        </group>
+                        <group>
+                            <field name="include_op_balance"/>
+                            <field name="include_notes" attrs="{'invisible':[('type','in', ('CF', 'EQ'))]}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Date">
+                            <field name="date_range"/>
+                            <field name="start_date" required="1"/>
+                            <field name="end_date" required="1"/>
+                            <field name="financial_year" invisible="1"/>
+                        </group>
+                        <group string="Comparison">
+                            <field name="is_cmp"/>
+                            <field name="cmp_start_date" attrs="{'invisible':[('is_cmp','=',False)], 'required':[('is_cmp','=',True)]}"/>
+                            <field name="cmp_end_date" attrs="{'invisible':[('is_cmp','=',False)], 'required':[('is_cmp','=',True)]}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button string="PDF" name="action_pdf" type="object"
+                                class="btn-primary"/>
+<!--                        <button string="XLSX" name="action_xlsx" type="object"
+                                class="btn-primary"/>-->
+<!--                        <button string="VIEW" name="action_html" type="object"
+                                class="btn-primary"/>-->
+                        <button string="Cancel" class="btn-secondary"
+                                special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Account Particular Report Wizard Action -->
+        <record id="action_acc_particular_report_wizard" model="ir.actions.act_window">
+            <field name="name">Financial Reports</field>
+            <field name="res_model">acc.particular.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_acc_particular_report_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_acc_particular_report" sequence="40" action="action_acc_particular_report_wizard"
+                  name="Financial Report" parent="custom_common_settings.submenu_accounting_reporting" groups="account.group_account_manager"/>
+    </data>
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="customer_visit_plan_copy_wizard_view_form" model="ir.ui.view">
+        <field name="name">customer.visit.plan.copy.wizard.form</field>
+        <field name="model">customer.visit.plan.copy.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Copy from Previous Plan">
+                <group>
+                    <field name="plan_id" readonly="1"/>
+                    <field name="source_plan_id"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="shift_dates"/>
+                    <field name="employee_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                </group>
+                <footer>
+                    <button name="action_copy" string="Copy" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

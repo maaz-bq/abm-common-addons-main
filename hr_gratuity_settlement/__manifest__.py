@@ -1,0 +1,26 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'Custom HR Gratuity Settlement',
+    'version': "1.0.0",
+    'category': "Human Resources",
+    'sequence': 1,
+    'summary': "Employee Gratuity Settlement for Odoo v13",
+    'description': """Employee Gratuity Settlement for Odoo v13""",
+    'author': "Ogroni Informatix Limited",
+    'company': "Ogroni Informatix Limited",
+    'maintainer': "Ogroni Informatix Limited",
+    'website': 'https://ogroni.net/',
+    'depends': ['base', 'custom_hr_employee', 'hr_payroll', 'account','custom_hr_report'],
+    'data': [
+        'data/sequence.xml',
+        'views/hr_gratuity_view.xml',
+        'views/hr_gratuity_accounting_configuration.xml',
+        'views/gratuity_configuration_view.xml',
+        'views/hr_contract_views.xml',
+        'views/hr_training_view.xml',
+        'security/ir.model.access.csv',
+    ],
+    'installable': True,
+    'auto_install': False,
+    'application': True,
+}

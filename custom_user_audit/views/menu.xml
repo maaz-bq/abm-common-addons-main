@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+	<menuitem name="User Audit" id="menu_custom_user_audit_root" web_icon="custom_user_audit,static/description/icon.png" groups="custom_common_settings.group_user_audit_root_menu" sequence="155"/>
+	
+	<menuitem name="User Logs" id="menu_custom_user_audit_logs" parent="menu_custom_user_audit_root" action="action_audit_logs" sequence="10" />
+	
+	<menuitem id="menu_audit_delete" parent="menu_custom_user_audit_root" action="action_audit_delete" sequence="20" />
+	
+	<menuitem name="Configuration" id="menu_custom_user_audit_config" parent="menu_custom_user_audit_root" action="action_audit_config" sequence="999" />
+
+</odoo>

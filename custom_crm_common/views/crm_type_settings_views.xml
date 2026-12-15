@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+    <data>
+        <!--Form View-->
+        <record id="view_crm_type_settings_form" model="ir.ui.view">
+            <field name="name">crm.type.settings.form</field>
+            <field name="model">crm.type.settings</field>
+            <field name="arch" type="xml">
+                <form string="CRM Type Settings">
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <!--Tree View-->
+        <record id="view_crm_type_settings_tree" model="ir.ui.view">
+            <field name="name">crm.type.settings.tree</field>
+            <field name="model">crm.type.settings</field>
+            <field name="arch" type="xml">
+                <tree string="Separation Type Settings">
+                    <field name="name" />
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--Action View-->
+        <record id="action_crm_type_settings" model="ir.actions.act_window">
+            <field name="name">CRM Visit Type Settings</field>
+            <field name="res_model">crm.type.settings</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create the first CRM Type</p>
+            </field>
+        </record>
+
+
+        <!--Add Menu Item-->
+        <menuitem id="menu_crm_type_settings"
+                  parent="crm.crm_menu_config"
+                  name="CRM Visit Type Settings"
+                  action="action_crm_type_settings"
+                  sequence="11"/>
+    </data>
+</odoo>
+
+

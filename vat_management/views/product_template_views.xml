@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <data>
+        <record id='view_product_template_vat_management_form' model='ir.ui.view'>
+            <field name='name'>product.template.vat.management.form</field>
+            <field name='model'>product.template</field>
+            <field name='inherit_id' ref='custom_product_common.product_template_inherit_custom_product_common_form_view'/>
+            <field name='arch' type='xml'>
+                <xpath expr="//field[@name='sd_percent']" position="after">
+                    <field name="sd_price" digits="[18, 4]"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id='view_product_product_vat_management_form' model='ir.ui.view'>
+            <field name='name'>product.product.vat.management.form</field>
+            <field name='model'>product.product</field>
+            <field name='inherit_id' ref='product.product_normal_form_view'/>
+            <field name='arch' type='xml'>
+                <xpath expr="//field[@name='default_code']" position="after">
+                    <field name="v_fg_code"/>
+                    <field name="product_sync_ok" readonly="1"
+                            groups="vat_management.group_vat_manager"/>
+                    <field name="raw_material_sync_ok" readonly="1"
+                            groups="vat_management.group_vat_manager"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_product_product_filter_vat_sync_ok" model="ir.ui.view">
+            <field name="name">product.product.search.vat.sync.ok</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="product.product_search_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search" position="inside">
+                    <separator/>
+                    <filter string="VAT Product Sync OK" name="vat_product_sync_ok"
+                            domain="[('product_sync_ok', '=', True)]"
+                            groups="vat_management.group_vat_manager"/>
+                    <filter string="VAT Raw Material Sync OK" name="vat_raw_material_sync_ok"
+                            domain="[('raw_material_sync_ok', '=', True)]"
+                            groups="vat_management.group_vat_manager"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="action_vat_set_list_price_from_last_sale" model="ir.actions.server">
+            <field name="name">VAT: List price from last sale order</field>
+            <field name="model_id" ref="product.model_product_product"/>
+            <field name="binding_model_id" ref="product.model_product_product"/>
+            <field name="binding_view_types">list,form</field>
+            <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+            <field name="state">code</field>
+            <field name="code">action = records.action_vat_set_list_price_from_last_sale()</field>
+        </record>
+
+        <record id="action_vat_reset_product_sync_ok" model="ir.actions.server">
+            <field name="name">Reset VAT Product Sync OK</field>
+            <field name="model_id" ref="product.model_product_product"/>
+            <field name="binding_model_id" ref="product.model_product_product"/>
+            <field name="binding_view_types">list,form</field>
+            <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+            <field name="state">code</field>
+            <field name="code">action = records.action_open_vat_reset_product_sync_ok()</field>
+        </record>
+
+        <record id="action_vat_reset_raw_material_sync_ok" model="ir.actions.server">
+            <field name="name">Reset VAT Raw Material Sync OK</field>
+            <field name="model_id" ref="product.model_product_product"/>
+            <field name="binding_model_id" ref="product.model_product_product"/>
+            <field name="binding_view_types">list,form</field>
+            <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+            <field name="state">code</field>
+            <field name="code">action = records.action_open_vat_reset_raw_material_sync_ok()</field>
+        </record>
+
+        <record id="action_vat_backfill_product_sync_ok" model="ir.actions.server">
+            <field name="name">Backfill VAT Product Sync OK</field>
+            <field name="model_id" ref="product.model_product_product"/>
+            <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+            <field name="state">code</field>
+            <field name="code">action = env['product.product'].action_vat_backfill_product_sync_ok()</field>
+        </record>
+
+        <record id="action_vat_backfill_raw_material_sync_ok" model="ir.actions.server">
+            <field name="name">Backfill VAT Raw Material Sync OK</field>
+            <field name="model_id" ref="product.model_product_product"/>
+            <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+            <field name="state">code</field>
+            <field name="code">action = env['product.product'].action_vat_backfill_raw_material_sync_ok()</field>
+        </record>
+
+        <menuitem id="menu_vat_backfill_product_sync_ok"
+                  name="Backfill Product Sync OK"
+                  parent="menu_vat_management_configuration"
+                  action="action_vat_backfill_product_sync_ok"
+                  groups="vat_management.group_vat_manager"
+                  sequence="44"/>
+        <menuitem id="menu_vat_backfill_raw_material_sync_ok"
+                  name="Backfill Raw Material Sync OK"
+                  parent="menu_vat_management_configuration"
+                  action="action_vat_backfill_raw_material_sync_ok"
+                  groups="vat_management.group_vat_manager"
+                  sequence="45"/>
+    </data>
+</odoo>

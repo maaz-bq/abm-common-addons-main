@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_inherit_bquick_geolocation" model="ir.ui.view">
+        <field name="name">res.company.form.inherit.bquick.geolocation</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Maps" name="bquick_maps">
+                    <group>
+                        <field name="bquick_map_provider"/>
+                        <field name="bquick_geocode_provider"/>
+                        <field name="bquick_default_radius_km"/>
+                        <field name="bquick_geocode_cache_ttl_days"/>
+                        <field name="override" attrs="{'invisible': [('bquick_map_provider', '!=', 'google_maps')]}"/>
+                    </group>
+                    <group string="Google Maps" attrs="{'invisible': [('bquick_map_provider', '!=', 'google_maps')]}">
+                        <field name="bquick_google_maps_api_key_configured" invisible="1"/>
+                        <field name="bquick_google_maps_api_key_hint" readonly="1"/>
+                        <field
+                            name="bquick_google_maps_api_key_upload"
+                            password="True"
+                            placeholder="Paste API key once — stored encrypted, not shown again"
+                        />
+                        <div>
+                            <field name="bquick_google_maps_clear_api_key"/>
+                            <label for="bquick_google_maps_clear_api_key" string="Clear API key"/>
+                        </div>
+                        <div class="text-muted">
+                            Enable Geocoding API, Places API, and Maps JavaScript API in Google Cloud for this key (Places resolves factory/business names on reverse geocode).
+                            The key is encrypted in the database and never displayed after save.
+                        </div>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

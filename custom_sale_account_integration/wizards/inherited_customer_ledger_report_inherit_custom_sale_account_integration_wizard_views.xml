@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="inherited_customer_ledger_inh_custom_sale_account_integration_form" model="ir.ui.view">
+        <field name="name">inherited.customer.ledger.inh.custom.sale.account.integration</field>
+        <field name="model">customer.ledger.report.wizard</field>
+        <field name="inherit_id" ref="custom_sale.customer_ledger_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='customer_reference_id']" position="after">
+                <field name="marketing_team_lead_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

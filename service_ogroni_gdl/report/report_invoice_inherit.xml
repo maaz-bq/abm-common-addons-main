@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_invoice_document_inherit_service_ogroni_gdl" inherit_id="custom_account_invoice.report_invoice_document_inherit">
+
+        <xpath expr="//div[@class='partner_mobile']" position="after">
+            <div t-if="o.type not in ('in_invoice', 'in_refund') and o.partner_id.secondary_mobile">
+                <strong>Secondary Mobile:</strong>
+                <span t-field="o.partner_id.secondary_mobile" />
+            </div>
+        </xpath>
+        <xpath expr="//div[@name='second_part']" position="inside">
+            <div t-if="o.order_id">
+                <strong>Order No.: </strong>
+                <span t-field="o.order_id.name"/>
+            </div>
+            <div t-if="o.payment_type">
+                <strong>Service Mode: </strong>
+                <span t-field="o.payment_type"/>
+            </div>
+            <div t-if="o.service_type">
+                <strong>Service Type: </strong>
+                <span t-field="o.service_type"/>
+            </div>
+            <div t-if="o.technician_name">
+                <strong>Technician Name: </strong>
+                <span t-field="o.technician_name.name"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[@name='date_order']" position="after">
+            <div class="col-auto mw-100 mb-2" t-if="o.warranty_expiry_date" name="warranty_expiry_date">
+                <strong>Warranty Expire Date:</strong>
+                <p class="m-0" t-field="o.warranty_expiry_date"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[@class='amount_in_words']" position="after">
+            <br/>
+            <br/>
+            <div t-if="o.main_product_ids">
+                <table class="table table-sm o_main_table" name="invoice_line_table">
+                    <thead>
+                        <tr>
+                            <th name="th_description" class="text-left"><span>Main Product</span></th>
+                            <th name="th_quantity" class="text-right"><span>Quantity</span></th>
+                        </tr>
+                    </thead>
+                    <tbody class="invoice_tbody">
+                        <t t-foreach="o.main_product_ids" t-as="line">
+                            <tr>
+                                <td name="account_invoice_line_name"><span t-field="line.product.name" t-options="{'widget': 'text'}"/></td>
+                                <td class="text-right">
+                                    <span t-field="line.quantity"/>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="inherited_report_payment_receipt_document_multi_invoice_payment" inherit_id="custom_account_day_book.inherited_report_payment_receipt_document">
+        <xpath expr="//div[@class='page']/t[5]" position="before">
+            <br/>
+            <div class="row" t-if="o.remarks">
+                <div class="col-12">
+                    <div>
+                        <h6 class="text-left"><strong>Remarks:</strong></h6>
+                    </div>
+                    <span t-field="o.remarks"/>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//table[@name='invoice_table']" position="after">
+            <div class="row">
+                <div class="col-7"/>
+                <div class="col-5">
+                    <table class="table table-sm">
+                        <t t-set="net_amt" t-value="total_amt + o.extra_amount"/>
+                        <tbody>
+                            <tr style="border: 1px solid black !important;">
+                                <td class="text-right"><strong>Total Payment</strong></td>
+                                <td class="text-right"><strong>BDT <span t-esc="'{0:,.2f}'.format(total_amt)"/></strong></td>
+                            </tr>
+                            <tr style="border: 1px solid black !important;">
+                                <td class="text-right"><strong>Advance Payment</strong></td>
+                                <td class="text-right"><strong>BDT <span t-esc="'{0:,.2f}'.format(o.extra_amount)"/></strong></td>
+                            </tr>
+                            <tr style="border: 1px solid black !important;">
+                                <td class="text-right"><strong>Net Payment</strong></td>
+                                <td class="text-right"><strong>BDT <span t-esc="'{0:,.2f}'.format(net_amt)"/></strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <br/>
+            <h6>
+                <strong>Amount in Words: </strong>
+                <span class="m-0" t-esc="o.amount_in_words(float(net_amt))"/>
+            </h6>
+        </xpath>
+    </template>
+</odoo>

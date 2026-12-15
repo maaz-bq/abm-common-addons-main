@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+
+        <record id="single_line_mo2_std_form_view" model="ir.ui.view">
+            <field name="name">single.line.mo2.std.head.form.view</field>
+            <field name="model">single.line.mo2.std.head</field>
+            <field name="arch" type="xml">
+                <form string="SLM Std Form" duplicate="0" delete="0">
+                    <header>                    	
+						
+                        <button name="action_back_to_draft" type="object"
+							string="Send To Draft"
+							attrs="{'invisible': [('state', 'in', ['draft'])]}"
+							class="oe_highlight" confirm="Are you Sure you want to Send To Draft?" groups="custom_common_settings.group_can_mc_set_to_draft"/>						
+                        <button name="action_done" type="object"
+							string="Done"
+							attrs="{'invisible': [('state', 'not in', ['draft'])]}"
+							class="oe_highlight" confirm="Are you Sure you want to Send To Done?"/>
+                        <button name="action_cancel" type="object" string="Cancel"
+							attrs="{'invisible': [('state', 'not in', ['draft'])]}"
+							class="oe_highlight" confirm="Are you Sure you want to Cancel?"/>
+						<field name="state" widget="statusbar"
+							statusbar_visible="draft,done,cancel" />
+					</header>
+                    <sheet>
+                        <group>
+                            <group>
+                            		<field name="product_id" class="slmo_std_product" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                                    <field name="product_uom_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" readonly="1" force_save="1"/>
+                                    <field name="qty" readonly="1" force_save="1"/>
+                                    <field name="damage_account_id"/>
+                            </group>
+                            <group>
+                            </group>
+                        </group>
+                        
+                        <group name="rm_line_id" string="Raw Materials">
+                            <field name="rm_line_ids" nolabel="1" attrs="{'readonly': [('state', '!=', 'draft')]}">
+                                <tree string="Raw Materials" editable="bottom" default_order='product_id desc'>
+                                    <field name="product_id" class="slmo_std_product" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                    <field name="product_uom_id" class="slmo_std_uom" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                    <field name="qty" required="1" sum="Total Qty"/>
+                                </tree>
+                                <form string="Raw Materials">
+                                    <group>
+                                        <group>
+                                           <field name="product_id" class="slmo_std_product" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                            <field name="product_uom_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+		                                    <field name="qty" readonly="1"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                         </group>
+                         
+                    </sheet>
+                </form>
+            </field>
+        </record>
+         <record id="single_line_mo2_std_tree_view" model="ir.ui.view">
+			<field name="name">single.line.mo2.std.head.tree.view</field>
+			<field name="model">single.line.mo2.std.head</field>
+			<field name="arch" type="xml">
+				<tree string="Material Conversion Std Tree" >
+					<field name="product_id" />
+					<field name="product_uom_id"/>
+                    <field name="qty"/>
+					<field name="rm_line_ids" widget="many2many_tags"/>
+					<field name="state" />
+				</tree>
+			</field>
+		</record>
+		<record id="single_line_mo2_std_search_view" model="ir.ui.view">
+			<field name="name">single.line.mo2.std.head.search.view</field>
+			<field name="model">single.line.mo2.std.head</field>
+			<field name="arch" type="xml">
+				<search string="Material Conversion Std Search" >
+					<field name="product_id" />
+					<field name="product_uom_id"/>
+					<field name="rm_line_ids" widget="many2many_tags"/>
+					<field name="state" />
+				</search>
+			</field>
+		</record>
+		
+        <record id="single_line_mo2_std_action"
+			model="ir.actions.act_window">
+			<field name="name">Material Conversion Standard</field>
+			<field name="res_model">single.line.mo2.std.head</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help" type="html">
+				<p class="o_view_nocontent_smiling_face">
+					Create Material Conversion Standard
+				</p>
+			</field>
+		</record>
+		
+		<menuitem id="sub_menu_single_line_mo2_std" name="Conversion Standard" parent="menu_mrp_manufacturing_slmo" sequence="3"
+                 action="single_line_mo2_std_action"/>
+    </data>
+</odoo>

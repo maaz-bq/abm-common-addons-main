@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Requisition Reference on Manufacturing order -->
+    <record id="inherit_manufacture_order_form_view" model="ir.ui.view">
+        <field name="name">mrp.production.form.view</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+<!--            <xpath expr="//button[@name='action_assign']" position="replace">-->
+<!--                <button name="action_check_availability_oo" attrs="{'invisible': ['|', '|', ('is_locked', '=', False), ('state', 'in', ('draft', 'done', 'cancel')), ('reservation_state', '=', 'assigned')]}" string="Check availability jh" type="object" class="oe_highlight"/>-->
+<!--            </xpath>-->
+            <xpath expr="//button[@name='action_cancel']" position="after">
+                <button name="action_create_requisition" id="action_create_requisition" class="btn-primary" type="object" string="Create Requisition(Demand)"
+                        attrs="{'invisible': ['|', ('state', 'in', ('draft','done','cancel')),('is_requisition', '=', True)]}"
+                        confirm="Are you sure you want to create Requisition?" context="{'button_name': 'demand'}" />
+                <button name="action_create_requisition" id="action_create_requisition" class="btn-primary" type="object" string="Create Requisition(Gap)"
+                        attrs="{'invisible': ['|', ('state', 'in', ('draft','done','cancel')),('is_requisition', '=', True)]}"
+                        confirm="Are you sure you want to create Requisition?" context="{'button_name': 'gap'}" />
+            </xpath>
+
+            <field name="origin" position="after">
+                <field name="mo_date" attrs="{'readonly': [('state', 'not in', ('draft','confirmed'))]}"/>
+                <field name="is_requisition" readonly="1"/>
+                <field name="req_ref_id" readonly="1" attrs="{'invisible': [('is_requisition', '=', False)]}"/>
+            </field>
+
+<!--            <field name="location_src_id" position="attributes">-->
+<!--                <attribute name="invisible">1</attribute>-->
+<!--            </field>-->
+
+<!--            <field name="picking_type_id" position="after">-->
+<!--                <field string="Production Location" name="mo_location_src_id" />-->
+<!--            </field>-->
+
+            <xpath expr="//form/sheet/group/group/field[@name='product_id']" position="attributes">
+                <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='bom_id']" position="attributes">
+                <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+            </xpath>
+            <xpath expr="//notebook[last()]" position="inside">
+                <page string="Work Center Table">
+                    <group>
+<!--                        <field name="mo_other_cost_debit_acc_id" readonly="1" force_save="1" options="{'no_create': True,'no_open': True}"/>-->
+<!--                        <field name="mo_other_cost_credit_acc_id" readonly="1" force_save="1" options="{'no_create': True,'no_open': True}"/>-->
+                        <field name="total_other_cost" readonly="1" force_save="1"/>
+                        <field name="wc_table_line_ids" attrs="{'readonly': [('state', '=', 'done')]}">
+                           <tree editable="bottom" sum="True" >
+                                <field name="table_id" required="1" options="{'no_create': True,'no_open': True}"/>
+                                <field name="employee_id" options="{'no_create': True,'no_open': True}"/>
+                                <field name="wages" required="1" sum="Total"/>
+                                <field name="overhead" required="1" sum="Total"/>
+                                <field name="total" readonly="1" force_save="1" sum="Total"/>
+                            </tree>
+                           <form create="false" edit="false" delete="false">
+                               <group>
+                                   <field name="table_id" options="{'no_create': True,'no_open': True}"/>
+                                    <field name="employee_id" options="{'no_create': True,'no_open': True}"/>
+                                    <field name="wages" sum="Total"/>
+                                    <field name="overhead" sum="Total"/>
+                                    <field name="total" sum="Total"/>
+                               </group>
+                            </form>
+                        </field>
+                    </group>
+
+                    <!-- <group>
+                    </group> -->
+                </page>
+            </xpath>
+            <xpath expr="//notebook/page[1]" position="inside">
+                <group col="6">
+                    <group colspan="4">
+                        <field name="remarks" nolabel="1" placeholder="Remarks..." attrs="{'readonly': [('state', '=', 'done')]}"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="inherit_manufacture_order_tree_view_custom" model="ir.ui.view">
+        <field name="name">mrp.production.tree.view.inherit.custom</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="mo_date" optional="hide"/>
+                <field name="remarks" optional="hide"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="inherited_view_stock_move_raw_custom_mo_tree" model="ir.ui.view">
+        <field name="name">inherited.view.stock.move.raw.custom.mo.tree</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="mrp.view_stock_move_raw_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_uom_qty']" position="before">
+                <field name="components_available_stock" readonly="1" force_save="1"/>
+            </xpath>
+            <xpath expr="//tree" position="attributes">
+                 <attribute name="decoration-danger">components_available_stock &lt; 1</attribute>
+                 <attribute name="decoration-success">components_available_stock &gt; 1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="inherited_view_stock_move_lots_custom_mo_form" model="ir.ui.view">
+        <field name="name">inherited.view.stock.move.lots.custom.mo.form</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="mrp.view_stock_move_lots"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position="attributes">
+                <attribute name="options">{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.menu" id="mrp.product_variant_mrp">
+        <field name="groups_id" eval="[(6,0,[ref('base.group_system')])]"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================== -->
+    <!-- sales.zone.target.line standalone TREE                         -->
+    <!-- ============================================================== -->
+    <record id="view_sales_zone_target_line_tree" model="ir.ui.view">
+        <field name="name">sales.zone.target.line.tree</field>
+        <field name="model">sales.zone.target.line</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false">
+                <field name="target_id"/>
+                <field name="target_type"/>
+                <field name="state"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="leaf_zone_id"/>
+                <field name="sale_area_id"/>
+                <field name="sale_region_id" optional="show"/>
+                <field name="sale_division_id" optional="hide"/>
+                <field name="sale_cluster_id" optional="hide"/>
+                <field name="responsible_employee_id"/>
+                <field name="target_amount" sum="Total Target"/>
+                <field name="achievement_amount" sum="Total Achievement"/>
+                <field name="variance" sum="Variance" optional="show"/>
+                <field name="achievement_amount"
+                       widget="progressbar"
+                       options="{'current_value': 'achievement_amount', 'max_value': 'target_amount', 'editable': false}"
+                       string="Progress"/>
+                <field name="last_refresh_at" optional="hide"/>
+                <field name="currency_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ============================================================== -->
+    <!-- sales.zone.target.line PIVOT                                   -->
+    <!-- ============================================================== -->
+    <record id="view_sales_zone_target_line_pivot" model="ir.ui.view">
+        <field name="name">sales.zone.target.line.pivot</field>
+        <field name="model">sales.zone.target.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Target vs Achievement">
+                <field name="target_type" type="col"/>
+                <field name="sale_area_id" type="row"/>
+                <field name="target_amount" type="measure"/>
+                <field name="achievement_amount" type="measure"/>
+                <field name="variance" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- ============================================================== -->
+    <!-- sales.zone.target.line GRAPH                                   -->
+    <!-- ============================================================== -->
+    <record id="view_sales_zone_target_line_graph" model="ir.ui.view">
+        <field name="name">sales.zone.target.line.graph</field>
+        <field name="model">sales.zone.target.line</field>
+        <field name="arch" type="xml">
+            <graph string="Target vs Achievement" type="bar">
+                <field name="leaf_zone_id"/>
+                <field name="target_amount" type="measure"/>
+                <field name="achievement_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- ============================================================== -->
+    <!-- sales.zone.target.line SEARCH                                  -->
+    <!-- ============================================================== -->
+    <record id="view_sales_zone_target_line_search" model="ir.ui.view">
+        <field name="name">sales.zone.target.line.search</field>
+        <field name="model">sales.zone.target.line</field>
+        <field name="arch" type="xml">
+            <search string="Target Lines">
+                <field name="leaf_zone_id"/>
+                <field name="sale_area_id"/>
+                <field name="sale_region_id"/>
+                <field name="responsible_employee_id"/>
+                <field name="target_id"/>
+                <filter name="filter_sales" string="Sales"
+                        domain="[('target_type', '=', 'sales')]"/>
+                <filter name="filter_collection" string="Collection"
+                        domain="[('target_type', '=', 'collection')]"/>
+                <separator/>
+                <filter name="filter_active" string="Active"
+                        domain="[('state', '=', 'active')]"/>
+                <separator/>
+                <filter name="filter_current_period" string="Current Period"
+                        domain="[('date_start', '&lt;=', context_today()),
+                                 ('date_end',   '&gt;=', context_today())]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_target" string="Target"
+                            context="{'group_by': 'target_id'}"/>
+                    <filter name="group_type" string="Target Type"
+                            context="{'group_by': 'target_type'}"/>
+                    <filter name="group_area" string="Sales Area"
+                            context="{'group_by': 'sale_area_id'}"/>
+                    <filter name="group_region" string="Sales Region"
+                            context="{'group_by': 'sale_region_id'}"/>
+                    <filter name="group_division" string="Sales Division"
+                            context="{'group_by': 'sale_division_id'}"/>
+                    <filter name="group_cluster" string="Cluster"
+                            context="{'group_by': 'sale_cluster_id'}"/>
+                    <filter name="group_employee" string="Sales Officer"
+                            context="{'group_by': 'responsible_employee_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ============================================================== -->
+    <!-- ACTIONS                                                        -->
+    <!-- ============================================================== -->
+    <record id="action_sales_zone_target_line_by_zone" model="ir.actions.act_window">
+        <field name="name">Target Lines by Zone</field>
+        <field name="res_model">sales.zone.target.line</field>
+        <field name="view_mode">tree,pivot,graph,form</field>
+        <field name="search_view_id" ref="view_sales_zone_target_line_search"/>
+        <field name="context">{'search_default_group_area': 1,
+                               'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No target line found. Confirm a Zone Target first.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_sales_zone_target_line_by_salesperson" model="ir.actions.act_window">
+        <field name="name">Target Lines by Salesperson</field>
+        <field name="res_model">sales.zone.target.line</field>
+        <field name="view_mode">tree,pivot,graph,form</field>
+        <field name="search_view_id" ref="view_sales_zone_target_line_search"/>
+        <field name="context">{'search_default_group_employee': 1,
+                               'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No target line found. Confirm a Zone Target first.
+            </p>
+        </field>
+    </record>
+
+</odoo>

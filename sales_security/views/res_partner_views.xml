@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_create_so_territory" model="ir.ui.view">
+        <field name="name">res.partner.form.create.so.territory</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="sales_zone.view_partner_form_sales_zone"/>
+        <field name="groups_id" eval="[(6, 0, [ref('sales_security.group_create_so')])]"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sale_territory_id']" position="attributes">
+                <attribute name="domain">[
+                    '&amp;',
+                    ('sale_area_id', '=', sale_area_id),
+                    ('so_employee_id.user_id', '=', uid)
+                ]</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

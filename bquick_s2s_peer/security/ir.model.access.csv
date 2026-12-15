@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_s2s_instance_manager,s2s.instance manager,model_s2s_instance,group_s2s_peer_manager,1,1,1,1
+access_s2s_outbound_manager,s2s.outbound manager,model_s2s_outbound,group_s2s_peer_manager,1,1,1,1
+access_s2s_inbound_manager,s2s.inbound manager,model_s2s_inbound,group_s2s_peer_manager,1,1,1,1
+access_s2s_token_reveal_manager,s2s.token.reveal manager,model_s2s_token_reveal,group_s2s_peer_manager,1,1,1,1
+access_s2s_token_regenerate_manager,s2s.token.regenerate manager,model_s2s_token_regenerate,group_s2s_peer_manager,1,1,1,1
+access_s2s_outbound_edit_manager,s2s.outbound.edit manager,model_s2s_outbound_edit,group_s2s_peer_manager,1,1,1,1
+access_s2s_inbound_edit_manager,s2s.inbound.edit manager,model_s2s_inbound_edit,group_s2s_peer_manager,1,1,1,1

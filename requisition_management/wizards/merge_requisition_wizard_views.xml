@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Merge Requisition Wizard Form -->
+    <record id="view_merge_requisition_wizard_form" model="ir.ui.view">
+        <field name='name'>merge.requisition.wizard.form</field>
+        <field name='model'>requisition.merge.auto</field>
+        <field name='arch' type='xml'>
+            <form string='Automatic Merge Wizard'>
+                <sheet>
+                    <group col="1">
+                        <h3 class="mb-3">
+                            Are you sure you want to merge the requisitions?
+                        </h3>
+                        <field name="requisition_ids" nolabel="1">
+                            <tree string="Partners" create="false">
+                                <field name="product_id" string="Product Name" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                <field name="demand_qty" string="Demand Qty"/>
+                                <field name="product_uom" string="UoM"/>
+                                <field name="demand_date" string="Demand Date"/>
+                                <field name="remarks" string="Remarks"/>
+                            </tree>
+                        </field>
+                    </group>
+                    <field name="state" invisible="1"/>
+                    <footer>
+                        <button name="action_merge" string="Merge Requisitions" class="oe_highlight" type="object" attrs="{'invisible': [('state', 'in', ['draft', 'confirm', 'issued'])]}"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Merge Requisition Wizard Action Button -->
+    <act_window id="merge_action_merge_requisition"
+        name="Merge Requisitions"
+        res_model="requisition.merge.auto"
+        binding_model="requisition.requisition"
+        binding_views="list"
+        view_mode="form" target="new"
+        groups="requisition_management.group_manager"
+    />
+
+    <!-- Merge Requisition Wizard Action Window -->
+    <record id="merge_action" model="ir.actions.act_window">
+        <field name="name">Merge Requisitions</field>
+        <field name="res_model">requisition.merge.line</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_merge_requisition_wizard_form"/>
+    </record>
+</odoo>

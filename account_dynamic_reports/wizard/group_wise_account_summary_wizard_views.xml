@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+        <record id="view_group_wise_account_summary_wizard_form" model="ir.ui.view">
+            <field name="name">group.wise.account.summary.wizard.form</field>
+            <field name="model">group.wise.account.summary.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Group wise Account Summary">
+                    <group>
+                        <group>
+                            <field name="date_range"/>
+                            <field name="start_date" required="1"/>
+                            <field name="end_date" required="1"/>
+                            <field name="financial_year" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="report_type" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="books_title_id" attrs="{'required': [('report_type', '=', '01')], 'invisible': [('report_type', '=', '02')]}" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="include_op_balance"/>
+                            <field name="include_details"/>
+                            <field name="set_accounts"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="account_tag_ids" widget="many2many_tags" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="account_ids" widget="many2many_tags" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                    </group>
+                    <footer>
+                        <button name="group_wise_account_summary_pdf" string="Download (PDF)" type="object" class="btn-primary"/>
+                        <button name="group_wise_account_summary_excel" string="Download (Excel)" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_group_wise_account_summary_wizard" model="ir.actions.act_window">
+            <field name="name">Books</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">group.wise.account.summary.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_group_wise_account_summary_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_group_wise_summary_report"
+              name="Books"
+              sequence="41"
+              action="action_group_wise_account_summary_wizard"
+              parent="custom_common_settings.submenu_accounting_reporting"
+        />
+
+        <menuitem id="menu_group_wise_summary_report_sales"
+              name="Books"
+              sequence="41"
+              action="action_group_wise_account_summary_wizard"
+              parent="sale.menu_sale_report"
+        />
+    </data>
+</odoo>

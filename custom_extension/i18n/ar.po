@@ -1,0 +1,32 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* custom_extension
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 12.0-20190209\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2019-02-12 10:00+0000\n"
+"PO-Revision-Date: 2019-02-12 10:00+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: custom_extension
+#: model:ir.model,name:custom_extension.model_base
+msgid "Base"
+msgstr "الأساس"
+
+#. module: custom_extension
+#: model_terms:ir.ui.view,arch_db:custom_extension.view_module_filter
+msgid "Openinside"
+msgstr ""
+
+#. module: custom_extension
+#: model:ir.model,name:custom_extension.model_ir_sequence
+msgid "Sequence"
+msgstr "التسلسل"
+

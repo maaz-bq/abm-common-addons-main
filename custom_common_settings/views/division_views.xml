@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+    <data>
+        <record id="division_view_form" model="ir.ui.view">
+            <field name="name">division.form</field>
+            <field name="model">division</field>
+            <field name="arch" type="xml">
+                <form string="Division Form">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="country_id" options="{'no_open':True,'no_create':1,'no_create_edit':1}"/>
+                                <field name="name" attrs="{'invisible': [('country_id','=', False)]}"/>
+                            </group>
+                            <group></group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="division_view_tree" model="ir.ui.view">
+            <field name="name">division.tree</field>
+            <field name="model">division</field>
+            <field name="arch" type="xml">
+                <tree string="Division Tree">
+                    <field name="name"/>
+                    <field name="country_id"/>
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="division_view_search" model="ir.ui.view">
+            <field name="name">division.search</field>
+            <field name="model">division</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="country_id"/>
+                </search>
+            </field>
+        </record>
+		
+
+        <record id="division_list_action" model="ir.actions.act_window">
+            <field name="name">Divisions</field>
+            <field name="res_model">division</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Create Divisions
+                </p>
+            </field>
+        </record>
+
+
+        <menuitem id="division_menu" name="Divisions" parent="custom_stock.root_planning_menu"
+                  action="division_list_action" sequence="5"/>
+
+    </data>
+</odoo>

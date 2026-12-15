@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="bquick_geolocation.MapClientAction">
+        <div class="o_bquick_map_view o_view_controller">
+            <div class="o_bquick_map_toolbar">
+                <div class="o_bquick_map_toolbar_left">
+                    <div class="o_bquick_map_title"/>
+                    <div class="o_bquick_map_subtitle text-muted">
+                        <span class="o_bquick_map_warning text-warning d-none"/>
+                        <span class="o_bquick_map_subtitle_text"/>
+                    </div>
+                </div>
+                <div class="o_bquick_map_toolbar_right">
+                    <span class="badge badge-secondary o_bquick_map_count">0</span>
+                </div>
+            </div>
+            <div class="o_bquick_map_body">
+                <div class="o_bquick_map_container"/>
+                <div class="o_bquick_map_loading d-none">
+                    <div class="o_bquick_map_loading_card">
+                        <span class="fa fa-spinner fa-spin mr-2"/>
+                        <span>Loading map…</span>
+                    </div>
+                </div>
+                <div class="o_bquick_map_empty d-none">
+                    <div class="o_bquick_map_empty_card">
+                        <div class="o_bquick_map_empty_title">No locations found</div>
+                        <div class="text-muted">Try a different date or employee filter.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

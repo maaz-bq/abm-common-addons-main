@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <report
+            id="action_report_lot_serial_pdf_1x2"
+            model="stock.production.lot"
+            string="Lot/Serial Numbers (PDF) 1*2"
+            report_type="qweb-pdf"
+            name="lot_serial_traceability.report_lot_label_pdf_1x2"
+            file="lot_serial_traceability.report_lot_label_pdf_1x2"
+            paperformat="lot_serial_traceability.paperformat_lot_label_pdf_1x2"
+            print_report_name="'LotSerial_PDF_1x2_%s' % object.name"
+        />
+        <report
+            id="action_report_lot_serial_pdf_1_5x1"
+            model="stock.production.lot"
+            string="Lot/Serial Numbers (PDF) 1.5*1"
+            report_type="qweb-pdf"
+            name="lot_serial_traceability.report_lot_label_pdf_1_5x1"
+            file="lot_serial_traceability.report_lot_label_pdf_1_5x1"
+            paperformat="lot_serial_traceability.paperformat_lot_label_pdf_1_5x1"
+            print_report_name="'LotSerial_PDF_1_5x1_%s' % object.name"
+        />
+        <report
+            id="action_report_lot_serial_pdf_4x3"
+            model="stock.production.lot"
+            string="Lot/Serial Numbers (PDF) 4*3"
+            report_type="qweb-pdf"
+            name="lot_serial_traceability.report_lot_label_pdf_4x3"
+            file="lot_serial_traceability.report_lot_label_pdf_4x3"
+            paperformat="lot_serial_traceability.paperformat_lot_label_pdf_4x3"
+            print_report_name="'LotSerial_PDF_4x3_%s' % object.name"
+        />
+    </data>
+</odoo>
+

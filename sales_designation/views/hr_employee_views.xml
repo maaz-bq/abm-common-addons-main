@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="hr_employee_view_form_inherit_sales_designation" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.sales.designation</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button"
+                        type="object"
+                        name="action_view_assignment_history"
+                        icon="fa-history"
+                        attrs="{'invisible': [('assignment_count','=', 0)]}">
+                    <field name="assignment_count" widget="statinfo" string="Assignments"/>
+                </button>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page name="sales_designation_assignments"
+                      string="Sales Assignments"
+                      attrs="{'invisible': [('current_designation','=', False)]}">
+                    <group>
+                        <group string="Current Designation">
+                            <field name="current_designation" readonly="1"/>
+                            <field name="current_assignment_count" readonly="1"/>
+                        </group>
+                        <group/>
+                    </group>
+                    <group name="currently_assigned_zones" string="Currently Assigned Zones">
+                        <field name="sale_country_ids"
+                               widget="many2many_tags"
+                               readonly="1"
+                               attrs="{'invisible': [('current_designation','!=', 'gm')]}"/>
+                        <field name="sale_cluster_ids"
+                               widget="many2many_tags"
+                               readonly="1"
+                               attrs="{'invisible': [('current_designation','!=', 'agm')]}"/>
+                        <field name="sale_division_ids"
+                               widget="many2many_tags"
+                               readonly="1"
+                               attrs="{'invisible': [('current_designation','!=', 'dsm')]}"/>
+                        <field name="sale_region_ids"
+                               widget="many2many_tags"
+                               readonly="1"
+                               attrs="{'invisible': [('current_designation','!=', 'rsm')]}"/>
+                        <field name="sale_area_ids"
+                               widget="many2many_tags"
+                               readonly="1"
+                               attrs="{'invisible': [('current_designation','!=', 'asm')]}"/>
+                        <field name="sale_territory_ids"
+                               widget="many2many_tags"
+                               readonly="1"
+                               attrs="{'invisible': [('current_designation','!=', 'so')]}"/>
+                    </group>
+                    <separator string="Assignment History"/>
+                    <field name="assignment_history_ids" readonly="1">
+                        <tree create="false" delete="false" edit="false">
+                            <field name="designation"/>
+                            <field name="zone_display"/>
+                            <field name="zone_model"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="is_current"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="hr_employee_view_tree_inherit_sales_designation" model="ir.ui.view">
+        <field name="name">hr.employee.tree.inherit.sales.designation</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+            <field name="job_id" position="after">
+                <field name="current_designation" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_employee_view_search_inherit_sales_designation" model="ir.ui.view">
+        <field name="name">hr.employee.search.inherit.sales.designation</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='job_id']" position="after">
+                <field name="current_designation"/>
+                <field name="sale_cluster_ids" string="Cluster"/>
+                <field name="sale_division_ids" string="Sales Division"/>
+                <field name="sale_region_ids" string="Sales Region"/>
+                <field name="sale_area_ids" string="Sales Area"/>
+                <field name="sale_territory_ids" string="Sales Territory"/>
+            </xpath>
+            <xpath expr="//filter[@name='message_needaction']" position="before">
+                <separator/>
+                <filter name="filter_has_zone_assignment"
+                        string="Assigned to a Sales Zone"
+                        domain="[('has_sale_zone_assignment','=', True)]"/>
+                <filter name="filter_no_zone_assignment"
+                        string="No Sales Zone Assignment"
+                        domain="[('has_sale_zone_assignment','=', False)]"/>
+                <separator/>
+                <filter name="filter_designation_gm"
+                        string="GM"
+                        domain="[('current_designation','=', 'gm')]"/>
+                <filter name="filter_designation_agm"
+                        string="AGM"
+                        domain="[('current_designation','=', 'agm')]"/>
+                <filter name="filter_designation_dsm"
+                        string="DSM"
+                        domain="[('current_designation','=', 'dsm')]"/>
+                <filter name="filter_designation_rsm"
+                        string="RSM"
+                        domain="[('current_designation','=', 'rsm')]"/>
+                <filter name="filter_designation_asm"
+                        string="ASM"
+                        domain="[('current_designation','=', 'asm')]"/>
+                <filter name="filter_designation_so"
+                        string="Sales Officer"
+                        domain="[('current_designation','=', 'so')]"/>
+            </xpath>
+            <xpath expr="//filter[@name='group_job']" position="after">
+                <filter name="group_designation"
+                        string="Sales Designation"
+                        context="{'group_by':'current_designation'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_employee_sales_designation_action" model="ir.actions.act_window">
+        <field name="name">Employees by Sales Designation</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[('current_designation','!=', False)]</field>
+        <field name="context">{'search_default_group_designation': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Browse employees grouped by their sales designation
+                (GM / AGM / DSM / RSM / ASM / SO).
+            </p>
+        </field>
+    </record>
+
+</odoo>

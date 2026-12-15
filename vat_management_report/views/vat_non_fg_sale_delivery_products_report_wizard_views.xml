@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_vat_non_fg_sale_delivery_products_report_wizard_form" model="ir.ui.view">
+        <field name="name">vat.non.fg.sale.delivery.products.report.wizard.form</field>
+        <field name="model">vat.non.fg.sale.delivery.products.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Non-FG Products on Deliveries">
+                <group>
+                    <group>
+                        <field name="date_from" string="Start Date"/>
+                    </group>
+                    <group>
+                        <field name="date_to" string="End Date"/>
+                    </group>
+                </group>
+                <p class="text-muted">
+                    Lists products shipped on <strong>done outgoing</strong> deliveries
+                    in the period whose template is <strong>not</strong> tagged
+                    VAT finished goods—plus line-level detail for follow-up.
+                </p>
+                <footer>
+                    <button name="action_print_xlsx"
+                            string="Download Excel"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_vat_non_fg_sale_delivery_products_report_wizard" model="ir.actions.act_window">
+        <field name="name">Non-FG Products on Deliveries</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">vat.non.fg.sale.delivery.products.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_vat_non_fg_sale_delivery_products_report_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_vat_non_fg_sale_delivery_products_report"
+              name="Non-FG Products on Deliveries"
+              parent="menu_vat_management_reporting"
+              action="action_vat_non_fg_sale_delivery_products_report_wizard"
+              groups="vat_management.group_vat_manager"
+              sequence="14"/>
+
+    <report
+        id="action_vat_non_fg_sale_delivery_products_xlsx"
+        string="Non-FG Products on Deliveries"
+        model="vat.non.fg.sale.delivery.products.report.wizard"
+        report_type="xlsx"
+        name="vat_management_report.vat_non_fg_delivery_products_xlsx"
+        file="VAT Non-FG Products on Deliveries"
+        attachment_use="False"
+    />
+
+</odoo>

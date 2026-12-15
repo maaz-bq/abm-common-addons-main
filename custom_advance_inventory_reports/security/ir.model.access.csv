@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_inventory_turnover_analysis_report,inventory.turnover.analysis.report,model_inventory_turnover_analysis_report,,1,1,1,1
+access_inventory_turnover_analysis_bi_report,inventory.turnover.analysis.bi.report,model_inventory_turnover_analysis_bi_report,,1,1,1,1
+access_inventory_fsn_analysis_report,inventory.fsn.analysis.report,model_inventory_fsn_analysis_report,,1,1,1,1
+access_inventory_fsn_analysis_bi_report,inventory.fsn.analysis.bi.report,model_inventory_fsn_analysis_bi_report,,1,1,1,1
+access_inventory_xyz_analysis_report,inventory.xyz.analysis.report,model_inventory_xyz_analysis_report,,1,1,1,1
+access_inventory_xyz_analysis_bi_report,inventory.xyz.analysis.bi.report,model_inventory_xyz_analysis_bi_report,,1,1,1,1
+access_inventory_fsn_xyz_analysis_report,inventory.fsn.xyz.analysis.report,model_inventory_fsn_xyz_analysis_report,,1,1,1,1
+access_inventory_fsn_xyz_analysis_bi_report,inventory.fsn.xyz.analysis.bi.report,model_inventory_fsn_xyz_analysis_bi_report,,1,1,1,1
+access_inventory_overstock_report,inventory.overstock.report,model_inventory_overstock_report,,1,1,1,1
+access_inventory_overstock_bi_report,inventory.overstock.bi.report,model_inventory_overstock_bi_report,,1,1,1,1
+access_stock_movement_report,stock.movement.report,model_stock_movement_report,,1,1,1,1
+access_inventory_outofstock_report,inventory.outofstock.report,model_inventory_outofstock_report,,1,1,1,1
+access_inventory_outofstock_bi_report,inventory.outofstock.bi.report,model_inventory_outofstock_bi_report,,1,1,1,1
+access_inventory_age_report,inventory.age.report,model_inventory_age_report,,1,1,1,1
+access_inventory_age_bi_report,inventory.age.bi.report,model_inventory_age_bi_report,,1,1,1,1
+access_inventory_age_breakdown_report,inventory.age.breakdown.report,model_inventory_age_breakdown_report,,1,1,1,1

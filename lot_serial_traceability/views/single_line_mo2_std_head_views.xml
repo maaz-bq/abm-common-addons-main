@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_single_line_mo2_std_head_form_inherit_is_assembled_conversion" model="ir.ui.view">
+            <field name="name">single.line.mo2.std.head.form.inherit.is_assembled_conversion</field>
+            <field name="model">single.line.mo2.std.head</field>
+            <field name="inherit_id" ref="custom_manufacture_order.single_line_mo2_std_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='damage_account_id']" position="after">
+                    <field name="is_assembled_conversion" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

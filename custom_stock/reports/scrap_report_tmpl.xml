@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <report id="scrap_report_html_id"
+                model="scrap.report.wizard"
+			    string="Scrap Report"
+                name="custom_stock.scrap_report_view"
+			    file="custom_stock.scrap_report_view"
+                report_type="qweb-html"/>
+
+        <report id="scrap_report_id"
+                model="scrap.report.wizard"
+			    string="Scrap Report"
+                name="custom_stock.scrap_report_view"
+			    file="custom_stock.scrap_report_view"
+                report_type="qweb-pdf"/>
+
+        <template id="scrap_report_view">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            table, th, tr, td{
+                                background: white !important;
+                            }
+
+                            h2 {
+                                text-align:center !important;
+                            }
+
+                        </style>
+
+                        <div class="oe_structure"/>
+
+                        <div class="row">
+                            <div class="col-lg-12 head_font_color">
+                                <h2>Scrap Report</h2>
+                                <br/>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-6">
+                                <p style="color: #000; font-size: 15px;">From Date:  <t t-esc="form['start_date']" t-options='{"widget": "date"}'/></p>
+                                <p style="color: #000; font-size: 15px;">Category:  <t t-esc="categ_name"/></p>
+                            </div>
+                            <div class="col-6">
+                                <p class="text-right" style="color: #000; font-size: 15px;">To Date: <t t-esc="form['end_date']" t-options='{"widget": "date"}'/></p>
+                                <p class="text-right" style="color: #000; font-size: 15px;">Location: <t t-esc="loc_name"/></p>
+                            </div>
+                        </div>
+                        <br/>
+
+                        <div class="row">
+                            <table class="table table-condensed">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center align-middle bg_color font_color"><strong>Sl. No.</strong></th>
+                                        <th t-if="loc_name=='All Locations'" class="align-middle text-left bg_color font_color">
+                                            <strong>Location</strong>
+                                        </th>
+                                        <th class="align-middle text-left bg_color font_color"><strong>Product</strong></th>
+                                        <th class="align-middle text-right bg_color font_color"><strong>Scrap Qty</strong></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="sl_no" t-value="1"/>
+                                    <t t-set="total_scrap_qty" t-value="0"/>
+                                    <t t-foreach="csr" t-as="o">
+                                        <tr style="border: 1px solid #000;" t-if="o['scrap_qty'] != 0">
+                                            <td class="text-center align-middle">
+                                                <t t-esc="sl_no"/>
+                                            </td>
+                                            <td t-if="loc_name=='All Locations'" class="text-left align-middle">
+                                                <t t-esc="o['location_name']"/>
+                                            </td>
+                                            <td class="text-left align-middle">
+                                                <t t-esc="o['product_name']"/>
+                                            </td>
+                                            <td class="text-right align-middle">
+                                                <t t-esc="'{0:,.3f}'.format(o['scrap_qty'])"/>
+                                                <t t-set="total_scrap_qty" t-value="total_scrap_qty + o['scrap_qty']"/>
+                                            </td>
+                                            <t t-set="sl_no" t-value="sl_no + 1"/>
+                                        </tr>
+                                    </t>
+                                    <tr style="border: 1px solid black;">
+                                        <t t-if="loc_name=='All Locations'">
+                                            <td class="text-right align-middle" colspan="3"><strong>TOTAL</strong></td>
+                                        </t>
+                                        <t t-else="">
+                                            <td class="text-right align-middle" colspan="2"><strong>TOTAL</strong></td>
+                                        </t>
+                                        <td class="text-right align-middle">
+                                            <strong><t t-esc="'{0:,.3f}'.format(total_scrap_qty)"/></strong>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

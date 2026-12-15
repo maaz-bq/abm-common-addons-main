@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <report
+        id="action_material_conversion_report"
+        model="single.line.mo2.head"
+        string="Daily Production Report"
+        report_type="qweb-pdf"
+        name="custom_manufacturing_reports.report_material_conversion"
+        file="custom_manufacturing_reports.report_material_conversion"
+    />
+
+    <template id="report_material_conversion">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            table, th, tr, td {
+                                background: white !important;
+                                color: black !important;
+                                border: 1px solid black;
+                            }
+                        </style>
+                        <h3 class="text-center">
+                            <strong>Daily Production Report - <span t-esc="o.code"/></strong>
+                        </h3>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="text-left">
+                                    <strong>Production Location: </strong><span t-field="o.location_id.name"/>
+                                </div>
+                                <div class="text-left">
+                                    <strong>Date: </strong><span t-field="o.date" t-options='{"widget": "date"}'/>
+                                </div>
+                                <div class="text-left">
+                                    <strong>WIP/Output Account: </strong><span t-field="o.output_account_id.name"/>
+                                </div>
+                                <div class="text-left">
+                                    <strong>Damage Location: </strong><span t-field="o.scrap_location_id.name"/>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-right">
+                                    <strong>Finish Product Qty: </strong><span t-field="o.fg_line_total_qty"/>
+                                </div>
+                                <div class="text-right">
+                                    <strong>Production Cost(RM): </strong><span t-field="o.production_consume_amt"/>
+                                </div>
+                                <div class="text-right">
+                                    <strong>Production Cost (FG): </strong><span t-esc="'{0:,.2f}'.format(o.production_cost_amt)"/>
+                                </div>
+                                <div class="text-right">
+                                    <strong>Cost Diff.(RM-FG): </strong><span t-field="o.production_diff_amt"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <br/>
+                                <h4><strong>Finished Products</strong></h4>
+                                <table style="border-collapse: collapse;width: 100%; margin-bottom: 2em;" class="table table-condensed">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center align-middle">Sl.</th>
+                                            <th class="text-left align-middle">Product</th>
+                                            <th class="text-left align-middle">Unit of Measure</th>
+                                            <th class="text-center align-middle">Stock Account</th>
+                                            <th class="text-right align-middle">Quantity</th>
+                                            <th class="text-right align-middle">Unit Cost</th>
+                                            <th class="text-right align-middle">Production Cost</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="consumed_tbody">
+                                        <t t-set="sl_no" t-value="1"/>
+                                        <t t-set="total_qty" t-value="0"/>
+                                        <t t-set="total_cost" t-value="0"/>
+                                        <t t-set="total_prod_cost" t-value="0"/>
+                                        <t t-foreach="o.fg_line_ids" t-as="line">
+                                            <tr>
+                                                <td class="text-center align-middle text-nowrap">
+                                                    <span t-esc="sl_no"/>
+                                                </td>
+                                                <td class="text-left align-middle text-nowrap">
+                                                    <span t-field="line.product_id"/>
+                                                </td>
+                                                <td class="text-left align-middle text-nowrap">
+                                                    <span t-field="line.product_uom_id"/>
+                                                </td>
+                                                <td class="text-left align-middle text-nowrap">
+                                                    <span t-field="line.stock_account_id"/>
+                                                </td>
+                                                <td class="text-right align-middle text-nowrap">
+                                                    <span t-field="line.qty"/>
+                                                    <t t-set="total_qty" t-value="total_qty + line.qty"/>
+                                                </td>
+                                                <td class="text-right align-middle text-nowrap">
+                                                    <span t-esc="'{0:,.2f}'.format(line.cost_price)"/>
+                                                    <t t-set="total_cost" t-value="total_cost + line.cost_price"/>
+                                                </td>
+                                                <td class="text-right align-middle text-nowrap">
+                                                    <span t-esc="'{0:,.2f}'.format(line.cost_amt)"/>
+                                                    <t t-set="total_prod_cost" t-value="total_prod_cost + line.cost_amt"/>
+                                                </td>
+                                            </tr>
+                                            <t t-set="sl_no" t-value="sl_no + 1"/>
+                                        </t>
+                                        <tr style="border: 1px solid black;">
+                                            <td class="text-right text-nowrap" colspan="4"><strong>TOTAL</strong></td>
+                                            <td class="text-right text-nowrap">
+                                                <strong><t t-esc="'{0:,.2f}'.format(total_qty)"/></strong>
+                                            </td>
+                                            <td class="text-right text-nowrap">
+                                                <strong><t t-esc="'{0:,.2f}'.format(total_cost)"/></strong>
+                                            </td>
+                                            <td class="text-right text-nowrap">
+                                                <strong><t t-esc="'{0:,.2f}'.format(total_prod_cost)"/></strong>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12">
+                                <br/>
+                                <h4><strong>Raw Materials</strong></h4>
+                                <table style="border-collapse: collapse;width: 100%; margin-bottom: 2em;" class="table table-condensed">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center align-middle">Sl.</th>
+                                            <th class="text-left align-middle">Raw Materials</th>
+                                            <th class="text-left align-middle">Unit of Measure</th>
+                                            <th class="text-right align-middle">Stock Account</th>
+                                            <th class="text-right align-middle">Unit Cost</th>
+                                            <th class="text-right align-middle">Other Cost</th>
+                                            <th class="text-right align-middle">On Hand Stock</th>
+                                            <th class="text-right align-middle">Consume Quantity</th>
+                                            <th class="text-right align-middle">Consume Cost</th>
+                                            <th class="text-right align-middle">Production Quantity</th>
+                                            <th class="text-right align-middle">Production Cost</th>
+                                            <th class="text-right align-middle">Damage Quantity</th>
+                                            <th class="text-right align-middle">Damage Cost</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="consumed_tbody">
+                                        <t t-set="sl_no" t-value="1"/>
+                                        <t t-set="total_cost_price" t-value="0"/>
+                                        <t t-set="total_other_cost" t-value="0"/>
+                                        <t t-set="total_available_stock" t-value="0"/>
+                                        <t t-set="total_qty" t-value="0"/>
+                                        <t t-set="total_cost_amt" t-value="0"/>
+                                        <t t-set="total_production_qty" t-value="0"/>
+                                        <t t-set="total_production_cost_amt" t-value="0"/>
+                                        <t t-set="total_damage_qty" t-value="0"/>
+                                        <t t-set="total_damage_cost_amt" t-value="0"/>
+                                        <t t-foreach="o.rm_line_ids" t-as="line">
+                                            <tr>
+                                                <td class="text-center align-middle">
+                                                    <span t-esc="sl_no"/>
+                                                </td>
+                                                <td class="text-left align-middle">
+                                                    <span t-field="line.product_id"/>
+                                                </td>
+                                                <td class="text-left align-middle">
+                                                    <span t-field="line.product_uom_id"/>
+                                                </td>
+                                                <td class="text-left align-middle">
+                                                    <span t-field="line.stock_account_id"/>
+                                                </td>
+                                                <td class="text-right align-middle">
+                                                    <span t-esc="'{0:,.2f}'.format(line.cost_price)"/>
+                                                    <t t-set="total_cost_price" t-value="total_cost_price + line.cost_price"/>
+                                                </td>
+                                                <td class="text-right align-middle">
+                                                    <span t-esc="'{0:,.2f}'.format(line.other_cost)"/>
+                                                    <t t-set="total_other_cost" t-value="total_other_cost + line.other_cost"/>
+                                                </td>
+                                                <td class="text-right align-middle">
+                                                    <span t-esc="'{0:,.2f}'.format(line.available_stock)"/>
+                                                    <t t-set="total_available_stock" t-value="total_available_stock + line.available_stock"/>
+                                                </td>
+
+                                                <td class="text-right align-middle">
+                                                    <span t-esc="'{0:,.2f}'.format(line.qty)"/>
+                                                    <t t-set="total_qty" t-value="total_qty + line.qty"/>
+                                                </td>
+
+                                                <td class="text-right align-middle">
+                                                    <span t-esc="'{0:,.2f}'.format(line.cost_amt)"/>
+                                                    <t t-set="total_cost_amt" t-value="total_cost_amt + line.cost_amt"/>
+                                                </td>
+
+                                                <td class="text-right align-middle">
+                                                    <span t-esc="'{0:,.2f}'.format(line.production_qty)"/>
+                                                    <t t-set="total_production_qty" t-value="total_production_qty + line.production_qty"/>
+                                                </td>
+
+                                                <td class="text-right align-middle">
+                                                    <span t-esc="'{0:,.2f}'.format(line.production_cost_amt)"/>
+                                                    <t t-set="total_production_cost_amt" t-value="total_production_cost_amt + line.production_cost_amt"/>
+                                                </td>
+
+                                                <td class="text-right align-middle">
+                                                    <span t-esc="'{0:,.2f}'.format(line.damage_qty)"/>
+                                                    <t t-set="total_damage_qty" t-value="total_damage_qty + line.damage_qty"/>
+                                                </td>
+
+                                                <td class="text-right align-middle">
+                                                    <span t-esc="'{0:,.2f}'.format(line.damage_cost_amt)"/>
+                                                    <t t-set="total_damage_cost_amt" t-value="total_damage_cost_amt + line.damage_cost_amt"/>
+                                                </td>
+                                            </tr>
+                                            <t t-set="sl_no" t-value="sl_no + 1"/>
+                                        </t>
+                                        <tr style="border: 1px solid black;">
+                                            <td class="text-right" colspan="4"><strong>TOTAL</strong></td>
+                                            <td class="text-right">
+                                                <strong><t t-esc="'{0:,.2f}'.format(total_cost_price)"/></strong>
+                                            </td>
+                                            <td class="text-right">
+                                                <strong><t t-esc="'{0:,.2f}'.format(total_other_cost)"/></strong>
+                                            </td>
+                                            <td class="text-right">
+                                                <strong><t t-esc="'{0:,.2f}'.format(total_available_stock)"/></strong>
+                                            </td>
+                                            <td class="text-right">
+                                                <strong><t t-esc="'{0:,.2f}'.format(total_qty)"/></strong>
+                                            </td>
+                                            <td class="text-right">
+                                                <strong><t t-esc="'{0:,.2f}'.format(total_cost_amt)"/></strong>
+                                            </td>
+                                            <td class="text-right">
+                                                <strong><t t-esc="'{0:,.2f}'.format(total_production_qty)"/></strong>
+                                            </td>
+                                            <td class="text-right">
+                                                <strong><t t-esc="'{0:,.2f}'.format(total_production_cost_amt)"/></strong>
+                                            </td>
+                                            <td class="text-right">
+                                                <strong><t t-esc="'{0:,.2f}'.format(total_damage_qty)"/></strong>
+                                            </td>
+                                            <td class="text-right">
+                                                <strong><t t-esc="'{0:,.2f}'.format(total_damage_cost_amt)"/></strong>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

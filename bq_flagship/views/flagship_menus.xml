@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_flagship_root"
+              name="Flagship"
+              sequence="25"
+              groups="bq_flagship.group_flagship_user,bq_flagship.group_flagship_admin"
+/>
+
+    <menuitem id="menu_flagship_my_shop"
+              name="My Shop"
+              parent="menu_flagship_root"
+              action="action_flagship_shop"
+              sequence="5"
+              groups="bq_flagship.group_flagship_user,bq_flagship.group_flagship_admin"/>
+
+    <menuitem id="menu_flagship_sales"
+              name="Sales"
+              parent="menu_flagship_root"
+              sequence="10"
+              groups="bq_flagship.group_flagship_user,bq_flagship.group_flagship_admin"/>
+
+    <menuitem id="menu_flagship_sales_orders"
+              name="Orders"
+              parent="menu_flagship_sales"
+              action="action_flagship_sale_orders"
+              sequence="10"
+              groups="bq_flagship.group_flagship_user,bq_flagship.group_flagship_admin"/>
+
+    <menuitem id="menu_flagship_sales_customers"
+              name="Customers"
+              parent="menu_flagship_sales"
+              action="action_flagship_customers"
+              sequence="20"
+              groups="bq_flagship.group_flagship_user,bq_flagship.group_flagship_admin"/>
+
+    <menuitem id="menu_flagship_sales_payments"
+              name="Receive payment"
+              parent="menu_flagship_sales"
+              action="action_flagship_payments"
+              sequence="15"
+              groups="bq_flagship.group_flagship_user,bq_flagship.group_flagship_admin"/>
+
+    <menuitem id="menu_flagship_inventory"
+              name="Inventory"
+              parent="menu_flagship_root"
+              sequence="20"
+              groups="bq_flagship.group_flagship_user,bq_flagship.group_flagship_admin"/>
+
+    <menuitem id="menu_flagship_incoming"
+              name="Incoming Transfers"
+              parent="menu_flagship_inventory"
+              action="action_flagship_incoming_transfer"
+              sequence="10"
+              groups="bq_flagship.group_flagship_user,bq_flagship.group_flagship_admin"/>
+
+    <menuitem id="menu_flagship_returns"
+              name="Returns to HQ"
+              parent="menu_flagship_inventory"
+              action="action_flagship_return"
+              sequence="20"
+              groups="bq_flagship.group_flagship_user,bq_flagship.group_flagship_admin"/>
+
+    <menuitem id="menu_flagship_quants"
+              name="Stock On Hand"
+              parent="menu_flagship_inventory"
+              action="action_flagship_stock_quants"
+              sequence="30"
+              groups="bq_flagship.group_flagship_user,bq_flagship.group_flagship_admin"/>
+
+    <menuitem id="menu_flagship_stock_serials"
+              name="Serials in stock"
+              parent="menu_flagship_inventory"
+              action="action_flagship_stock_serials"
+              sequence="35"
+              groups="bq_flagship.group_flagship_user,bq_flagship.group_flagship_admin"/>
+
+    <menuitem id="menu_flagship_products_qty"
+              name="Products in branch"
+              parent="menu_flagship_inventory"
+              action="action_flagship_products_on_hand_menu"
+              sequence="25"
+              groups="bq_flagship.group_flagship_user,bq_flagship.group_flagship_admin"/>
+
+    <menuitem id="menu_flagship_pricing"
+              name="Pricing"
+              parent="menu_flagship_root"
+              sequence="30"
+              groups="bq_flagship.group_flagship_user,bq_flagship.group_flagship_admin"/>
+
+    <menuitem id="menu_flagship_pricelists"
+              name="Pricelists"
+              parent="menu_flagship_pricing"
+              action="action_flagship_pricelist"
+              sequence="10"
+              groups="bq_flagship.group_flagship_user,bq_flagship.group_flagship_admin"/>
+
+    <menuitem id="menu_flagship_configuration"
+              name="Configuration"
+              parent="menu_flagship_root"
+              sequence="90"
+              groups="bq_flagship.group_flagship_admin"/>
+
+    <menuitem id="menu_flagship_config_shops"
+              name="Shops"
+              parent="menu_flagship_configuration"
+              action="action_flagship_shop"
+              sequence="10"
+              groups="bq_flagship.group_flagship_admin"/>
+
+    <menuitem id="menu_flagship_reporting"
+              name="Reporting"
+              parent="menu_flagship_root"
+              sequence="80"
+              groups="bq_flagship.group_flagship_admin"/>
+
+    <record id="action_flagship_analytic_lines" model="ir.actions.act_window">
+        <field name="name">Analytic by Branch</field>
+        <field name="res_model">account.analytic.line</field>
+        <field name="view_mode">pivot,graph,tree</field>
+        <field name="context">{'search_default_groupby_group_id': 1}</field>
+    </record>
+
+    <menuitem id="menu_flagship_analytic_report"
+              name="Analytic by Branch"
+              parent="menu_flagship_reporting"
+              action="action_flagship_analytic_lines"
+              sequence="10"
+              groups="bq_flagship.group_flagship_admin"/>
+</odoo>

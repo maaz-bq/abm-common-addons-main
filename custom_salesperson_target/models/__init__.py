@@ -1,0 +1,2 @@
+from . import salesperson_target
+from . import inherited_sale_order_inherit_custom_salesperson_target

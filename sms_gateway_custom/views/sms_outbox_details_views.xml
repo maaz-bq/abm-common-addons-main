@@ -1,0 +1,94 @@
+<odoo>
+	<data>
+		<record id="sms_outbox_details_form" model="ir.ui.view">
+			<field name="name">sms.outbox.details.form</field>
+			<field name="model">sms.outbox.details</field>
+			<field name="arch" type="xml">
+				<form string="SMS Outbox Form">
+					<sheet>						
+						<group>
+							<field name="module_name" />
+							<field name="source_ref" />
+							<field name="mobile_no" />
+							<field name="is_header_sent" />
+							<field name="header_text" />
+							<field name="msg_body" />
+							<field name="is_footer_sent" />
+							<field name="footer_text" />
+							<field name="msg_id" />
+							<field name="error_msg" />
+							<field name="status" />
+						</group>
+					</sheet>
+				</form>
+			</field>
+		</record>
+		
+		<record id="sms_outbox_details_tree" model="ir.ui.view">
+			<field name="name">sms.outbox.details.tree</field>
+			<field name="model">sms.outbox.details</field>
+			<field name="arch" type="xml">
+				<tree string="SMS Outbox List Tree">
+					<field name="module_name" />
+					<field name="source_ref" />
+					<field name="mobile_no" />
+					<field name="msg_body" />
+					<field name="msg_id" />
+					<field name="status" />
+					<field name="error_msg" />					
+					<field name="create_date" />
+					<field name="write_date" />
+				</tree>
+			</field>
+		</record>
+		
+		<record id="sms_outbox_details_search" model="ir.ui.view">
+	         <field name="name">sms.outbox.details.search</field>
+	         <field name="model">sms.outbox.details</field>
+	        <field name="arch" type="xml">
+	            <search string="SMS Outbox Search">
+	                <field name="module_name" />
+					<field name="source_ref" />
+					<field name="mobile_no" />
+					<field name="msg_id" />
+					<field name="error_msg" />
+					
+					<filter string="Ready" name="filter_ready"
+						domain="[('status','=','1')]" help="Filter by Ready Status" />
+					<filter string="Sent" name="filter_sent"
+						domain="[('status','=','2')]" help="Filter by Ready Status" />
+					<filter string="Error" name="filter_error"
+						domain="[('status','=','3')]" help="Filter by Ready Status" />
+					
+	           </search>
+	        </field>
+	    </record>
+    
+		<record id="sms_outbox_details_action"
+			model="ir.actions.act_window">
+			<field name="name">SMS Outbox</field>
+			<field name="res_model">sms.outbox.details</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="sms_outbox_details_form" />
+			<field name="context">{'search_default_filter_ready':1}</field>
+			<!-- <field name="search_view_id" ref="sms_outbox_details_search" /> -->
+			<field name="help" type="html">
+				<p class="oe_view_nocontent_create">Welcome To SMS Outbox</p>
+			</field>
+		</record>
+		
+		<record id="sms_outbox_details_action_tree"
+			model="ir.actions.act_window.view">
+			<field name="sequence" eval="1" />
+			<field name="view_mode">tree</field>
+			<field name="view_id"
+				ref="sms_outbox_details_tree" />
+			<field name="act_window_id" ref="sms_outbox_details_action" />
+		</record>
+		
+		<menuitem id="sms_outbox_details_menu" name="SMS Outbox"
+			parent="custom_common_settings.menu_other_settings" action="sms_outbox_details_action" sequence="115"
+			groups="base.group_erp_manager,base.group_system" />
+			
+	</data>
+</odoo>

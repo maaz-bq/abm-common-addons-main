@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_res_partner_tree_route_add" model="ir.ui.view">
+        <field name="name">res.partner.tree.route.add</field>
+        <field name="model">res.partner</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <tree string="Customers">
+                <field name="name"/>
+                <field name="partner_code" string="Dealer Code"/>
+                <field name="sale_territory_id"/>
+                <field name="sale_area_id"/>
+                <field name="sale_region_id"/>
+                <field name="customer_latitude"/>
+                <field name="customer_longitude"/>
+                <field name="mobile"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_res_partner_search_route_add" model="ir.ui.view">
+        <field name="name">res.partner.search.route.add</field>
+        <field name="model">res.partner</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <search string="Customers">
+                <field name="name"/>
+                <field name="partner_code" string="Dealer Code"/>
+                <field name="mobile"/>
+                <field name="sale_cluster_id"/>
+                <field name="sale_division_id"/>
+                <field name="sale_region_id"/>
+                <field name="sale_area_id"/>
+                <field name="sale_territory_id"/>
+                <field name="categ_id"/>
+                <field name="mobile_customer_type"/>
+                <filter name="filter_has_geo"
+                        string="Has Coordinates"
+                        domain="[('customer_latitude', '!=', 0.0), ('customer_longitude', '!=', 0.0)]"/>
+                <separator/>
+                <filter name="filter_customer" string="Customers" domain="[('customer_rank', '>', 0)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_territory" string="Sales Territory" context="{'group_by': 'sale_territory_id'}"/>
+                    <filter name="group_area" string="Sales Area" context="{'group_by': 'sale_area_id'}"/>
+                    <filter name="group_region" string="Sales Region" context="{'group_by': 'sale_region_id'}"/>
+                    <filter name="group_division" string="Sales Division" context="{'group_by': 'sale_division_id'}"/>
+                    <filter name="group_cluster" string="Cluster" context="{'group_by': 'sale_cluster_id'}"/>
+                    <filter name="group_category" string="Customer Category" context="{'group_by': 'categ_id'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'mobile_customer_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_route_route_tree" model="ir.ui.view">
+        <field name="name">route.route.tree</field>
+        <field name="model">route.route</field>
+        <field name="arch" type="xml">
+            <tree string="Routes">
+                <field name="name"/>
+                <field name="sale_territory_id"/>
+                <field name="sale_area_id"/>
+                <field name="sale_region_id"/>
+                <field name="point_count"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_route_route_form" model="ir.ui.view">
+        <field name="name">route.route.form</field>
+        <field name="model">route.route</field>
+        <field name="arch" type="xml">
+            <form string="Route">
+                <header>
+                    <button name="action_validate"
+                            type="object"
+                            string="Validate"
+                            class="oe_highlight"
+                            attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <button name="action_reset_to_draft"
+                            type="object"
+                            string="Reset to Draft"
+                            attrs="{'invisible': [('state', '!=', 'validated')]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,validated"/>
+                </header>
+                <sheet>
+                    <field name="id" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Route name"
+                                   attrs="{'readonly': [('state', '=', 'validated')]}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Sales Zone">
+                            <div>
+                                <button name="action_open_select_territory"
+                                        type="object"
+                                        string="Select Sales Territory"
+                                        class="oe_highlight"
+                                        attrs="{'invisible': [('state', '=', 'validated')]}"/>
+                            </div>
+                            <field name="allowed_territory_ids" invisible="1"/>
+                            <field name="sale_territory_id"
+                                   readonly="1"
+                                   force_save="1"
+                                   options="{'no_open': True, 'no_create': True, 'no_create_edit': True}"/>
+                            <field name="sale_area_id" readonly="1"
+                                   attrs="{'invisible': [('sale_territory_id', '=', False)]}"/>
+                            <field name="sale_region_id" readonly="1"
+                                   attrs="{'invisible': [('sale_territory_id', '=', False)]}"/>
+                            <field name="sale_division_id" readonly="1"
+                                   attrs="{'invisible': [('sale_territory_id', '=', False)]}"/>
+                            <field name="sale_cluster_id" readonly="1"
+                                   attrs="{'invisible': [('sale_territory_id', '=', False)]}"/>
+                            <field name="country_id" readonly="1"
+                                   attrs="{'invisible': [('sale_territory_id', '=', False)]}"/>
+                        </group>
+                        <group string="Start Point">
+                            <field name="start_latitude"/>
+                            <field name="start_longitude"/>
+                            <field name="company_id" groups="base.group_multi_company"
+                                   attrs="{'readonly': [('state', '=', 'validated')]}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Route Points" name="points">
+                            <group>
+                                <div>
+                                    <button name="action_open_add_customers"
+                                            type="object"
+                                            string="Add Customers"
+                                            class="oe_highlight"
+                                            attrs="{'invisible': [('id', '=', False)]}"/>
+                                    <button name="action_sort_points_by_distance"
+                                            type="object"
+                                            string="Sort by Distance"
+                                            class="btn-secondary"
+                                            attrs="{'invisible': [('point_ids', '=', [])]}"/>
+                                </div>
+                            </group>
+                            <field name="point_ids" nolabel="1">
+                                <tree editable="bottom" create="false">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="partner_id" readonly="1" force_save="1"/>
+                                    <field name="partner_code"/>
+                                    <field name="customer_latitude"/>
+                                    <field name="customer_longitude"/>
+                                    <field name="distance_km"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_route_route_search" model="ir.ui.view">
+        <field name="name">route.route.search</field>
+        <field name="model">route.route</field>
+        <field name="arch" type="xml">
+            <search string="Routes">
+                <field name="name"/>
+                <field name="sale_territory_id"/>
+                <field name="sale_area_id"/>
+                <field name="sale_region_id"/>
+                <field name="employee_ids"/>
+                <filter name="filter_draft" string="Draft"
+                        domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_validated" string="Validated"
+                        domain="[('state', '=', 'validated')]"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_territory" string="Sales Territory" context="{'group_by': 'sale_territory_id'}"/>
+                    <filter name="group_area" string="Sales Area" context="{'group_by': 'sale_area_id'}"/>
+                    <filter name="group_region" string="Sales Region" context="{'group_by': 'sale_region_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_route_route" model="ir.actions.act_window">
+        <field name="name">Routes</field>
+        <field name="res_model">route.route</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a route</p>
+            <p>Select a sales territory, set the start coordinates, then add customers as route points.</p>
+        </field>
+    </record>
+
+</odoo>

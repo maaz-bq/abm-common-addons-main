@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend_route_management" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <script src="/route_management/static/src/js/form_controller_schedule_edit.js" type="text/javascript"/>
+            <script src="/route_management/static/src/js/route_select_territory.js" type="text/javascript"/>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- GDL uses custom_stock location views; inherit those so the field is visible in UI. -->
+    <record id="view_location_form_inherit_flagship" model="ir.ui.view">
+        <field name="name">stock.location.form.flagship</field>
+        <field name="model">stock.location</field>
+        <field name="inherit_id" ref="custom_stock.inherited_stock_location_inh_custom_stock_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='additional_info']/field[@name='usage']" position="after">
+                <field name="flagship_store"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_location_tree_inherit_flagship" model="ir.ui.view">
+        <field name="name">stock.location.tree.flagship</field>
+        <field name="model">stock.location</field>
+        <field name="inherit_id" ref="custom_stock.inherited_stock_location_inh_custom_stock_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='login_lock']" position="after">
+                <field name="flagship_store"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_location_search_inherit_flagship" model="ir.ui.view">
+        <field name="name">stock.location.search.flagship</field>
+        <field name="model">stock.location</field>
+        <field name="inherit_id" ref="custom_stock.inherited_stock_location_inh_custom_stock_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/field[@name='company_id']" position="after">
+                <field name="flagship_store"/>
+            </xpath>
+            <xpath expr="//search/filter[@name='login_lock']" position="after">
+                <separator/>
+                <filter string="Flagship stores" name="filter_flagship_store" domain="[('flagship_store', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <data>
+        <record id='view_vat_api_log_tree' model='ir.ui.view'>
+            <field name='name'>vat.api.log.tree</field>
+            <field name='model'>vat.api.log</field>
+            <field name='arch' type='xml'>
+                <tree string='VAT API Logs' create='false' edit='false' delete='false'>
+                    <field name='create_date'/>
+                    <field name='target_model'/>
+                    <field name='endpoint'/>
+                    <field name='record_count'/>
+                    <field name='http_status'/>
+                    <field name='success'/>
+                    <field name='sync_operation_id'/>
+                </tree>
+            </field>
+        </record>
+
+        <record id='view_vat_api_log_form' model='ir.ui.view'>
+            <field name='name'>vat.api.log.form</field>
+            <field name='model'>vat.api.log</field>
+            <field name='arch' type='xml'>
+                <form string='VAT API Log' create='false' edit='false' delete='false'>
+                    <sheet>
+                        <group>
+                            <field name='user_id'/>
+                            <field name='target_model'/>
+                            <field name='endpoint'/>
+                            <field name='record_count'/>
+                            <field name='http_status'/>
+                            <field name='success'/>
+                            <field name='sync_operation_id'/>
+                        </group>
+                        <group>
+                            <field name='response_text'/>
+                            <field name='error_message'/>
+                            <field name='request_preview'/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id='action_vat_api_log' model='ir.actions.act_window'>
+            <field name='name'>API Logs</field>
+            <field name='res_model'>vat.api.log</field>
+            <field name='view_mode'>tree,form</field>
+        </record>
+
+        <menuitem id='menu_vat_api_log' name='API Logs' parent='menu_vat_management_configuration' action='action_vat_api_log' groups='vat_management.group_vat_manager' sequence='20'/>
+
+        <record id='view_vat_api_sent_code_tree' model='ir.ui.view'>
+            <field name='name'>vat.api.sent.code.tree</field>
+            <field name='model'>vat.api.sent.code</field>
+            <field name='arch' type='xml'>
+                <tree string='Sent Codes' create='false' edit='false' delete='false'>
+                    <field name='create_date'/>
+                    <field name='target_model'/>
+                    <field name='code'/>
+                </tree>
+            </field>
+        </record>
+
+        <record id='action_vat_api_sent_code' model='ir.actions.act_window'>
+            <field name='name'>Sent Codes</field>
+            <field name='res_model'>vat.api.sent.code</field>
+            <field name='view_mode'>tree</field>
+        </record>
+
+        <menuitem id='menu_vat_api_sent_code' name='Sent Codes' parent='menu_vat_management_configuration' action='action_vat_api_sent_code' groups='vat_management.group_vat_manager' sequence='30'/>
+    </data>
+</odoo>

@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ssl_sms_config_system,access.ssl.sms.config.system,ssl_sms_gateway.model_ssl_sms_config,base.group_system,1,1,1,1

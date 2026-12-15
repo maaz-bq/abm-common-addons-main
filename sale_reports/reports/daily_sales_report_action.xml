@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <report
+        id="report_daily_sales_report"
+        string="Daily Sales Report"
+        model="daily.sales.report.wizard"
+        report_type="qweb-pdf"
+        name="sale_reports.daily_sales_report_document"
+        file="sale_reports.daily_sales_report_document"
+        paperformat="base.paperformat_euro"
+    />
+</odoo>

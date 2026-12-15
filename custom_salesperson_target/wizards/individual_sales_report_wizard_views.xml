@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_individual_sales_report_wizard_form" model="ir.ui.view">
+            <field name="name">individual.sales.report.wizard.form</field>
+            <field name="model">individual.sales.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Individual Sales Report">
+                    <group>
+                        <group>
+                            <field name="start_date" required="1"/>
+                            <field name="end_date" required="1"/>
+                        </group>
+                        <group>
+                            <field name="salesperson_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="partner_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="individual_sales_report_pdf" string="Download (PDF)" type="object" class="btn-primary"/>
+                        <button name="individual_sales_report_excel" string="Download (Excel)" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_individual_sales_report_wizard" model="ir.actions.act_window">
+            <field name="name">Individual Sales Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">individual.sales.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_individual_sales_report_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Sales Report Menu: Reporting > Individual Sales Report -->
+        <menuitem id="menu_individual_sales_report"
+              name="Individual Sales Report"
+              sequence="2"
+              action="action_individual_sales_report_wizard"
+              parent="sale.menu_sale_report"
+        />
+
+        <!-- Accounting Report Menu: Reporting > Individual Sales Report -->
+        <menuitem id="menu_individual_sales_report_rep"
+              name="Individual Sales Report"
+              sequence="3"
+              action="action_individual_sales_report_wizard"
+              parent="custom_common_settings.submenu_sales_reporting"
+              groups="account.group_account_manager"
+        />
+    </data>
+</odoo>

@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo noupdate='1'>
+    <record id='vat_alert_rule_pre_send_default' model='vat.alert.rule'>
+        <field name='name'>Pre-send holds (warning)</field>
+        <field name='category'>PRE_SEND_HOLD</field>
+        <field name='severity'>WARNING</field>
+        <field name='mode'>immediate</field>
+        <field name='email_addresses'>vat-alerts@localhost</field>
+    </record>
+    <record id='vat_alert_rule_api_validation' model='vat.alert.rule'>
+        <field name='name'>API validation errors</field>
+        <field name='category'>API_VALIDATION</field>
+        <field name='severity'>ERROR</field>
+        <field name='mode'>immediate</field>
+        <field name='email_addresses'>vat-alerts@localhost</field>
+    </record>
+    <record id='vat_alert_rule_target_blocked' model='vat.alert.rule'>
+        <field name='name'>Target blocked</field>
+        <field name='category'>TARGET_BLOCKED</field>
+        <field name='severity'>CRITICAL</field>
+        <field name='mode'>immediate</field>
+        <field name='email_addresses'>vat-alerts@localhost</field>
+    </record>
+</odoo>

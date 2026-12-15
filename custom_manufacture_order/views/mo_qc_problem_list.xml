@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- qc_problem_list Form View -->
+	<record id="qc_problem_list_view_form" model="ir.ui.view">
+        <field name="name">mo.qc.problem.list.form</field>
+        <field name="model">mo.qc.problem.list</field>
+        <field name="arch" type="xml">
+            <form string="Raw Materials Problem List Form">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="problem_type_id" required="1" options="{'no_open':True,'no_create':True}"/>
+                        </group>
+                    </group>
+                     <field  name="problem_line_ids" >
+                        <tree editable="bottom">
+                            <field name="problem_name" required="1"/>
+                        </tree>
+                        <form>
+                            <group>
+                                <field name="problem_name" />
+                            </group>
+                        </form>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- qc_problem_list Tree View -->
+	<record id="qc_problem_list_view_tree" model="ir.ui.view">
+         <field name="name">mo.qc.problem.list.tree</field>
+         <field name="model">mo.qc.problem.list</field>
+         <field name="arch" type="xml">
+             <tree string="Raw Materials Problem List">
+                 <field name="problem_type_id"/>
+             </tree>
+         </field>
+     </record>
+
+    <!-- qc_problem_list action window -->
+	<record id="qc_problem_list_action" model="ir.actions.act_window">
+        <field name="name">Raw Materials Problem List</field>
+        <field name="res_model">mo.qc.problem.list</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Please Create MO QC Problem List
+            </p>
+        </field>
+    </record>
+
+    <!-- QC Problem List menu -->
+    <menuitem id="menu_mo_qc_problem_list" name="Raw Materials Problem List" action="qc_problem_list_action" sequence="7"
+                  parent="mrp.menu_mrp_configuration"/>
+
+
+</odoo>

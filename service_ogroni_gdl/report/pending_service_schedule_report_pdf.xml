@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="pending_service_schedule_report_pdf_form" model="ir.ui.view">
+            <field name="name">pending.service.schedule.report.pdf.form</field>
+            <field name="model">pending.service.schedule.report.pdf</field>
+            <field name="arch" type="xml">
+                <form string="Pending Service Schedule Report (PDF)">
+                    <group>
+                        <p>All pending service schedules (not given), till today.</p>
+                        <group>
+                            <!--<field name="from_date" required="1"/>-->
+                            <field name="from_date" invisible="1"/>
+                        </group>
+                        <group>
+                            <!--<field name="to_date" required="1"/>-->
+                            <field name="to_date" invisible="1"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="pending_service_schedule_report_pdf" string="Download (PDF)" type="object" class="btn-primary" context="{'from_date': from_date, 'to_date': to_date}"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="pending_service_schedule_report_pdf_action" model="ir.actions.act_window">
+            <field name="name">Pending Service Schedule Report (PDF)</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">pending.service.schedule.report.pdf</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="pending_service_schedule_report_pdf_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Service Schedule Report Menu: Reporting > Pending Service Schedule Report (PDF) -->
+        <!--
+        <menuitem action="pending_service_schedule_report_pdf_action" id="menu_pending_service_schedule_report_pdf"
+            parent="menu_reporting"
+            sequence="6"
+            name="Pending Service Schedule Report (PDF)"
+        />
+        -->
+
+        <!-- Service Schedule List: Action > Pending Service Schedule Report -->
+        <act_window
+            name="Pending Service Schedules Report (PDF)"
+            res_model="pending.service.schedule.report.pdf"
+            binding_model="service.schedule"
+            binding_views="list"
+            view_mode="form"
+            target="new"
+            view_id="pending_service_schedule_report_pdf_form"
+            id="action_pending_service_schedule_report_pdf"
+        />
+
+        <report
+            id="pending_service_schedule_report_pdf_tmpl"
+            string="Pending Service Report (PDF)"
+            model="service.schedule"
+            report_type="qweb-pdf"
+            name="service_ogroni_gdl.pending_service_schedule_report_pdf"
+            file="service_ogroni_gdl.pending_service_schedule_report_pdf"
+            />
+    </data>
+</odoo>

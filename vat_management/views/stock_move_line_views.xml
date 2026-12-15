@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_stock_move_line_vat_sale_tree" model="ir.ui.view">
+        <field name="name">stock.move.line.vat.sale.tree</field>
+        <field name="model">stock.move.line</field>
+        <field name="arch" type="xml">
+            <tree string="VAT sale move lines" create="false" delete="false">
+                <field name="sale_sync_ok" string="Sent"/>
+                <field name="picking_id"/>
+                <field name="picking_date_done"/>
+                <field name="product_id"/>
+                <field name="qty_done"/>
+                <field name="vat_sale_sent_unit_price" string="Sent unit price"/>
+                <field name="vat_sale_sent_amount" string="Sent amount" sum="Total sent"/>
+                <field name="vat_sale_sent_at" string="Sent date"/>
+                <field name="picking_partner_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stock_move_line_vat_sale_search" model="ir.ui.view">
+        <field name="name">stock.move.line.vat.sale.search</field>
+        <field name="model">stock.move.line</field>
+        <field name="arch" type="xml">
+            <search string="VAT sale move lines">
+                <field name="picking_id"/>
+                <field name="product_id"/>
+                <filter string="Sent to VAT" name="sale_sync_ok"
+                        domain="[('sale_sync_ok', '=', True)]"/>
+                <filter string="Not sent" name="sale_sync_not_ok"
+                        domain="[('sale_sync_ok', '=', False), ('qty_done', '&gt;', 0)]"/>
+                <separator/>
+                <filter string="Done outgoing delivery" name="outgoing_done"
+                        domain="[
+                            ('picking_id.state', '=', 'done'),
+                            ('picking_id.picking_type_id.code', '=', 'outgoing'),
+                        ]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Delivery" name="group_picking"
+                            context="{'group_by': 'picking_id'}"/>
+                    <filter string="Product" name="group_product"
+                            context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_vat_sale_move_lines" model="ir.actions.act_window">
+        <field name="name">VAT Sent Sale Lines</field>
+        <field name="res_model">stock.move.line</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_stock_move_line_vat_sale_tree"/>
+        <field name="search_view_id" ref="view_stock_move_line_vat_sale_search"/>
+        <field name="domain">[
+            ('sale_sync_ok', '=', True),
+            ('qty_done', '&gt;', 0),
+            ('picking_id.state', '=', 'done'),
+            ('picking_id.picking_type_id.code', '=', 'outgoing'),
+        ]</field>
+        <field name="context">{'search_default_outgoing_done': 1}</field>
+    </record>
+
+    <menuitem id="menu_vat_sale_move_lines"
+              name="Sent Sale Lines"
+              parent="menu_vat_management_root"
+              action="action_vat_sale_move_lines"
+              groups="vat_management.group_vat_manager"
+              sequence="16"/>
+
+    <record id="view_stock_move_line_vat_purchase_tree" model="ir.ui.view">
+        <field name="name">stock.move.line.vat.purchase.tree</field>
+        <field name="model">stock.move.line</field>
+        <field name="arch" type="xml">
+            <tree string="VAT purchase move lines" create="false" delete="false">
+                <field name="purchase_sync_ok" string="Sent"/>
+                <field name="picking_id"/>
+                <field name="picking_date_done"/>
+                <field name="product_id"/>
+                <field name="qty_done"/>
+                <field name="vat_purchase_sent_unit_price" string="Sent unit price"/>
+                <field name="vat_purchase_sent_amount" string="Sent amount" sum="Total sent"/>
+                <field name="vat_purchase_sent_at" string="Sent date"/>
+                <field name="picking_partner_id" string="Supplier"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stock_move_line_vat_purchase_search" model="ir.ui.view">
+        <field name="name">stock.move.line.vat.purchase.search</field>
+        <field name="model">stock.move.line</field>
+        <field name="arch" type="xml">
+            <search string="VAT purchase move lines">
+                <field name="picking_id"/>
+                <field name="product_id"/>
+                <filter string="Sent to VAT" name="purchase_sync_ok"
+                        domain="[('purchase_sync_ok', '=', True)]"/>
+                <filter string="Not sent" name="purchase_sync_not_ok"
+                        domain="[('purchase_sync_ok', '=', False), ('qty_done', '&gt;', 0)]"/>
+                <separator/>
+                <filter string="Done incoming receipt" name="incoming_done"
+                        domain="[
+                            ('picking_id.state', '=', 'done'),
+                            ('picking_id.picking_type_id.code', '=', 'incoming'),
+                            ('picking_id.purchase_id', '!=', False),
+                        ]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Receipt" name="group_picking"
+                            context="{'group_by': 'picking_id'}"/>
+                    <filter string="Product" name="group_product"
+                            context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_vat_purchase_move_lines" model="ir.actions.act_window">
+        <field name="name">VAT Sent Purchase Lines</field>
+        <field name="res_model">stock.move.line</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_stock_move_line_vat_purchase_tree"/>
+        <field name="search_view_id" ref="view_stock_move_line_vat_purchase_search"/>
+        <field name="domain">[
+            ('purchase_sync_ok', '=', True),
+            ('qty_done', '&gt;', 0),
+            ('picking_id.state', '=', 'done'),
+            ('picking_id.picking_type_id.code', '=', 'incoming'),
+            ('picking_id.purchase_id', '!=', False),
+        ]</field>
+        <field name="context">{'search_default_incoming_done': 1}</field>
+    </record>
+
+    <menuitem id="menu_vat_purchase_move_lines"
+              name="Sent Purchase Lines"
+              parent="menu_vat_management_root"
+              action="action_vat_purchase_move_lines"
+              groups="vat_management.group_vat_manager"
+              sequence="17"/>
+
+</odoo>

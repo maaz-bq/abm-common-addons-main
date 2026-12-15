@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Hide zone approval buttons on flagship shop orders (attrs need fields in view). -->
+    <record id="view_sale_order_form_flagship_hide_rsm" model="ir.ui.view">
+        <field name="name">sale.order.form.flagship.hide.rsm</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_approval_rsm.view_sale_order_form_rsm_approval"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="flagship_shop_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//button[@name='action_rsm_approve']" position="attributes">
+                <attribute name="attrs">{'invisible': ['|', ('can_rsm_approve', '=', False), ('flagship_shop_id', '!=', False)]}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sale_order_form_flagship_hide_agm" model="ir.ui.view">
+        <field name="name">sale.order.form.flagship.hide.agm</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_approval_agm.view_sale_order_form_agm_approval"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="flagship_shop_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//button[@name='action_agm_approve']" position="attributes">
+                <attribute name="attrs">{'invisible': ['|', ('can_agm_approve', '=', False), ('flagship_shop_id', '!=', False)]}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sale_order_form_flagship_hide_audit" model="ir.ui.view">
+        <field name="name">sale.order.form.flagship.hide.audit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_approval_agm.view_sale_order_form_audit_approval_state"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="flagship_shop_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//button[@name='action_approve']" position="attributes">
+                <attribute name="attrs">{'invisible': ['|', ('state', '!=', 'agm_approved'), ('flagship_shop_id', '!=', False)]}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sale_order_form_flagship_hide_validate" model="ir.ui.view">
+        <field name="name">sale.order.form.flagship.hide.validate</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_multilevel_approval.view_sale_order_form_multilevel_approval"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="flagship_shop_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//button[@name='action_validate']" position="attributes">
+                <attribute name="attrs">{'invisible': ['|', ('state', '!=', 'approve1'), ('flagship_shop_id', '!=', False)]}</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_approve']" position="attributes">
+                <attribute name="attrs">{'invisible': ['|', ('state', '!=', 'draft'), ('flagship_shop_id', '!=', False)]}</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

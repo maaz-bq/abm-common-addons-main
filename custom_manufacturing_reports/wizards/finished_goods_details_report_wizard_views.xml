@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_finished_goods_details_report_wizard_form" model="ir.ui.view">
+            <field name="name">finished.goods.details.report.wizard.form</field>
+            <field name="model">finished.goods.details.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Finished Goods Details Report">
+                    <group>
+                        <group>
+                            <field name="start_date" required="1"/>
+                            <field name="end_date" required="1"/>
+                        </group>
+                        <group>
+                            <field name="location_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="product_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="finished_goods_details_report_excel" string="Download (Excel)" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_finished_goods_details_report_wizard" model="ir.actions.act_window">
+            <field name="name">Finished Goods Details Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">finished.goods.details.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_finished_goods_details_report_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Finished Goods Details Report Menu: Manufacturing > Reporting > Finished Goods Details Report -->
+        <menuitem id="menu_finished_goods_details_report_wizard"
+              name="Finished Goods Details Report"
+              sequence="17"
+              action="action_finished_goods_details_report_wizard"
+              parent="mrp.menu_mrp_reporting"
+        />
+    </data>
+</odoo>

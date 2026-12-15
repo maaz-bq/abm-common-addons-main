@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_customer_visit_plan_tree" model="ir.ui.view">
+        <field name="name">customer.visit.plan.tree</field>
+        <field name="model">customer.visit.plan</field>
+        <field name="arch" type="xml">
+            <tree string="Customer Visit Plans" decoration-success="state == 'confirmed'" decoration-info="state == 'draft'" decoration-warning="state == 'plan_generated'" decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="date_range_id" options="{'no_create': True, 'no_open': True}"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="line_count"/>
+                <field name="state"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_customer_visit_plan_form" model="ir.ui.view">
+        <field name="name">customer.visit.plan.form</field>
+        <field name="model">customer.visit.plan</field>
+        <field name="arch" type="xml">
+            <form string="Customer Visit Plan">
+                <header>
+                    <button name="action_generate_plan" string="Generate Plan" type="object" class="btn-primary" attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <button name="action_confirm" string="Confirm" type="object" class="btn-primary" attrs="{'invisible': [('state', '!=', 'plan_generated')]}"/>
+                    <button name="action_reset_to_draft" string="Reset to Draft" type="object" class="btn-secondary" attrs="{'invisible': [('state', '!=', 'plan_generated')]}"/>
+                    <button name="action_cancel" string="Cancel" type="object" class="btn-secondary" attrs="{'invisible': [('state', '!=', 'confirmed')]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,plan_generated,confirmed,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_plan_lines" type="object"
+                                class="oe_stat_button" icon="fa-list"
+                                attrs="{'invisible': [('line_count', '=', 0)]}">
+                            <field string="Plan Lines" name="line_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Confirmed" bg_color="bg-success" attrs="{'invisible': [('state', '!=', 'confirmed')]}"/>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="bg-danger" attrs="{'invisible': [('state', '!=', 'cancelled')]}"/>
+                    <group>
+                        <group>
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                            <field name="date_range_id" attrs="{'readonly': [('state', '!=', 'draft')]}" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="date_start" readonly="1"/>
+                            <field name="date_end" readonly="1"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Employees" name="employees" attrs="{'invisible': [('state', '!=', 'draft')]}">
+                            <field name="employee_ids" nolabel="1" options="{'no_create': True}">
+                                <tree editable="bottom" limit="20">
+                                    <field name="name" string="Employee"/>
+                                    <field name="identification_id" string="Id"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Plan Lines" name="lines" attrs="{'invisible': [('state', 'not in', ['plan_generated', 'confirmed', 'cancelled'])]}">
+                            <field name="line_ids" nolabel="1" readonly="1">
+                                <tree create="0" delete="0" open="true">
+                                    <field name="employee_id"/>
+                                    <field name="day_count"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_customer_visit_plan_search" model="ir.ui.view">
+        <field name="name">customer.visit.plan.search</field>
+        <field name="model">customer.visit.plan</field>
+        <field name="arch" type="xml">
+            <search string="Customer Visit Plans">
+                <field name="name"/>
+                <field name="date_range_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Plan Generated" name="plan_generated" domain="[('state', '=', 'plan_generated')]"/>
+                <filter string="Confirmed" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_customer_visit_plan" model="ir.actions.act_window">
+        <field name="name">Visit Plans</field>
+        <field name="res_model">customer.visit.plan</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_customer_visit_plan_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a new Customer Visit Plan</p>
+            <p>Select a Date Range and add employees. Click Generate Plan to create one plan line per employee and one plan day per date. Then open each plan line and fill in customers to visit per day. Use Confirm when the plan is final (all fields become readonly). From Confirmed you can only Cancel the plan.</p>
+        </field>
+    </record>
+</odoo>

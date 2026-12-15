@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_flagship_products_on_hand_menu" model="ir.actions.server">
+        <field name="name">Products in branch</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="state">code</field>
+        <field name="code">
+action = model.env['flagship.shop']._flagship_products_on_hand_action()
+        </field>
+    </record>
+</odoo>

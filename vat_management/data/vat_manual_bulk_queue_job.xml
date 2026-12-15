@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="channel_vat_manual_bulk" model="queue.job.channel">
+        <field name="name">vat_manual_bulk</field>
+        <field name="parent_id" ref="queue_job.channel_root"/>
+    </record>
+
+    <record id="job_function_vat_data_send_run_manual_bulk" model="queue.job.function">
+        <field name="model_id" ref="vat_management.model_vat_data_send_run"/>
+        <field name="method">_job_run_manual_bulk_send</field>
+        <field name="channel_id" ref="channel_vat_manual_bulk"/>
+    </record>
+</odoo>

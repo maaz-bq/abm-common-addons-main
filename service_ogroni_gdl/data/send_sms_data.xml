@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record model="ir.cron" id="send_sms_schedule_data">
+            <field name="name">Send SMS Schedule Data</field>
+            <field name="model_id" ref="model_service_schedule"/>
+            <field name="state">code</field>
+            <field name="code">model._send_sms_schedule_data_cron(['01617141134', '01678797993', '01678620101', '01620325992', '01686283008'])</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
+        </record>
+    </data>
+</odoo>

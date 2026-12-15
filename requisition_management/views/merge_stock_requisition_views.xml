@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Merge Stock Requisition Form View -->
+	<record id="view_merged_stock_requisition_form" model="ir.ui.view">
+        <field name="name">requisition.merge.form</field>
+        <field name="model">requisition.merge</field>
+        <field name="arch" type="xml">
+            <form string="Merge Material Requisition Form" create="false">
+                <header>
+                   <field name="state" widget="statusbar" statusbar_visible="draft,partially_done,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="user_id" readonly="1"/>
+                            <field name="project_name" readonly="1"/>
+                            <field name="po_button_enable" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="created_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Order Lines" name="order_lines">
+                            <field name="requisition_merge_line_ids">
+                                <form>
+                                    <group>
+                                        <field name="product_id" force_save="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                        <field name="acc_demand_qty"/>
+                                        <field name="available_qty"/>
+                                        <field name="gap_qty"/>
+                                        <field name="product_uom"/>
+                                        <field name="remarks"/>
+                                        <field name="po" string="PO"/>
+                                        <field name="requisition_line_ids" widget="many2many_tags" />
+                                        <field name="po_ref_id" readonly="1"/>
+<!--                                        <field name="state" invisible="1"/>-->
+                                        <field name="merge_state" invisible="1"/>
+                                    </group>
+                                </form>
+                                <tree string="Material Requisition Order Lines" editable="bottom" create="false" delete="false">
+                                    <field name="product_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" readonly="1"/>
+                                    <field name="acc_demand_qty" attrs="{'readonly': [('merge_state', 'in', ('done'))]}"/>
+                                    <field name="available_qty" readonly="1" force_save="1"/>
+                                    <field name="gap_qty" readonly="1" force_save="1"/>
+                                    <field name="product_uom" readonly="1" force_save="1"/>
+                                    <field name="remarks" attrs="{'readonly': [('merge_state', 'in', ( 'done'))]}"/>
+                                    <field name="po" string="PO" attrs="{'readonly': [('merge_state', 'in', ('done'))]}"/>
+                                    <field name="requisition_line_ids" widget="many2many_tags" readonly="1"/>
+                                    <field name="po_ref_id" readonly="1"/>
+                                    <field name="merge_state" readonly="1"/>
+<!--                                    <field name="state" invisible="1"/>-->
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                    <footer attrs="{'invisible': [('po_button_enable',  '=', False)]}">
+                        <button name="create_po" id="create_po" class="btn-primary pull-right" type="object" string="Foreign Purchase Order"
+                        confirm="Are you sure you want to create Purchase Order?" context="{'po_type': 'foreign'}" />
+
+                        <button name="create_po" id="create_po" class="btn-primary pull-right" type="object" string="Local Purchase Order"
+                        confirm="Are you sure you want to create Purchase Order?" context="{'po_type': 'local'}" style="position:relative; right:6px"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Merge Stock Requisition Tree View -->
+    <record id="view_merged_stock_requisition_tree" model="ir.ui.view">
+         <field name="name">requisition.merge.tree</field>
+         <field name="model">requisition.merge</field>
+         <field name="arch" type="xml">
+             <tree string="Material Requisition List" delete="0" multi_edit="1" create="0" default_order="name desc">
+                 <field name="name" string="Material Requisition Number" readonly="1"/>
+                 <field name="user_id" string="Created By" readonly="1"/>
+                 <field name="created_date" string="Created Date" readonly="1"/>
+                 <field name="state" string="State" optional="show" readonly="1"/>
+             </tree>
+         </field>
+    </record>
+
+    <!-- Merge Stock Requisition Filter -->
+    <record id="view_stock_requisition_merge_filter" model="ir.ui.view">
+        <field name="name">view.requisition.merge.filter</field>
+        <field name="model">requisition.merge</field>
+        <field name="priority" eval="15"/>
+        <field name="arch" type="xml">
+            <search string="Search Merged Material Requisition">
+                <field name="name" string="Material Requisition Number" filter_domain="[('name', 'ilike', self)]"/>
+                <field name="user_id" string="Created By" filter_domain="[('user_id', 'ilike', self)]"/>
+                <field name="created_date" string="Created Date" filter_domain="[('created_date', 'ilike', self)]"/>
+                <field name="state" string="State" filter_domain="[('state', 'ilike', self)]"/>
+           </search>
+        </field>
+    </record>
+
+    <!-- Stock Requisition Merge ID on Purchase -->
+    <record id="sale_stock_requisition_merge_field" model="ir.ui.view">
+        <field name="name">purchase.order.field</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <field name="company_id" position="after">
+                <field name="requisition_merge_id" readonly="1" attrs="{'invisible': [('requisition_merge_id', '=', False)]}"/>
+                <field name="requisition_id" readonly="1" attrs="{'invisible': [('requisition_id', '=', False)]}"/>
+                <field name="po_request_id" readonly="1" attrs="{'invisible': [('po_request_id', '=', False)]}"/>
+                <field name="project_name"  attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                <field name="write_date" readonly="1" force_save="1"/>
+                <field name="write_uid" readonly="1" force_save="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="inherited_purchase_order_inherit_requisition_management_tree" model="ir.ui.view">
+        <field name="name">inherited.purchase.order.inherit.requisition.management.tree</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="inside">
+                <field name="requisition_merge_id" readonly="1" invisible="1"/>
+                <field name="requisition_id" readonly="1" invisible="1"/>
+            </xpath>
+<!--            <xpath expr="//tree" position="attributes">
+                <attribute name="decoration-info">requisition_id!=False or requisition_merge_id!=False</attribute>
+            </xpath>-->
+        </field>
+    </record>
+
+    <record id="inherited_purchase_order_foreign_inherit_requisition_management_tree" model="ir.ui.view">
+        <field name="name">inherited.purchase.order.foreign.inherit.requisition.management.tree</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="custom_purchase_order.purchase_order_foreign_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="inside">
+                <field name="requisition_merge_id" readonly="1" invisible="1"/>
+                <field name="requisition_id" readonly="1" invisible="1"/>
+            </xpath>
+<!--            <xpath expr="//tree" position="attributes">
+                <attribute name="decoration-info">requisition_id!=False or requisition_merge_id!=False</attribute>
+            </xpath>-->
+        </field>
+    </record>
+
+    <!-- Merge Stock Requisition Action Saleable -->
+    <record id="merge_stock_requisition_action" model="ir.actions.act_window">
+        <field name="name">Merged Material Requisition (Saleable)</field>
+        <field name="res_model">requisition.merge</field>
+        <field name="view_mode">tree,form</field>
+          <field name="domain">[('requisition_merge_line_ids.product_id.sale_ok', '=', True)]</field>
+        <field name="context">{'is_saleable': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                The merge material requisition contains the merge product lines of different requisition for purchase order.
+            </p>
+        </field>
+    </record>
+
+    <!-- Merge Stock Requisition Action Non-Saleable -->
+    <record id="merge_stock_requisition_action_nonsalable" model="ir.actions.act_window">
+        <field name="name">Merged Material Requisition (Non-Saleable)</field>
+        <field name="res_model">requisition.merge</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('requisition_merge_line_ids.product_id.sale_ok', '=', False)]</field>
+        <field name="context">{'is_saleable': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                The merge material requisition contains the merge product lines of different requisition for purchase order.
+            </p>
+        </field>
+    </record>
+
+    <!-- Merged Stock Requisition menu -->
+    <menuitem id="menu_merged_stock_requisition" name="Merged Material Requisition (Saleable)" parent="sub_menu_requisition" action="merge_stock_requisition_action" sequence="4" groups="requisition_management.group_manager"/>
+    <menuitem id="menu_merged_stock_requisition_nonsalable" name="Merged Material Requisition (Non-Saleable)" parent="sub_menu_requisition" action="merge_stock_requisition_action_nonsalable" sequence="5" groups="requisition_management.group_manager"/>
+</odoo>

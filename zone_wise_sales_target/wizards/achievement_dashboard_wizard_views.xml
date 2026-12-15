@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================ -->
+    <!-- WIZARD FORM                                                  -->
+    <!-- ============================================================ -->
+    <record id="view_achievement_dashboard_wizard_form" model="ir.ui.view">
+        <field name="name">sales.zone.achievement.dashboard.wizard.form</field>
+        <field name="model">sales.zone.achievement.dashboard.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Achievement Dashboard">
+                <sheet>
+                    <group>
+                        <group string="Filter">
+                            <field name="target_id"
+                                   options="{'no_create': True, 'no_create_edit': True}"/>
+                            <field name="target_type"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="granularity"/>
+                        </group>
+                        <group string="Zone">
+                            <field name="zone_level"/>
+                            <field name="employee_id"
+                                   options="{'no_create': True, 'no_create_edit': True}"/>
+                            <field name="territory_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="action_compute"
+                                string="Compute"
+                                type="object"
+                                class="btn-primary"/>
+                        <button name="action_view_graph"
+                                string="View as Graph"
+                                type="object"
+                                class="btn-secondary"
+                                attrs="{'invisible': [('result_line_ids', '=', [])]}"/>
+                        <button string="Close" class="btn-secondary" special="cancel"/>
+                    </footer>
+                    <notebook attrs="{'invisible': [('result_line_ids', '=', [])]}">
+                        <page string="Result">
+                            <field name="result_line_ids" readonly="1">
+                                <tree>
+                                    <field name="bucket_label"/>
+                                    <field name="bucket_date"/>
+                                    <field name="zone_name"/>
+                                    <field name="target_amount" sum="Total Target"/>
+                                    <field name="achievement_amount" sum="Total Achievement"/>
+                                    <field name="variance" sum="Variance"/>
+                                    <field name="achievement_amount"
+                                           widget="progressbar"
+                                           options="{'current_value': 'achievement_amount', 'max_value': 'target_amount', 'editable': false}"
+                                           string="Progress"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- RESULT LINE VIEWS                                            -->
+    <!-- ============================================================ -->
+    <record id="view_achievement_dashboard_line_tree" model="ir.ui.view">
+        <field name="name">sales.zone.achievement.dashboard.line.tree</field>
+        <field name="model">sales.zone.achievement.dashboard.line</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="bucket_label"/>
+                <field name="bucket_date"/>
+                <field name="zone_name"/>
+                <field name="target_amount" sum="Total Target"/>
+                <field name="achievement_amount" sum="Total Achievement"/>
+                <field name="variance" sum="Variance"/>
+                <field name="achievement_amount"
+                       widget="progressbar"
+                       options="{'current_value': 'achievement_amount', 'max_value': 'target_amount', 'editable': false}"
+                       string="Progress"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_achievement_dashboard_line_graph" model="ir.ui.view">
+        <field name="name">sales.zone.achievement.dashboard.line.graph</field>
+        <field name="model">sales.zone.achievement.dashboard.line</field>
+        <field name="arch" type="xml">
+            <graph string="Target vs Achievement" type="bar">
+                <field name="bucket_label"/>
+                <field name="zone_name" type="row"/>
+                <field name="target_amount" type="measure"/>
+                <field name="achievement_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_achievement_dashboard_line_pivot" model="ir.ui.view">
+        <field name="name">sales.zone.achievement.dashboard.line.pivot</field>
+        <field name="model">sales.zone.achievement.dashboard.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Target vs Achievement">
+                <field name="bucket_label" type="col"/>
+                <field name="zone_name" type="row"/>
+                <field name="target_amount" type="measure"/>
+                <field name="achievement_amount" type="measure"/>
+                <field name="variance" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- ACTION                                                       -->
+    <!-- ============================================================ -->
+    <record id="action_achievement_dashboard_wizard" model="ir.actions.act_window">
+        <field name="name">Achievement Dashboard</field>
+        <field name="res_model">sales.zone.achievement.dashboard.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

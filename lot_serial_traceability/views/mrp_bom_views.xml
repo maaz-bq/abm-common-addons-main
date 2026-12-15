@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_bom_form_view_traceability" model="ir.ui.view">
+        <field name="name">mrp.bom.form.traceability</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="body_component_id" options="{'no_create': True}" attrs="{'invisible': [('type', '!=', 'normal')]}"/>
+            </xpath>
+            <xpath expr="//field[@name='bom_line_ids']/tree/field[@name='product_id']" position="after">
+                <field name="requires_serial_lot" string="Requires Serial/Lot"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

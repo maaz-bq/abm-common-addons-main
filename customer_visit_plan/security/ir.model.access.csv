@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_customer_visit_plan_user,customer.visit.plan.user,customer_visit_plan.model_customer_visit_plan,base.group_user,1,1,1,1
+access_customer_visit_plan_line_user,customer.visit.plan.line.user,customer_visit_plan.model_customer_visit_plan_line,base.group_user,1,1,1,1
+access_customer_visit_plan_day_user,customer.visit.plan.day.user,customer_visit_plan.model_customer_visit_plan_day,base.group_user,1,1,1,1
+access_customer_visit_plan_day_line_user,customer.visit.plan.day.line.user,customer_visit_plan.model_customer_visit_plan_day_line,base.group_user,1,1,1,1
+access_customer_visit_plan_day_line_add_wizard_user,customer.visit.plan.day.line.add.wizard.user,customer_visit_plan.model_customer_visit_plan_day_line_add_wizard,base.group_user,1,1,1,1
+access_customer_visit_plan_current_location_map_wizard_user,customer.visit.plan.current.location.map.wizard.user,customer_visit_plan.model_customer_visit_plan_current_location_map_wizard,base.group_user,1,1,1,1
+access_customer_visit_plan_employee_points_map_wizard_user,customer.visit.plan.employee.points.map.wizard.user,customer_visit_plan.model_customer_visit_plan_employee_points_map_wizard,base.group_user,1,1,1,1

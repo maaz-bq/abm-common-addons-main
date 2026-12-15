@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+	<data>
+        <report id="stock_requisition_report_id"
+				string="Print Material Requisition"
+				model="requisition.requisition"
+				report_type="qweb-html"
+				file="requisition_management.stock_requisition_report_view"
+				name="requisition_management.stock_requisition_report_view"
+                print_report_name="object.name"/>
+
+		<template id="stock_requisition_report_view">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            th, tr, td{
+                                background: white !important;
+                            }
+                        </style>
+                        <div class="oe_structure"/>
+                        <div>
+                            <h3 class="text-center head_font_color">
+                                <strong>Material Requisition- <span t-field="o.name"/></strong>
+                            </h3>
+                        </div>
+                        <table style="border-collapse: collapse;width: 100%;" class="table table-condensed">
+                            <tbody class="consumed_tbody">
+                                <tr>
+                                    <td>
+                                        <strong>Created By</strong>
+                                    </td>
+                                    <td colspan="2"><span t-field="o.user_id"/></td>
+                                    <td>
+                                        <strong>Operation Types</strong>
+                                    </td>
+                                    <td colspan="2"><span t-field="o.operation_types"/></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Source Location</strong>
+                                    </td>
+                                    <td colspan="2">
+                                        <span t-field="o.source_location"/>
+                                    </td>
+                                    <td>
+                                        <strong>Destination Location</strong>
+                                    </td>
+                                    <td colspan="2">
+                                        <span t-field="o.destination_location"/>
+                                    </td>
+                                </tr>
+                                <t t-if="o.transfer_id">
+                                    <tr>
+                                        <td>
+                                            <strong>Created Date</strong>
+                                        </td>
+                                        <td colspan="2"><span t-field="o.created_date"/></td>
+                                        <td>
+                                            <strong>Internal Transfer</strong>
+                                        </td>
+                                        <td colspan="2"><span t-field="o.transfer_id"/></td>
+                                    </tr>
+                                </t>
+                                <t t-else="">
+                                    <tr>
+                                         <td>
+                                            <strong>Created Date</strong>
+                                        </td>
+                                        <td colspan="2"><span t-field="o.created_date"/></td>
+                                         <td>
+                                            <strong>Project Name</strong>
+                                        </td>
+                                        <td colspan="2"><span t-field="o.project_name"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <br/>
+                        <br/>
+                        <table style="border-collapse: collapse;width: 100%; margin-bottom: 2em;" class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-center bg_color font_color">S/N</th>
+                                    <th class="text-center bg_color font_color">Product Name</th>
+                                    <th class="text-center bg_color font_color">Demand Date</th>
+                                    <th class="text-center bg_color font_color">Demand User</th>
+                                    <th class="text-center bg_color font_color">Demand Quantity</th>
+                                    <th class="text-center bg_color font_color">Demand Remarks</th>
+                                    <th class="text-center bg_color font_color">Issued Quantity</th>
+                                    <th class="text-center bg_color font_color">Issued Date</th>
+                                </tr>
+                            </thead>
+                            <tbody class="consumed_tbody">
+                                <t t-set="line_no" t-value="1"/>
+                                <t t-foreach="o.requisition_line_ids" t-as="line">
+                                    <tr>
+                                        <td class="text-center">
+                                            <span t-esc="line_no"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="line.product_id"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-field="line.demand_date"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-field="line.user_id"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-field="line.demand_qty"/> <span t-field="line.product_uom"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-field="line.remarks"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-field="line.issued_qty"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-field="line.issued_date"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="line_no" t-value="line_no+1"/>
+                                </t>
+                                <tr style="border: 1px solid black;">
+                                    <td colspan="4" class="text-right"><strong>TOTAL</strong></td>
+                                    <td class="text-right">
+                                        <strong> <t t-esc="'{0:,.2f}'.format(sum(l.demand_qty for l in o.requisition_line_ids))"/></strong>
+                                    </td>
+                                    <td></td>
+                                    <td class="text-right">
+                                        <strong> <t t-esc="'{0:,.2f}'.format(sum(l.issued_qty for l in o.requisition_line_ids))"/></strong>
+                                    </td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <br/><br/>
+                        <t t-if="o.remarks">
+                            <div>
+                                <h5>Remarks</h5>
+                                <span t-field="o.remarks"/>
+                            </div>
+                        </t>
+                        <div class="row" style="margin: 6em auto 0 auto !important;">
+                            <div class="col-3 text-center">
+                                <div>
+                                    <p style="padding-top: 120px;text-align:center;text-decoration: overline; margin-bottom:0 !important;"><strong>Prepared by</strong></p>
+                                </div>
+                                <div>
+                                    <span t-field="o.user_id"/>
+                                </div>
+                            </div>
+                            <div class="col-3 text-center">
+                                <div>
+                                    <p style="padding-top: 120px;text-align:center;text-decoration: overline;"><strong>Approved by</strong></p>
+                                </div>
+                            </div>
+                            <div class="col-3 text-center">
+                                <div>
+                                    <p style="padding-top: 120px;text-align:center;text-decoration: overline;"><strong>Purchase Dept.</strong></p>
+                                </div>
+                            </div>
+                            <div class="col-3 text-center">
+                                <div>
+                                    <p style="padding-top: 120px;text-align:center;text-decoration: overline;"><strong>Board of Director</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+                </t>
+            </t>
+		</template>
+
+        <!-- print button-->
+        <report id="stock_requisition_report_print"
+				string="Print Material Requisition"
+				model="requisition.requisition"
+				report_type="qweb-html"
+				menu="False"
+				file="requisition_management.stock_requisition_report_print_view"
+				name="requisition_management.stock_requisition_report_print_view"
+                print_report_name="object.name"/>
+
+		<template id="stock_requisition_report_print_view">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            th, tr, td{
+                                background: white !important;
+                            }
+                        </style>
+                        <div class="oe_structure"/>
+                        <t t-foreach="request.env['requisition.requisition'].search([('id', '=', id)])" t-as="o">
+<!--                            <t t-esc="obj.client_note_id.name"/>-->
+                        <div>
+                            <h3 class="text-center head_font_color">
+                                <strong>Material Requisition- <span t-esc="o.name"/></strong>
+                            </h3>
+                        </div>
+                        <table style="border-collapse: collapse;width: 100%;" class="table table-condensed">
+                            <tbody class="consumed_tbody">
+                                <tr>
+                                    <td>
+                                        <strong>Created By</strong>
+                                    </td>
+                                    <td colspan="2"><span t-esc="o.user_id.name"/></td>
+                                    <td>
+                                        <strong>Operation Types</strong>
+                                    </td>
+                                    <td colspan="2"><span t-esc="o.operation_types.name"/></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Source Location</strong>
+                                    </td>
+                                    <td colspan="2">
+                                        <span t-esc="o.source_location.name"/>
+                                    </td>
+                                    <td>
+                                        <strong>Destination Location</strong>
+                                    </td>
+                                    <td colspan="2">
+                                        <span t-esc="o.destination_location.name"/>
+                                    </td>
+                                </tr>
+                                <t t-if="o.transfer_id">
+                                    <tr>
+                                        <td>
+                                            <strong>Created Date</strong>
+                                        </td>
+                                        <td colspan="2"><span t-esc="o.created_date"/></td>
+                                        <td>
+                                            <strong>Internal Transfer</strong>
+                                        </td>
+                                        <td colspan="2"><span t-esc="o.transfer_id.name"/></td>
+                                    </tr>
+                                </t>
+                                <t t-else="">
+                                    <tr>
+                                         <td>
+                                            <strong>Created Date</strong>
+                                        </td>
+                                        <td colspan="2"><span t-esc="o.created_date"/></td>
+                                         <td>
+                                            <strong>Project Name</strong>
+                                        </td>
+                                        <td colspan="2"><span t-esc="o.project_name"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <br/>
+                        <br/>
+                        <table style="border-collapse: collapse;width: 100%; margin-bottom: 2em;" class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-center bg_color font_color">S/N</th>
+                                    <th class="text-center bg_color font_color">Product Name</th>
+                                    <th class="text-center bg_color font_color">Demand Date</th>
+                                    <th class="text-center bg_color font_color">Demand User</th>
+                                    <th class="text-center bg_color font_color">Demand Quantity</th>
+                                    <th class="text-center bg_color font_color">Demand Remarks</th>
+                                    <th class="text-center bg_color font_color">Issued Quantity</th>
+                                    <th class="text-center bg_color font_color">Issued Date</th>
+                                </tr>
+                            </thead>
+                            <tbody class="consumed_tbody">
+                                <t t-set="line_no" t-value="1"/>
+                                <t t-foreach="o.requisition_line_ids" t-as="line">
+                                    <tr>
+                                        <td class="text-center">
+                                            <span t-esc="line_no"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.product_id.name"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="line.demand_date"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="line.user_id.name"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="line.demand_qty"/> <span t-esc="line.product_uom.name"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="line.remarks"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="line.issued_qty"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="line.issued_date"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="line_no" t-value="line_no+1"/>
+                                </t>
+                                <tr style="border: 1px solid black;">
+                                    <td colspan="4" class="text-right"><strong>TOTAL</strong></td>
+                                    <td class="text-right">
+                                        <strong> <t t-esc="'{0:,.2f}'.format(sum(l.demand_qty for l in o.requisition_line_ids))"/></strong>
+                                    </td>
+                                    <td></td>
+                                    <td class="text-right">
+                                        <strong> <t t-esc="'{0:,.2f}'.format(sum(l.issued_qty for l in o.requisition_line_ids))"/></strong>
+                                    </td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <t t-if="o.remarks">
+                            <div>
+                                <h5>Remarks</h5>
+                                <span t-field="o.remarks"/>
+                            </div>
+                        </t>
+                        <div class="row" style="margin: 6em auto 0 auto !important;">
+                            <div class="col-3 text-center">
+                                <div>
+                                    <p style="padding-top: 120px;text-align:center;text-decoration: overline; margin-bottom:0 !important;"><strong>Prepared by</strong></p>
+                                </div>
+                                <div>
+                                    <span t-esc="o.user_id.name"/>
+                                </div>
+                            </div>
+                            <div class="col-3 text-center">
+                                <div>
+                                    <p style="padding-top: 120px;text-align:center;text-decoration: overline;"><strong>Approved by</strong></p>
+                                </div>
+                            </div>
+                            <div class="col-3 text-center">
+                                <div>
+                                    <p style="padding-top: 120px;text-align:center;text-decoration: overline;"><strong>Purchase Dept.</strong></p>
+                                </div>
+                            </div>
+                            <div class="col-3 text-center">
+                                <div>
+                                    <p style="padding-top: 120px;text-align:center;text-decoration: overline;"><strong>Board of Director</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                        </t>
+                    </div>
+                </t>
+            </t>
+		</template>
+
+<!--		<template id="stock_requisition_report_template_id">-->
+<!--			<t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="o">-->
+<!--					<t t-call="requisition_management.stock_requisition_report_view"/>-->
+<!--				</t>-->
+<!--			</t>-->
+<!--		</template>-->
+
+	</data>
+</odoo>

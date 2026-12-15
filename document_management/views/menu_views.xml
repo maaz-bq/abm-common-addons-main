@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Root menu -->
+    <menuitem name="Document Management" id="menu_document_root" sequence="56" web_icon="document_management,static/description/icon.png"/>
+
+</odoo>

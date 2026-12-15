@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="consolidated_service_report_pdf">
+        
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style type="text/css">
+                        table {
+                            font-family: arial, sans-serif;
+                            border-collapse: collapse;
+                            width: 100%;
+                        }
+
+                        td, th {
+                            border: 1px solid #dddddd;
+                            padding: 5px;
+                        }
+
+                        th{
+                            background: #90ee90;
+                            text-align: center;
+                        }
+
+                        tr:nth-child(even) {
+                            background-color: #dddddd;
+                        }
+
+                        h2 {
+                            color:green;
+                            text-align:center !important;
+                        }
+
+                    </style>
+                    <div class="oe_structure"/>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2>Statement of Consolidated Service: <t t-esc="rating"/> (From: <t t-esc="from_date"/> To: <t t-esc="to_date"/>)</h2>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="align-middle">Sl.</th>
+                                    <th class="align-middle"><strong>Technician Name</strong></th>
+                                    <!--<th><strong>Service Zone </strong></th>-->
+                                    <th class="align-middle"><strong>No. of Assigned Service</strong></th>
+                                    <th class="align-middle"><strong>No. of Provided Service</strong></th>
+                                    <th class="align-middle"><strong>Installation</strong></th>
+                                    <th class="align-middle"><strong>Free </strong></th>
+                                    <th class="align-middle"><strong>Paid </strong></th>
+                                    <th class="align-middle"><strong>Out (BDT) </strong></th>
+                                    <th class="align-middle"><strong>Return (BDT) </strong></th>
+                                    <th class="align-middle"><strong>Discount (BDT) </strong></th>
+                                    <th class="align-middle"><strong>Rescheduled </strong></th>
+                                    <th class="align-middle"><strong>Actual Sales (BDT) </strong></th>
+                                    <th class="align-middle"><strong>Feedback: Satisfied </strong></th>
+                                    <th class="align-middle"><strong>Feedback: Moderate </strong></th>
+                                    <th class="align-middle"><strong>Feedback: Poor </strong></th>
+                                    
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-set="total_provided_service" t-value="0"/>
+                                <t t-foreach="ss" t-as="o">
+                                    <tr>
+                                        <td class="text-center">
+                                            <t t-esc="sl_no" />
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['technician_name']"/>
+                                        </td>
+                                        <!--
+                                        <td>
+
+                                            <t t-esc="o['zone']"/>
+                                        </td>
+                                        -->
+                                        <td class="text-center">
+                                            <t t-esc="o['no_of_assigned_service']"/>
+                                        </td>
+                                        
+                                        <td class="text-center">
+                                            <t t-esc="o['no_of_provided_service']"/>
+                                            <t t-set="total_provided_service" t-value="total_provided_service + o['no_of_provided_service']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['total_install']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['free']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['paid']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['total_out']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['total_return']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['total_discount']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['no_of_rescheduled_service']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['actual_sale']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['three_stars_no']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['two_stars_no']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['one_stars_no']"/>
+                                        </td>
+                                        <t t-set="sl_no" t-value="sl_no+1"/>
+                                    </tr>
+                                </t>
+                                <tr>
+                                    <td colspan="2" class="text-right">
+                                        <strong>Grand Total:</strong>
+                                    </td>
+                                    <td class="text-center"><t t-esc="gtotal_assigned_service" /></td>
+                                    <td class="text-center"><t t-esc="total_provided_service" /></td>
+                                    <td class="text-center"><t t-esc="gtotal_install" /></td>
+                                    <td class="text-center"><t t-esc="gtotal_free" /></td>
+                                    <td class="text-center"><t t-esc="gtotal_paid" /></td>
+                                    <td class="text-center"><t t-esc="gtotal_out" /></td>
+                                    <td class="text-center"><t t-esc="gtotal_return" /></td>
+                                    <td class="text-center"><t t-esc="gtotal_discount" /></td>
+                                    <td class="text-center"><t t-esc="gtotal_rescheduled" /></td>
+                                    <td class="text-center"><t t-esc="gtotal_actual_sale" /></td>
+                                    <td class="text-center"><t t-esc="gtotal_satisfied" /></td>
+                                    <td class="text-center"><t t-esc="gtotal_modarate" /></td>
+                                    <td class="text-center"><t t-esc="gtotal_poor" /></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="consolidated_service_report_view">
+
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style type="text/css">
+                        table {
+                            font-family: arial, sans-serif;
+                            border-collapse: collapse;
+                            width: 100%;
+                        }
+
+                        td, th {
+                            border: 1px solid #dddddd;
+                            padding: 5px;
+                        }
+
+                        th{
+                            background: #90ee90;
+                            text-align: center;
+                        }
+
+                        tr:nth-child(even) {
+                            background-color: #dddddd;
+                        }
+
+                        h2 {
+                            color:green;
+                            text-align:center !important;
+                        }
+
+                    </style>
+                    <div class="oe_structure"/>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2>Statement of Consolidated Service: (From: <t t-esc="form['from_date']"/> To: <t t-esc="form['to_date']"/>)</h2>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle">Sl.</th>
+                                    <th class="text-left align-middle"><strong>Technician Name</strong></th>
+                                    <th class="text-center align-middle"><strong>No. of Assigned Service</strong></th>
+                                    <th class="text-center align-middle"><strong>No. of Provided Service</strong></th>
+                                    <th class="text-center align-middle"><strong>Free Installation</strong></th>
+                                    <th class="text-center align-middle"><strong>Paid Installation</strong></th>
+                                    <th class="text-center align-middle"><strong>Free Service</strong></th>
+                                    <th class="text-center align-middle"><strong>Paid Service</strong></th>
+                                    <th class="text-right align-middle"><strong>Out (BDT)</strong></th>
+                                    <th class="text-right align-middle"><strong>Return (BDT)</strong></th>
+                                    <th class="text-right align-middle"><strong>Discount (BDT)</strong></th>
+                                    <th class="text-center align-middle"><strong>Rescheduled</strong></th>
+                                    <th class="text-right align-middle"><strong>Actual Sales (BDT)</strong></th>
+                                    <th class="text-center align-middle"><strong>Feedback: Satisfied</strong></th>
+                                    <th class="text-center align-middle"><strong>Feedback: Moderate</strong></th>
+                                    <th class="text-center align-middle"><strong>Feedback: Poor</strong></th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-set="total_assigned_service" t-value="0"/>
+                                <t t-set="total_service_count" t-value="0"/>
+                                <t t-set="total_free_inst" t-value="0"/>
+                                <t t-set="total_paid_inst" t-value="0"/>
+                                <t t-set="total_free_serv" t-value="0"/>
+                                <t t-set="total_paid_serv" t-value="0"/>
+                                <t t-set="total_reschedule_count" t-value="0"/>
+                                <t t-set="total_out_amt" t-value="0"/>
+                                <t t-set="total_actual_amt" t-value="0"/>
+                                <t t-set="total_return_amt" t-value="0"/>
+                                <t t-set="total_discount_amt" t-value="0"/>
+                                <t t-set="total_fb_satisfy" t-value="0"/>
+                                <t t-set="total_fb_mod" t-value="0"/>
+                                <t t-set="total_fb_poor" t-value="0"/>
+                                <t t-foreach="csr" t-as="o">
+                                    <tr>
+                                        <td class="text-center align-middle">
+                                            <t t-esc="sl_no" />
+                                        </td>
+                                        <td class="text-left align-middle text-nowrap">
+                                            <t t-esc="o['technician_name']"/>
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <t t-esc="o['assigned_service']"/>
+                                            <t t-set="total_assigned_service" t-value="total_assigned_service + o['assigned_service']"/>
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <t t-esc="o['service_count']"/>
+                                            <t t-set="total_service_count" t-value="total_service_count + o['service_count']"/>
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <t t-esc="o['free_inst']"/>
+                                            <t t-set="total_free_inst" t-value="total_free_inst + o['free_inst']"/>
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <t t-esc="o['paid_inst']"/>
+                                            <t t-set="total_paid_inst" t-value="total_paid_inst + o['paid_inst']"/>
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <t t-esc="o['free_serv']"/>
+                                            <t t-set="total_free_serv" t-value="total_free_serv + o['free_serv']"/>
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <t t-esc="o['paid_serv']"/>
+                                            <t t-set="total_paid_serv" t-value="total_paid_serv + o['paid_serv']"/>
+                                        </td>
+                                        <td class="text-right align-middle">
+                                            <t t-esc="'{0:,.2f}'.format(o['out_amt'])"/>
+                                            <t t-set="total_out_amt" t-value="total_out_amt + o['out_amt']"/>
+                                        </td>
+                                        <td class="text-right align-middle">
+                                            <t t-esc="'{0:,.2f}'.format(o['return_amt'])"/>
+                                            <t t-set="total_return_amt" t-value="total_return_amt + o['return_amt']"/>
+                                        </td>
+                                        <td class="text-right align-middle">
+                                            <t t-esc="'{0:,.2f}'.format(o['discount_amt'])"/>
+                                            <t t-set="total_discount_amt" t-value="total_discount_amt + o['discount_amt']"/>
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <t t-esc="o['reschedule_count']"/>
+                                            <t t-set="total_reschedule_count" t-value="total_reschedule_count + o['reschedule_count']"/>
+                                        </td>
+                                        <td class="text-right align-middle">
+                                            <t t-esc="'{0:,.2f}'.format(o['actual_amt'])"/>
+                                            <t t-set="total_actual_amt" t-value="total_actual_amt + o['actual_amt']"/>
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <t t-esc="o['fb_satisfy']"/>
+                                            <t t-set="total_fb_satisfy" t-value="total_fb_satisfy + o['fb_satisfy']"/>
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <t t-esc="o['fb_mod']"/>
+                                            <t t-set="total_fb_mod" t-value="total_fb_mod + o['fb_mod']"/>
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <t t-esc="o['fb_poor']"/>
+                                            <t t-set="total_fb_poor" t-value="total_fb_poor + o['fb_poor']"/>
+                                        </td>
+                                        <t t-set="sl_no" t-value="sl_no+1"/>
+                                    </tr>
+                                </t>
+                                <tr>
+                                    <td colspan="2" class="text-right">
+                                        <strong>Grand Total:</strong>
+                                    </td>
+                                    <td class="text-center align-middle"><t t-esc="total_assigned_service"/></td>
+                                    <td class="text-center align-middle"><t t-esc="total_service_count"/></td>
+                                    <td class="text-center align-middle"><t t-esc="total_free_inst"/></td>
+                                    <td class="text-center align-middle"><t t-esc="total_paid_inst"/></td>
+                                    <td class="text-center align-middle"><t t-esc="total_free_serv"/></td>
+                                    <td class="text-center align-middle"><t t-esc="total_paid_serv"/></td>
+                                    <td class="text-right align-middle"><t t-esc="'{0:,.2f}'.format(total_out_amt)"/></td>
+                                    <td class="text-right align-middle"><t t-esc="'{0:,.2f}'.format(total_return_amt)"/></td>
+                                    <td class="text-right align-middle"><t t-esc="'{0:,.2f}'.format(total_discount_amt)"/></td>
+                                    <td class="text-center align-middle"><t t-esc="total_reschedule_count"/></td>
+                                    <td class="text-right align-middle"><t t-esc="'{0:,.2f}'.format(total_actual_amt)"/></td>
+                                    <td class="text-center align-middle"><t t-esc="total_fb_satisfy"/></td>
+                                    <td class="text-center align-middle"><t t-esc="total_fb_mod"/></td>
+                                    <td class="text-center align-middle"><t t-esc="total_fb_poor"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

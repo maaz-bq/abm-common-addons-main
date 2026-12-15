@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <function model="flagship.shop" name="purge_aborted_flagship_scan_metadata"/>
+    </data>
+</odoo>

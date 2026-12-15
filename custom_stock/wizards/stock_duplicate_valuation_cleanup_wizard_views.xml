@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stock_duplicate_valuation_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">stock.duplicate.valuation.cleanup.wizard.form</field>
+        <field name="model">stock.duplicate.valuation.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Duplicate stock valuation cleanup">
+                <group attrs="{'invisible': [('state', '=', 'done')]}">
+                    <group>
+                        <field name="state" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group attrs="{'invisible': [('state', '=', 'draft')]}">
+                        <field name="line_count"/>
+                        <field name="total_duplicate_amount"/>
+                    </group>
+                </group>
+                <group attrs="{'invisible': [('result_message', '=', False)]}">
+                    <field name="result_message" nolabel="1"/>
+                </group>
+                <notebook attrs="{'invisible': [('state', '!=', 'preview')]}">
+                    <page string="Journal entries to cancel">
+                        <field name="line_ids" nolabel="1">
+                            <tree create="0" delete="0" edit="0">
+                                <field name="picking_name"/>
+                                <field name="product_id"/>
+                                <field name="keep_move_name"/>
+                                <field name="remove_move_name"/>
+                                <field name="duplicate_amount"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+                <footer attrs="{'invisible': [('state', '=', 'done')]}">
+                    <button name="action_preview" string="Preview" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '=', 'preview')]}"/>
+                    <button name="action_export_csv" string="Download CSV" type="object"
+                            class="btn-secondary"
+                            attrs="{'invisible': [('state', '!=', 'preview')]}"/>
+                    <button name="action_cleanup" string="Approve cleanup" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'preview')]}"
+                            confirm="This will reset duplicate stock journals to draft and set them to Cancelled. Entries are not deleted. Continue?"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+                <footer attrs="{'invisible': [('state', '!=', 'done')]}">
+                    <button string="Close" class="btn-primary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stock_duplicate_valuation_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Duplicate stock valuation cleanup</field>
+        <field name="res_model">stock.duplicate.valuation.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_stock_duplicate_valuation_cleanup"
+              name="Duplicate valuation cleanup"
+              parent="stock.menu_stock_warehouse_mgmt"
+              action="action_stock_duplicate_valuation_cleanup_wizard"
+              groups="stock.group_stock_manager"
+              sequence="95"/>
+</odoo>

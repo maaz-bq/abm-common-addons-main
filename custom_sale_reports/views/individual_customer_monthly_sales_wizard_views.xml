@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="individual_customer_monthly_sales_wizard_form" model="ir.ui.view">
+            <field name="name">individual.customer.monthly.sales.wizard.form</field>
+            <field name="model">individual.customer.monthly.sales.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Individual Customer Sales for Each Month">
+                    <group>
+                        <group string="Filters">
+                            <field name="year"/>
+                            <field name="partner_type"/>
+                            <field name="partner_id"
+                                   options="{'no_open': True, 'no_create': True, 'no_create_edit': True, 'no_quick_create': True}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="download_excel" string="Download (Excel)" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="individual_customer_monthly_sales_wizard_action" model="ir.actions.act_window">
+            <field name="name">Individual Customer Sales for Each Month</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">individual.customer.monthly.sales.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="individual_customer_monthly_sales_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_individual_customer_monthly_sales_report"
+                  name="Individual Customer Sales for Each Month"
+                  sequence="28"
+                  action="individual_customer_monthly_sales_wizard_action"
+                  parent="sale.menu_sale_report"/>
+
+        <menuitem id="menu_individual_customer_monthly_sales_report_acc"
+                  name="Individual Customer Sales for Each Month"
+                  sequence="28"
+                  action="individual_customer_monthly_sales_wizard_action"
+                  parent="custom_common_settings.submenu_sales_reporting"
+                  groups="account.group_account_manager"/>
+    </data>
+</odoo>

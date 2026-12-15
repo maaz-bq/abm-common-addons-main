@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_partner_form_vat_sync_ok" model="ir.ui.view">
+        <field name="name">res.partner.form.vat.sync.ok</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales_purchases']//group[@name='sale']" position="inside">
+                <field name="customer_sync_ok" readonly="1"
+                        groups="vat_management.group_vat_manager"/>
+            </xpath>
+            <xpath expr="//page[@name='sales_purchases']//group[@name='purchase']" position="inside">
+                <field name="supplier_sync_ok" readonly="1"
+                        groups="vat_management.group_vat_manager"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_res_partner_filter_vat_sync_ok" model="ir.ui.view">
+        <field name="name">res.partner.search.vat.sync.ok</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='group_by']" position="before">
+                <separator/>
+                <filter string="VAT Customer Sync OK" name="vat_customer_sync_ok"
+                        domain="[('customer_sync_ok', '=', True)]"
+                        groups="vat_management.group_vat_manager"/>
+                <filter string="VAT Supplier Sync OK" name="vat_supplier_sync_ok"
+                        domain="[('supplier_sync_ok', '=', True)]"
+                        groups="vat_management.group_vat_manager"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_vat_reset_customer_sync_ok" model="ir.actions.server">
+        <field name="name">Reset VAT Customer Sync OK</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_open_vat_reset_customer_sync_ok()</field>
+    </record>
+
+    <record id="action_vat_reset_supplier_sync_ok" model="ir.actions.server">
+        <field name="name">Reset VAT Supplier Sync OK</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_open_vat_reset_supplier_sync_ok()</field>
+    </record>
+
+    <record id="action_vat_backfill_customer_sync_ok" model="ir.actions.server">
+        <field name="name">Backfill VAT Customer Sync OK</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = env['res.partner'].action_vat_backfill_customer_sync_ok()</field>
+    </record>
+
+    <record id="action_vat_backfill_supplier_sync_ok" model="ir.actions.server">
+        <field name="name">Backfill VAT Supplier Sync OK</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = env['res.partner'].action_vat_backfill_supplier_sync_ok()</field>
+    </record>
+
+    <menuitem id="menu_vat_backfill_customer_sync_ok"
+              name="Backfill Customer Sync OK"
+              parent="menu_vat_management_configuration"
+              action="action_vat_backfill_customer_sync_ok"
+              groups="vat_management.group_vat_manager"
+              sequence="40"/>
+    <menuitem id="menu_vat_backfill_supplier_sync_ok"
+              name="Backfill Supplier Sync OK"
+              parent="menu_vat_management_configuration"
+              action="action_vat_backfill_supplier_sync_ok"
+              groups="vat_management.group_vat_manager"
+              sequence="41"/>
+    <menuitem id="menu_vat_backfill_sale_sync_ok"
+              name="Backfill Sale Sync OK"
+              parent="menu_vat_management_configuration"
+              action="action_vat_backfill_sale_sync_ok"
+              groups="vat_management.group_vat_manager"
+              sequence="42"/>
+    <menuitem id="menu_vat_backfill_picking_sent"
+              name="Backfill Delivery VAT API Sent"
+              parent="menu_vat_management_configuration"
+              action="action_vat_backfill_picking_vat_api_sent"
+              groups="vat_management.group_vat_manager"
+              sequence="43"/>
+
+    <record id="action_vat_backfill_sale_sent_prices" model="ir.actions.server">
+        <field name="name">Backfill Sale Sent Prices</field>
+        <field name="model_id" ref="model_vat_sync_state"/>
+        <field name="groups_id" eval="[(4, ref('vat_management.group_vat_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = env['vat.sync.state'].action_backfill_sale_sent_prices()</field>
+    </record>
+    <menuitem id="menu_vat_backfill_sale_sent_prices"
+              name="Backfill Sale Sent Prices"
+              parent="menu_vat_management_configuration"
+              action="action_vat_backfill_sale_sent_prices"
+              groups="vat_management.group_vat_manager"
+              sequence="44"/>
+</odoo>

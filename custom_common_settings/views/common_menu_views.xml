@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.menu" id="crm.crm_menu_root">
+        <field name="sequence" eval="70" />
+<!--        <field name="groups" eval="[(4, ref('custom_crm_common.group_crm_user')), (4, ref('sales_team.group_sale_salesman'))]"/>-->
+    </record>
+
+    <record model="ir.ui.menu" id="crm.crm_menu_sales">
+        <field name="groups_id" eval="[(6,0,[ref('custom_crm_common.group_crm_user')]), (4,ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+
+    <record model="ir.ui.menu" id="crm.menu_crm_opportunities">
+        <field name="groups_id" eval="[(6,0,[ref('custom_crm_common.group_crm_user')]), (4,ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+
+    <record model="ir.ui.menu" id="sale_crm.sale_order_menu_quotations_crm">
+        <field name="groups_id" eval="[(6,0,[ref('custom_crm_common.group_crm_gm')]), (4,ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+
+    <record model="ir.ui.menu" id="crm.res_partner_menu_customer">
+        <field name="groups_id" eval="[(6,0,[ref('custom_crm_common.group_crm_gm')]), (4,ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+
+    <!--======menu access=======-->
+    <record model="ir.ui.menu" id="base.menu_administration">
+        <field name="groups_id" eval="[(6,0,[ref('base.group_system'),ref('custom_common_settings.group_settings_root_menu')])]"/>
+    </record>
+
+</odoo>

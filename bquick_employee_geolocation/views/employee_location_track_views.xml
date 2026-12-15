@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bquick_employee_location_track_tree" model="ir.ui.view">
+        <field name="name">bquick.employee.location.track.tree</field>
+        <field name="model">bquick.employee.location.track</field>
+        <field name="arch" type="xml">
+            <tree string="Employee Location Tracks"
+                  default_order="record_time desc"
+                  create="false"
+                  edit="false"
+                  delete="false">
+                <field name="record_time"/>
+                <field name="employee_id"/>
+                <field name="partner_id"/>
+                <field name="department_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="latitude"/>
+                <field name="longitude"/>
+                <field name="accuracy_m"/>
+                <field name="location_text"/>
+                <field name="geocode_state"/>
+                <field name="source"/>
+                <field name="received_at"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bquick_employee_location_track_form" model="ir.ui.view">
+        <field name="name">bquick.employee.location.track.form</field>
+        <field name="model">bquick.employee.location.track</field>
+        <field name="arch" type="xml">
+            <form string="Employee Location Track"
+                  create="false"
+                  edit="false"
+                  delete="false"
+                  duplicate="false">
+                <sheet>
+                    <group>
+                        <group string="When">
+                            <field name="record_time"/>
+                            <field name="received_at"/>
+                            <field name="source"/>
+                        </group>
+                        <group string="Who">
+                            <field name="employee_id"/>
+                            <field name="partner_id"/>
+                            <field name="department_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Position">
+                        <group>
+                            <field name="latitude"/>
+                            <field name="longitude"/>
+                            <field name="accuracy_m"/>
+                        </group>
+                        <group>
+                            <field name="location_text"/>
+                            <field name="geocode_state"/>
+                            <field name="geocode_error"/>
+                            <field name="geocode_last_attempt"/>
+                            <field name="notes"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bquick_employee_location_track_search" model="ir.ui.view">
+        <field name="name">bquick.employee.location.track.search</field>
+        <field name="model">bquick.employee.location.track</field>
+        <field name="arch" type="xml">
+            <search string="Employee Location Tracks">
+                <field name="employee_id"/>
+                <field name="partner_id"/>
+                <field name="location_text"/>
+                <field name="notes"/>
+                <field name="source"/>
+                <filter string="Geocode pending" name="geocode_pending" domain="[('geocode_state', '=', 'pending')]"/>
+                <filter string="Geocode failed" name="geocode_failed" domain="[('geocode_state', '=', 'failed')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Employee" name="group_employee" context="{'group_by': 'employee_id'}"/>
+                    <filter string="Source" name="group_source" context="{'group_by': 'source'}"/>
+                    <filter string="Day" name="group_day" context="{'group_by': 'record_time:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_bquick_employee_location_track" model="ir.actions.act_window">
+        <field name="name">Employee Location Tracks</field>
+        <field name="res_model">bquick.employee.location.track</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_bquick_employee_location_track_search"/>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No location samples yet.
+            </p>
+            <p>
+                The app posts to <code>/api/v3/partner/movement</code>
+                (authenticated with <code>email</code> + <code>access_token</code>);
+                rows are created when the app posts; a <code>queue_job</code> on channel <code>cvl</code>
+                reverse-geocodes (Nominatim via <code>bquick.geolocation</code>) and fills address text.
+            </p>
+        </field>
+    </record>
+</odoo>

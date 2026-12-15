@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_customer_visit_plan_root"
+        name="Customer Visit Plan"
+        parent="sale.sale_menu_root"
+        sequence="45"/>
+    <menuitem id="menu_customer_visit_plan_plans"
+        name="Visit Plans"
+        parent="menu_customer_visit_plan_root"
+        action="action_customer_visit_plan"
+        sequence="10"/>
+    <menuitem id="menu_my_daily_visits"
+        name="Daily Visits"
+        parent="menu_customer_visit_plan_root"
+        action="action_my_daily_visits"
+        sequence="20"/>
+    <menuitem id="menu_customer_visit_plan_visit_lines"
+        name="Visit Lines"
+        parent="menu_customer_visit_plan_root"
+        action="action_customer_visit_plan_day_line_readonly"
+        sequence="30"/>
+</odoo>

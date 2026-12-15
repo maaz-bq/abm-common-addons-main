@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="sales_summary_report_wizard_form" model="ir.ui.view">
+            <field name="name">sales.summary.report.wizard.form</field>
+            <field name="model">sales.summary.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Sales Summary Report (MTD &amp; YTD)">
+                    <group>
+                        <group string="Period &amp; order filters">
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="state_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"/>
+                            <field name="zone_level"/>
+                            <field name="country_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   attrs="{'invisible': [('zone_level', '!=', 'country')]}"/>
+                            <field name="cluster_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   attrs="{'invisible': [('zone_level', '!=', 'cluster')]}"/>
+                            <field name="division_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   attrs="{'invisible': [('zone_level', '!=', 'division')]}"/>
+                            <field name="region_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   attrs="{'invisible': [('zone_level', '!=', 'region')]}"/>
+                            <field name="area_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   attrs="{'invisible': [('zone_level', '!=', 'area')]}"/>
+                            <field name="territory_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   attrs="{'invisible': [('zone_level', '!=', 'territory')]}"/>
+                            <field name="thana_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   attrs="{'invisible': [('zone_level', '!=', 'thana')]}"/>
+                            <field name="market_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   attrs="{'invisible': [('zone_level', '!=', 'market')]}"/>
+                            <field name="partner_type"/>
+                            <field name="partner_id"
+                                   options="{'no_open': True, 'no_create': True, 'no_create_edit': True, 'no_quick_create': True}"/>
+                            <field name="crm_team_id"
+                                   options="{'no_open': True, 'no_create': True, 'no_create_edit': True, 'no_quick_create': True}"/>
+                            <field name="salesperson_id"
+                                   options="{'no_open': True, 'no_create': True, 'no_create_edit': True, 'no_quick_create': True}"/>
+                        </group>
+                        <group string="Account mapping (Zone Wise columns)">
+                            <field name="bad_debt_account_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"/>
+                            <field name="sales_discount_account_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"/>
+                            <field name="gift_donation_account_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="download_pdf" string="Download (PDF)" type="object" class="btn-primary"/>
+                        <button name="download_excel" string="Download (Excel)" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="sales_summary_report_wizard_action" model="ir.actions.act_window">
+            <field name="name">Sales Summary Report (MTD &amp; YTD)</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sales.summary.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="sales_summary_report_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_sales_summary_report"
+                  name="Sales Summary Report (MTD &amp; YTD)"
+                  sequence="26"
+                  action="sales_summary_report_wizard_action"
+                  parent="sale.menu_sale_report"/>
+
+        <menuitem id="menu_sales_summary_report_acc"
+                  name="Sales Summary Report (MTD &amp; YTD)"
+                  sequence="26"
+                  action="sales_summary_report_wizard_action"
+                  parent="custom_common_settings.submenu_sales_reporting"
+                  groups="account.group_account_manager"/>
+    </data>
+</odoo>

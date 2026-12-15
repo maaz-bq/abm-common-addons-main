@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="sms_template_payment_submitted" model="sms.template">
+        <field name="name">CPA: Payment Submitted</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="cpa_template_code">payment_submitted</field>
+        <field name="cpa_sms_enabled" eval="True"/>
+        <field name="body">Dear Customer, we have received your payment information of BDT ${object.amount} for ${object.retailer_name or object.partner_id.name}. Your payment is currently awaiting approval.</field>
+    </record>
+
+    <record id="sms_template_payment_approved" model="sms.template">
+        <field name="name">CPA: Payment Approved</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="cpa_template_code">payment_approved</field>
+        <field name="cpa_sms_enabled" eval="True"/>
+        <field name="body">Dear Customer, your payment of BDT ${object.amount} for ${object.retailer_name or object.partner_id.name} has been successfully verified and approved. Your remaining receivable balance is BDT ${object.remaining_balance_after_approval}.</field>
+    </record>
+
+    <record id="sms_template_payment_rejected" model="sms.template">
+        <field name="name">CPA: Payment Rejected</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="cpa_template_code">payment_rejected</field>
+        <field name="cpa_sms_enabled" eval="True"/>
+        <field name="body">Dear Customer, your submitted payment could not be approved. Please contact your Sales Representative or Sales Manager for further assistance.</field>
+    </record>
+</odoo>

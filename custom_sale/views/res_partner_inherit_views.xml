@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_journal_items_buttons" model="ir.ui.view">
+            <field name="name">view.journal.items.buttons</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='website']" position="after">
+                    <field name="payment_method" widget="radio"/>
+                    <field name="credit_amount" attrs="{'invisible': ['|', ('payment_method', '=', 'cash'), ('payment_method', '=', False)],'required': [('payment_method', '=', 'credit')]}"/>
+                    <field name="credit_days" attrs="{'invisible': ['|', ('payment_method', '=', 'cash'), ('payment_method', '=', False)],'required': [('payment_method', '=', 'credit')]}"/>
+                </xpath>
+                <div name="button_box" position="inside">
+                    <button class="oe_stat_button" type="action" name="%(account.action_account_moves_all_tree)d"
+                        icon="fa-history" context="{'default_partner_id': active_id}">
+                        <field string="History" name="journal_items_count" widget="statinfo"/>
+                    </button>
+                    <button class="oe_stat_button" type="action" name="%(custom_sale.action_account_moves_all_tree_inherited_custom_sale)d"
+                        icon="fa-bars" context="{'default_partner_id': active_id}">
+                        <field string="Ledger" name="ledger_count" widget="statinfo"/>
+                    </button>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

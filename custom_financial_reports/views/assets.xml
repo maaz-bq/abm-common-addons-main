@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="generate_profit_loss_btn_render_js" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <script src="/custom_financial_reports/static/src/js/generate_profit_loss_action_call.js" type="text/javascript"/>
+        </xpath>
+    </template>
+</odoo>

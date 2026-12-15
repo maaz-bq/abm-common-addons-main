@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_production_cost_statement_report_wizard_form" model="ir.ui.view">
+            <field name="name">production.cost.statement.report.wizard.form</field>
+            <field name="model">production.cost.statement.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Production Cost Report">
+                    <group>
+                        <group>
+                            <field name="year" required="1"/>
+                        </group>
+                        <group>
+                            <field name="location_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="production_cost_statement_report_pdf" string="Download (PDF)" type="object" class="btn-primary"/>
+                        <!--<button name="production_cost_statement_report_excel" string="Download (Excel)" type="object" class="btn-primary"/>-->
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_production_cost_statement_report_wizard" model="ir.actions.act_window">
+            <field name="name">Statement of Production Cost</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">production.cost.statement.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_production_cost_statement_report_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Production Cost Report Menu: Manufacturing > Reporting > Production Cost Report -->
+        <menuitem id="menu_production_cost_statement_report_wizard"
+              name="Statement of Production Cost"
+              sequence="30"
+              action="action_production_cost_statement_report_wizard"
+              parent="mrp.menu_mrp_reporting"
+        />
+
+        <menuitem id="menu_production_cost_statement_report_wizard_acc"
+              name="Statement of Production Cost"
+              sequence="43"
+              action="action_production_cost_statement_report_wizard"
+              parent="custom_common_settings.submenu_accounting_reporting"
+        />
+
+    </data>
+</odoo>

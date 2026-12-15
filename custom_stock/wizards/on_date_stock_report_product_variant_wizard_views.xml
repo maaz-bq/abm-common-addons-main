@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+        <record id="on_date_stock_report_product_variant_wizard_form" model="ir.ui.view">
+            <field name="name">on.date.stock.report.product.variant.wizard.form</field>
+            <field name="model">on.date.stock.report.product.variant.wizard</field>
+            <field name="arch" type="xml">
+                <form string="On Date Stock Report (PV)">
+                    <group>
+                        <group>
+                            <field name="year" required="1"/>
+                            <field name="month" required="1"/>
+                            <field name="current_stock_history_id" required="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="report_type" widget="radio"/>
+                        </group>
+                        <group>
+                            <field name="location_type" required="1" attrs="{'invisible': [('report_type', '=', '03')]}"/>
+                            <field name="location_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'invisible': [('report_type', '=', '03'), ('location_type', '=', False)]}"/>
+                            <field name="category_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="product_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'invisible': [('report_type', '=', '02')]}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="on_date_stock_report_pdf" string="Download (PDF)" type="object" class="btn-primary"/>
+                        <button name="on_date_stock_report_excel" string="Download (Excel)" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="on_date_stock_report_product_variant_action" model="ir.actions.act_window">
+            <field name="name">On Date Stock Report (PV)</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">on.date.stock.report.product.variant.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="on_date_stock_report_product_variant_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <report id="on_date_stock_report_product_variant"
+                model="on.date.stock.report.product.variant.wizard"
+			    string="On Date Stock Report"
+                name="custom_stock.on_date_stock_report_product_variant_qweb"
+			    file="custom_stock.on_date_stock_report_product_variant_qweb"
+                report_type="qweb-pdf" />
+
+        <menuitem id="menu_on_date_stock_report_product_variant_wizard"
+              name="On Date Stock Report (PV)"
+              sequence="154"
+              action="on_date_stock_report_product_variant_action"
+              parent="stock.menu_warehouse_report"
+        />
+        <menuitem id="menu_on_date_stock_report_product_variant_wizard_acc_module"
+              name="On Date Stock Report (PV)"
+              sequence="2"
+              action="on_date_stock_report_product_variant_action"
+              parent="custom_common_settings.submenu_inventory_reporting"
+        />
+    </data>
+</odoo>

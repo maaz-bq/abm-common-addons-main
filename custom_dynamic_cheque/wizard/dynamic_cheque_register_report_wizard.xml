@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+        <record id="dynamic_cheque_pdf_report_wizard_form" model="ir.ui.view">
+            <field name="name">dynamic.cheque.register.pdf.report.wizard.form</field>
+            <field name="model">dynamic.cheque.register.pdf.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Cheque Report">
+                    <group>
+                        <group>
+                            <field name="issue_from_date" required="1"/>
+                            <field name="issue_to_date" required="1"/>
+                        </group>
+                        <group>
+                            <field name="honour_from_date" attrs="{'required': [('honour_to_date', '!=', False)]}"/>
+                            <field name="honour_to_date" attrs="{'required': [('honour_from_date', '!=', False)]}"/>
+                            <field name="account_no"/>
+                        </group>
+                    </group>
+                     <footer>
+                        <button name="dynamic_pdf_report_pdf" string="Download (PDF)" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                     </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="cheque_pdf_report_action" model="ir.actions.act_window">
+            <field name="name">Dynamic Cheque Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">dynamic.cheque.register.pdf.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="dynamic_cheque_pdf_report_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <report id="dynamic_cheque_report"
+                model="dynamic.cheque.register.pdf.report.wizard"
+			    string="Dynamic Cheque Report"
+                name="custom_dynamic_cheque.cheque_pdf_report_qweb"
+			    file="custom_dynamic_cheque.cheque_pdf_report_qweb"
+                report_type="qweb-pdf" />
+
+
+
+    </data>
+</odoo>

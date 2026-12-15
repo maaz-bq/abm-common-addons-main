@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Added Custom Logo to Header External Layout Boxed -->
+        <template id="external_layout_boxed_inherit" inherit_id="web.external_layout_boxed">
+            <xpath expr="//div[@class='col-6 text-right mb4']" position="replace">
+                <div class="col-6 text-right mb4">
+                    <img src="/custom_report_header_footer/static/src/img/ISO_logo.png" alt="ISO"/>
+                </div>
+            </xpath>
+        </template>
+
+        <!-- Added Custom Logo to Header Internal Layout -->
+        <template id="internal_layout_inherit" inherit_id="web.internal_layout">
+            <xpath expr="//div[@class='header']" position="replace">
+                <div class="header">
+                    <div class="row">
+                        <div class="col-4">
+                            <img src="/custom_report_header_footer/static/src/img/ISO_logo_50x50.png" alt="ISO"/>
+                        </div>
+                        <div class="col-4 text-center">
+                            <span t-esc="company.name"/>
+                        </div>
+                        <div class="col-4 text-right">
+                            <ul class="list-inline">
+                                <li class="list-inline-item"><span class="page"/></li>
+                                <li class="list-inline-item">/</li>
+                                <li class="list-inline-item"><span class="topage"/></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="detail_vendor_ledger_form" model="ir.ui.view">
+            <field name="name">detail.vendor.ledger.form</field>
+            <field name="model">detail.vendor.ledger</field>
+            <field name="arch" type="xml">
+                <form string="Detail Vendor Ledger">
+                    <group>
+                        <group>
+                            <field name="from_date" required="1"/>
+                            <field name="customer" required="0"/>
+                            <field name="sales_person" required="0"/>
+                        </group>
+                        <group>
+                            <field name="to_date" required="1"/>
+                            <field name="product" required="0"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="detail_vendor_ledger_pdf" string="Download (PDF)" type="object" class="btn-primary" context="{'from_date': from_date, 'customer': customer, 'sales_person': sales_person, 'to_date': to_date, 'product': product}"/>
+                        <button name="detail_vendor_ledger_excel" string="Download (Excel)" type="object" class="btn-primary" context="{'from_date': from_date, 'customer': customer, 'sales_person': sales_person, 'to_date': to_date, 'product': product}"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="detail_vendor_ledger_report_action" model="ir.actions.act_window">
+            <field name="name">Detail Vendor Ledger</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">detail.vendor.ledger</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="detail_vendor_ledger_form"/>
+            <field name="target">new</field>
+        </record>
+
+         <report
+            id="detail_vendor_ledger_report_tmpl"
+            string="Detail Vendor Ledger"
+            model="detail.vendor.ledger"
+            report_type="qweb-pdf"
+            name="custom_purchase_order.detail_vendor_ledger_report"
+            file="custom_purchase_order.detail_vendor_ledger_report"
+            />
+
+        <!-- Accounting Report Menu: Reporting > Detail Customer Ledger -->
+        <menuitem id="menu_detail_vendor_ledger_report"
+              name="Detailed Vendor Ledger"
+              sequence="105"
+              action="detail_vendor_ledger_report_action"
+              parent="custom_common_settings.submenu_purchase_reporting"
+        />
+
+    </data>
+</odoo>

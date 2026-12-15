@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- 'Select vendor' as default vendor -->
+        <record model="res.partner" id="select_vendor_data">
+            <field name="name">Select vendor</field>
+            <field name="default_vendor_flag">True</field>
+            <field name="mobile">01000000001</field>
+            <field name="supplier_rank">1</field>
+        </record>
+    </data>
+</odoo>

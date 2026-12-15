@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="custom_common_settings_division_view_form_sales_zone" model="ir.ui.view">
+        <field name="name">division.form.sales.zone</field>
+        <field name="model">division</field>
+        <field name="inherit_id" ref="custom_common_settings.division_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="Districts">
+                        <field name="district_ids" readonly="1" context="{'default_division_id': active_id}">
+                            <tree create="false" edit="false" delete="false">
+                                <field name="name"/>
+                                <field name="country_id"/>
+                            </tree>
+                        </field>
+                    </page>
+                    <page string="Upazila/Thana">
+                        <field name="thana_ids" readonly="1" context="{'default_division_id': active_id}">
+                            <tree create="false" edit="false" delete="false">
+                                <field name="name"/>
+                                <field name="district_id"/>
+                                <field name="country_id"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

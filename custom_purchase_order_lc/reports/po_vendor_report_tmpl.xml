@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+	<data>
+        <report
+            string="Purchase Order (Vendor)"
+            id="action_report_purchase_order_vendor"
+            model="purchase.order"
+            report_type="qweb-pdf"
+            name="custom_purchase_order_lc.report_purchaseorder_vendor_document"
+            file="custom_purchase_order_lc.report_purchaseorder_vendor_document"
+            print_report_name="
+                (object.state in ('draft', 'sent') and 'Request for Quotation - %s' % (object.name) or
+                'Purchase Order - %s' % (object.name))"
+            paperformat="custom_purchase_order_lc.paperformat_report_purchaseorder_document"
+        />
+
+        <template id="report_purchaseorder_vendor_document">
+                <t t-call="web.html_container">
+                    <t t-call="web.external_layout">
+                        <t t-foreach="docs" t-as="o">
+                            <t t-call="custom_purchase_order_lc.custom_report_purchaseorder_vendor_document_external_layout">
+                                <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
+                                    <div>
+                                        <h2 style="text-align:center" t-if="o.state == 'draft'">Request for Quotation #<span t-field="o.name"/></h2>
+                                        <h2 style="text-align:center" t-if="o.state in ['sent', 'to approve']">Purchase Order #<span t-field="o.name"/></h2>
+                                        <h2 style="text-align:center" t-if="o.state in ['purchase', 'done']">Purchase Order #<span t-field="o.name"/></h2>
+                                        <h2 style="text-align:center" t-if="o.state == 'cancel'">Cancelled Purchase Order #<span t-field="o.name"/></h2>
+                                    </div>
+
+                                <div class="page ">
+                                    <div class="oe_structure"/>
+
+                                    <style type="text/css">
+                                        table, th, tr, td{
+                                            border: 1px solid black;
+                                        }
+                                    </style>
+
+                                    <div class="container-fluid">
+                                        <div style="margin-top:10px" class="address">
+                                        <div class="row" style="border: 1px solid black;padding:10px">
+                                            <div class="col-6">
+                                                <t t-if="o.partner_id">
+                                                    <strong>Vendor Name: <span t-field="o.partner_id.name"/></strong>
+                                                </t>
+                                                <div>
+                                                    <strong>Address:</strong>
+                                                    <span t-field="o.partner_id.street" />
+                                                    <span t-if="o.partner_id.street2"><span t-field="o.partner_id.street2" /></span>
+                                                    <span t-if="o.partner_id.city"><span t-field="o.partner_id.city" /></span>
+                                                    <span t-if="o.partner_id.zip"><span t-field="o.partner_id.zip" /></span>
+                                                </div>
+                                                <div t-if="o.partner_id.mobile">
+                                                    <strong>Mobile:</strong>
+                                                    <span t-field="o.partner_id.mobile" />
+                                                </div>
+                                                <div t-if="o.partner_id.email">
+                                                    <strong> Email: </strong>
+                                                    <span t-field="o.partner_id.email" />
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div>
+                                                    <strong>Shipping Address:</strong>
+                                                    <span t-field="o.picking_type_id.default_location_dest_id.store_address"/>
+                                                    <br/>
+                                                    <div t-if="o.picking_type_id.default_location_dest_id.mobile">
+                                                        <strong>Mobile:</strong>
+                                                        <span t-field="o.picking_type_id.default_location_dest_id.mobile"/>
+                                                    </div>
+                                                    <div t-if="o.picking_type_id.default_location_dest_id.email">
+                                                        <strong>Email:</strong>
+                                                        <span t-field="o.picking_type_id.default_location_dest_id.email"/>
+                                                    </div>
+                                                    <div t-if="o.picking_type_id.default_location_dest_id.bin_no">
+                                                        <strong>BIN No.:</strong>
+                                                        <span t-field="o.picking_type_id.default_location_dest_id.bin_no" />
+                                                    </div>
+                                                    <div t-if="o.picking_type_id.default_location_dest_id.tin_no">
+                                                        <strong>TIN No.:</strong>
+                                                        <span t-field="o.picking_type_id.default_location_dest_id.tin_no" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+
+                                    <div id="informations" class="row" style="margin-top: 5px; margin-bottom: 5px;">
+                                            <div t-if="o.user_id" class="col-3 bm-2">
+                                                <strong>Purchase Referal:</strong>
+                                                <p t-field="o.purchase_referal" class="m-0"/>
+                                                <span t-esc="request.env.user.employee_ids.mobile_phone" />
+                                            </div>
+
+                                            <div t-if="o.partner_ref" class="col-3 bm-2">
+                                                <strong>Reference:</strong>
+                                                <p t-field="o.partner_ref" class="m-0"/>
+                                            </div>
+
+                                            <div t-if="o.requisition_id" class="col-3 bm-2">
+                                                <strong>Requisition No.:</strong>
+                                                <p t-field="o.requisition_id" class="m-0"/>
+                                            </div>
+
+                                            <div t-if="o.requisition_merge_id" class="col-3 bm-2">
+                                                <strong>Merged Requisition No.:</strong>
+                                                <p t-field="o.requisition_merge_id" class="m-0"/>
+                                            </div>
+
+                                            <div t-if="o.date_order" class="col-3 bm-2">
+                                                <strong>Date:</strong>
+                                                <p t-field="o.date_order" class="m-0"/>
+                                                <p t-field="o.dest_address_id" class="m-0"/>
+                                            </div>
+
+                                             <div t-if="o.usd_rate" class="col-3 bm-2">
+                                                <strong>USD Rate:</strong>
+                                                <p t-field="o.usd_rate" class="m-0"/>
+                                            </div>
+                                             <div t-if="o.project_name" class="col-3 bm-2">
+                                                <strong>Project:</strong>
+                                                <p t-field="o.project_name" class="m-0"/>
+                                            </div>
+                                        </div>
+
+                                    <table class="table table-sm o_main_table">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center align-middle">Sl.</th>
+                                                <th name="th_description" class="text-center align-middle"><strong>Product Description</strong></th>
+                                                <th name="th_quantity" class="text-center align-middle"><strong>Qty</strong></th>
+                                                <th t-if="o.usd_rate" name="th_price_unit" class="text-center align-middle"><strong>Unit USD</strong></th>
+                                                <th name="th_price_unit" class="text-center align-middle"><strong>Unit Price</strong></th>
+                                                <th name="th_price_unit" class="text-center align-middle"><strong>Other Cost</strong></th>
+                                                <th name="th_price_unit" class="text-center align-middle"><strong>Unit Per Cost</strong></th>
+                                                <th name="th_amount" class="text-center align-middle"><strong>Amount</strong></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-set="current_subtotal" t-value="0"/>
+                                            <t t-set="sl_no" t-value="1"/>
+                                            <t t-set="total_qty" t-value="0"/>
+                                            <t t-set="usd_rate" t-value="-1"/>
+                                            <t t-foreach="o.order_line" t-as="line">
+                                                <t t-set="current_subtotal" t-value="current_subtotal + line.price_subtotal" groups="account.group_show_line_subtotals_tax_excluded"/>
+                                                <t t-set="current_subtotal" t-value="current_subtotal + line.price_total" groups="account.group_show_line_subtotals_tax_included"/>
+
+                                                <tr t-att-class="'bg-200 font-weight-bold o_line_section' if line.display_type == 'line_section' else 'font-italic o_line_note' if line.display_type == 'line_note' else ''">
+                                                    <t t-if="not line.display_type">
+                                                         <td class="text-center align-middle">
+                                                            <t t-esc="sl_no" />
+                                                        </td>
+                                                        <td name="product-info" class="align-middle">
+                                                            <span t-field="line.product_id.display_name"/>
+                                                            <t t-if="line.product_id.brand and line.product_id.country_id">
+                                                              (<span t-field="line.product_id.brand"/>, <span t-field="line.product_id.country_id"/>)
+                                                           </t>
+                                                            <t t-elif="line.product_id.brand">
+                                                              (<span t-field="line.product_id.brand"/>)
+                                                           </t>
+                                                            <t t-elif="line.product_id.country_id">
+                                                              ( <span t-field="line.product_id.country_id"/>)
+                                                           </t>
+                                                           <t t-if="line.name">
+                                                              (<span t-field="line.name"/>)
+                                                           </t>
+                                                        </td>
+                                                        <td class="text-right align-middle">
+                                                            <span t-field="line.product_qty"/>
+                                                            <span t-field="line.product_uom.name" groups="uom.group_uom"/>
+                                                            <t t-set="total_qty" t-value="total_qty + line.product_qty"/>
+                                                        </td>
+                                                        <td t-if="line.usd_price" class="text-right align-middle">
+                                                            <span t-field="line.usd_price"/>
+                                                            <t t-set="usd_rate" t-value="line.usd_price"/>
+                                                        </td >
+                                                        <td class="text-right align-middle">
+                                                            <span t-field="line.price_unit"/>
+                                                        </td>
+                                                        <td class="text-right align-middle">
+                                                            <span t-field="line.other_cost"/>
+                                                        </td>
+                                                        <td class="text-right align-middle">
+                                                            <span t-field="line.total_unit_price"/>
+                                                        </td>
+                                                        <td class="text-right align-middle">
+                                                            <span t-field="line.price_subtotal"
+                                                                t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                                        </td>
+                                                        <t t-set="sl_no" t-value="sl_no+1"/>
+                                                    </t>
+                                                    <t t-if="line.display_type == 'line_section'">
+                                                        <td id="product"></td>
+                                                        <td colspan="99" id="section">
+                                                            <span t-field="line.name"/>
+                                                        </td>
+                                                        <t t-set="current_section" t-value="line"/>
+                                                        <t t-set="current_subtotal" t-value="0"/>
+                                                    </t>
+                                                    <t t-if="line.display_type == 'line_note'">
+                                                        <td colspan="99" id="note">
+                                                            <span t-field="line.name"/>
+                                                        </td>
+                                                    </t>
+                                                </tr>
+                                                <t t-if="current_section and (line_last or o.order_line[line_index+1].display_type == 'line_section')">
+                                                    <tr class="is-subtotal text-right">
+                                                        <td colspan="99" id="subtotal">
+                                                            <strong class="mr16">Subtotal</strong>
+                                                            <span
+                                                                t-esc="current_subtotal"
+                                                                t-options='{"widget": "monetary", "display_currency": o.currency_id}'
+                                                            />
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </t>
+                                            <tr>
+                                                <td colspan="2" style="border-top: 1px solid black;"></td>
+                                                <td class="text-right" style="border-top: 1px solid black;">
+                                                    <strong><t t-esc="'{0:.2f}'.format(total_qty)"/></strong>
+                                                </td>
+                                                <td colspan="5" t-if="-1" style="border-top: 1px solid black;"></td>
+                                                <td colspan="5" t-else="" style="border-top: 1px solid black;"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <div id="total" class="row justify-content-end">
+                                        <div class="col-4">
+                                            <table class="table table-sm">
+                                                <tr class="border-black">
+                                                    <td name="td_subtotal_label"><strong>Subtotal</strong></td>
+                                                    <td class="text-right">
+                                                        <span t-field="o.amount_untaxed"
+                                                            t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td name="td_taxes_label">Taxes</td>
+                                                    <td class="text-right">
+                                                        <span t-field="o.amount_tax"
+                                                            t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                                    </td>
+                                                </tr>
+                                                <tr class="border-black o_total">
+                                                    <td name="td_amount_total_label"><strong>Total</strong></td>
+                                                    <td class="text-right">
+                                                        <span t-field="o.amount_total"
+                                                            t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <br/>
+                                    <div name="amount_in_words">
+                                        <strong>Amount in words: </strong>
+                                        <span t-esc="o.amount_to_text(o.amount_total)"/>
+                                    </div>
+
+                                    <p t-field="o.notes"/>
+                                    <div class="oe_structure"/>
+
+                                    <t t-if="o.terms_condition_id">
+                                        <h5 style="color: #000; margin-top:20px">Terms And Condition</h5>
+                                    </t>
+
+                                    <p t-field="o.terms_condtion_details"/>
+
+                                     <br></br><br></br>
+                                </div>
+                            </t>
+                        </t>
+                    </t>
+				</t>
+        </template>
+
+        <template id="custom_report_purchaseorder_vendor_document_external_layout">
+            <t t-if="not o" t-set="o" t-value="doc"/>
+
+            <t t-if="not company">
+                <!-- Multicompany -->
+                <t t-if="company_id">
+                    <t t-set="company" t-value="company_id"/>
+                </t>
+                <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                    <t t-set="company" t-value="o.company_id.sudo()"/>
+                </t>
+                <t t-else="else">
+                    <t t-set="company" t-value="res_company"/>
+                </t>
+            </t>
+
+            <t t-call="{{company.external_report_layout_id.key}}">
+                <t t-raw="0" />
+                <t t-call="custom_purchase_order_lc.custom_report_purchaseorder_vendor_document_footer" />
+            </t>
+        </template>
+
+
+        <template id="custom_report_purchaseorder_vendor_document_footer">
+            <div t-attf-class="footer">
+                <div class="row">
+                    <div style="text-align:center" class="col-3">
+                        <p style="margin:0 auto; border-top:1px solid #000; width:200px; font-wight:bold">Prepared by</p>
+                        <p t-field="o.user_id" style="margin:0 auto; width:200px" />
+                    </div>
+                    <div style="text-align:center" class="col-3">
+                        <p style="margin:0 auto; border-top:1px solid #000; width:200px; font-wight:bold">Checked by</p>
+                    </div>
+                    <div style="text-align:center" class="col-3">
+                        <p style="margin:0 auto; border-top:1px solid #000; width:200px; font-wight:bold">Audit Department</p>
+                    </div>
+                    <div style="text-align:center" class="col-3">
+                        <p style="margin:0 auto; border-top:1px solid #000; width:200px; font-wight:bold">Approved by</p>
+                    </div>
+                </div>
+                <div class="text-center mb8" style="border-top: 3px solid #374151;">
+                    <div style="color: #374151 !important; margin-top: 0;" t-field="company.report_footer"/>
+                    <div style="color: #374151 !important; margin-top: 0;" t-if="report_type == 'pdf'">
+                        Page: <span class="page"/> / <span class="topage"/>
+                    </div>
+                </div>
+            </div>
+		</template>
+	</data>
+</odoo>

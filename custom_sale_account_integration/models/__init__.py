@@ -1,0 +1,3 @@
+from . import inherited_res_partner_inherit_custom_sale_account_integration
+from . import inherited_sale_order_inherit_custom_sale_account_integration
+from . import inherited_account_move_inherit_custom_sale_account_integration

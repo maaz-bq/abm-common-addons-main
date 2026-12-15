@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_sales_collection_report_wizard_form" model="ir.ui.view">
+            <field name="name">sales.collection.report.wizard.form</field>
+            <field name="model">sales.collection.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Sales Collection Report">
+                    <group>
+                        <group>
+                            <field name="date_range"/>
+                            <field name="financial_year" invisible="1"/>
+                        </group>
+                        <group></group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="start_date" required="1"/>
+                            <field name="customer_reference_id" required="0" placeholder="All" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="marketing_team_lead_id" required="0" placeholder="All" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="partner_type" placeholder="All"/>
+                            <field name="partner_id" required="0" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="advance_account_ids" widget="many2many_tags" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" required="1"/>
+                            <field name="receive_account_ids" widget="many2many_tags" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" required="1"/>
+                            <field name="provision_account_ids" widget="many2many_tags" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="sale_discount_account_ids" widget="many2many_tags" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="jrv_account_ids" widget="many2many_tags" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="end_date" required="1"/>
+                            <field name="include_zero_balance"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="sales_collection_report_pdf" string="PDF" type="object" class="btn-primary"/>
+                        <button name="sales_collection_report_excel" string="Excel" type="object" class="btn-primary"/>
+                        <button name="sales_collection_report_html" string="View" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_sales_collection_report_wizard" model="ir.actions.act_window">
+            <field name="name">Sales Collection Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sales.collection.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_sales_collection_report_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Accounting Report Menu: Analytic Reporting > Sales Collection Report -->
+        <menuitem id="menu_sales_collection_report"
+              name="Sales Collection Report"
+              sequence="8"
+              action="action_sales_collection_report_wizard"
+              parent="base_accounting_kit.account_reports_generic_statements"
+
+        />
+
+        <!-- Accounting Report Menu: Reporting > Sales Collection Report -->
+        <menuitem id="menu_sales_collection_report_rep"
+              name="Sales Collection Report"
+              sequence="1"
+              action="action_sales_collection_report_wizard"
+              parent="custom_common_settings.submenu_sales_reporting"
+              groups="account.group_account_manager"
+        />
+
+        <!-- Sale Report Menu: Reporting > Sales Collection Report -->
+        <menuitem id="menu_sales_collection_report_sales"
+              name="Sales Collection Report"
+              sequence="0"
+              action="action_sales_collection_report_wizard"
+              parent="sale.menu_sale_report"
+              groups="sales_team.group_sale_manager"
+        />
+    </data>
+</odoo>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+
+        <!-- Service and Maintenance Menus -->
+        <!-- root menu-->
+        <menuitem id="service_and_maintenance_root" name="Service and Maintenance" sequence="82"
+                  web_icon="service_ogroni_gdl,static/description/icon.png"
+                  groups="custom_common_settings.group_service_manage_root_menu" action="draft_service_order_action"/>
+
+        <!--
+        <menuitem id="service_and_maintenance_menu" name="Service and Maintenance" parent="sale.sale_menu_root" sequence="2"/>
+        -->
+
+        <!-- Orders Menu -->
+        <menuitem id="menu_service_order"
+                  parent="service_and_maintenance_root"
+                  sequence="1"
+                  name="Orders"
+        />
+
+        <!-- Draft Service Order Menu -->
+        <menuitem action="draft_service_order_action" id="menu_draft_service_order"
+                  parent="menu_service_order"
+                  sequence="1"
+                  name="Draft Service Orders"
+        />
+
+
+        <!-- Pre Service Orders Menu -->
+        <menuitem action="service_order_action" id="menu_service_order_sub"
+                  parent="menu_service_order"
+                  sequence="2"
+                  name="Pre Service Orders"
+        />
+
+        <!-- Service Orders with Brands Menu -->
+        <menuitem action="service_order_with_brand_action" id="menu_service_order_with_brand_sub"
+                  parent="menu_service_order"
+                  sequence="3"
+                  name="Service Orders with Brands"
+        />
+
+        <!-- All Service Orders Menu -->
+        <menuitem action="confirm_service_order_action" id="menu_confirm_service_order_sub"
+                  parent="menu_service_order"
+                  sequence="4"
+                  name="All Service Orders"
+        />
+
+
+        <!-- Schedules Menu -->
+        <menuitem id="menu_service"
+                  parent="service_and_maintenance_root"
+                  sequence="2"
+                  name="Schedules"
+
+        />
+
+        <!-- Service Schedules Menu -->
+        <menuitem action="service_schedule_action" id="menu_service_scehdule_sub"
+                  parent="menu_service"
+                  sequence="1"
+                  name="Service Schedules"
+        />
+
+        <!-- Complaints Menu -->
+        <menuitem action="complaint_service_schedule_action" id="menu_complaint_service_schedule"
+                  parent="menu_service"
+                  sequence="2"
+                  name="Complaints"
+        />
+
+        <!-- Customer Feedback Menu -->
+        <menuitem action="customer_feedback_action" id="menu_customer_feedback"
+                  parent="menu_service"
+                  sequence="3"
+                  name="Customer Feedback"
+        />
+
+        <!-- Reporting Menu -->
+        <menuitem id="menu_reporting"
+                  parent="service_and_maintenance_root"
+                  sequence="3"
+                  name="Reporting"
+        />
+
+        <!-- Configuration Menu -->
+        <menuitem id="menu_configuration"
+                  parent="service_and_maintenance_root"
+                  sequence="4"
+                  name="Configuration"
+        />
+
+        <!-- GDL Zone Menu -->
+        <menuitem action="gdl_zone_action" id="menu_gdl_zone"
+                  parent="menu_configuration"
+                  sequence="1"
+                  name="GDL Zones"
+        />
+
+        <!-- Parts Label Menu -->
+        <menuitem action="parts_label_action" id="menu_parts_label"
+                  parent="menu_configuration"
+                  sequence="2"
+                  name="Parts"
+        />
+
+        <!-- Service Packages Menu -->
+        <menuitem action="service_package_action" id="menu_service_package"
+                  parent="menu_configuration"
+                  sequence="3"
+                  name="Service Packages"
+        />
+
+        <!-- SMS Recipient Menu -->
+        <menuitem action="sms_recipient_action" id="menu_sms_recipient"
+                  parent="menu_configuration"
+                  sequence="10"
+                  name="SMS Recipient"
+        />
+
+        <!-- Product Brand on Sale Module -->
+        <!-- <menuitem action="cproduct_brand_action" id="menu_product_brand"
+            parent="sale.product_menu_catalog"
+            sequence="5"
+            name="Product Brand"
+        /> -->
+
+    </data>
+</odoo>

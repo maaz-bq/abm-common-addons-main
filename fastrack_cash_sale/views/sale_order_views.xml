@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_form_fastrack_cash_sale" model="ir.ui.view">
+        <field name="name">sale.order.form.fastrack.cash.sale</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="custom_sale.inherited_sale_order_form"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sale_payment_method']" position="replace">
+                <field name="sale_payment_method"
+                       string="Payment for this Order"
+                       force_save="1"
+                       attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="can_cash_fast_track_validate" invisible="1"/>
+                <field name="approval_bypassed"
+                       attrs="{'invisible': [('approval_bypassed', '=', False)]}"
+                       readonly="1"/>
+                <field name="approval_bypass_user_id"
+                       attrs="{'invisible': [('approval_bypassed', '=', False)]}"
+                       readonly="1"
+                       options="{'no_open': True}"/>
+                <field name="approval_bypass_date"
+                       attrs="{'invisible': [('approval_bypassed', '=', False)]}"
+                       readonly="1"/>
+            </xpath>
+
+            <xpath expr="//form/header/button[@name='action_reserve_stock']" position="before">
+                <button name="action_cash_fast_track_validate"
+                        string="Cash Fast Track Validate"
+                        type="object"
+                        class="btn-primary"
+                        groups="fastrack_cash_sale.group_cash_fast_track"
+                        attrs="{'invisible': [('can_cash_fast_track_validate', '=', False)]}"
+                        confirm="Validate this cash sale without the approval pipeline?"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sales_order_filter_payment_method" model="ir.ui.view">
+        <field name="name">sale.order.search.payment.method</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/field[@name='partner_id']" position="after">
+                <field name="sale_payment_method"/>
+            </xpath>
+            <xpath expr="//filter[@name='my_sale_orders_filter']" position="after">
+                <separator/>
+                <filter string="Cash" name="payment_cash"
+                        domain="[('sale_payment_method', '=', 'cash')]"/>
+                <filter string="Credit" name="payment_credit"
+                        domain="[('sale_payment_method', '=', 'credit')]"/>
+            </xpath>
+            <xpath expr="//filter[@name='order_month']" position="after">
+                <filter string="Payment Method" name="group_payment_method"
+                        domain="[]"
+                        context="{'group_by': 'sale_payment_method'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sale_order_form_fastrack_hide_rsm_when_eligible" model="ir.ui.view">
+        <field name="name">sale.order.form.fastrack.hide.rsm.when.eligible</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_approval_rsm.view_sale_order_form_rsm_approval"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_rsm_approve']" position="attributes">
+                <attribute name="attrs">{'invisible': ['|', ('can_rsm_approve', '=', False), ('can_cash_fast_track_validate', '=', True)]}</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

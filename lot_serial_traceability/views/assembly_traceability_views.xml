@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="assembly_traceability_form_view" model="ir.ui.view">
+        <field name="name">assembly.traceability.form</field>
+        <field name="model">assembly.traceability</field>
+        <field name="arch" type="xml">
+            <form string="Assembly Traceability">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                            <field name="production_id" options="{'no_create': True}" placeholder="Optional (e.g. for demo leave empty)"/>
+                            <field name="body_lot_id" options="{'no_create': False}"/>
+                            <field name="finished_lot_id" options="{'no_create': False}"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Raw Material Lots/Serials">
+                        <field name="raw_lot_line_ids" nolabel="1">
+                            <tree string="Raw Lots" editable="bottom">
+                                <field name="lot_id" options="{'no_create': False}"/>
+                                <field name="product_id"/>
+                            </tree>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="assembly_traceability_tree_view" model="ir.ui.view">
+        <field name="name">assembly.traceability.tree</field>
+        <field name="model">assembly.traceability</field>
+        <field name="arch" type="xml">
+            <tree string="Assembly Traceability" decoration-muted="state == 'draft'">
+                <field name="state"/>
+                <field name="production_id"/>
+                <field name="body_lot_id"/>
+                <field name="finished_lot_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

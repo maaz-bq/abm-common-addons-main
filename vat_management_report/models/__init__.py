@@ -1,0 +1,4 @@
+# Copyright 2026 Binary Quest Limited
+# License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl.html).
+
+from . import vat_ops_dashboard

@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+	<data>
+        <record id="paperformat_production_variance_report_report" model="report.paperformat">
+            <field name="name">Production Variance Report Paperformat</field>
+            <field name="default" eval="True"/>
+            <field name="format">Legal</field>
+            <field name="orientation">Landscape</field>
+            <field name="margin_top">30</field>
+            <field name="margin_bottom">20</field>
+            <field name="margin_left">5</field>
+            <field name="margin_right">5</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">25</field>
+            <field name="dpi">110</field>
+        </record>
+
+        <report id="production_variance_report_tmpl"
+				string="Production Variance Report"
+				model="production.variance.report.wizard"
+				report_type="qweb-pdf"
+				file="custom_manufacturing_reports.production_variance_report_view"
+				name="custom_manufacturing_reports.production_variance_report_view"
+                paperformat="custom_manufacturing_reports.paperformat_production_variance_report_report"/>
+
+		<template id="production_variance_report_view">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            th, tr, td{
+                                background: white !important;
+                                border: 1px solid black;
+                            }
+                        </style>
+                        <div class="oe_structure"/>
+                        <div>
+                            <h4 class="text-center">
+                                <strong>Production Variance Report (<t t-esc="location_name"/>)</strong>
+                                <br/>
+                                <strong><t t-esc="form['start_date']" t-options='{"widget": "date"}'/> to <t t-esc="form['end_date']" t-options='{"widget": "date"}'/></strong>
+                            </h4>
+                        </div>
+                        <div style="border: 1px solid black; width: 25%;">
+                            <div>
+                                Standard Rate of Raw Material Uses
+                            </div>
+                            <div>
+                                130 Gm = 1 Pc
+                            </div>
+                            <div>
+                                1 Kg or 1000 Gm 7.7 Pcs
+                            </div>
+                            <div>
+                                (130/1000)
+                            </div>
+                        </div>
+                        <br/>
+                        <table style="border-collapse: collapse;width: 100%; margin-bottom: 2em;" class="table table-condensed">
+                            <thead>
+                                <tr style="color: black !important;">
+                                    <th rowspan="2" class="text-center align-middle bg_color font_color">Sl.</th>
+                                    <th rowspan="2" class="text-center align-middle bg_color font_color">Date</th>
+                                    <th rowspan="2" class="text-center align-middle bg_color font_color">Description</th>
+                                    <th rowspan="2" class="text-center align-middle bg_color font_color">Issued RM (Kg)</th>
+                                    <th colspan="2" class="text-center align-middle bg_color font_color">Standard Production (Pcs) Finished Goods</th>
+                                    <th colspan="2" class="text-center align-middle bg_color font_color">Actual Production (Pcs) Finished Goods</th>
+                                    <th colspan="2" class="text-center align-middle bg_color font_color">Variance/Shortfall</th>
+                                    <th rowspan="2" class="text-center align-middle bg_color font_color">Production (%)</th>
+                                    <th rowspan="2" class="text-center align-middle bg_color font_color">Wastage (%)</th>
+                                    <th rowspan="2" class="text-center align-middle bg_color font_color">Actual Production Datewise (per Kg)</th>
+                                </tr>
+                                <tr style="color: black !important;">
+                                    <th class="text-center align-middle bg_color font_color">Quantity</th>
+                                    <th class="text-center align-middle bg_color font_color">KG</th>
+                                    <th class="text-center align-middle bg_color font_color">Quantity</th>
+                                    <th class="text-center align-middle bg_color font_color">KG</th>
+                                    <th class="text-center align-middle bg_color font_color">Quantity</th>
+                                    <th class="text-center align-middle bg_color font_color">KG</th>
+                                </tr>
+                            </thead>
+                            <tbody class="consumed_tbody">
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-set="total_issue_rm_qty" t-value="0"/>
+                                <t t-set="total_stndard_prod_qty" t-value="0"/>
+                                <t t-set="total_stndard_prod_kg" t-value="0"/>
+                                <t t-set="total_act_prod_qty" t-value="0"/>
+                                <t t-set="total_act_prod_kg" t-value="0"/>
+                                <t t-set="total_variance_qty" t-value="0"/>
+                                <t t-set="total_variance_kg" t-value="0"/>
+                                <t t-foreach="csr" t-as="line">
+                                    <tr>
+                                        <td class="text-center align-middle text-nowrap">
+                                            <span t-esc="sl_no"/>
+                                        </td>
+                                        <td class="text-center align-middle text-nowrap">
+                                            <span t-esc="line['date']" t-options='{"widget": "date"}'/>
+                                        </td>
+                                        <td class="text-left align-middle text-nowrap">
+                                            <span t-esc="line['product_name']"/>
+                                        </td>
+                                        <td class="text-right align-middle text-nowrap">
+                                            <span t-esc="'{0:,.2f}'.format(line['issue_qty'])"/>
+                                            <t t-set="total_issue_rm_qty" t-value="total_issue_rm_qty + line['issue_qty']"/>
+                                        </td>
+                                        <t t-set="stndard_prod_qty" t-value="line['issue_qty'] * 7.7"/>
+                                        <td class="text-right align-middle text-nowrap">
+                                            <span t-esc="'{0:,.2f}'.format(stndard_prod_qty)"/>
+                                            <t t-set="total_stndard_prod_qty" t-value="total_stndard_prod_qty + stndard_prod_qty"/>
+                                        </td>
+                                        <td class="text-right align-middle text-nowrap">
+                                            <span t-esc="'{0:,.2f}'.format(line['issue_qty'])"/>
+                                            <t t-set="total_stndard_prod_kg" t-value="total_stndard_prod_kg + line['issue_qty']"/>
+                                        </td>
+                                        <td class="text-right align-middle text-nowrap">
+                                            <span t-esc="'{0:,.2f}'.format(line['production_qty'])"/>
+                                            <t t-set="total_act_prod_qty" t-value="total_act_prod_qty + line['production_qty']"/>
+                                        </td>
+                                        <t t-set="act_prod_kg" t-value="line['production_qty'] / 7.7"/>
+                                        <td class="text-right align-middle text-nowrap">
+                                            <span t-esc="'{0:,.2f}'.format(act_prod_kg)"/>
+                                            <t t-set="total_act_prod_kg" t-value="total_act_prod_kg + act_prod_kg"/>
+                                        </td>
+                                        <t t-set="variance_qty" t-value="(line['issue_qty'] * 7.7)-(line['production_qty'])"/>
+                                        <td class="text-right align-middle text-nowrap">
+                                            <span t-esc="'{0:,.2f}'.format(variance_qty)"/>
+                                            <t t-set="total_variance_qty" t-value="total_variance_qty + variance_qty"/>
+                                        </td>
+                                        <t t-set="variance_kg" t-value="line['issue_qty'] - (line['production_qty'] / 7.7)"/>
+                                        <td class="text-right align-middle text-nowrap">
+                                            <span t-esc="'{0:,.2f}'.format(variance_kg)"/>
+                                            <t t-set="total_variance_kg" t-value="total_variance_kg + variance_kg"/>
+                                        </td>
+                                        <t t-set="prod_percentage" t-value="(line['production_qty'] / (stndard_prod_qty if stndard_prod_qty != 0 else 1)) * 100"/>
+                                        <td class="text-right align-middle text-nowrap">
+                                            <span t-esc="'{0:,.2f}%'.format(prod_percentage)"/>
+                                        </td>
+                                        <t t-set="wastage_percentage" t-value="100 - prod_percentage"/>
+                                        <td class="text-right align-middle text-nowrap">
+                                            <span t-esc="'{0:,.2f}%'.format(wastage_percentage)"/>
+                                        </td>
+
+                                        <t t-set="act_prod_per_kg" t-value="line['production_qty'] / (line['issue_qty'] if line['issue_qty'] != 0 else 1)"/>
+                                        <td class="text-right align-middle text-nowrap">
+                                            <span t-esc="'{0:,.2f}'.format(act_prod_per_kg)"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="sl_no" t-value="sl_no + 1"/>
+                                </t>
+                                <tr style="border: 1px solid black;">
+                                    <td class="text-right text-nowrap" colspan="3"><strong>TOTAL</strong></td>
+                                    <td class="text-right text-nowrap">
+                                        <strong><t t-esc="'{0:,.2f}'.format(total_issue_rm_qty)"/></strong>
+                                    </td>
+                                    <td class="text-right text-nowrap">
+                                        <strong><t t-esc="'{0:,.2f}'.format(total_stndard_prod_qty)"/></strong>
+                                    </td>
+                                    <td class="text-right text-nowrap">
+                                        <strong><t t-esc="'{0:,.2f}'.format(total_stndard_prod_kg)"/></strong>
+                                    </td>
+                                    <td class="text-right text-nowrap">
+                                        <strong><t t-esc="'{0:,.2f}'.format(total_act_prod_qty)"/></strong>
+                                    </td>
+                                    <td class="text-right text-nowrap">
+                                        <strong><t t-esc="'{0:,.2f}'.format(total_act_prod_kg)"/></strong>
+                                    </td>
+                                    <td class="text-right text-nowrap">
+                                        <strong><t t-esc="'{0:,.2f}'.format(total_variance_qty)"/></strong>
+                                    </td>
+                                    <td class="text-right text-nowrap">
+                                        <strong><t t-esc="'{0:,.2f}'.format(total_variance_kg)"/></strong>
+                                    </td>
+                                    <t t-set="total_prod_percentage" t-value="(total_act_prod_qty / (total_stndard_prod_qty if total_stndard_prod_qty != 0 else 1)) * 100"/>
+                                    <td class="text-right text-nowrap">
+                                        <strong><t t-esc="'{0:,.2f}%'.format(total_prod_percentage)"/></strong>
+                                    </td>
+                                    <t t-set="total_waste_percentage" t-value="(100 - total_prod_percentage)"/>
+                                    <td class="text-right text-nowrap">
+                                        <strong><t t-esc="'{0:,.2f}%'.format(total_waste_percentage)"/></strong>
+                                    </td>
+                                    <td class="text-right text-nowrap"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+		</template>
+	</data>
+</odoo>

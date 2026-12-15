@@ -1,0 +1,26 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vat_data_send_wizard_manager,vat.data.send.wizard manager,model_vat_data_send_wizard,vat_management.group_vat_manager,1,1,1,1
+access_vat_api_config_manager,vat.api.config manager,model_vat_api_config,vat_management.group_vat_manager,1,1,1,1
+access_vat_api_log_manager,vat.api.log manager,model_vat_api_log,vat_management.group_vat_manager,1,0,0,0
+access_vat_api_sent_code_manager,vat.api.sent.code manager,model_vat_api_sent_code,vat_management.group_vat_manager,1,0,0,0
+access_vat_api_pending_manager,vat.api.pending manager,model_vat_api_pending,vat_management.group_vat_manager,1,0,0,0
+access_vat_data_send_run_manager,vat.data.send.run manager,model_vat_data_send_run,vat_management.group_vat_manager,1,0,1,0
+access_vat_sync_outbox_manager,vat.sync.outbox manager,model_vat_sync_outbox,vat_management.group_vat_manager,1,0,0,0
+access_vat_sync_gate_manager,vat.sync.gate manager,model_vat_sync_gate,vat_management.group_vat_manager,1,1,0,0
+access_vat_sync_state_manager,vat.sync.state manager,model_vat_sync_state,vat_management.group_vat_manager,1,1,1,0
+access_vat_sync_failure_line_manager,vat.sync.failure.line manager,model_vat_sync_failure_line,vat_management.group_vat_manager,1,0,1,0
+access_vat_sync_drain_run_manager,vat.sync.drain.run manager,model_vat_sync_drain_run,vat_management.group_vat_manager,1,0,1,0
+access_vat_alert_rule_manager,vat.alert.rule manager,model_vat_alert_rule,vat_management.group_vat_manager,1,1,1,1
+access_vat_alert_log_manager,vat.alert.log manager,model_vat_alert_log,vat_management.group_vat_manager,1,0,0,0
+access_vat_sync_retest_reset_wizard_manager,vat.sync.retest.reset.wizard manager,model_vat_sync_retest_reset_wizard,vat_management.group_vat_manager,1,1,1,1
+access_vat_scoped_send_wizard_manager,vat.scoped.send.wizard manager,model_vat_scoped_send_wizard,vat_management.group_vat_manager,1,1,1,1
+access_vat_sync_scoped_run_manager,vat.sync.scoped.run manager,model_vat_sync_scoped_run,vat_management.group_vat_manager,1,0,1,0
+access_vat_partner_sync_reset_wizard_manager,vat.partner.sync.reset.wizard manager,model_vat_partner_sync_reset_wizard,vat_management.group_vat_manager,1,1,1,1
+access_vat_sale_sync_reset_wizard_manager,vat.sale.sync.reset.wizard manager,model_vat_sale_sync_reset_wizard,vat_management.group_vat_manager,1,1,1,1
+access_vat_purchase_sync_reset_wizard_manager,vat.purchase.sync.reset.wizard manager,model_vat_purchase_sync_reset_wizard,vat_management.group_vat_manager,1,1,1,1
+access_vat_unit_sync_reset_wizard_manager,vat.unit.sync.reset.wizard manager,model_vat_unit_sync_reset_wizard,vat_management.group_vat_manager,1,1,1,1
+access_vat_branch_sync_reset_wizard_manager,vat.branch.sync.reset.wizard manager,model_vat_branch_sync_reset_wizard,vat_management.group_vat_manager,1,1,1,1
+access_vat_product_sync_reset_wizard_manager,vat.product.sync.reset.wizard manager,model_vat_product_sync_reset_wizard,vat_management.group_vat_manager,1,1,1,1
+access_vat_eligibility_cap_manager,vat.eligibility.cap manager,model_vat_eligibility_cap,vat_management.group_vat_manager,1,1,1,0
+access_vat_eligibility_cap_change_wizard_manager,vat.eligibility.cap.change.wizard manager,model_vat_eligibility_cap_change_wizard,vat_management.group_vat_manager,1,1,1,1
+access_vat_eligibility_re_evaluate_wizard_manager,vat.eligibility.re_evaluate.wizard manager,model_vat_eligibility_re_evaluate_wizard,vat_management.group_vat_manager,1,1,1,1

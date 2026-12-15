@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_cash_fast_track" model="res.groups">
+        <field name="name">Sales / Cash Fast Track</field>
+        <field name="category_id" ref="base.module_category_sales_sales"/>
+        <field name="comment">Users in this group can validate cash sale orders directly, bypassing the RSM/AGM/Audit approval pipeline when the customer has no receivable balance.</field>
+    </record>
+</odoo>

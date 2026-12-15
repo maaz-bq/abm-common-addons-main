@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_employee_bonus,access.hr.employee.bonus,hr_employee_bonus.model_hr_employee_bonus,,1,1,1,1
+access_hr_employee_bonus_type,access.hr.employee.bonus.type,hr_employee_bonus.model_hr_employee_bonus_type,,1,1,1,1
+access_hr_bonus_settings,access.hr.bonus.settings,hr_employee_bonus.model_hr_bonus_settings,,1,1,1,1
+access_batch_hr_employee_bonus,access.batch.hr.employee.bonus,hr_employee_bonus.model_batch_hr_employee_bonus,hr.group_hr_user,1,1,1,1

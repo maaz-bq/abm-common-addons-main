@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_partner_movement_report_form" model="ir.ui.view">
+            <field name="name">partner.movement.report.wizard.form</field>
+            <field name="model">partner.movement.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Partner Movement Report">
+                        <group>
+                            <field name="date" required="1"/>
+                            <field name="employee_ids" placeholder="All" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" widget="many2many_tags" domain="[('technician','=',True)]"/>
+                        </group>
+                        <group>
+
+                            <field name="department_ids" placeholder="All" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" widget="many2many_tags"/>
+                            <field name="company_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" colspan="2"/>
+                        </group>
+                    <footer>
+                        <button name="partner_movement_record_pdf" string="Download (PDF)" type="object" class="btn-primary"/>
+                        <button name="get_xlsx_report" widget="binary" string="Download (Excel)" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_partner_movement_report_wizard" model="ir.actions.act_window">
+            <field name="name">Partner Movement Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">partner.movement.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_partner_movement_report_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_partner_movement_report"
+              name="Partner Movement Report"
+              sequence="30"
+              action="action_partner_movement_report_wizard"
+              parent="custom_hr_report.menu_attendance_report_root"
+                  groups="hr.group_hr_user"
+        />
+        <menuitem id="menu_partner_movement_report_crm"
+              name="Partner Movement Report"
+              sequence="30"
+              action="action_partner_movement_report_wizard"
+              parent="crm.crm_menu_report"
+                  groups="sales_team.group_sale_manager"
+        />
+    </data>
+</odoo>

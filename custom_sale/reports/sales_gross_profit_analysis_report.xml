@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+	<data>
+        <report id="sales_gross_profit_analysis_report_tmpl"
+				string="Sales Gross Profit Analysis"
+				model="sale.gross.profit.analysis.wizard"
+				report_type="qweb-pdf"
+				file="custom_sale.sales_gross_profit_analysis_report_view"
+				name="custom_sale.sales_gross_profit_analysis_report_view"/>
+
+		<template id="sales_gross_profit_analysis_report_view">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            th, tr, td{
+                                background: white !important;
+                            }
+                        </style>
+                        <div class="oe_structure"/>
+                        <div>
+                            <h3 class="text-center head_font_color">
+                                <strong>Sales Gross Profit Analysis
+                                    (<span t-esc="start_date"/> - <span t-esc="end_date"/>)
+                                </strong>
+                            </h3>
+                        </div>
+                        <br/>
+                        <table style="border-collapse: collapse;width: 100%; margin-bottom: 2em;" class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-centerc bg_color font_color">Date</th>
+                                    <th class="text-center bg_color font_color">Product</th>
+                                    <th class="text-center bg_color font_color">Sale Quantity</th>
+                                    <th class="text-center bg_color font_color">Return Quantity</th>
+                                    <th class="text-center bg_color font_color">Sold Quantity</th>
+                                    <th class="text-center bg_color font_color">Sales Price</th>
+                                    <th class="text-center bg_color font_color">Total Sales Value</th>
+                                    <th class="text-center bg_color font_color">Cost Price</th>
+                                    <th class="text-center bg_color font_color" >Other Cost Price</th>
+                                    <th class="text-center bg_color font_color">Total Cost Price</th>
+                                    <th class="text-center bg_color font_color">Total Cost Value</th>
+                                    <th class="text-center bg_color font_color">Cost Price (Avg)</th>
+                                    <th class="text-center bg_color font_color">Unit Profit</th>
+                                    <th class="text-center bg_color font_color">Total Gross Profit</th>
+                                </tr>
+                            </thead>
+                            <tbody class="consumed_tbody">
+                                <t t-foreach="csr" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <span t-esc="line['so_date']"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line['product_name']"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line['sale_qty']"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line['ret_qty']"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line['sold_qty']"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:,.2f}'.format(line['sales_price'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:,.2f}'.format(line['total_sale_value'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:,.2f}'.format(line['cost_price'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:,.2f}'.format(line['other_cost_price'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:,.2f}'.format(line['cost_rate'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:,.2f}'.format(line['total_cost'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:,.2f}'.format(line['cost_avg'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:,.2f}'.format(line['unit_gross'])"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{0:,.2f}'.format(line['total_gross'])"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <tr style="border: 1px solid black;">
+
+                                    <td class="text-right" colspan="2"><strong>TOTAL</strong></td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['sale_qty'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['ret_qty'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['sold_qty'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['sales_price'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['total_sale_value'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['cost_price'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['other_cost_price'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['cost_rate'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['total_cost'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['cost_avg'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['unit_gross'] for l in csr))"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.2f}'.format(sum(l['total_gross'] for l in csr))"/></strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+		</template>
+	</data>
+</odoo>

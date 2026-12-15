@@ -1,0 +1,116 @@
+/* Large serial input: make typed text size match the big input area */
+.oe_assembly_serial_input_large input {
+    font-size: 30px !important;
+}
+
+/* Serials list in touch assembly form: bigger rows and text */
+.oe_touch_assembly .o_list_table.oe_assembly_serials_table,
+.oe_touch_assembly .oe_assembly_serials_list .o_list_table {
+    font-size: 2rem;
+    table-layout: auto;
+}
+
+/* Serials list columns: make Serial/Product size to their own content
+   (Odoo list widgets can force widths via inner inputs/spans). */
+.oe_touch_assembly .oe_assembly_serials_list .o_list_table thead th[data-name="lot_id"],
+.oe_touch_assembly .oe_assembly_serials_list .o_list_table tbody td[data-name="lot_id"],
+.oe_touch_assembly .oe_assembly_serials_list .o_list_table thead th[data-name="product_id"],
+.oe_touch_assembly .oe_assembly_serials_list .o_list_table tbody td[data-name="product_id"],
+.oe_touch_assembly .o_list_table.oe_assembly_serials_table thead th[data-name="lot_id"],
+.oe_touch_assembly .o_list_table.oe_assembly_serials_table tbody td[data-name="lot_id"],
+.oe_touch_assembly .o_list_table.oe_assembly_serials_table thead th[data-name="product_id"],
+.oe_touch_assembly .o_list_table.oe_assembly_serials_table tbody td[data-name="product_id"] {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.oe_touch_assembly .oe_assembly_serials_list .o_list_table td[data-name="lot_id"] .o_field_widget,
+.oe_touch_assembly .oe_assembly_serials_list .o_list_table td[data-name="product_id"] .o_field_widget,
+.oe_touch_assembly .o_list_table.oe_assembly_serials_table td[data-name="lot_id"] .o_field_widget,
+.oe_touch_assembly .o_list_table.oe_assembly_serials_table td[data-name="product_id"] .o_field_widget {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+}
+
+.oe_touch_assembly .oe_assembly_serials_list .o_list_table td[data-name="lot_id"] input,
+.oe_touch_assembly .oe_assembly_serials_list .o_list_table td[data-name="product_id"] input,
+.oe_touch_assembly .o_list_table.oe_assembly_serials_table td[data-name="lot_id"] input,
+.oe_touch_assembly .o_list_table.oe_assembly_serials_table td[data-name="product_id"] input {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+}
+.oe_touch_assembly .o_list_table.oe_assembly_serials_table thead th,
+.oe_touch_assembly .oe_assembly_serials_list .o_list_table thead th {
+    padding: 18px 16px;
+    font-size: 2rem;
+}
+.oe_touch_assembly .o_list_table.oe_assembly_serials_table tbody td,
+.oe_touch_assembly .oe_assembly_serials_list .o_list_table tbody td {
+    padding: 25px 18px;
+    min-height: 60px;
+    font-size: 2rem;
+    vertical-align: middle;
+}
+
+/* Delete button in Serials list: narrow cell, wider button, centered, rounder corners */
+.oe_touch_assembly .oe_assembly_serials_list .o_list_table td.o_list_button,
+.oe_touch_assembly .o_list_table.oe_assembly_serials_table td.o_list_button {
+    text-align: center;
+    vertical-align: middle;
+    width: 140px;
+    max-width: 140px;
+}
+.oe_touch_assembly .oe_assembly_serials_list .o_list_table td.o_list_button .btn,
+.oe_touch_assembly .oe_assembly_serials_list .o_list_table td.o_list_button button,
+.oe_touch_assembly .o_list_table.oe_assembly_serials_table td.o_list_button .btn,
+.oe_touch_assembly .o_list_table.oe_assembly_serials_table td.o_list_button button {
+    min-height: 52px !important;
+    min-width: 120px !important;
+    width: 100% ;
+    max-width: 150px !important;
+    padding: 14px 24px !important;
+    font-size: 1.15rem !important;
+    border-radius: 16px !important;
+    box-sizing: border-box;
+}
+
+/* Serials list in Enter Serials form: bigger table, striped, touch-friendly delete buttons */
+
+.oe_touch_assembly_serial .o_field_widget.o_list_view .o_list_table {
+    font-size: 1.1rem;
+}
+
+.oe_touch_assembly_serial .o_field_widget.o_list_view .o_list_table thead th {
+    padding: 14px 16px;
+    font-size: 1.05em;
+    font-weight: 600;
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.oe_touch_assembly_serial .o_field_widget.o_list_view .o_list_table tbody td {
+    padding: 16px;
+    min-height: 52px;
+    vertical-align: middle;
+}
+
+/* Striped rows (Bootstrap-style) */
+.oe_touch_assembly_serial .o_field_widget.o_list_view .o_list_table tbody tr:nth-of-type(even) {
+    background-color: #f8f9fa;
+}
+
+.oe_touch_assembly_serial .o_field_widget.o_list_view .o_list_table tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+/* Bigger delete button for touch screens */
+.oe_touch_assembly_serial .o_field_widget.o_list_view .o_list_table .oe_assembly_delete_btn,
+.oe_touch_assembly_serial .o_field_widget.o_list_view .o_list_table button.btn-danger {
+    min-height: 48px;
+    min-width: 48px;
+    padding: 12px 20px;
+    font-size: 1.1em;
+    border-radius: 6px;
+}

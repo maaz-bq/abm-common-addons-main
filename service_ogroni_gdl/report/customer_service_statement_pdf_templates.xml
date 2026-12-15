@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="customer_service_statement_report">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style type="text/css">
+                        table {
+                            font-family: arial, sans-serif;
+                            border-collapse: collapse;
+                            width: 100%;
+                        }
+
+                        td, th {
+                            border: 1px solid #dddddd;
+                            padding: 5px;
+                        }
+
+                        th{
+                            background: #90ee90;
+                            text-align: center;
+                        }
+
+                        tr:nth-child(even) {
+                            background-color: #dddddd;
+                        }
+
+                        h2 {
+                            color:green;
+                            text-align:center !important;
+                        }
+                    </style>
+                    <div class="oe_structure"/>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2>Customer Service Statement </h2>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="align-middle">Sl.</th>
+                                    <th class="align-middle"><strong>Customer Name</strong></th>
+                                    <th class="align-middle"><strong>Address</strong></th>
+                                    <th class="align-middle"><strong>Mobile No.</strong></th>
+                                    <th class="align-middle"><strong>Alternative Contact Number </strong></th>
+                                    <th class="align-middle"><strong>Date of Birth </strong></th>
+                                    <th class="align-middle"><strong>Customer Type </strong></th>
+                                    <th class="align-middle"><strong>Total Service Order </strong></th>
+                                    <th class="align-middle"><strong> </strong>Service Order Data</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-foreach="ss" t-as="o"> 
+                                    <tr>
+                                        <td class="text-center">
+                                            <t t-esc="sl_no" />
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['customer_name']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['address']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['mobile']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['alternate_no']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['date_of_birth']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['customer_type']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['total_so']"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="o['sales_data']"/>
+                                        </td>
+                                        <t t-set="sl_no" t-value="sl_no+1"/>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="channel_cost_gap_server_action" model="queue.job.channel">
+        <field name="name">server_action</field>
+        <field name="parent_id" ref="queue_job.channel_root"/>
+    </record>
+
+    <record id="job_function_product_svl_realign_batch" model="queue.job.function">
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="method">_job_svl_realign_batch</field>
+        <field name="channel_id" ref="channel_cost_gap_server_action"/>
+    </record>
+
+    <record id="job_function_product_sync_other_cost_batch" model="queue.job.function">
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="method">_job_sync_other_cost_batch</field>
+        <field name="channel_id" ref="channel_cost_gap_server_action"/>
+    </record>
+
+    <record id="job_function_product_svl_adjustment_batch" model="queue.job.function">
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="method">_job_svl_adjustment_batch</field>
+        <field name="channel_id" ref="channel_cost_gap_server_action"/>
+    </record>
+
+    <record id="job_function_product_svl_qty_value_check_batch" model="queue.job.function">
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="method">_job_svl_qty_value_check_batch</field>
+        <field name="channel_id" ref="channel_cost_gap_server_action"/>
+    </record>
+</odoo>

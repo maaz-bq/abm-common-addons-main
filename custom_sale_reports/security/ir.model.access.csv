@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sales_person_target_achievement_wizard_user,sales.person.target.achievement.wizard.user,model_sales_person_target_achievement_wizard,base.group_user,1,1,1,1
+access_individual_customer_monthly_sales_wizard_user,individual.customer.monthly.sales.wizard.user,model_individual_customer_monthly_sales_wizard,base.group_user,1,1,1,1
+access_targeted_vs_actual_sales_wizard_user,targeted.vs.actual.sales.wizard.user,model_targeted_vs_actual_sales_wizard,base.group_user,1,1,1,1
+access_credit_limit_due_report_wizard_user,credit.limit.due.report.wizard.user,model_credit_limit_due_report_wizard,base.group_user,1,1,1,1
+access_dealer_cust_credit_limit_due_monthly_wizard_user,dealer.cust.credit.limit.due.monthly.wizard.user,model_dealer_cust_credit_limit_due_monthly_wizard,base.group_user,1,1,1,1
+access_dealer_wise_collection_report_wizard_user,dealer.wise.collection.report.wizard.user,model_dealer_wise_collection_report_wizard,base.group_user,1,1,1,1
+access_dealer_sales_target_achievement_wizard_user,dealer.sales.target.achievement.wizard.user,model_dealer_sales_target_achievement_wizard,base.group_user,1,1,1,1
+access_dealer_wise_yearly_turnover_wizard_user,dealer.wise.yearly.turnover.wizard.user,model_dealer_wise_yearly_turnover_wizard,base.group_user,1,1,1,1
+access_dealer_sales_month_to_month_wizard_user,dealer.sales.month.to.month.wizard.user,model_dealer_sales_month_to_month_wizard,base.group_user,1,1,1,1

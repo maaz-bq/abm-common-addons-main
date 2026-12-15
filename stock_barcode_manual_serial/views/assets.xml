@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="assets_backend" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <script src="/stock_barcode_manual_serial/static/src/js/barcode_form_view_guard.js" type="text/javascript"/>
+            <script src="/stock_barcode_manual_serial/static/src/js/lines_widget.js" type="text/javascript"/>
+            <script src="/stock_barcode_manual_serial/static/src/js/picking_client_action.js" type="text/javascript"/>
+        </xpath>
+    </template>
+</odoo>

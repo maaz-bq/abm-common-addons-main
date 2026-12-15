@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="purchase_detail_report_wizard_form" model="ir.ui.view">
+            <field name="name">purchase.detail.report.wizard.form</field>
+            <field name="model">purchase.detail.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Purchase Report">
+                    <group>
+                        <group>
+                            <field name="start_date"/>
+                            <field name="end_date" required="1"/>
+                            <field name="partner_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="referal_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+
+                        </group>
+                        <group>
+                            <field name="report_type" widget="radio"/>
+                            <field name="category_id"
+                                   options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"
+                            attrs="{'invisible': [('report_type', 'in', ('01','03'))]}"/>
+                            <field name="product_id"
+                                   options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"
+                            attrs="{'invisible': [('report_type', 'in', ('01','03','04','05'))]}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="purchase_detail_report_pdf" string="Download (PDF)" type="object" class="btn-primary"/>
+                        <button name="purchase_report_excel" string="Download (Excel)" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="purchase_detail_report_action" model="ir.actions.act_window">
+            <field name="name">Purchase Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">purchase.detail.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="purchase_detail_report_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!--this report menu will show in purchase management report-->
+        <menuitem id="menu_detail_purchase_report_po"
+              name="Purchase Report"
+              sequence="3"
+              action="purchase_detail_report_action"
+              parent="purchase.purchase_report"
+              groups="custom_common_settings.group_purchase_controller"
+        />
+        <!--this report menu will show in Accounting report-->
+        <menuitem id="menu_detail_purchase_report_accounting"
+              name="Purchase Report"
+              sequence="122"
+              action="purchase_detail_report_action"
+              parent="custom_common_settings.submenu_purchase_reporting"
+              groups="custom_common_settings.group_purchase_controller"
+        />
+
+
+<!--        <report
+            id="customer_ledger_report_tmpl"
+            string="Customer Ledger Report"
+            model="customer.ledger.report.wizard"
+            report_type="qweb-pdf"
+            name="custom_sale.customer_ledger_report"
+            file="custom_sale.customer_ledger_report"
+            />-->
+
+    </data>
+</odoo>

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_warrantycard_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <style type="text/css">
+                    table {
+                        font-family: arial, sans-serif;
+                        border-collapse: collapse;
+                        width: 100%;
+                    }
+
+                    td, th {
+                        border: 1px solid #dddddd;
+                        padding: 5px;
+                    }
+
+                    th{
+                        background: #092210;
+                        text-align: center;
+                        color: #FFFFFF;
+                    }
+
+                    tr:nth-child(even) {
+                        background-color: #dddddd;
+                    }
+
+                    h2 {
+                        color:#092210 !important;
+                        text-align:center;
+                    }
+                    p {
+                        text-align: justify;
+                        text-justify: inter-word;
+                    }
+
+                    li{
+                        margin-left: 20px;
+                    }
+                    /*
+                    .athorize-sign{
+                        width: 33%;
+                        padding-top: 100px;
+                        border: solid #000080;
+                        text-align:center;
+                    }
+                    */
+                    .athorize-sign{
+                        width: 33%;
+                        padding-top: 100px;                        
+                        text-align:center;
+                        text-decoration: overline;
+                    }
+                </style>
+                <div class="oe_structure"/>
+                <h2>Warranty Letter</h2>
+                <p>
+                    We, the Green Dot Limited hereby stand warranty against any manufacturing defect. If any defect is found due to faulty design or materials of construction within a period of 12 months from the date of supply defective components will be repaired free of cost or otherwise replaced within the warranty period.
+                </p>
+
+                <h3 style="text-align: center;">
+                    Customer’s Information
+                </h3>
+                <div>
+                    <strong>No:</strong> <span t-field="doc.name"/> <br></br>
+                    <strong>Customer ID:</strong> <span t-field="doc.partner_id.id"/> <br></br>
+                    <strong>Name of Customer:</strong> <span t-field="doc.partner_id.name"/> <br></br>
+                    <span t-if="doc.partner_id.partner_code"><strong>Partner Code:</strong> <span t-field="doc.partner_id.partner_code"/> <br></br></span>
+                    <strong>Address:</strong> <span t-field="doc.partner_id.street"/>, <span t-field="doc.partner_id.street2"/>, <span t-field="doc.partner_id.city"/>, <span t-field="doc.partner_id.zip"/>, <span t-field="doc.partner_id.country_id.name"/> <br></br>
+                    <strong>Telephone No:</strong> <span t-field="doc.partner_id.phone"/> <br></br>
+                    <strong>Registered Mobile No.:</strong> <span t-field="doc.partner_id.mobile"/> <br></br>
+                    <strong>Email Address: </strong> <span t-field="doc.partner_id.email"/> <br></br><br></br>
+                    <h3 style="text-align: center;">Product Information</h3><br></br>
+
+                    <t t-foreach="doc.order_line" t-as="order_line">
+                        <strong>Name of Product:</strong> <span t-field="order_line.product_id.name"/> <br></br>
+                        <strong>Description of Product:</strong> <span t-field="order_line.name"/> <br></br>
+                    </t>
+
+                    <strong>Date of Installation:</strong> <span t-field="doc.date_order"/> <br></br>
+                    <i><strong>Expiry Date of Warranty:</strong>  <span t-field="doc.warranty_expiry_date"/></i>
+                </div>
+                <br></br>
+                <h3 style="text-align: center;">Terms and Condition of Warranty</h3><br></br>
+                <ol>
+                    <li>Warranty will be void if the Payment does not make as per terms and conditions.</li>
+                    <li>Green Dot Limited is not liable to provide warranty for stolen of any parts.</li>
+                    <li>Warranty will be void if the machine does not handle / operate as per instruction manual or inefficient operator</li>
+                    <li>Warranty will be void if electrical equipment is operated at fluctuating voltage or high/low voltage or other than specified.</li>
+                    <li>Warranty will not apply if Faulty handling, damage in transit and accident.</li>
+                    <li>For Product under warranty period Green Dot Limited will undertake at its discretion repair or any warranty related activity through any of its authorized service center, no charge will be applicable for either or labor in repairing, replacement or installing product. (Except Limitation of Warranty)</li>
+                    <li>Any Kind of hammering, intentionally damaged, or tried to repair by other party or person, the warranty will be void.</li>
+                    <li>The warranty card and proof of purchase must be produced together with the faulty equipment, accessories, or parts when seeking repair.</li>
+                    <li>Photostatted copy of warranty card will not be accepted.</li>
+                    <li>During the warranty period, Spare parts warranty will be one year except filter cartridge.</li>
+<!--                    <li>You will be entitling 3 free complimentary PP change (every 4 months) during warranty period</li>-->
+                </ol>
+                
+                <br></br>
+                <br></br>
+                <br></br>
+                <br></br>
+                <br></br>
+                <br></br>
+                <div>
+                    <h3 style="text-align: center;">Service Schedules</h3>
+                    <table class="table table-condensed">
+                        <tr>
+                            <th>Service Date</th>
+
+                            <th>Complementary Parts</th>
+                            <th>Quantity</th>
+                            <th>Service Schedule No.</th>
+                        </tr>
+                        <t t-foreach="doc.service_schedules" t-as="service">
+                        <t t-foreach="service.schedule_line" t-as="s_line">
+                        <tr>
+                            <td><span t-field="service.service_date"/></td>
+                            <td><span t-field="s_line.name.name"/></td>
+                            <td><span t-field="s_line.quantity"/></td>
+                            <td><span t-field="service.name"/></td>
+                        </tr>
+                        </t>
+                        </t>
+                    </table>
+                </div>
+                <br></br>
+                <p>
+                    The above mentioned schedule may be changed due to providing  early services. Please download the app from the following link to view updated service schedule. After downloading the app, login with your registered mobile no - <strong><span t-field="doc.partner_id.mobile"/></strong> and password, that sent to your mobile through SMS. You may use "Forgot Password" link of the app to reset your password.
+                </p>
+                <strong>Download the Android App from Google Play Store:</strong> https://bit.ly
+                <br></br>
+                <br></br>
+                <strong>Download the iOS App from App Store:</strong> https://bit.ly
+
+                <br></br><br></br><br></br><br></br><br></br>
+                
+                <div class="athorize-sign">
+                    <strong>Authorized Signature with Seal</strong>
+                </div>
+
+                <div class="oe_structure"/>
+                <p t-field="doc.note" />
+                <p t-if="doc.payment_term_id.note">
+                    <span t-field="doc.payment_term_id.note"/>
+                </p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_warrantycard">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-if="doc.eligible_for_warranty">
+                    <t t-call="service_ogroni_gdl.report_warrantycard_document" />
+                </t>
+                <t t-else="">
+                    <h1>Not Applicable</h1>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

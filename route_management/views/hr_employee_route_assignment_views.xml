@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_route_officer_assignment_log_tree" model="ir.ui.view">
+        <field name="name">route.officer.assignment.log.tree</field>
+        <field name="model">route.officer.assignment.log</field>
+        <field name="arch" type="xml">
+            <tree string="Route Assignment History" create="false" edit="false" delete="false">
+                <field name="date"/>
+                <field name="action"/>
+                <field name="route_id"/>
+                <field name="sale_territory_id"/>
+                <field name="source"/>
+                <field name="user_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hr_employee_route_assignment_tree" model="ir.ui.view">
+        <field name="name">hr.employee.route.assignment.tree</field>
+        <field name="model">hr.employee</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <tree string="Route Assignments by Officer"
+                  create="false" delete="false">
+                <field name="route_assignment_territory_ids" invisible="1"/>
+                <field name="name" readonly="1"/>
+                <field name="sale_territory_ids" widget="many2many_tags" readonly="1"/>
+                <field name="route_count" readonly="1"/>
+                <field name="route_ids" widget="many2many_tags" readonly="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hr_employee_route_assignment_form" model="ir.ui.view">
+        <field name="name">hr.employee.route.assignment.form</field>
+        <field name="model">hr.employee</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <form string="Route Assignment" create="false" delete="false">
+                <sheet>
+                    <field name="route_assignment_territory_ids" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_view_route_assignment_history"
+                                icon="fa-history">
+                            <field name="route_assignment_log_count" widget="statinfo" string="Assignment History"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Sales Territories">
+                            <field name="sale_territory_ids"
+                                   widget="many2many_tags"
+                                   readonly="1"
+                                   nolabel="1"/>
+                        </group>
+                        <group string="Summary">
+                            <field name="route_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Assigned Routes">
+                        <field name="route_ids"
+                               nolabel="1"
+                               widget="many2many"
+                               options="{'no_create': True}"
+                               domain="[('state', '=', 'validated'), ('active', '=', True), ('sale_territory_id', 'in', sale_territory_ids), ('sale_territory_id', 'in', route_assignment_territory_ids)]">
+                            <tree create="false" delete="true">
+                                <field name="name"/>
+                                <field name="sale_territory_id"/>
+                                <field name="sale_area_id"/>
+                                <field name="point_count"/>
+                                <field name="state"/>
+                            </tree>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hr_employee_route_assignment_search" model="ir.ui.view">
+        <field name="name">hr.employee.route.assignment.search</field>
+        <field name="model">hr.employee</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <search string="Sales Officers">
+                <field name="name"/>
+                <field name="sale_territory_ids"/>
+                <field name="route_ids"/>
+                <filter name="filter_has_routes" string="Has Routes"
+                        domain="[('route_ids', '!=', False)]"/>
+                <filter name="filter_no_routes" string="No Routes"
+                        domain="[('route_ids', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_territory" string="Sales Territory"
+                            context="{'group_by': 'sale_territory_ids'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_route_assignment_by_officer" model="ir.actions.act_window">
+        <field name="name">Route Assignments by Officer</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('current_designation', '=', 'so')]</field>
+        <field name="context">{'route_assignment_roster': True}</field>
+        <field name="search_view_id" ref="view_hr_employee_route_assignment_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_hr_employee_route_assignment_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_hr_employee_route_assignment_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Assign validated routes to each sales officer in your zone.
+            </p>
+            <p>
+                Open a sales officer to edit routes on the form, or use the
+                list view for a quick overview. Use Assignment History on the
+                form to review changes.
+            </p>
+        </field>
+    </record>
+
+</odoo>

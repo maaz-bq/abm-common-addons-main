@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Restrict lot/serial to source location: Detailed Operations tree (picking) -->
+    <record id="view_stock_move_line_detailed_operation_tree_lot_restrict" model="ir.ui.view">
+        <field name="name">stock.move.line.operations.tree.lot.serial.traceability</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_stock_move_line_detailed_operation_tree"/>
+        <field name="arch" type="xml">
+
+            <!-- Add hidden field -->
+            <xpath expr="//tree" position="inside">
+                <field name="available_lot_ids" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//field[@name='lot_id']" position="attributes">
+                <attribute name="domain">
+                    [('product_id', '=', product_id),
+                     ('company_id', '=', company_id),
+                     ('id', 'in', available_lot_ids)]
+                </attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <!-- Restrict lot/serial to source location: Move operations tree -->
+    <record id="view_stock_move_line_operation_tree_lot_restrict" model="ir.ui.view">
+        <field name="name">stock.move.line.operation.tree.lot.serial.traceability</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_stock_move_line_operation_tree"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//tree" position="inside">
+                <field name="available_lot_ids" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//field[@name='lot_id']" position="attributes">
+                <attribute name="domain">
+                    [('product_id', '=', product_id),
+                     ('company_id', '=', company_id),
+                     ('id', 'in', available_lot_ids)]
+                </attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

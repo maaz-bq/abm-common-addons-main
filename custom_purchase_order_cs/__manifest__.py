@@ -1,0 +1,22 @@
+{
+    'name': 'Custom Purchase Order CS',
+    'version': '1.0.0',
+    'category': 'Purchase',
+    'sequence': 1,
+    'summary': 'Custom Purchase Order Comparative Statement for Odoo v13',
+    'description': """Custom Purchase Order Comparative Statement for Odoo v13""",
+    'author': 'Ogroni Informatix Limited',
+    'company': 'Ogroni Informatix Limited',
+    'maintainer': 'Ogroni Informatix Limited',
+    'website': 'https://ogroni.net/',
+    'depends': ['stock', 'purchase'],
+    'data': [
+        'security/ir.model.access.csv',
+        'views/comparative_statement_views.xml',
+        'views/code_sequence_views.xml',
+        'reports/cs_report_views.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+}

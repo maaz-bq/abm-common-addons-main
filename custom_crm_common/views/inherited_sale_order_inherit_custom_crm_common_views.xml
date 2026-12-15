@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+	<data>
+		<record id="view_inherited_sale_order_inherit_custom_crm_common_form" model="ir.ui.view">
+			<field name="name">inherited.sale.order.inherit.custom.crm.common.form</field>
+			<field name="model">sale.order</field>
+			<field name="inherit_id" ref="sale.view_order_form"/>
+			<field name="arch" type="xml">
+				<xpath expr="//field[@name='pricelist_id']" position="after">
+					<field name="sales_offer_id" options="{'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'invisible': [('sales_offer_id', '=', False)]}"/>
+				</xpath>
+			</field>
+		</record>
+	</data>
+</odoo>

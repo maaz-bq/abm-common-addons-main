@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Approved Stock Requisition Tree View -->
+    <record id="view_approved_stock_requisition_tree" model="ir.ui.view">
+        <field name="name">approved.requisition.tree</field>
+        <field name="model">requisition.requisition</field>
+        <field name="arch" type="xml">
+            <tree string="Approved Material Requisition" decoration-muted="state=='cancel'" decoration-info="state=='draft'" decoration-success="state=='issued'" multi_edit="1" default_order="name desc" delete="0" create="0">
+                <field name="name" string="Material Requisition Number" readonly="1"/>
+                <field name="user_id" string="Created By" readonly="1"/>
+                <field name="created_date" string="Created Date" readonly="1"/>
+                <field name="operation_types" string="Operation Type" readonly="1"/>
+                <field name="source_location" string="Source Location" readonly="1"/>
+                <field name="destination_location" string="Destination Location" readonly="1"/>
+                <field name="state" string="State" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Approved Stock Requisition Saleable Action -->
+    <record id="approved_stock_requisition_action" model="ir.actions.act_window">
+        <field name="name">Approved Material Requisition (Saleable)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">tree,form</field>
+        <field name="res_model">requisition.requisition</field>
+        <field name="domain">[('state', '=', 'approve'),('requisition_line_ids.product_id.sale_ok', '=', True)]</field>
+        <field name="context">{'is_saleable': True}</field>
+        <field name="view_id" ref="requisition_management.view_approved_stock_requisition_tree"/>
+    </record>
+
+<!--    &lt;!&ndash; Approved Stock Requisition Saleable Tree View &ndash;&gt;
+    <record id="approved_stock_requisition_tree" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="requisition_management.view_stock_requisition_tree"/>
+        <field name="act_window_id" ref="approved_stock_requisition_action"/>
+    </record>-->
+
+    <!-- Approved Stock Requisition Action Non-Saleable-->
+    <record id="approved_stock_requisition_nonsaleable_action" model="ir.actions.act_window">
+        <field name="name">Approved Material Requisition (Non-Saleable)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">tree,form</field>
+        <field name="res_model">requisition.requisition</field>
+        <field name="domain">[('state', '=', 'approve'),('requisition_line_ids.product_id.sale_ok', '=', False)]</field>
+        <field name="context">{'is_saleable': False}</field>
+        <field name="view_id" ref="requisition_management.view_approved_stock_requisition_tree"/>
+    </record>
+
+    <!-- Approved Stock Requisition menu -->
+    <menuitem id="menu_approved_stock_requisition" name="Approved Material Requisition (Saleable)" parent="sub_menu_requisition" action="approved_stock_requisition_action" sequence="2"/>
+    <menuitem id="menu_approved_stock_requisition_nonsaleable" name="Approved Material Requisition (Non-Saleable)" parent="sub_menu_requisition" action="approved_stock_requisition_nonsaleable_action" sequence="3"/>
+</odoo>

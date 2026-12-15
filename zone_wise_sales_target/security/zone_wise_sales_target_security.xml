@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="module_category_zone_wise_sales_target" model="ir.module.category">
+            <field name="name">Zone Wise Sales Target</field>
+            <field name="description">Hierarchical sales and collection targets driven by the sales-zone tree.</field>
+            <field name="sequence">25</field>
+        </record>
+
+        <record id="group_zone_sales_target_user" model="res.groups">
+            <field name="name">Zone Sales Target / User</field>
+            <field name="category_id" ref="module_category_zone_wise_sales_target"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Read-only access to zone-wise sales / collection targets and lines.</field>
+        </record>
+
+        <record id="group_zone_sales_target_manager" model="res.groups">
+            <field name="name">Zone Sales Target / Manager</field>
+            <field name="category_id" ref="module_category_zone_wise_sales_target"/>
+            <field name="implied_ids" eval="[(4, ref('group_zone_sales_target_user')), (4, ref('sales_team.group_sale_manager'))]"/>
+            <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+            <field name="comment">Create, edit, confirm, close and refresh zone-wise sales / collection targets.</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<record id="view_account_template_form_wp" model="ir.ui.view">
+		<field name="name">account.account.template.wp.form</field>
+		<field name="model">account.account.template</field>
+		<field name="inherit_id"
+			ref="account.view_account_template_form" />
+		<field name="arch" type="xml">
+			<field name="code" position="after">
+				<field name="parent_id"
+					domain="[('user_type_id.type','=','view')]"
+					groups="account_parent.group_coas_user"
+					context="{'show_parent_account':True}" />
+			</field>
+		</field>
+	</record>
+	
+	<record id="view_account_template_tree_wp" model="ir.ui.view">
+		<field name="name">account.account.template.wp.tree</field>
+		<field name="model">account.account.template</field>
+		<field name="inherit_id"
+			ref="account.view_account_template_tree" />
+		<field name="arch" type="xml">
+			<field name="user_type_id" position="after">
+				<field name="parent_id" />
+			</field>
+		</field>
+	</record>
+
+	<record id="view_account_withparent_form" model="ir.ui.view">
+		<field name="name">account.account.form</field>
+		<field name="model">account.account</field>
+		<field name="inherit_id" ref="account.view_account_form" />
+		<field name="arch" type="xml">
+			<field name="name" position="replace" />
+			<field name="user_type_id" position="replace" />
+			<field name="code" position="replace">
+				<field name="user_type_id"/>
+				<field name="parent_id"
+					domain="[('internal_type','=','view')]"
+					groups="account_parent.group_coas_user"
+					context="{'show_parent_account':True}" attrs="{'required': [('internal_type','!=','view')]}"/>
+				<field name="related_parent_id"/>
+				<field name="code"/>
+				<field name="name"/>
+			</field>
+
+			<field name="user_type_id" position="attributes">
+				<attribute name="context">{'show_parent_account':True}</attribute>
+			</field>
+		</field>
+	</record>
+
+	<record id="account.action_account_form"
+		model="ir.actions.act_window">
+		<field name="context">{'show_parent_account':True}</field>
+	</record>
+	
+	<menuitem action="account.action_account_type_form"
+		id="menu_action_account_type_form"
+		parent="account.account_account_menu" sequence="1"
+		groups="account_parent.group_coas_user" />
+
+<!--	<record id="menu_action_account_form" model="ir.ui.menu" >
+		<field name="sequence" eval="19"/>
+		<field name="parent_id" ref="account.menu_finance_entries" />
+		<field name="action" ref="account.action_account_form"/>
+		<field name="groups_id" eval="[(6,0,[ref('custom_common_settings.group_financial_report_analyzer')])]"/>
+	</record>-->
+
+	<record id="account.menu_action_account_form" model="ir.ui.menu" >
+		<field name="sequence" eval="1"/>
+		<field name="parent_id" ref="account.account_account_menu" />
+		<field name="action" ref="account.action_account_form"/>
+		<field name="groups_id" eval="[(6,0,[ref('custom_common_settings.group_financial_report_analyzer')])]"/>
+	</record>
+
+	<menuitem action="account.action_account_form" id="replica_menu_action_account_form" parent="account.menu_finance_entries" groups="custom_common_settings.group_financial_report_analyzer" sequence="19"/>
+
+	<record id="open_view_account_tree" model="ir.actions.client">
+		<field name="name">Chart of Account Hierarchy</field>
+		<field name="tag">coa_hierarchy</field>
+		<field name="context"
+			eval="{'url': '/account_parent/output_format/account_parent/active_id', 'model': 'account.open.chart','active_model': 'account.open.chart'}" />
+	</record>
+
+	<record id="view_account_search_inherit_account_parent" model="ir.ui.view">
+		<field name="name">view.account.search.inherit.custom.account.parent</field>
+		<field name="model">account.account</field>
+		<field name="inherit_id" ref="account.view_account_search"/>
+		<field name="arch" type="xml">
+			<xpath expr="//search/filter[@name='receivableacc']" position="before">
+				<filter string="Accounts" name="filter_account"
+					domain="[('user_type_id.type', '!=', 'view')]" />
+				<filter string="Groups" name="filter_group"
+					domain="[('user_type_id.type', '=', 'view')]" />
+				<separator/>
+			</xpath>
+		</field>
+	</record>
+
+	<record id="account.action_account_form" model="ir.actions.act_window">
+		<field name="name">Chart of Accounts</field>
+		<field name="res_model">account.account</field>
+		<field name="view_mode">tree,kanban,form</field>
+<!--		<field name="search_view_id" ref="account.view_account_search"/>-->
+		<field name="view_id" ref="account.view_account_list"/>
+<!--		<field name="context">{'search_default_filter_account': 1}</field>-->
+		<field name="help" type="html">
+		  	<p class="o_view_nocontent_smiling_face">
+				Add a new account
+		  	</p>
+			<p>
+				An account is part of a ledger allowing your company
+				to register all kinds of debit and credit transactions.
+				Companies present their annual accounts in two main parts: the
+				balance sheet and the income statement (profit and loss
+				account). The annual accounts of a company are required by law
+				to disclose a certain amount of information.
+		  	</p>
+		</field>
+	</record>
+</odoo>

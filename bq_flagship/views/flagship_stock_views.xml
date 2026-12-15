@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_flagship_incoming" model="ir.ui.view">
+        <field name="name">stock.picking.form.flagship.incoming</field>
+        <field name="model">stock.picking</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <form position="attributes">
+                <attribute name="create">false</attribute>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_picking_form_flagship_validate_buttons" model="ir.ui.view">
+        <field name="name">stock.picking.form.flagship.validate.buttons</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="flagship_role" invisible="1"/>
+                <field name="flagship_has_tracked_products" invisible="1"/>
+            </xpath>
+            <xpath expr="//header/button[@name='button_validate' and contains(@class, 'oe_highlight')]" position="before">
+                <button name="action_flagship_open_barcode"
+                        string="Scan barcode"
+                        type="object"
+                        class="btn-primary"
+                        groups="bq_flagship.group_flagship_user,bq_flagship.group_flagship_admin"
+                        attrs="{'invisible': ['|', '|', ('flagship_role', '!=', 'sale'), ('state', 'in', ('done', 'cancel')), ('flagship_has_tracked_products', '=', False)]}"/>
+            </xpath>
+            <xpath expr="//header/button[@name='button_validate' and contains(@class, 'oe_highlight')]" position="after">
+                <button name="button_validate" string="Validate" type="object" class="oe_highlight"
+                        groups="bq_flagship.group_flagship_user,bq_flagship.group_flagship_admin"
+                        attrs="{'invisible': ['|', ('state', 'in', ('waiting','confirmed')), ('show_validate', '=', False)]}"/>
+            </xpath>
+            <xpath expr="//header/button[@name='button_validate' and contains(@class, 'o_btn_validate')]" position="after">
+                <button name="button_validate" string="Validate" type="object" class="o_btn_validate"
+                        groups="bq_flagship.group_flagship_user,bq_flagship.group_flagship_admin"
+                        attrs="{'invisible': ['|', ('state', 'not in', ('waiting', 'confirmed')), ('show_validate', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_picking_form_flagship_scrap_stock_only" model="ir.ui.view">
+        <field name="name">stock.picking.form.flagship.scrap.groups</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='button_scrap']" position="attributes">
+                <attribute name="groups">stock.group_stock_user</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_see_move_scrap']" position="attributes">
+                <attribute name="groups">stock.group_stock_user</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_flagship_incoming_transfer" model="ir.actions.act_window">
+        <field name="name">Incoming Transfers</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('flagship_role', '=', 'transfer')]</field>
+        <field name="context">{'create': False, 'is_validate_button_show': True}</field>
+    </record>
+
+    <record id="action_flagship_incoming_transfer_view_tree" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="stock.vpicktree"/>
+        <field name="act_window_id" ref="action_flagship_incoming_transfer"/>
+    </record>
+
+    <record id="action_flagship_incoming_transfer_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_picking_form_flagship_incoming"/>
+        <field name="act_window_id" ref="action_flagship_incoming_transfer"/>
+    </record>
+
+    <record id="action_flagship_return" model="ir.actions.act_window">
+        <field name="name">Returns to HQ</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('flagship_role', '=', 'return')]</field>
+        <field name="context">{'create': False, 'is_validate_button_show': True}</field>
+    </record>
+
+    <record id="action_flagship_return_view_tree" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="stock.vpicktree"/>
+        <field name="act_window_id" ref="action_flagship_return"/>
+    </record>
+
+    <record id="action_flagship_stock_quants" model="ir.actions.act_window">
+        <field name="name">Stock On Hand</field>
+        <field name="res_model">stock.quant</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{'search_default_internal_loc': 1}</field>
+    </record>
+
+    <record id="view_flagship_stock_serial_tree" model="ir.ui.view">
+        <field name="name">stock.quant.tree.flagship.serial</field>
+        <field name="model">stock.quant</field>
+        <field name="priority" eval="20"/>
+        <field name="arch" type="xml">
+            <tree string="Serials in stock" create="0" delete="0" edit="0">
+                <field name="product_id"/>
+                <field name="lot_id" string="Serial"/>
+                <field name="location_id"/>
+                <field name="quantity"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_flagship_stock_serials" model="ir.actions.act_window">
+        <field name="name">Serials in stock</field>
+        <field name="res_model">stock.quant</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_flagship_stock_serial_tree"/>
+        <field name="domain">[('quantity', '&gt;', 0), ('lot_id', '!=', False), ('product_id.tracking', '=', 'serial')]</field>
+        <field name="context">{'search_default_internal_loc': 1}</field>
+    </record>
+</odoo>

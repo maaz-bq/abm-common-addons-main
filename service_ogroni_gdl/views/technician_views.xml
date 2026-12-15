@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="view_technician_form_inherit" model="ir.ui.view">
+            <field name="name">view.technician.form.inherit</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">            	
+            	<!-- <xpath expr="//field[@name='parent_id']" position="after">
+                    <field name="technician" />
+                    <field name="is_crm_user" />
+                    <field name="password" groups="base.group_system" readonly="1"/>
+                </xpath>
+                
+                <xpath expr="//field[@name='parent_id']" position="after">
+                    <field name="registration_time"/>
+                </xpath>
+                -->
+                <xpath expr="//page[@name='hr_settings']" position="after">
+                    <!--<page name="technician_locations" string="Mobile Att.Locations">
+                        <field name="location_ids" readonly="1" mode="tree">
+                            <tree string="Mobile Att.Locations" editable="bottom" create="0" edit="0" delete="0">
+                                <field name="date" />
+                                <field name="in_time" />
+                                <field name="in_address" />
+                                <field name="out_time" />
+                                <field name="out_address" />
+                                <field name="in_image1" />
+                                <field name="out_image1" />
+                            </tree>
+                        </field>
+                    </page>-->
+                    <page name="tech_service_locations" string="Tech.Service Locations">
+                        <field name="so_location_ids" readonly="1" mode="tree">
+                            <tree string="Tech.Service Locations" editable="bottom" create="0" edit="0" delete="0">
+                                <field name="date" />
+                                <field name="so_order_id" />
+                                <field name="so_start_time" />
+                                <field name="so_start_address" />
+                                <field name="so_end_time" />
+                                <field name="so_end_address" />
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+                
+            </field>
+        </record>
+    </data>
+</odoo>

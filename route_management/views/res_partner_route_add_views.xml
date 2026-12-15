@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_res_partner_route_add_tree" model="ir.ui.view">
+        <field name="name">res.partner.route.add.tree</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <tree string="New Customers — Route Assignment">
+                <field name="display_name"/>
+                <field name="mobile"/>
+                <field name="route_add_state"/>
+                <field name="route_add_proposed_route_id"/>
+                <field name="route_add_source_visit_id"/>
+                <field name="route_add_decision_uid"/>
+                <field name="route_add_decision_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_res_partner_route_add_search" model="ir.ui.view">
+        <field name="name">res.partner.route.add.search</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <search string="Route Assignment">
+                <field name="name"/>
+                <field name="mobile"/>
+                <field name="route_add_proposed_route_id"/>
+                <filter name="filter_pending" string="Pending"
+                        domain="[('route_add_state', '=', 'pending')]"/>
+                <filter name="filter_skipped" string="Skipped"
+                        domain="[('route_add_state', '=', 'skipped')]"/>
+                <filter name="filter_added" string="Added to Route"
+                        domain="[('route_add_state', '=', 'added')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_res_partner_form_route_add_buttons" model="ir.ui.view">
+        <field name="name">res.partner.form.route.add.buttons</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet" position="before">
+                <header>
+                    <button name="action_route_add_confirm"
+                            type="object"
+                            string="Add to Route"
+                            class="oe_highlight"
+                            groups="route_management.group_route_management_manager,route_management.group_route_management_admin"
+                            attrs="{'invisible': [('route_add_state', '!=', 'pending')]}"/>
+                    <button name="action_route_add_skip"
+                            type="object"
+                            string="Do Not Add to Route"
+                            groups="route_management.group_route_management_manager,route_management.group_route_management_admin"
+                            attrs="{'invisible': [('route_add_state', '!=', 'pending')]}"/>
+                </header>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Route Assignment" name="route_add"
+                      attrs="{'invisible': [('route_add_state', '=', False)]}"
+                      groups="route_management.group_route_management_manager,route_management.group_route_management_admin">
+                    <group>
+                        <group>
+                            <field name="route_add_state" readonly="1"/>
+                            <field name="route_add_proposed_route_id" readonly="1"/>
+                            <field name="route_add_source_visit_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="route_add_decision_uid" readonly="1"/>
+                            <field name="route_add_decision_date" readonly="1"/>
+                            <field name="route_id" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_res_partner_route_add_pending" model="ir.actions.act_window">
+        <field name="name">New Customers — Route Assignment</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_res_partner_route_add_tree')}),
+        ]"/>
+        <field name="search_view_id" ref="view_res_partner_route_add_search"/>
+        <field name="domain">[('route_add_state', '=', 'pending')]</field>
+        <field name="context">{'search_default_filter_pending': 1}</field>
+    </record>
+
+</odoo>

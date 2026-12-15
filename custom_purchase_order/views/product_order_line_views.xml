@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+	<data>
+		<record id="product_order_line_view_form" model="ir.ui.view">
+			<field name="name">product.order.line.form</field>
+			<field name="model">product.order.line</field>
+			<field name="arch" type="xml">
+				<form string="Product Order Line Form">
+					<sheet>
+						<group>
+							<group>
+								<field name="id" invisible='1' />
+								<field name="is_pre_confirmed" invisible='1' />								
+								<field name="product_temp_id"									
+									attrs="{'readonly': [('id', '>', 0)]}" />
+								<!-- <button name="add_new_varients" string="Refresh" type="object" class="btn-primary"/> -->
+								
+							</group><!-- options='{"no_open": True,"no_create": 1, "no_create_edit":1}' -->
+							<group>
+								<field name="price_unit" attrs="{'readonly': [('is_pre_confirmed', '=', True)]}"/>
+								<field name="date_planned" string="Scheduled Date" attrs="{'readonly': [('is_pre_confirmed', '=', True)]}"/>
+								<field name="taxes_id" widget="many2many_tags"
+									domain="[('type_tax_use','=','purchase')]" attrs="{'readonly': [('is_pre_confirmed', '=', True)]}" context="{'default_type_tax_use': 'purchase'}" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+								<field name="product_total_qty"/>								
+							</group>
+						</group>
+						<separator string="Product Variants"></separator>
+						<group>
+							<field name="product_order_line_variants" nolabel="1">
+								<tree string="Product Variant" editable="bottom" >	<!-- create="false" delete="false" -->
+									<field name="product_id" string="Product-Variants" tabindex="-1" domain="[('product_tmpl_id','=', parent.product_temp_id)]" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+									<field name="attr_val" string="Variant" readonly="1" force_save="1"/>
+									<field name="price_unit" />
+									<field name="sale_price" readonly="1" force_save="1"/>
+									<field name="prod_qty" sum="Total Qty"/>
+								</tree>
+							</field>
+						</group>
+					</sheet>
+				</form>
+			</field>
+		</record>
+	</data>
+</odoo>

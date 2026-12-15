@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+
+        <!-- Inherit Stock Move Line Tree View -->
+        <record id="inherited_stock_move_line_inherit_stock_tree_views_security" model="ir.ui.view">
+            <field name="name">inherit.stock.move.line.tree.security</field>
+            <field name="model">stock.move.line</field>
+            <!-- Inherit from your first custom inherited view -->
+            <field name="inherit_id"
+                ref="custom_purchase_order_lc.inherited_stock_move_line_inherit_stock_tree_views" />
+            <field name="arch" type="xml">
+
+                <!-- Restrict sensitive cost fields -->
+                <xpath expr="//field[@name='price_unit']" position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_stock_cost_manager</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='total_unit_price']" position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_stock_cost_manager</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='other_cost']" position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_stock_cost_manager</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='total_other_cost']" position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_stock_cost_manager</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='total_cost']" position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_stock_cost_manager</attribute>
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="stock_quant_tree_view_inherit_security" model="ir.ui.view">
+            <field name="name">stock.quant.tree.view.inherit.security</field>
+            <field name="model">stock.quant</field>
+            <field name="inherit_id" ref="custom_purchase_order_lc.stock_quant_tree_view" />
+            <field name="arch" type="xml">
+
+                <!-- Restrict other_cost_rate -->
+                <xpath expr="//field[@name='other_cost_rate']" position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_stock_cost_manager</attribute>
+                </xpath>
+
+                <!-- Restrict total_cost_rate -->
+                <xpath expr="//field[@name='total_cost_rate']" position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_stock_cost_manager</attribute>
+                </xpath>
+
+                <!-- Restrict net_value -->
+                <xpath expr="//field[@name='net_value']" position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_stock_cost_manager</attribute>
+                </xpath>
+
+                <!-- Restrict value -->
+                <xpath expr="//field[@name='value']" position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_stock_cost_manager</attribute>
+                </xpath>
+
+            </field>
+        </record>
+
+        <!-- Inherit Purchase Order Line Form View -->
+        <record id="purchase_order_line_form2_inherit_security" model="ir.ui.view">
+            <field name="name">purchase.order.line.form2.inherit.security</field>
+            <field name="model">purchase.order.line</field>
+            <field name="inherit_id" ref="purchase.purchase_order_line_form2" />
+            <field name="arch" type="xml">
+
+                <!-- Add security group to price_unit field -->
+                <xpath expr="//field[@name='price_unit']" position="attributes">
+                    <attribute name="groups">
+                        bquick_cost_security.group_purchase_cost_manager</attribute>
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="purchase_order_line_tree_inherit_security" model="ir.ui.view">
+            <field name="name">purchase.order.form.inherit.security</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id"
+                ref="custom_purchase_order.purchase_order_form_inherit_custom_po" />
+            <field name="arch" type="xml">
+
+                <!-- Add security group to existing previous_purchase_price, subtotal_with_tax,
+                price_unit  field in tree view -->
+                <xpath
+                    expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='previous_purchase_price']"
+                    position="attributes">
+                    <attribute name="groups">
+                        bquick_cost_security.group_purchase_cost_manager</attribute>
+                </xpath>
+
+                <xpath
+                    expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='subtotal_with_tax']"
+                    position="attributes">
+                    <attribute name="groups">
+                        bquick_cost_security.group_purchase_cost_manager</attribute>
+                </xpath>
+
+                <xpath
+                    expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='price_unit']"
+                    position="attributes">
+                    <attribute name="groups">
+                        bquick_cost_security.group_purchase_cost_manager</attribute>
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="purchase_order_line_tree_inherit_security_other" model="ir.ui.view">
+            <field name="name">purchase.order.form.inherit.security.other</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="custom_purchase_order_lc.po_cost_particular_view" />
+            <field name="arch" type="xml">
+
+                <!-- Add security group to existing other_cost, total_unit_price, field in tree view -->
+                <xpath
+                    expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='other_cost']"
+                    position="attributes">
+                    <attribute name="groups">
+                        bquick_cost_security.group_purchase_cost_manager</attribute>
+                </xpath>
+
+                <xpath
+                    expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='total_unit_price']"
+                    position="attributes">
+                    <attribute name="groups">
+                        bquick_cost_security.group_purchase_cost_manager</attribute>
+                </xpath>
+
+            </field>
+        </record>
+
+        <!-- Inherit Material Conversion Form View -->
+        <record id="single_line_mo2_form_view_inherit_cost_security" model="ir.ui.view">
+            <field name="name">single.line.mo2.form.view.inherit.cost.security</field>
+            <field name="model">single.line.mo2.head</field>
+            <field name="inherit_id" ref="custom_manufacture_order.single_line_mo2_form_view" />
+            <field name="arch" type="xml">
+
+
+                <!-- Add groups to Production Cost (RM) -->
+                <xpath expr="//field[@name='production_consume_amt']" position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_mrp_cost_manager</attribute>
+                </xpath>
+
+                <!-- Add groups to Production Cost (FG)	 -->
+                <xpath expr="//field[@name='production_cost_amt']" position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_mrp_cost_manager</attribute>
+                </xpath>
+
+                <!-- Add groups to Cost Diff.(RM-FG) -->
+                <xpath expr="//field[@name='production_diff_amt']" position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_mrp_cost_manager</attribute>
+                </xpath>
+
+
+                <!-- =============== Finish Products (fg_line_ids) =============== -->
+                <xpath expr="//field[@name='fg_line_ids']/tree/field[@name='cost_price']"
+                    position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_mrp_cost_manager</attribute>
+                </xpath>
+                <xpath expr="//field[@name='fg_line_ids']/tree/field[@name='cost_amt']"
+                    position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_mrp_cost_manager</attribute>
+                </xpath>
+                <xpath expr="//field[@name='fg_line_ids']/tree/field[@name='damage_cost_amt']"
+                    position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_mrp_cost_manager</attribute>
+                </xpath>
+
+                <!-- fg_line_ids → form -->
+                <xpath expr="//field[@name='fg_line_ids']/form//field[@name='cost_price']"
+                    position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_mrp_cost_manager</attribute>
+                </xpath>
+                <xpath expr="//field[@name='fg_line_ids']/form//field[@name='cost_amt']"
+                    position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_mrp_cost_manager</attribute>
+                </xpath>
+
+
+                <!-- =============== Raw Materials (rm_line_ids) =============== -->
+                <xpath expr="//field[@name='rm_line_ids']/tree/field[@name='cost_price']"
+                    position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_mrp_cost_manager</attribute>
+                </xpath>
+                <xpath expr="//field[@name='rm_line_ids']/tree/field[@name='other_cost']"
+                    position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_mrp_cost_manager</attribute>
+                </xpath>
+                <xpath expr="//field[@name='rm_line_ids']/tree/field[@name='cost_amt']"
+                    position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_mrp_cost_manager</attribute>
+                </xpath>
+                <xpath expr="//field[@name='rm_line_ids']/tree/field[@name='production_cost_amt']"
+                    position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_mrp_cost_manager</attribute>
+                </xpath>
+                <xpath expr="//field[@name='rm_line_ids']/tree/field[@name='damage_cost_amt']"
+                    position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_mrp_cost_manager</attribute>
+                </xpath>
+
+                <!-- rm_line_ids → form -->
+                <xpath expr="//field[@name='rm_line_ids']/form//field[@name='cost_price']"
+                    position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_mrp_cost_manager</attribute>
+                </xpath>
+                <xpath expr="//field[@name='rm_line_ids']/form//field[@name='other_cost']"
+                    position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_mrp_cost_manager</attribute>
+                </xpath>
+                <xpath expr="//field[@name='rm_line_ids']/form//field[@name='cost_amt']"
+                    position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_mrp_cost_manager</attribute>
+                </xpath>
+                <xpath expr="//field[@name='rm_line_ids']/form//field[@name='production_cost_amt']"
+                    position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_mrp_cost_manager</attribute>
+                </xpath>
+                <xpath expr="//field[@name='rm_line_ids']/form//field[@name='damage_cost_amt']"
+                    position="attributes">
+                    <attribute name="groups">bquick_cost_security.group_mrp_cost_manager</attribute>
+                </xpath>
+
+
+            </field>
+        </record>
+
+        <record id="product_template_form_view" model="ir.ui.view">
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view" />
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='list_price']" position="attributes">
+                    <attribute
+                        name="groups"
+                    >product_cost_security.group_product_cost</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='minimum_stock_qty']" position="attributes">
+                    <attribute
+                        name="groups"
+                    >product_cost_security.group_product_cost</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='foreign_sales_price']" position="attributes">
+                    <attribute
+                        name="groups"
+                    >product_cost_security.group_product_cost</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='taxes_id']" position="attributes">
+                    <attribute
+                        name="groups"
+                    >product_cost_security.group_product_cost</attribute>
+                </xpath>
+
+                <xpath expr="//div[@name='standard_price_uom']" position="attributes">
+                    <attribute
+                        name="groups"
+                    >product_cost_security.group_product_cost</attribute>
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="view_product_form_inherit_other_cost" model="ir.ui.view">
+            <field name="name">view.product.form.inherit.other.cost</field>
+            <field name="model">product.product</field>
+            <!-- inherit from your custom inherited view -->
+            <field name="inherit_id" ref="custom_product_common.product_product_form_view_common" />
+            <field name="arch" type="xml">
+                <!-- locate the other_cost field and add groups -->
+                <xpath expr="//field[@name='other_cost']" position="attributes">
+                    <attribute name="groups">product_cost_security.group_product_cost</attribute>
+                </xpath>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

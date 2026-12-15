@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+	<data>
+        <report id="raw_material_inventory_report_tmpl"
+				string="Raw Materials Inventory Report"
+				model="raw.material.inventory.report.wizard"
+				report_type="qweb-pdf"
+				file="custom_manufacturing_reports.raw_material_inventory_report_view"
+				name="custom_manufacturing_reports.raw_material_inventory_report_view"/>
+
+		<template id="raw_material_inventory_report_view">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            th, tr, td{
+                                background: white !important;
+                                border: 1px solid black;
+                            }
+                        </style>
+                        <div class="oe_structure"/>
+                        <div>
+                            <h4 class="text-center">
+                                <strong>Raw Materials (<t t-esc="location_name"/>)</strong>
+                                <br/>
+                                <strong><t t-esc="form['start_date']" t-options='{"widget": "date"}'/> to <t t-esc="form['end_date']" t-options='{"widget": "date"}'/></strong>
+                            </h4>
+                        </div>
+                        <t t-if="form['report_type'] == '01'">
+                            <table style="border-collapse: collapse;width: 100%; margin-bottom: 2em;" class="table table-condensed">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center align-middle text-nowrap">Sl. No.</th>
+                                        <th class="text-center align-middle text-nowrap">Date</th>
+                                        <th class="text-left align-middle text-nowrap">Description</th>
+                                        <th class="text-right align-middle text-nowrap">Opening Balance (<t t-esc="product_uom"/>)</th>
+                                        <th class="text-right align-middle text-nowrap">RM Received Quantity (<t t-esc="product_uom"/>)</th>
+                                        <th class="text-right align-middle text-nowrap">Issued for Production (<t t-esc="product_uom"/>)</th>
+                                        <th class="text-right align-middle text-nowrap">Balance (<t t-esc="product_uom"/>)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="consumed_tbody">
+                                    <t t-set="sl_no" t-value="1"/>
+                                    <t t-set="op_qty" t-value="op_data_list[0]['opening']"/>
+                                    <t t-set="total_receive_qty" t-value="0"/>
+                                    <t t-set="total_issue_qty" t-value="0"/>
+                                    <t t-foreach="csr" t-as="line">
+                                        <tr>
+                                            <td class="text-center align-middle text-nowrap">
+                                                <span t-esc="sl_no"/>
+                                            </td>
+                                            <td class="text-center align-middle text-nowrap">
+                                                <span t-esc="line['date']" t-options='{"widget": "date"}'/>
+                                            </td>
+                                            <td class="text-left align-middle text-nowrap">
+                                                <span t-esc="form['product_id'][1]"/>
+                                            </td>
+                                            <td class="text-right align-middle text-nowrap">
+                                                <span t-esc="'{0:,.2f}'.format(op_qty)"/>
+                                            </td>
+                                            <td class="text-right align-middle text-nowrap">
+                                                <span t-esc="'{0:,.2f}'.format(line['total_in'])"/>
+                                                <t t-set="total_receive_qty" t-value="total_receive_qty + line['total_in']"/>
+                                            </td>
+                                            <td class="text-right align-middle text-nowrap">
+                                                <span t-esc="'{0:,.2f}'.format(line['total_out'])"/>
+                                                <t t-set="total_issue_qty" t-value="total_issue_qty + line['total_out']"/>
+                                            </td>
+                                            <td class="text-right align-middle text-nowrap">
+                                                <t t-set="balance_qty" t-value="op_qty + (line['total_in'] - line['total_out'])"/>
+                                                <span t-esc="'{0:,.2f}'.format(balance_qty)"/>
+                                            </td>
+                                        </tr>
+                                        <t t-set="op_qty" t-value="balance_qty"/>
+                                        <t t-set="sl_no" t-value="sl_no + 1"/>
+                                    </t>
+                                    <tr style="border: 1px solid black;">
+                                        <td class="text-right text-nowrap" colspan="4"><strong>TOTAL</strong></td>
+                                        <td class="text-right text-nowrap">
+                                            <strong><t t-esc="'{0:,.2f}'.format(total_receive_qty)"/></strong>
+                                        </td>
+                                        <td class="text-right text-nowrap">
+                                            <strong><t t-esc="'{0:,.2f}'.format(total_issue_qty)"/></strong>
+                                        </td>
+                                        <td class="text-right text-nowrap"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-elif="form['report_type'] == '02'">
+                            <table style="border-collapse: collapse;width: 100%; margin-bottom: 2em;" class="table table-condensed">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center align-middle text-nowrap">Sl. No.</th>
+                                        <th class="text-left align-middle text-nowrap">Description</th>
+                                        <th class="text-right align-middle text-nowrap">Opening Balance</th>
+                                        <th class="text-right align-middle text-nowrap">Received Quantity</th>
+                                        <th class="text-right align-middle text-nowrap">Issue Quantity</th>
+                                        <th class="text-right align-middle text-nowrap">Balance</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="consumed_tbody">
+                                    <t t-set="sl_no" t-value="1"/>
+                                    <t t-set="total_opening_qty" t-value="0"/>
+                                    <t t-set="total_receive_qty" t-value="0"/>
+                                    <t t-set="total_issue_qty" t-value="0"/>
+                                    <t t-foreach="csr" t-as="line">
+                                        <tr>
+                                            <td class="text-center align-middle text-nowrap">
+                                                <span t-esc="sl_no"/>
+                                            </td>
+                                            <td class="text-left align-middle text-nowrap">
+                                                <span t-esc="line['product_name']"/>
+                                            </td>
+                                            <td class="text-right align-middle text-nowrap">
+                                                <span t-esc="'{0:,.2f}'.format(line['opening'])"/>
+                                                <t t-set="total_opening_qty" t-value="total_opening_qty + line['opening']"/>
+                                            </td>
+                                            <td class="text-right align-middle text-nowrap">
+                                                <span t-esc="'{0:,.2f}'.format(line['total_in'])"/>
+                                                <t t-set="total_receive_qty" t-value="total_receive_qty + line['total_in']"/>
+                                            </td>
+                                            <td class="text-right align-middle text-nowrap">
+                                                <span t-esc="'{0:,.2f}'.format(line['total_out'])"/>
+                                                <t t-set="total_issue_qty" t-value="total_issue_qty + line['total_out']"/>
+                                            </td>
+                                            <td class="text-right align-middle text-nowrap">
+                                                <t t-set="balance_qty" t-value="line['opening'] + (line['total_in'] - line['total_out'])"/>
+                                                <span t-esc="'{0:,.2f}'.format(balance_qty)"/>
+                                            </td>
+                                        </tr>
+                                        <t t-set="sl_no" t-value="sl_no + 1"/>
+                                    </t>
+                                    <tr style="border: 1px solid black;">
+                                        <td class="text-right text-nowrap" colspan="2"><strong>TOTAL</strong></td>
+                                        <td class="text-right text-nowrap">
+                                            <strong><t t-esc="'{0:,.2f}'.format(total_opening_qty)"/></strong>
+                                        </td>
+                                        <td class="text-right text-nowrap">
+                                            <strong><t t-esc="'{0:,.2f}'.format(total_receive_qty)"/></strong>
+                                        </td>
+                                        <td class="text-right text-nowrap">
+                                            <strong><t t-esc="'{0:,.2f}'.format(total_issue_qty)"/></strong>
+                                        </td>
+                                        <td class="text-right text-nowrap"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                    </div>
+                </t>
+            </t>
+		</template>
+	</data>
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+
+		<menuitem id="top_menu_cheque_book" name="Cheque Register" sequence="25"
+                  parent="account.menu_finance" groups="account.group_account_manager" />
+
+		<menuitem id="top_receipt_menu_cheque" name="Receipt Cheque" sequence="26"
+                  parent="account.menu_finance" groups="account.group_account_manager" />
+
+		<menuitem id="bank_and_branch_cheque_book" name="Bank And Branch" sequence="5"
+                  parent="account.menu_finance_configuration" groups="account.group_account_manager"/>
+
+
+        <menuitem id="menu_cheque_report_wizard"
+              name="Dynamic Cheque Report"
+              sequence="151"
+              action="cheque_pdf_report_action"
+              parent="top_menu_cheque_book"
+        />
+
+	</data>
+</odoo>

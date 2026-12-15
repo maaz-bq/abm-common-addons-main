@@ -1,0 +1,99 @@
+.o_cvp_searchable_select_container {
+  position: relative;
+}
+
+.o_cvp_searchable_select {
+  position: relative;
+}
+
+.o_cvp_searchable_select_input {
+  position: relative;
+}
+
+.o_cvp_searchable_select_arrow {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  color: #6b7280;
+  pointer-events: none;
+}
+
+.o_cvp_searchable_select_dropdown {
+  position: absolute;
+  // Leaflet panes use relatively high z-indexes; ensure dropdown is above map
+  // but below Odoo's top navbar dropdowns.
+  z-index: 900;
+  width: 100%;
+  margin-top: 4px;
+  background: #ffffff;
+  border: 1px solid #e6e9ef;
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(17, 24, 39, 0.12);
+  max-height: 280px;
+  overflow: auto;
+}
+
+// Ensure the filters header stacks above the map when dropdown opens.
+.o_cvp_map_filters {
+  position: relative;
+  z-index: 600;
+  overflow-x: clip;
+}
+
+// When filters are embedded in the top toolbar (Current Location Map),
+// ensure the toolbar stays above Leaflet.
+.o_bquick_map_toolbar {
+  position: relative;
+  z-index: 600;
+}
+
+.o_cvp_searchable_option {
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.o_cvp_searchable_option:hover {
+  background: #f3f4f6;
+}
+
+.o_cvp_searchable_option.o_cvp_selected {
+  background: #e5e7eb;
+}
+
+// Address autocomplete
+.o_cvp_address_autocomplete {
+  position: relative;
+}
+
+.o_cvp_address_suggestions {
+  position: absolute;
+  z-index: 900;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  background: #ffffff;
+  border: 1px solid #e6e9ef;
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(17, 24, 39, 0.12);
+  max-height: 280px;
+  overflow: auto;
+}
+
+.o_cvp_address_suggestion {
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.o_cvp_address_suggestion:hover {
+  background: #f3f4f6;
+}
+
+.o_cvp_address_suggestion_source {
+  font-size: 11px;
+  color: #6b7280;
+  margin-left: 6px;
+}
+

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_employee_view_form_inherit_route_management" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.route.management</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="sales_designation.hr_employee_view_form_inherit_sales_designation"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='currently_assigned_zones']" position="after">
+                <group name="employee_routes" string="Routes"
+                       groups="hr.group_hr_user"
+                       attrs="{'invisible': [('current_designation', '!=', 'so')]}">
+                    <field name="route_ids"
+                           widget="many2many_tags"
+                           nolabel="1"
+                           options="{'no_create': True}"
+                           domain="[('state', '=', 'validated'), ('sale_territory_id', 'in', sale_territory_ids)]"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

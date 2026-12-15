@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_leave_details,access.hr.leave.details,custom_hr_leave.model_hr_leave_details,,1,1,1,1
+access_leave_balance_report,access.leave.balance.report,custom_hr_leave.model_leave_balance_report,base.group_user,1,1,0,0
+access_hr_holidays_branch_manager_requester,hr.holidays.branch.manager.requester,hr_holidays.model_hr_leave,custom_hr_leave.group_leave_requester,1,1,1,1
+access_hr_leave_requested,access_all.hr.leave.requested,model_hr_leave_requested,,1,1,1,1
+

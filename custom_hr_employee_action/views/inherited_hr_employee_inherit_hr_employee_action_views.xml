@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="inherited_hr_employee_form_view" model="ir.ui.view">
+            <field name="name">inherited.hr.employee.form.inhrit.emp.action</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                 <xpath expr="//group[@name='OfficialBankInfo']" position="after" groups="hr.group_hr_user">
+                    <!--Employee Promotion/Demotion Section-->
+                     <group name="promotion_demotion_history" string="Promotion/Demotion/Re-Designation History">
+                        <field name="promotion_demotion_ids" context="{'default_employee_id': active_id}" nolabel="1">
+                            <tree string="Promotion/demotion/Re-Designation History" default_order='effective_date desc' create="0">
+                                <field name="type" />
+                                <field name="department_id" />
+                                <field name="job_position" />
+                                <field name="to_department_id" />
+                                <field name="to_designation" />
+                                <field name="effective_date" />
+                            </tree>
+                            <form string="Promotion/Demotion History">
+                                <group>
+                                    <group>
+                                        <field name="type"/>
+                                        <field name="department_id" />
+                                        <field name="job_position" />
+                                        <field name="to_department_id" />
+                                        <field name="to_designation"
+                                               options="{'no_open': True, 'no_create': 1, 'no_create_edit': 1}"/>
+                                        <field name="effective_date"/>
+                                    </group>
+                                </group>
+                            </form>
+                        </field>
+                     </group>
+
+                     <!--Employee disciplinary Record Section-->
+<!--                     <group name="disciplinary_record" string="Disciplinary Record">-->
+<!--                         <field name="disciplinary_record_ids" context="{'default_employee_id': active_id}" nolabel="1">-->
+<!--                             <tree string="Disciplinary Record" default_order='effective_date desc'>-->
+<!--                                 <field name="disciplinary_type_id" />-->
+<!--                                 <field name="effective_date" />-->
+<!--                                 <field name="description"/>-->
+<!--                             </tree>-->
+<!--                             <form string="Disciplinary Record">-->
+<!--                                <group>-->
+<!--                                    <group>-->
+<!--                                        <field name="disciplinary_type_id"-->
+<!--                                               options="{'no_open': True, 'no_create': 1, 'no_create_edit': 1}"/>-->
+<!--                                        <field name="effective_date"/>-->
+<!--                                    </group>-->
+<!--                                </group>-->
+<!--                                 <group>-->
+<!--                                     <field name="description"/>-->
+<!--                                 </group>-->
+<!--                            </form>-->
+<!--                         </field>-->
+<!--                     </group>-->
+
+                     <!--Employee Job Separation Record Section-->
+                     <group name="separation_record" string="Job Separation Record">
+                         <field name="job_separation_ids" context="{'default_employee_id': active_id}" nolabel="1">
+                             <tree string="Job Separation Record" default_order='effective_date desc'>
+                                 <field name="separation_type_id" />
+                                 <field name="effective_date" />
+                                 <field name="reason"/>
+                             </tree>
+                             <form string="Disciplinary Record">
+                                <group>
+                                    <group>
+                                        <field name="separation_type_id"
+                                               options="{'no_open': True, 'no_create': 1, 'no_create_edit': 1}"/>
+                                        <field name="effective_date"/>
+                                    </group>
+                                </group>
+                                 <group>
+                                     <field name="reason"/>
+                                 </group>
+                            </form>
+                         </field>
+                     </group>
+
+                 </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

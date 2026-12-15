@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    <record id="view_mark_as_complete_form" model="ir.ui.view">
+            <field name="name">Mark as Complete</field>
+            <field name="model">mark.as.complete.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Mark as Complete">
+                    <div>
+                        <h3>
+                            <p class="text-warning text-center">
+                            </p>
+                        </h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="is_allow_new" invisible="1"/>
+                            <field name="is_new_schedule_generate"  attrs="{'invisible': [('is_allow_new','=', False)]}"/>                            
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="mark_as_complete" string="Mark as Complete" type="object" class="oe_highlight"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+             </form>
+            </field>
+        </record>
+        <record id="action_mark_as_complete_wiz" model="ir.actions.act_window">
+            <field name="name">Mark as Complete</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">mark.as.complete.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

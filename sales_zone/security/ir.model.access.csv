@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sale_cluster_manager,sale.cluster.manager,sales_zone.model_sale_cluster,stock.group_stock_manager,1,1,1,1
+access_sale_cluster_user,sale.cluster.user,sales_zone.model_sale_cluster,stock.group_stock_user,1,0,0,0
+access_sale_division_manager,sale.division.manager,sales_zone.model_sale_division,stock.group_stock_manager,1,1,1,1
+access_sale_division_user,sale.division.user,sales_zone.model_sale_division,stock.group_stock_user,1,0,0,0
+access_sale_region_manager,sale.region.manager,sales_zone.model_sale_region,stock.group_stock_manager,1,1,1,1
+access_sale_region_user,sale.region.user,sales_zone.model_sale_region,stock.group_stock_user,1,0,0,0
+access_sale_area_manager,sale.area.manager,sales_zone.model_sale_area,stock.group_stock_manager,1,1,1,1
+access_sale_area_user,sale.area.user,sales_zone.model_sale_area,stock.group_stock_user,1,0,0,0
+access_sale_territory_manager,sale.territory.manager,sales_zone.model_sale_territory,stock.group_stock_manager,1,1,1,1
+access_sale_territory_user,sale.territory.user,sales_zone.model_sale_territory,stock.group_stock_user,1,0,0,0
+access_sale_market_manager,sale.market.manager,sales_zone.model_sale_market,stock.group_stock_manager,1,1,1,1
+access_sale_market_user,sale.market.user,sales_zone.model_sale_market,stock.group_stock_user,1,0,0,0
+access_zone_wise_sales_report_wizard_user,zone.wise.sales.report.wizard.user,sales_zone.model_zone_wise_sales_report_wizard,stock.group_stock_user,1,1,1,1
+access_zone_wise_sales_report_wizard_acc,zone.wise.sales.report.wizard.acc,sales_zone.model_zone_wise_sales_report_wizard,account.group_account_manager,1,1,1,1

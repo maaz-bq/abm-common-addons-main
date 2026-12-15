@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="project_cost_summary_report_wizard_form" model="ir.ui.view">
+            <field name="name">project.cost.summary.report.wizard.form</field>
+            <field name="model">project.cost.summary.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Project Cost Report Summary (by Projects)">
+                    <group>
+                        <group>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                        <group>
+                            <field name="src_location_id"
+                                   options="{'no_open': True, 'no_create': True, 'no_create_edit': True, 'no_quick_create': True}"/>
+                            <field name="dest_location_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="download_excel" string="Download (Excel)" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="project_cost_summary_report_wizard_action" model="ir.actions.act_window">
+            <field name="name">Project Cost Report Summary (by Projects)</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">project.cost.summary.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="project_cost_summary_report_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_project_cost_summary_report"
+                  name="Project Cost Report Summary (by Projects)"
+                  sequence="165"
+                  action="project_cost_summary_report_wizard_action"
+                  parent="custom_common_settings.submenu_inventory_reporting"
+                  groups="account.group_account_manager"/>
+
+        <menuitem id="menu_project_cost_summary_report_project"
+                  name="Project Cost Report Summary (by Projects)"
+                  sequence="165"
+                  action="project_cost_summary_report_wizard_action"
+                  parent="project.menu_project_report"/>
+    </data>
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+view_hr_resignation,view.hr.resignation,hr_resignation.model_hr_resignation,hr.group_hr_user,1,1,1,0
+view_hr_resignation_notice_period_setting,view.hr.resignation.notice.period.setting,model_hr_resignation_notice_period_setting,,1,1,1,1
+access_hr_separation_type_settings,access.hr.separation.type.settings,model_hr_separation_type_settings,,1,1,1,1

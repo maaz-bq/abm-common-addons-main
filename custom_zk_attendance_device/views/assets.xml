@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="import_attendance_data_btn_render_js" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <script src="/custom_zk_attendance_device/static/src/js/import_data_action_call.js" type="text/javascript"/>
+        </xpath>
+    </template>
+</odoo>

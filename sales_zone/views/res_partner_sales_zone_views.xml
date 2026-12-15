@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_sales_zone" model="ir.ui.view">
+        <field name="name">res.partner.form.sales.zone</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="custom_common_settings.inherit_view_partner_form_custom_common_settings"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='postcode_id']" position="after">
+                <field name="sale_cluster_id"
+                       options="{'no_open':True,'no_create':1,'no_create_edit':1,'no_quick_create':True}"/>
+                <field name="sale_division_id"
+                       options="{'no_open':True,'no_create':1,'no_create_edit':1,'no_quick_create':True}"
+                       domain="[('sale_cluster_id', '=', sale_cluster_id)]"/>
+                <field name="sale_region_id"
+                       options="{'no_open':True,'no_create':1,'no_create_edit':1,'no_quick_create':True}"
+                       domain="[('sale_division_id', '=', sale_division_id)]"/>
+                <field name="sale_area_id"
+                       options="{'no_open':True,'no_create':1,'no_create_edit':1,'no_quick_create':True}"
+                       domain="[('sale_region_id', '=', sale_region_id)]"/>
+                <field name="sale_territory_id"
+                       options="{'no_open':True,'no_create':1,'no_create_edit':1,'no_quick_create':True}"
+                       domain="[('sale_area_id', '=', sale_area_id)]"/>
+                <field name="sale_market_id"
+                       options="{'no_open':True,'no_create':1,'no_create_edit':1,'no_quick_create':True}"
+                       domain="[('sale_territory_id', '=', sale_territory_id)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

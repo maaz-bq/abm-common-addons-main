@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!-- Reporting is now Analytic Reporting -->
+        <record id="account.menu_finance_reports" model="ir.ui.menu" >
+            <field name="name">Analytic Reporting</field>
+            <field name="sequence" eval="21"/>
+            <field name="groups_id" eval="[(6,0,[ref('custom_common_settings.group_financial_report_analyzer')])]"/>
+        </record>
+
+        <menuitem id="menu_account_reporting_new"
+              name="Reporting"
+              sequence="20"
+              parent="account.menu_finance"
+              groups="account.group_account_manager"/>
+
+        <menuitem id="submenu_sales_reporting"
+              name="Sales"
+              sequence="1"
+              parent="custom_common_settings.menu_account_reporting_new"
+              groups="account.group_account_manager"/>
+
+        <menuitem id="submenu_purchase_reporting"
+              name="Purchase"
+              sequence="2"
+              parent="custom_common_settings.menu_account_reporting_new"
+              groups="account.group_account_manager"/>
+
+        <menuitem id="submenu_inventory_reporting"
+              name="Inventory"
+              sequence="3"
+              parent="custom_common_settings.menu_account_reporting_new"
+              groups="account.group_account_manager"/>
+
+        <record id="submenu_accounting_reporting" model="ir.ui.menu" >
+            <field name="name">Accounting</field>
+            <field name="sequence" eval="4"/>
+            <field name="parent_id" ref="custom_common_settings.menu_account_reporting_new" />
+            <field name="groups_id" eval="[(6,0,[ref('custom_common_settings.group_financial_report_analyzer')])]"/>
+        </record>
+
+<!--        <menuitem id="submenu_accounting_reporting"
+              name="Accounting"
+              sequence="4"
+              parent="custom_common_settings.menu_account_reporting_new"
+              groups="custom_common_settings.group_financial_report_analyzer"/>-->
+
+        <record id="make_invisible" model="res.groups">
+            <field name="name">Accounting Invisible</field>
+        </record>
+
+        <record model="ir.ui.menu" id="account.menu_action_account_moves_ledger_general">
+            <field name="groups_id" eval="[(6,0,[ref('make_invisible')])]"/>
+        </record>
+
+        <record model="ir.ui.menu" id="account.menu_action_account_moves_ledger_partner">
+            <field name="groups_id" eval="[(6,0,[ref('make_invisible')])]"/>
+        </record>
+
+        <record model="ir.ui.menu" id="account.menu_action_account_moves_ledger_partner">
+            <field name="groups_id" eval="[(6,0,[ref('make_invisible')])]"/>
+        </record>
+
+        <record model="ir.ui.menu" id="contacts.menu_contacts">
+            <field name="groups_id" eval="[(6,0,[ref('make_invisible')])]"/>
+        </record>
+
+        <record id="account.account_tag_action" model="ir.actions.act_window">
+            <field name="name">Account Groups</field>
+            <field name="res_model">account.account.tag</field>
+            <field name="search_view_id" ref="account.account_tag_view_search"/>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Add a new tag
+              </p>
+            </field>
+        </record>
+
+<!--        account_tag_action-->
+        <menuitem id="menu_account_tag"
+              name="Account Groups"
+              sequence="2"
+              parent="account.account_account_menu"
+              action="account.account_tag_action"
+              groups="account.group_account_manager"/>
+    </data>
+</odoo>

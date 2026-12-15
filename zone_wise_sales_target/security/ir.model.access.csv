@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sales_zone_target_user,sales.zone.target.user,model_sales_zone_target,group_zone_sales_target_user,1,0,0,0
+access_sales_zone_target_manager,sales.zone.target.manager,model_sales_zone_target,group_zone_sales_target_manager,1,1,1,1
+access_sales_zone_target_line_user,sales.zone.target.line.user,model_sales_zone_target_line,group_zone_sales_target_user,1,0,0,0
+access_sales_zone_target_line_manager,sales.zone.target.line.manager,model_sales_zone_target_line,group_zone_sales_target_manager,1,1,1,1
+access_zwst_dashboard_wizard_user,sales.zone.achievement.dashboard.wizard.user,model_sales_zone_achievement_dashboard_wizard,group_zone_sales_target_user,1,1,1,1
+access_zwst_dashboard_wizard_manager,sales.zone.achievement.dashboard.wizard.manager,model_sales_zone_achievement_dashboard_wizard,group_zone_sales_target_manager,1,1,1,1
+access_zwst_dashboard_line_user,sales.zone.achievement.dashboard.line.user,model_sales_zone_achievement_dashboard_line,group_zone_sales_target_user,1,1,1,1
+access_zwst_dashboard_line_manager,sales.zone.achievement.dashboard.line.manager,model_sales_zone_achievement_dashboard_line,group_zone_sales_target_manager,1,1,1,1
+access_zwst_reopen_wizard_user,sales.zone.target.reopen.wizard.user,model_sales_zone_target_reopen_wizard,group_zone_sales_target_user,1,1,1,1
+access_zwst_reopen_wizard_manager,sales.zone.target.reopen.wizard.manager,model_sales_zone_target_reopen_wizard,group_zone_sales_target_manager,1,1,1,1

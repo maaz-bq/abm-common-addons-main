@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	<data>
+		<record model="ir.ui.view" id="view_employee_form">
+			<field name="name">employee.form</field>
+			<field name="model">hr.employee</field>
+			<field name="inherit_id" ref="hr_attendance.view_employee_form_inherit_hr_attendance" />
+			<field name="arch" type="xml">
+				<xpath expr="//notebook[1]/page[@name='public']" position="after">
+					<page string="Unmapped Attendance Devices"
+						attrs="{'invisible': [('unamapped_attendance_device_ids', '=', [])]}"
+						groups="hr_attendance.group_hr_attendance_user">
+						<field name="unamapped_attendance_device_ids">
+							<tree name="unamapped_attendance_device_ids" nolabel="1"
+								create="false" delete="false" edit="false">
+								<field name="name" />
+								<field name="ip" groups="hr_attendance.group_hr_attendance_user" />
+								<field name="port" groups="hr_attendance.group_hr_attendance_user" />
+								<field name="location_id" />
+								<field name="state" invisible="1" />
+							</tree>
+						</field>
+					</page><!-- attrs="{'invisible': [('attendance_line_ids', '=', [])]}" -->
+					<page string="Attendance Details"						
+						readonly = "1"
+						groups="base.group_system">
+						<field name="attendance_line_ids">
+							<tree name="attendance_line_ids" nolabel="1"
+								create="false" delete="false" edit="false">
+								<field name="state" invisible="1"/>
+                                   <field name="date"/>
+                                   <field name="day" string="Day"/>
+                                   <field name="pl_sign_in"
+                                          string="PL/IN"
+                                          widget="float_time"/>
+                                   <field name="pl_sign_out"
+                                          string="PL/OUT"
+                                          widget="float_time"/>
+                                   <field name="ac_sign_in"
+                                          string="ACT/IN"
+                                          widget="float_time"/>
+                                   <field name="ac_sign_out"
+                                          string="ACT/OUT"
+                                          widget="float_time"/>
+                                   <field name="worked_hours"
+                                          widget="float_time"
+                                          string="Worked/H"
+                                          sum="Total"/>
+                                   <field name="act_late_in"
+                                          groups="base.group_no_one"
+                                          widget="float_time"
+                                          sum="Total"/>
+                                   <field name="late_in"
+                                          widget="float_time"
+                                          sum="Total"/>
+                                   <field name="act_overtime"
+                                          groups="base.group_no_one"
+                                          widget="float_time"
+                                          sum="Total"/>
+                                   <field name="overtime"
+                                          widget="float_time"
+                                          sum="Total"/>
+                                   <field name="act_diff_time"
+                                          groups="base.group_no_one"
+                                          widget="float_time"
+                                          sum="Total"/>
+                                   <field name="diff_time"
+                                          widget="float_time"
+                                          sum="Total"/>
+                                   <field name="status"/>
+                                   <field name="note"/>                                    
+							</tree>
+						</field>
+					</page>
+				</xpath>
+				<xpath expr="//button[@id='hr_attendance_button']" position="after">
+					<button name="action_view_finger_template" type="object"
+						groups="custom_zk_attendance_device.group_attendance_devices_manager"
+						class="oe_stat_button" icon="fa-address-card"
+						help="Show fingerprint templates of this employee">
+						<field name="total_finger_template_records" widget="statinfo" />
+					</button>
+				</xpath>
+			</field>
+		</record>
+		
+<!--		<record id="hr_employee_inherit_form_view_zk_attendance" model="ir.ui.view">-->
+<!--	        <field name="name">hr.employee.form</field>-->
+<!--	        <field name="model">hr.employee</field>-->
+<!--	        <field name="inherit_id" ref="hr.view_employee_form"/>-->
+<!--	        <field name="arch" type="xml">-->
+<!--	            <xpath expr="//field[@name='pin']" position="before">-->
+<!--					<field name="device_user_id" /> &lt;!&ndash; attrs="{'readonly': [('device_user_id', '!=', False)]}" &ndash;&gt;-->
+<!--				</xpath>				-->
+<!--	        </field>-->
+<!--	    </record>-->
+    	
+    	<!--Employee Tree View -->
+<!--		<record id="inherited_hr_emp_employee_view_tree_zk_attendance"-->
+<!--			model="ir.ui.view">-->
+<!--			<field name="name">hr.employee.tree</field>-->
+<!--			<field name="model">hr.employee</field>-->
+<!--			<field name="inherit_id" ref="hr.view_employee_tree" />-->
+<!--			<field name="arch" type="xml">				-->
+<!--				<xpath expr="//tree/field[@name='name']" position="after">-->
+<!--					<field name="device_user_id" />-->
+<!--				</xpath>-->
+<!--			</field>-->
+<!--		</record>-->
+
+<!--		<record id="inherited_hr_emp_employee_list_view_tree_zk_attendance"-->
+<!--			model="ir.ui.view">-->
+<!--			<field name="name">hr.employee.tree</field>-->
+<!--			<field name="model">hr.employee</field>-->
+<!--			<field name="inherit_id" ref="custom_hr_employee.employee_list_report_view_tree" />-->
+<!--			<field name="arch" type="xml">-->
+<!--				<xpath expr="//tree/field[@name='name']" position="after">-->
+<!--					<field name="device_user_id" />-->
+<!--				</xpath>-->
+<!--			</field>-->
+<!--		</record>-->
+				
+		<record model="ir.ui.view" id="view_employee_filter">
+			<field name="name">hr.employee.search</field>
+			<field name="model">hr.employee</field>
+			<field name="inherit_id" ref="hr.view_employee_filter" />
+			<field name="arch" type="xml">
+				<xpath expr="//filter[@name='inactive']" position="after">
+					<separator />
+					<filter string="Created from an Attendance Device"
+						name="created_from_attendance_device"
+						domain="[('created_from_attendance_device','=',True)]" />
+				</xpath>
+				
+<!--				<xpath expr="//search/field[@name='name']" position="after">-->
+<!--					<field name="device_user_id" />-->
+<!--				</xpath>-->
+				
+			</field>
+		</record>
+	</data>
+</odoo>

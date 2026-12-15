@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <!-- Customer Pricelist Mapping -->
+        <record id="view_customer_pricelist_mapping_filter" model="ir.ui.view">
+            <field name="name">customer.pricelist.mapping.list.select</field>
+            <field name="model">customer.pricelist.mapping</field>
+            <field name="priority" eval="15"/>
+            <field name="arch" type="xml">
+                <search string="Search Customer Pricelist">
+                    <field name="name" string="Customer Pricelist" filter_domain="[('name', 'ilike', self)]"/>
+                    
+               </search>
+            </field>
+        </record>
+
+        <record id="view_customer_pricelist_mapping_tree_view" model="ir.ui.view">
+            <field name="name">view.customer.pricelist.mapping.list.tree</field>
+            <field name="model">customer.pricelist.mapping</field>
+            <field name="arch" type="xml">
+                <tree string="Customer Pricelist" delete="0">
+                    <field name="name" readonly="1"/>
+                    <field name="description" readonly="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_customer_pricelist_mapping_form" model="ir.ui.view">
+            <field name="name">view.customer.pricelist.mapping.form</field>
+            <field name="model">customer.pricelist.mapping</field>
+            <field name="arch" type="xml">
+                <form string="Customer Pricelist" delete="0">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Mapping"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <field name="description" />
+                        </group>
+                        <notebook>
+                            <page name="mapping_line" string="Mapping Lines">
+                                <field name="mapping_line">
+                                    <tree string="Mapping Lines" editable="bottom" create="true">
+                                        <field name="customer_type" readonly="False"/>
+                                        <field name="pricelist" readonly="False"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="customer_pricelist_mapping_action" model="ir.actions.act_window">
+            <field name="name">Customer Pricelist Mapping</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,kanban,form,pivot,graph,activity</field>
+            <field name="res_model">customer.pricelist.mapping</field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="customer_pricelist_mapping_tree_all">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_customer_pricelist_mapping_tree_view"/>
+            <field name="act_window_id" ref="customer_pricelist_mapping_action"/>
+        </record>
+
+        <!-- Customer Pricelist Mapping Menu -->
+        <menuitem action="customer_pricelist_mapping_action" id="menu_customer_pricelist_mapping"
+            parent="sale.menu_sale_config"
+            sequence="8"
+            name="Customer Pricelist Mapping"
+        />
+    
+    </data>
+</odoo>

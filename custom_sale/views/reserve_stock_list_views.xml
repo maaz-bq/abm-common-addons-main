@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Reserve Stock List Form View -->
+        <record id="view_reserve_stock_list_form" model="ir.ui.view">
+            <field name="name">reserve.stock.list.form</field>
+            <field name="model">reserve.stock.list</field>
+            <field name="arch" type="xml">
+                <form string="Reserve Stock List" create="false" edit="false" delete="false">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="location_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                <field name="product_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                <field name="order_id" options="{'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            </group>
+                            <group>
+                                <field name="on_hand_stock"/>
+                                <field name="reserve_stock"/>
+                                <field name="salesperson_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Reserve Stock List Tree View -->
+        <record id="view_reserve_stock_list_tree" model="ir.ui.view">
+            <field name="name">reserve.stock.list.tree</field>
+            <field name="model">reserve.stock.list</field>
+            <field name="arch" type="xml">
+                <tree string="Reserve Stock List" create="false" edit="false" delete="false">
+                    <field name="location_id"/>
+                    <field name="product_id"/>
+                    <field name="order_id"/>
+                    <field name="on_hand_stock"/>
+                    <field name="reserve_stock"/>
+                    <field name="salesperson_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Reserve Stock List Search View -->
+        <record id="view_reserve_stock_list_search" model="ir.ui.view">
+            <field name="name">reserve.stock.list.search</field>
+            <field name="model">reserve.stock.list</field>
+            <field name="arch" type="xml">
+                <search string="Search">
+                    <field name="location_id"/>
+                    <field name="product_id"/>
+                    <separator />
+                    <group expand="0" string="Group By">
+                        <filter string="Product" name="group_by_product_id" context="{'group_by': 'product_id'}"/>
+                        <filter string="Location" name="group_by_location_id" context="{'group_by': 'location_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Reserve Stock List Window Action -->
+        <record id="action_reserve_stock_list" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="name">Reserve Stock List</field>
+            <field name="res_model">reserve.stock.list</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_group_by_product_id': 1, 'search_default_group_by_location_id': 1}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    View Reserve Stock List
+                </p>
+            </field>
+        </record>
+
+        <!--  Reserve Stock List Server Action -->
+        <record id="reserve_stock_list_srv_action" model="ir.actions.server">
+            <field name="name">Reserve Stock List Server Action</field>
+            <field name="type">ir.actions.server</field>
+            <field name="model_id" ref="model_reserve_stock_list"/>
+            <field name="state">code</field>
+            <field name="code">action = model.action_generate_reserve_stock_list_report()</field>
+        </record>
+
+        <menuitem id="menu_reserve_stock_list" name="Inventory Reserve Stock" parent="stock.menu_warehouse_report"
+                  action="reserve_stock_list_srv_action" sequence="1"/>
+    </data>
+</odoo>

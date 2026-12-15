@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="customer_ledger_form" model="ir.ui.view">
+            <field name="name">customer.ledger.report.wizard.form</field>
+            <field name="model">customer.ledger.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Customer Ledger">
+                    <group>
+                        <group>
+                            <field name="date_range"/>
+                            <field name="financial_year" invisible="1"/>
+                        </group>
+                        <group></group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="start_date" required="1"/>
+                            <field name="customer_reference_id" required="0" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="partner_type"/>
+                            <field name="partner_id" required="0" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="advance_account_ids" widget="many2many_tags" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'invisible': [('balance_type', '=', 'receivable')], 'required': [('balance_type', 'in', ('advance', 'adv_recv'))]}"/>
+                            <field name="receive_account_ids" widget="many2many_tags" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'invisible': [('balance_type', '=', 'advance')], 'required': [('balance_type', 'in', ('receivable', 'adv_recv'))]}"/>
+                        </group>
+                        <group>
+                            <field name="end_date" required="1"/>
+                            <field name="include_zero_balance"/>
+                            <field name="balance_type" required="1" widget="radio"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="customer_ledger_pdf" string="PDF" type="object" class="btn-primary"/>
+                        <button name="customer_ledger_excel" string="Excel" type="object" class="btn-primary"/>
+                        <button name="customer_ledger_html" string="View" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="customer_ledger_report_action" model="ir.actions.act_window">
+            <field name="name">Customer Ledger</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">customer.ledger.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="customer_ledger_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Accounting Report Menu: Analytic Reporting > Customer Ledger -->
+        <menuitem id="menu_customer_ledger_report"
+              name="Customer Ledger"
+              sequence="8"
+              action="customer_ledger_report_action"
+              parent="base_accounting_kit.account_reports_generic_statements"
+
+        />
+
+        <!-- Accounting Report Menu: Reporting > Customer Ledger -->
+        <menuitem id="menu_customer_ledger_report_rep"
+              name="Customer Ledger"
+              sequence="1"
+              action="customer_ledger_report_action"
+              parent="custom_common_settings.submenu_sales_reporting"
+              groups="account.group_account_manager"
+        />
+
+        <!-- Sale Report Menu: Reporting > Customer Ledger -->
+        <menuitem id="menu_customer_ledger_report_sales"
+              name="Customer Ledger"
+              sequence="0"
+              action="customer_ledger_report_action"
+              parent="sale.menu_sale_report"
+              groups="sales_team.group_sale_salesman"
+        />
+
+        <report
+            id="customer_ledger_report_tmpl"
+            string="Customer Ledger Report"
+            model="customer.ledger.report.wizard"
+            report_type="qweb-pdf"
+            name="custom_sale.customer_ledger_report"
+            file="custom_sale.customer_ledger_report"
+            />
+
+        <report
+            id="customer_ledger_report_tmpl_html"
+            model="customer.ledger.report.wizard"
+            string="Customer Ledger Report"
+            report_type="qweb-html"
+            name="custom_sale.customer_ledger_report"
+            file="custom_sale.customer_ledger_report"
+        />
+
+    </data>
+</odoo>

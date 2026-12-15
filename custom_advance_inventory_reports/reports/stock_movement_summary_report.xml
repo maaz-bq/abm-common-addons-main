@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <report
+        id="stock_movement_summary_tmpl"
+        string="Stock Movement Summary"
+        model="stock.movement.summary.wizard"
+        report_type="qweb-pdf"
+        name="custom_advance_inventory_reports.stock_movement_summary_view"
+        file="custom_advance_inventory_reports.stock_movement_summary_view"
+        />
+
+    <template id="stock_movement_summary_view">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style type="text/css">
+                        table {
+                            font-family: arial, sans-serif;
+                            border-collapse: collapse;
+                            width: 100%;
+                        }
+
+                        td, th {
+                            border: 1px solid #dddddd;
+                            padding: 5px;
+                        }
+
+                        th{
+                            background: #90ee90;
+                            text-align: center;
+                        }
+
+                    </style>
+
+                    <div class="oe_structure"/>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2 class="text-center head_font_color"><strong>Stock Movement Summary Report: (<t t-if="start_date!='2000-01-01'">From: <span t-esc="start_date"/> </t><t t-if="end_date">To: <span t-esc="end_date"/></t>)</strong></h2>
+                            <br/>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-left align-middle bg_color font_color"><strong>Sl.</strong></th>
+                                    <th class="text-left align-middle bg_color font_color"><strong>Category Name</strong></th>
+                                    <th class="text-left align-middle bg_color font_color"><strong>Product Name</strong></th>
+                                    <th class="text-right align-middle bg_color font_color"><strong>Opening</strong></th>
+                                    <th class="text-right align-middle bg_color font_color"><strong>Total IN</strong></th>
+                                    <th class="text-right align-middle bg_color font_color"><strong>Total OUT</strong></th>
+                                    <th class="text-right align-middle bg_color font_color"><strong>Closing</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-set="total_op" t-value="0"/>
+                                <t t-set="total_cum_in" t-value="0"/>
+                                <t t-set="total_cum_out" t-value="0"/>
+                                <t t-set="total_close" t-value="0"/>
+                                <t t-foreach="csr" t-as="o">
+                                    <tr>
+                                        <td class="text-left">
+                                            <t t-esc="sl_no"/>
+                                        </td>
+                                        <td class="text-left">
+                                            <t t-esc="o['categ_name']"/>
+                                        </td>
+                                        <td class="text-left">
+                                            <t t-esc="o['product_name']"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{0:,.3f}'.format(o['opening'])"/>
+                                            <t t-set="total_op" t-value="total_op + o['opening']"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{0:,.3f}'.format(o['total_in'])"/>
+                                            <t t-set="total_cum_in" t-value="total_cum_in + o['total_in']"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{0:,.3f}'.format(o['total_out'])"/>
+                                            <t t-set="total_cum_out" t-value="total_cum_out + o['total_out']"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{0:,.3f}'.format(o['opening'] + (o['total_in'] - o['total_out']))"/>
+                                            <t t-set="total_close" t-value="total_close + o['opening'] + (o['total_in'] - o['total_out'])"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="sl_no" t-value="sl_no + 1"/>
+                                </t>
+                                <tr>
+                                    <td class="text-right" colspan="3">
+                                     <strong>Total</strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.3f}'.format(total_op)"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.3f}'.format(total_cum_in)"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.3f}'.format(total_cum_out)"/></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="'{0:,.3f}'.format(total_close)"/></strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

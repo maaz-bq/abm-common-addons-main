@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sale_division_view_form_inherit_zone_wise_sales_target" model="ir.ui.view">
+        <field name="name">sale.division.form.inherit.zone.wise.sales.target</field>
+        <field name="model">sale.division</field>
+        <field name="inherit_id" ref="sales_zone.sale_division_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Targets &amp; Achievement"
+                      name="zone_target_page"
+                      groups="zone_wise_sales_target.group_zone_sales_target_user">
+                    <group>
+                        <group string="Sales (Active Period)">
+                            <field name="active_sales_target_id"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   readonly="1"/>
+                            <field name="sales_target_amount"/>
+                            <field name="sales_achievement_amount"/>
+                            <field name="sales_variance"/>
+                            <separator string="Sales Progress"/>
+                            <div>
+                                <field name="sales_achievement_progressbar_value"
+                                       widget="progressbar"
+                                       nolabel="1"
+                                       options="{'current_value': 'sales_achievement_amount', 'max_value': 'sales_target_amount', 'editable': false}"/>
+                            </div>
+                        </group>
+                        <group string="Collection (Active Period)">
+                            <field name="active_collection_target_id"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   readonly="1"/>
+                            <field name="collection_target_amount"/>
+                            <field name="collection_achievement_amount"/>
+                            <field name="collection_variance"/>
+                            <separator string="Collection Progress"/>
+                            <div>
+                                <field name="collection_achievement_progressbar_value"
+                                       widget="progressbar"
+                                       nolabel="1"
+                                       options="{'current_value': 'collection_achievement_amount', 'max_value': 'collection_target_amount', 'editable': false}"/>
+                            </div>
+                        </group>
+                    </group>
+                    <field name="company_currency_id" invisible="1"/>
+                    <field name="zone_target_line_count" invisible="1"/>
+                    <button name="action_open_target_lines"
+                            type="object"
+                            class="btn-link"
+                            icon="fa-external-link"
+                            string="View Target Lines"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

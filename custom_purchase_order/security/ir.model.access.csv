@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vendor_settings,access.vendor.settings,custom_purchase_order.model_vendor_settings,,1,1,1,1
+
+access_product_order_line_manager,product.order.line.manager,model_product_order_line,purchase.group_purchase_manager,1,1,1,1
+access_product_order_line_user,product.order.line.user,model_product_order_line,purchase.group_purchase_user,1,1,1,1
+
+access_product_order_line_variants_manager,product.order.line.variants.manager,model_product_order_line_variants,purchase.group_purchase_manager,1,1,1,1
+access_product_order_line_variants_user,product.order.line.variants.user,model_product_order_line_variants,purchase.group_purchase_user,1,1,1,1
+
+access_purchase_terms_condition,access_all.purchase.terms.condition,model_purchase_terms_condition,,1,1,1,1

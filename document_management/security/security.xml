@@ -1,0 +1,22 @@
+<odoo>
+<!-- Requisition Management Access Category -->
+    <record model="ir.module.category" id="document_management_group_category">
+        <field name="name">Document Management</field>
+        <field name="description">Document Management Group Category</field>
+        <field name="sequence">5</field>
+    </record>
+
+    <!-- User Group -->
+    <record id="group_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="document_management.document_management_group_category"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Approver Group -->
+    <record id="group_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="category_id" ref="document_management.document_management_group_category"/>
+        <field name="implied_ids" eval="[(4, ref('document_management.group_user'))]"/>
+    </record>
+</odoo>

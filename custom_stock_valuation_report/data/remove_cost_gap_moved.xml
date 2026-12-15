@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Moved to custom_cost_gap_tools; remove on upgrade to avoid duplicate menus/actions. -->
+    <data>
+        <delete model="ir.ui.menu" id="menu_svl_realign_all_products"/>
+        <delete model="ir.ui.menu" id="menu_stock_svl_physical_gap_analysis"/>
+        <delete model="ir.ui.menu" id="menu_stock_svl_physical_gap_analysis_acc"/>
+        <delete model="ir.actions.server" id="action_svl_realign_selected_products"/>
+        <delete model="ir.actions.server" id="action_svl_realign_all_products"/>
+        <delete model="ir.actions.server" id="action_stock_svl_physical_gap_analysis"/>
+        <delete model="queue.job.function" id="job_function_product_svl_realign_batch"/>
+        <delete model="queue.job.channel" id="channel_server_action"/>
+    </data>
+</odoo>

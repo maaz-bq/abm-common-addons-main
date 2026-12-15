@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!--    Employee-->
+
+
+    <record model="ir.ui.menu" id="base_setup.menu_config">
+        <field name="sequence" eval="1000" />
+    </record>
+
+    <record model="ir.ui.menu" id="crm.crm_menu_root">
+        <field name="sequence" eval="70" />
+        <field name="groups_id" eval="[(6,0,[ref('custom_common_settings.group_crm_root_menu')])]"/>
+    </record>
+
+    <record model="ir.ui.menu" id="project.menu_main_pm">
+        <field name='name'>Project Management</field>
+        <field name="sequence" eval="95" />
+    </record>
+
+    <record model="ir.ui.menu" id="mrp.menu_mrp_root">
+        <field name="sequence" eval="100" />
+        <field name="groups_id" eval="[(6,0,[ref('custom_common_settings.group_manufacturing_root_menu')])]"/>
+    </record>
+
+    <record model="ir.ui.menu" id="survey.menu_surveys">
+        <field name="sequence" eval="103" />
+        <field name="groups_id" eval="[(6,0,[ref('custom_common_settings.group_surveys_root_menu')])]"/>
+    </record>
+
+    <record model="ir.ui.menu" id="utm.menu_link_tracker_root">
+        <field name="sequence" eval="130" />
+        <field name="groups_id" eval="[(6,0,[ref('custom_common_settings.group_link_tracker_root_menu')])]"/>
+    </record>
+
+    <record model="ir.ui.menu" id="event.event_main_menu">
+        <field name="sequence" eval="140" />
+        <field name="groups_id" eval="[(6,0,[ref('custom_common_settings.group_events_root_menu')])]"/>
+    </record>
+
+    <record model="ir.ui.menu" id="fleet.menu_root">
+        <field name="sequence" eval="150" />
+        <field name="groups_id" eval="[(6,0,[ref('custom_common_settings.group_fleet_root_menu')])]"/>
+    </record>
+
+    <record model="ir.ui.menu" id="base.menu_management">
+        <field name="sequence" eval="160" />
+        <field name="groups_id" eval="[(6,0,[ref('custom_common_settings.group_apps_root_menu')])]"/>
+    </record>
+
+    <record model="ir.ui.menu" id="lunch.menu_lunch">
+        <field name="sequence" eval="145" />
+        <field name="groups_id" eval="[(6,0,[ref('custom_common_settings.group_lunch_root_menu')])]"/>
+    </record>
+
+    <record model="ir.ui.menu" id="mail.menu_root_discuss">
+        <field name="sequence" eval="153" />
+    </record>
+
+    <record model="ir.ui.menu" id="calendar.mail_menu_calendar">
+        <field name="sequence" eval="152" />
+        <field name="groups_id" eval="[(6,0,[ref('custom_common_settings.group_calendar_root_menu')])]"/>
+    </record>
+
+    <record model="ir.ui.menu" id="note.menu_note_notes">
+        <field name="sequence" eval="151" />
+        <field name="groups_id" eval="[(6,0,[ref('custom_common_settings.group_notes_root_menu')])]"/>
+    </record>
+
+    <record model="ir.ui.menu" id="base.menu_board_root">
+        <field name='name'>Reporting Dashboards</field>
+        <field name="groups_id" eval="[(6,0,[ref('custom_common_settings.group_reporting_dashboard')])]"/>
+        <field name="sequence" eval="305" />
+    </record>
+
+    <record model="ir.ui.menu" id="stock.menu_action_inventory_form">
+        <field name="groups_id" eval="[(6,0,[ref('custom_common_settings.group_inventory_adjustment_auditor')])]"/>
+    </record>
+
+    <record model="ir.ui.menu" id="base.menu_users">
+        <field name="sequence" eval="0" />
+    </record>
+
+    <!--Accounting and finance-->
+    <record model="ir.ui.menu" id="account.menu_finance_receivables">
+        <field name="sequence" eval="5" />
+    </record>
+    <record model="ir.ui.menu" id="account.menu_finance_payables">
+        <field name="sequence" eval="10" />
+    </record>
+    <record model="ir.ui.menu" id="account.menu_finance_entries">
+        <field name="sequence" eval="0" />
+    </record>
+    <record model="ir.ui.menu" id="account.menu_board_journal_1">
+        <field name="sequence" eval="31" />
+    </record>
+
+</odoo>

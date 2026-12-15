@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_conveyance_settings,access.hr.conveyance.settings,custom_hr_employee_travelling.model_hr_conveyance_settings,,1,1,1,1
+access_hr_conveyance,access.hr.conveyance,custom_hr_employee_travelling.model_hr_conveyance,,1,1,1,1
+access_travel_conveyance_line,access.travel.conveyance.line,custom_hr_employee_travelling.model_travel_conveyance_line,hr.group_hr_manager,1,1,1,1
+access_entertainment_food_allowance_line,access.entertainment.food.allowance.line,custom_hr_employee_travelling.model_entertainment_food_allowance_line,hr.group_hr_manager,1,1,1,1
+access_iou_line,access.iou.line,custom_hr_employee_travelling.model_iou_line,hr.group_hr_manager,1,1,1,1
+access_hr_employee_travelling_hr_employee_travelling,access.hr.employee.travelling.user,model_hr_employee_travelling,,1,1,1,0
+access_hr_employee_travelling_hr_employee_travelling_line,access.hr.employee.travelling.line.user,model_hr_employee_travelling_line,,1,1,1,0
+access_hr_employee_travelling_hr_employee_travelling_expense,access.hr.employee.travelling.expense.user,model_hr_employee_travelling_expense,,1,1,1,0

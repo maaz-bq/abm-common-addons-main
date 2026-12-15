@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Add "Linked with Stock" to Lot/Serial form -->
+    <record id="view_production_lot_form_linked_with_stock" model="ir.ui.view">
+        <field name="name">stock.production.lot.form.lot_serial_traceability</field>
+        <field name="model">stock.production.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ref']" position="after">
+                <field name="location_id" groups="stock.group_stock_multi_locations"/>
+                <field name="linked_with_stock"/>
+                <field name="pending_mc_head_id" readonly="1"/>
+                <field name="used_in_assembly" readonly = "1"/>
+            </xpath>
+        </field>
+    </record>
+    <!-- Add "Linked with Stock" to Lot/Serial tree -->
+    <record id="view_production_lot_tree_linked_with_stock" model="ir.ui.view">
+        <field name="name">stock.production.lot.tree.lot_serial_traceability</field>
+        <field name="model">stock.production.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ref']" position="after">
+                <field name="location_id" optional="show" groups="stock.group_stock_multi_locations"/>
+                <field name="linked_with_stock"/>
+                <field name="pending_mc_head_id" readonly="1"/>
+                <field name="used_in_assembly" readonly = "1"/>
+            </xpath>
+        </field>
+    </record>
+    <!-- Group by location in Lot/Serial search -->
+    <record id="search_product_lot_filter_location" model="ir.ui.view">
+        <field name="name">stock.production.lot.search.lot_serial_traceability</field>
+        <field name="model">stock.production.lot</field>
+        <field name="inherit_id" ref="stock.search_product_lot_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='group_by_product']" position="after">
+                <filter name="group_by_location" string="Location" domain="[]"
+                        context="{'group_by': 'location_id'}"
+                        groups="stock.group_stock_multi_locations"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

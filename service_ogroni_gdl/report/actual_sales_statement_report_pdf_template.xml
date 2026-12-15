@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <report
+            id="action_actual_sales_statement_report"
+            string="Actual Sale Statement"
+            model="sale.order"
+            report_type="qweb-pdf"
+            file="service_ogroni_gdl.actual_sales_statement_report"
+            name="service_ogroni_gdl.actual_sales_statement_report"
+            print_report_name="'Actual Sale Statement'"
+            menu="True"
+    />
+
+    <template id="actual_sales_statement_report">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <div t-if="main_products" class="row">
+                        <div class="col-12 text-center">
+                            <p><strong>Note:</strong> This statement has been generated for technicians only. No accounting entries have been associated with these.</p>
+                        </div>
+                    </div>
+
+                    <div class="oe_structure"/>
+                    <br/>
+                    <div class="row">
+                        <div class="col-12 text-center">
+                            <h3>Adjusted Statement of <strong><span t-esc="customer_name" /></strong></h3>
+                        </div>
+                    </div>
+
+                    <t t-if="main_products">
+                        <br/>
+                        <br/>
+                        <div class="row">
+                            <div class="col-12">
+                                <h4>Payment collected by <strong><span t-esc="technician_name"/></strong></h4>
+                            </div>
+                        </div>
+                    </t>
+
+                    <br/>
+
+                    <div>
+                        <strong>Order No. </strong><span t-esc="so_name"/>
+                    </div>
+
+                    <br/>
+
+                    <div class="row">
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th><strong>Sl.</strong></th>
+                                    <th><strong>Description</strong></th>
+                                    <th><strong>Out</strong></th>
+                                    <th><strong>Return</strong></th>
+                                    <th><strong>Delivered</strong></th>
+                                    <th><strong>Unit Price</strong></th>
+                                    <th><strong>Amount</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-set="total_amt" t-value="0"/>
+                                <t t-set="deliver_qty" t-value="0"/>
+                                <t t-foreach="docs" t-as="d">
+                                    <tr>
+                                        <td>
+                                            <span t-esc="sl_no"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="d['product_name']"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="d['out_qty']"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="d['ret_qty']"/>
+                                        </td>
+                                        <td>
+                                            <t t-set="deliver_qty" t-value="d['out_qty'] - d['ret_qty']"/>
+                                            <span t-esc="deliver_qty"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="d['price_unit']"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="(deliver_qty * d['price_unit'])"/>
+                                            <t t-set="total_amt" t-value="total_amt + (deliver_qty * d['price_unit'])"/>
+                                        </td>
+                                        <t t-set="sl_no" t-value="sl_no+1"/>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            &amp;nbsp;
+                        </div>
+                        <div class="col-6">
+                            <table class="table table-condensed" style="width: 100%; margin-right: 0px !important;">
+                                <tr>
+                                    <td>
+                                        SUBTOTAL
+                                    </td>
+                                    <td class="text-right">
+                                        BDT <span t-esc="total_amt"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        TOTAL
+                                    </td>
+                                    <td class="text-right">
+                                        BDT <span t-esc="total_amt"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <br/>
+                    <br/>
+                    <t t-if="sl_no &gt; 9">
+                        <div style="page-break-after: always;"/>
+                    </t>
+                    <t t-if="main_products">
+                        <table class="table table-sm o_main_table" name="main_prod_table">
+                            <thead>
+                                <tr>
+                                    <th name="th_description" class="text-left"><span>Main Product</span></th>
+                                    <th name="th_quantity" class="text-right"><span>Quantity</span></th>
+                                </tr>
+                            </thead>
+                            <tbody class="invoice_tbody">
+                                <t t-foreach="main_products" t-as="main_prod_line">
+                                    <tr>
+                                        <td name="text-left">
+                                            <span t-esc="main_prod_line['product_name']" t-options="{'widget': 'text'}"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="main_prod_line['quantity']"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </t>
+
+                    <br></br><br></br>
+
+                    <div class="row">
+                        <div t-if="main_products" class="col-3">
+                            <strong style="padding-top: 120px;text-align:center;text-decoration: overline;">Service Incharge</strong>
+                        </div>
+                        <div t-else="" class="col-3">
+                            <strong style="padding-top: 120px;text-align:center;text-decoration: overline;">Prepared By</strong>
+                            <p t-esc="user.name" style="margin:0 auto; width:200px"/>
+                        </div>
+                        <div class="col-3">
+                            <strong style="padding-top: 120px;text-align:center;text-decoration: overline;">Manager</strong>
+                        </div>
+                        <div class="col-3">
+                            <strong style="padding-top: 120px;text-align:center;text-decoration: overline;">Auditor</strong>
+                        </div>
+                        <div class="col-3">
+                            <strong style="padding-top: 120px;text-align:center;text-decoration: overline;">Authorized Signature</strong>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

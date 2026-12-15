@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xml:space="preserve">
+        <button t-name="InvoicePrint.Buttons" class="btn btn-primary" type="button">PDF</button>
+</template>

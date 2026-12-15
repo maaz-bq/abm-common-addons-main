@@ -1,0 +1,21 @@
+// Touch-friendly table for raw material scan lines on the result page
+.o_barcode_input_result_page {
+    .o_raw_material_scan_table {
+        font-size: 2rem;
+        table-layout: auto;
+        width: 100%;
+    }
+
+    .o_raw_material_scan_table thead th {
+        padding: 18px 16px;
+        font-size: 2rem;
+    }
+
+    .o_raw_material_scan_table tbody td {
+        padding: 25px 18px;
+        min-height: 60px;
+        font-size: 2rem;
+        vertical-align: middle;
+    }
+}
+

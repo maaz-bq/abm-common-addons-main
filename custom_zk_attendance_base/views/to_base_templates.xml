@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend" name="custom_zk_attendance_base assets" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/custom_zk_attendance_base/static/src/js/widgets.js"></script>
+            <link rel="stylesheet" type="text/scss" href="/custom_zk_attendance_base/static/src/scss/custom_zk_attendance_base.scss"/>
+        </xpath>
+   </template>
+</odoo>

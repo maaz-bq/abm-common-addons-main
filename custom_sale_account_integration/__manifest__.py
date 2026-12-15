@@ -1,0 +1,32 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'Custom Sale Account Integration',
+    'version': '1.0.0',
+    'category': 'Account',
+    'sequence': 16,
+    'summary': 'Custom Sale Account Integration for Odoo v13',
+    'description': """Custom Sale Account Integration for Odoo v13""",
+    'author': 'Ogroni Informatix Limited',
+    'company': 'Ogroni Informatix Limited',
+    'maintainer': 'Ogroni Informatix Limited',
+    'website': 'https://ogroni.net/',
+    'depends': ['custom_account_invoice', 'account_dynamic_reports'],
+    'data': [
+        'views/menu_views.xml',
+        'views/inherited_res_partner_inherit_custom_sale_account_integration_views.xml',
+        'views/inherited_sale_order_inherit_custom_sale_account_integration_views.xml',
+        'views/inherited_account_move_inherit_custom_sale_account_integration_views.xml',
+        'wizards/inherited_sales_report_wizard_inherit_custom_sale_account_integration_wizard_views.xml',
+        'wizards/inherited_customer_ledger_report_inherit_custom_sale_account_integration_wizard_views.xml',
+        'wizards/sales_collection_report_wizard_views.xml',
+        'wizards/job_order_production_qty_wizard_views.xml',
+        'reports/inherited_sales_report_pdf_tmpl_inherit_custom_sale_account_integration.xml',
+        'reports/inherited_customer_ledger_pdf_templates_inherit_custom_sale_account_integration.xml',
+        'reports/inherited_location_wise_sales_report_tmpl_inherit_custom_sale_account_integration.xml',
+        'reports/sales_collection_report_tmpl.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+}
+

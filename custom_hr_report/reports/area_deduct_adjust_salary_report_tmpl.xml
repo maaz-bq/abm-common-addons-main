@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+	<data>
+        <report id="area_deduct_adjust_salary_report_tmpl"
+				string="Area Deduction Adjustment Salary Report"
+				model="area.deduct.adjust.salary.report.wizard"
+				report_type="qweb-pdf"
+				file="custom_hr_report.area_deduct_adjust_salary_report_view"
+				name="custom_hr_report.area_deduct_adjust_salary_report_view"/>
+
+		<template id="area_deduct_adjust_salary_report_view">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            table, th, tr, td{
+                                background: white !important;
+                                border: 1px solid black;
+                            }
+                        </style>
+                        <div class="oe_structure"/>
+                        <div>
+                            <h3 class="text-center head_font_color">
+                                <strong>
+                                    <span t-esc="form['company_id'][1]"/>
+                                    <br/>
+                                    Area Deduction Adjustment Salary Report
+                                </strong>
+                            </h3>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <p style="color: #000; font-size: 15px;">
+                                    <strong>From Date:</strong> <t t-esc="form['from_date']" t-options='{"widget": "date"}'/>
+                                    <br/>
+                                    <strong>Work/Job Location:</strong> <t t-esc="work_loc_name"/></p>
+                            </div>
+                            <div class="col-6 text-right">
+                                <p style="color: #000; font-size: 15px;">
+                                    <strong>To Date:</strong> <t t-esc="form['to_date']" t-options='{"widget": "date"}'/>
+                                    <br/>
+                                    <strong>Department Name:</strong>  <t t-esc="dept_name"/></p>
+                            </div>
+                        </div>
+                        <br/>
+
+                        <t t-set="sl_no" t-value="1"/>
+
+                        <t t-foreach="csr" t-as="line">
+                            <t t-foreach="line" t-as="line2">
+                                <div>
+                                    <h6 class="text-left">
+                                        <strong>
+                                            Branch: <span t-esc="line[str(line2)][0]['location_name']"/><br/>
+                                        </strong>
+                                    </h6>
+                                </div>
+                                <table style="border-collapse: collapse;width: 100%; margin-bottom: 2em;" class="table table-condensed">
+                                    <thead>
+                                        <tr style="color: black !important;">
+                                            <th class="text-center align-middle bg_color font_color">Sl. No.</th>
+                                            <th class="text-center align-middle bg_color font_color">Employee ID</th>
+                                            <th class="text-left align-middle bg_color font_color">Employee Name</th>
+                                            <th class="text-center align-middle bg_color font_color">Joining Date</th>
+                                            <th class="text-left align-middle bg_color font_color">Work Location</th>
+                                            <th class="text-left align-middle bg_color font_color">Department</th>
+                                            <th class="text-left align-middle bg_color font_color">Designation</th>
+                                            <th class="text-center align-middle bg_color font_color">Absent Day</th>
+                                            <th class="text-right align-middle bg_color font_color">Gross Salary</th>
+                                            <th class="text-right align-middle bg_color font_color">Deducted Amount</th>
+                                            <th class="text-center align-middle bg_color font_color">Remarks</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="consumed_tbody">
+                                        <t t-foreach="line[str(line2)]" t-as="line3">
+                                            <tr>
+                                                <td class="text-center align-middle">
+                                                    <t t-esc="sl_no"/>
+                                                </td>
+                                                <td class="text-center align-middle">
+                                                    <span t-esc="line3['emp_id_card']"/>
+                                                </td>
+                                                <td class="text-left align-middle">
+                                                    <span t-esc="line3['employee_name']"/>
+                                                </td>
+                                                <td class="text-center align-middle">
+                                                    <span t-esc="line3['joining_date']" t-options='{"widget": "date"}'/>
+                                                </td>
+                                                <td class="text-left align-middle">
+                                                    <span t-esc="line3['location_name']"/>
+                                                </td>
+                                                <td class="text-left align-middle">
+                                                    <span t-esc="line3['dept_name']"/>
+                                                </td>
+                                                <td class="text-left align-middle">
+                                                    <span t-esc="line3['job_name']"/>
+                                                </td>
+                                                <td class="text-center align-middle">
+                                                    <span t-esc="line3['total_ab_with_deduct']"/>
+                                                </td>
+                                                <td class="text-right align-middle">
+                                                  <span t-esc="'{0:,.2f}'.format(line3['gross_salary'])"/>
+                                                </td>
+                                                <td class="text-right align-middle">
+                                                  <span t-esc="'{0:,.2f}'.format(line3['total_ab_with_deduct'] * line3['per_day_salary'])"/>
+                                                </td>
+                                                <td class="text-center align-middle">
+                                                    <span/>
+                                                </td>
+                                            </tr>
+                                            <t t-set="sl_no" t-value="sl_no + 1"/>
+                                        </t>
+                                    </tbody>
+                                </table>
+                                <t t-set="sl_no" t-value="1"/>
+                            </t>
+                        </t>
+                    </div>
+                </t>
+            </t>
+		</template>
+	</data>
+</odoo>

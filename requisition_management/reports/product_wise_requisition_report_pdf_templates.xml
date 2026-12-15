@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <report
+        id="product_wise_requisition_report_tmpl"
+        string="Product Wise Requisition Report"
+        model="product.wise.requisition.report.wizard"
+        report_type="qweb-pdf"
+        name="requisition_management.requisition_product_report_view"
+        file="requisition_management.requisition_product_report_view"
+        />
+
+    <template id="requisition_product_report_view">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style type="text/css">
+                        th{
+                            background: #90ee90;
+                        }
+
+                        tr:nth-child(even) {
+                            background-color: #dddddd;
+                        }
+
+                        h2 {
+                            color:teal;
+                            text-align:center !important;
+                        }
+
+                        .total-row{
+                            background-color: #ffffff !important;
+                            text-align: center !important;
+                            border: 1px solid #000; !important
+                        }
+
+                    </style>
+
+                    <div class="oe_structure"/>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h2 style="color: #000; margin-bottom:2px">Product Wise Requisition Report</h2><br/>
+                            <p style="color: #000; text-align: center; font-size:16px;margin-top:0px">Date Range:  <t t-esc="start_date"/> To <t t-esc="end_date"/> </p>
+                            <p style="color: #000; text-align: center; font-size:16px;margin-top:5px">Product:  <t t-esc="product"/></p>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2" class="align-center bg_color font_color"><strong>Sl No</strong></th>
+                                    <th rowspan="2" class="align-left bg_color font_color"><strong>Requisition No</strong></th>
+                                    <th rowspan="2" class="align-left bg_color font_color"><strong>Demand Quantity</strong></th>
+                                    <th rowspan="2" class="align-left bg_color font_color"><strong>Purchase Quantity</strong></th>
+                                    <th rowspan="2" class="bg_color font_color"><strong>Received Quantity</strong></th>
+                                    <th rowspan="2" class="bg_color font_color"><strong>Remaining Quantity</strong></th>
+                                    <th rowspan="2" class="bg_color font_color"><strong>Issued Quantity</strong></th>
+                                    <th rowspan="2" class="bg_color font_color"><strong>Purchase Order</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-set="total_qty" t-value="0"/>
+                                <t t-set="total_received_qty" t-value="0"/>
+                                <t t-set="total_remaining_qty" t-value="0"/>
+                                <t t-set="total_issued_qty" t-value="0"/>
+                                <t t-set="total_po_qty" t-value="0"/>
+                                <t t-foreach="csr" t-as="o">
+                                    <tr style="border: 1px solid #000;">
+                                        <td class="text-center">
+                                            <t t-esc="sl_no" />
+                                        </td>
+                                        <td class="text-left" >
+                                           <t t-esc="o['req_no']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                            <t t-esc="o['qty']"/>
+                                            <t t-set="total_qty" t-value="total_qty+o['qty']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                            <t t-esc="o['po_qty']"/>
+                                            <t t-set="total_po_qty" t-value="total_po_qty+o['po_qty']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                            <t t-esc="o['received_qty']"/>
+                                            <t t-set="total_received_qty" t-value="total_received_qty+o['received_qty']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                            <t t-esc="o['remaining_qty']"/>
+                                            <t t-set="total_remaining_qty" t-value="total_remaining_qty+o['remaining_qty']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                            <t t-esc="o['issued_qty']"/>
+                                            <t t-set="total_issued_qty" t-value="total_issued_qty+o['issued_qty']"/>
+                                        </td>
+                                        <td class="text-left" >
+                                           <t t-esc="o['purchase_ref']"/>
+                                        </td>
+                                        <t t-set="sl_no" t-value="sl_no+1"/>
+                                    </tr>
+                                </t>
+
+                                 <tr class="total-row">
+                                     <td class="text-right margin-auto" style="border: 1px solid #000;" t-att-colspan="2">
+                                        <p style="font-weight: bold" >Total:</p>
+                                    </td>
+                                    <td class="text-left"><strong><t t-esc="'{0:,.2f}'.format(total_qty)"/></strong></td>
+                                    <td class="text-left"><strong><t t-esc="'{0:,.2f}'.format(total_po_qty)"/></strong></td>
+                                     <td class="text-left"><strong><t t-esc="'{0:,.2f}'.format(total_received_qty)"/></strong></td>
+                                     <td class="text-left"><strong><t t-esc="'{0:,.2f}'.format(total_remaining_qty)"/></strong></td>
+                                    <td class="text-left"><strong><t t-esc="'{0:,.2f}'.format(total_issued_qty)"/></strong></td>
+                                    <td class="text-right"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

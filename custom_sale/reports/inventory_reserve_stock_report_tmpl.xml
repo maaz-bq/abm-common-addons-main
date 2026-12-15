@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+	<data>
+        <report id="inventory_reserve_stock_report_tmpl"
+				string="Inventory Reserve Stock Report"
+				model="inventory.reserve.stock.report.wizard"
+				report_type="qweb-pdf"
+				file="custom_sale.inventory_reserve_stock_report_view"
+				name="custom_sale.inventory_reserve_stock_report_view"/>
+
+		<template id="inventory_reserve_stock_report_view">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            table, th, tr, td{
+                                background: white !important;
+                                border: 1px solid black;
+                            }
+                        </style>
+                        <div class="oe_structure"/>
+                        <div>
+                            <h3 class="text-center head_font_color">
+                                <strong>Inventory Reserve Stock Report</strong>
+                            </h3>
+                        </div>
+                        <br/>
+                        <div class="row">
+                            <div class="col-6">
+                                <h6 style="text-align: left;">
+                                    <strong>
+                                        <div>
+                                            <t t-if="start_date!='2000-01-01'">
+                                                From: <span t-esc="start_date" t-options='{"widget": "date"}'/>
+                                            </t>
+                                            <t t-else="">From:</t>
+                                        </div>
+                                        <div>
+                                            To: <span t-esc="form['end_date']" t-options='{"widget": "date"}'/>
+                                        </div>
+                                    </strong>
+                                </h6>
+                            </div>
+                            <div class="col-6">
+                                <h6 style="text-align: right;">
+                                    <strong>
+                                        <div>Location: <span t-esc="locationName"/></div>
+                                        <div>Product: <span t-esc="productName"/></div>
+                                    </strong>
+                                </h6>
+                            </div>
+                        </div>
+                        <table style="border-collapse: collapse;width: 100%; margin-bottom: 2em;" class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle bg_color font_color">Sl.</th>
+                                    <th class="text-left align-middle bg_color font_color">Location</th>
+                                    <th class="text-left align-middle bg_color font_color">Product</th>
+                                    <th class="text-left align-middle bg_color font_color">Reserve User</th>
+                                    <th class="text-center align-middle bg_color font_color">Reserve Qty.</th>
+                                </tr>
+                            </thead>
+                            <tbody class="consumed_tbody">
+                                <t t-set="sl_no" t-value="1"/>
+                                <t t-foreach="csr" t-as="line">
+                                    <tr>
+                                        <td class="text-center align-middle">
+                                            <span t-esc="sl_no"/>
+                                        </td>
+                                        <td class="text-left align-middle">
+                                            <span t-esc="line['location']"/>
+                                        </td>
+                                        <td class="text-left align-middle">
+                                            <span t-esc="line['product']"/>
+                                        </td>
+                                        <td class="text-left align-middle">
+                                            <span t-esc="line['reserve_user']"/>
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <span t-esc="line['reserve_stock']"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="sl_no" t-value="sl_no + 1"/>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+		</template>
+	</data>
+</odoo>

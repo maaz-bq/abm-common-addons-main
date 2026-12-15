@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_flagship" model="ir.ui.view">
+        <field name="name">res.partner.form.flagship</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <field name="category_id" position="after">
+                <field name="is_flagship" groups="bq_flagship.group_flagship_admin"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="action_flagship_customers" model="ir.actions.act_window">
+        <field name="name">Customers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain">[('customer_rank', '>', 0), ('is_flagship', '=', True)]</field>
+        <field name="context">{
+            'default_customer_rank': 1,
+            'default_is_flagship': True,
+            'default_mobile_customer_type': 'retail',
+            'flagship_partner_form': True,
+            'search_default_customer': 1,
+        }</field>
+    </record>
+</odoo>

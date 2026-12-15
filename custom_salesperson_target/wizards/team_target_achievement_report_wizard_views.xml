@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+        <record id="view_team_target_achievement_report_wizard_form" model="ir.ui.view">
+            <field name="name">team.target.achievement.report.wizard.form</field>
+            <field name="model">team.target.achievement.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Target Achievement Report">
+                    <group>
+                        <group>
+                            <field name="year"/>
+                            <field name="account_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" domain="[('user_type_id.type', '=', 'receivable')]"/>
+                        </group>
+                        <group>
+                            <field name="month"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="team_target_achievement_report_pdf" string="Download (PDF)" type="object" class="btn-primary"/>
+                        <button name="team_target_achievement_report_excel" string="Download (Excel)" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="team_target_achievement_report_wizard_action" model="ir.actions.act_window">
+            <field name="name">Team Target Achievement Report Wizard</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">team.target.achievement.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_team_target_achievement_report_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Sales Menu: Salesperson Target > Target Achievement Report -->
+        <menuitem id="menu_team_target_achievement_report_wizard"
+              name="Team Target Achievement Report"
+              sequence="1"
+              action="team_target_achievement_report_wizard_action"
+              parent="custom_salesperson_target.menu_salesperson_target_root"
+              groups="sales_team.group_sale_manager"
+        />
+
+        <!-- Accounting Report Menu: Reporting >  Target Achievement Report -->
+        <menuitem id="menu_team_target_achievement_report_wizard_rep"
+              name="Team Target Achievement Report"
+              sequence="4"
+              action="team_target_achievement_report_wizard_action"
+              parent="custom_common_settings.submenu_sales_reporting"
+              groups="account.group_account_manager"
+        />
+
+<!--        <report-->
+<!--            id="target_achievement_report_xlsx_tmpl"-->
+<!--            string="Team Target Achievement Report"-->
+<!--            model="team.target.achievement.report.wizard"-->
+<!--            report_type="xlsx"-->
+<!--            name="custom_salesperson_target.target_achievement_report_xlsx"-->
+<!--            file="Team Target Achievement Report"-->
+<!--            attachment_use="False"-->
+<!--        />-->
+    </data>
+</odoo>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="custom_common_settings_division_view_form_sales_zone_chatter" model="ir.ui.view">
+        <field name="name">division.form.sales.zone.chatter</field>
+        <field name="model">division</field>
+        <field name="inherit_id" ref="custom_common_settings.division_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet" position="after">
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="custom_common_settings_district_view_form_sales_zone_chatter" model="ir.ui.view">
+        <field name="name">district.form.sales.zone.chatter</field>
+        <field name="model">district</field>
+        <field name="inherit_id" ref="custom_common_settings.district_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet" position="after">
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="custom_common_settings_thana_view_form_sales_zone_chatter" model="ir.ui.view">
+        <field name="name">district.thana.form.sales.zone.chatter</field>
+        <field name="model">district.thana</field>
+        <field name="inherit_id" ref="custom_common_settings.thana_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet" position="after">
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

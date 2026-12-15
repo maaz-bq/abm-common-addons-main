@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!--    inherit product template view for is_cost_particular boolean field-->
+    <record id="inherited_product_template_inherit_custom_po_lc_view_tree" model="ir.ui.view">
+        <field name="name">product.template.cost.particular</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+             <xpath expr="//field[@name='purchase_ok']" position="before">
+                 <div >
+                     <field name="is_cost_particular"/>
+                     <label for="is_cost_particular"/>
+                 </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

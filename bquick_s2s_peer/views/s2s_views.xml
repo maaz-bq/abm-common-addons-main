@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_s2s_instance_tree" model="ir.ui.view">
+        <field name="name">s2s.instance.tree</field>
+        <field name="model">s2s.instance</field>
+        <field name="arch" type="xml">
+            <tree string="S2S Instances" delete="false">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="domain"/>
+                <field name="is_this_database" widget="boolean_toggle"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_s2s_instance_form" model="ir.ui.view">
+        <field name="name">s2s.instance.form</field>
+        <field name="model">s2s.instance</field>
+        <field name="arch" type="xml">
+            <form string="S2S Instance" delete="false">
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" attrs="{'invisible': [('active', '=', True)]}"/>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="domain" placeholder="https://erp.example.com"/>
+                        <field name="is_this_database" widget="boolean_toggle"/>
+                    </group>
+                    <div class="text-muted">
+                        Domain is the outbound base URL for this instance.
+                        Only one active instance may be marked as this database.
+                        An instance cannot be deleted. It cannot be archived while set on a company
+                        or used by an active outbound or inbound peer.
+                    </div>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_s2s_outbound_tree" model="ir.ui.view">
+        <field name="name">s2s.outbound.tree</field>
+        <field name="model">s2s.outbound</field>
+        <field name="arch" type="xml">
+            <tree string="Outbound Peers" delete="false">
+                <field name="instance_id"/>
+                <field name="domain"/>
+                <field name="token_set"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_s2s_outbound_form" model="ir.ui.view">
+        <field name="name">s2s.outbound.form</field>
+        <field name="model">s2s.outbound</field>
+        <field name="arch" type="xml">
+            <form string="Outbound Peer" delete="false">
+                <header>
+                    <button name="action_edit" type="object" string="Edit" class="btn-primary"
+                            attrs="{'invisible': [('id', '=', False)]}"/>
+                    <button name="action_ping" type="object" string="Ping peer"
+                            attrs="{'invisible': [('id', '=', False)]}"/>
+                </header>
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" attrs="{'invisible': [('active', '=', True)]}"/>
+                    <group>
+                        <field name="instance_id" attrs="{'readonly': [('id', '!=', False)]}"/>
+                        <field name="domain" readonly="1"/>
+                        <field name="token_set" readonly="1" attrs="{'invisible': [('id', '=', False)]}"/>
+                        <field name="token_input" password="True"
+                                 placeholder="Paste the token from the peer"
+                                 attrs="{'invisible': [('id', '!=', False)]}"/>
+                    </group>
+                    <div class="text-muted" attrs="{'invisible': [('id', '!=', False)]}">
+                        Domain comes from the instance. After create, use Edit (password required) to change any field.
+                    </div>
+                    <div class="text-muted" attrs="{'invisible': [('id', '=', False)]}">
+                        Edit asks for your password before any field can change, including archive.
+                        The stored token is not shown again.
+                    </div>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_s2s_inbound_tree" model="ir.ui.view">
+        <field name="name">s2s.inbound.tree</field>
+        <field name="model">s2s.inbound</field>
+        <field name="arch" type="xml">
+            <tree string="Inbound Peers" delete="false">
+                <field name="instance_id"/>
+                <field name="user_id"/>
+                <field name="token_set"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_s2s_inbound_form" model="ir.ui.view">
+        <field name="name">s2s.inbound.form</field>
+        <field name="model">s2s.inbound</field>
+        <field name="arch" type="xml">
+            <form string="Inbound Peer" delete="false">
+                <header>
+                    <button name="action_edit" type="object" string="Edit" class="btn-primary"
+                            attrs="{'invisible': [('id', '=', False)]}"/>
+                    <button name="action_regenerate_token" type="object" string="Regenerate token"
+                            attrs="{'invisible': [('id', '=', False)]}"/>
+                </header>
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" attrs="{'invisible': [('active', '=', True)]}"/>
+                    <group>
+                        <field name="instance_id" attrs="{'readonly': [('id', '!=', False)]}"/>
+                        <field name="user_id" attrs="{'readonly': [('id', '!=', False)]}"/>
+                        <field name="allowed_ips" placeholder="10.0.0.1, 10.0.0.2"
+                                 attrs="{'readonly': [('id', '!=', False)]}"/>
+                        <field name="token_set" readonly="1" attrs="{'invisible': [('id', '=', False)]}"/>
+                        <field name="token_generated_at" readonly="1" attrs="{'invisible': [('id', '=', False)]}"/>
+                        <field name="token_generated_by" readonly="1" attrs="{'invisible': [('id', '=', False)]}"/>
+                    </group>
+                    <div class="text-muted" attrs="{'invisible': [('id', '!=', False)]}">
+                        After create, use Edit (password required) to change any field.
+                        Use Regenerate token to create the Bearer token.
+                    </div>
+                    <div class="text-muted" attrs="{'invisible': [('id', '=', False)]}">
+                        Edit asks for your password before any field can change, including archive.
+                        Regenerate token asks for your password and shows the new value once.
+                    </div>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_s2s_token_reveal_form" model="ir.ui.view">
+        <field name="name">s2s.token.reveal.form</field>
+        <field name="model">s2s.token.reveal</field>
+        <field name="arch" type="xml">
+            <form string="New peer token">
+                <div class="alert alert-warning" role="alert">
+                    Copy this token now. It will not be shown again.
+                    Paste it as the Bearer token on the calling database’s outbound peer.
+                </div>
+                <group>
+                    <field name="inbound_id" invisible="1"/>
+                    <field name="instance_code" readonly="1"/>
+                    <field name="token" readonly="1"/>
+                </group>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_s2s_token_regenerate_form" model="ir.ui.view">
+        <field name="name">s2s.token.regenerate.form</field>
+        <field name="model">s2s.token.regenerate</field>
+        <field name="arch" type="xml">
+            <form string="Regenerate token">
+                <div class="alert alert-warning" role="alert">
+                    This replaces the current token immediately.
+                    Enter your password to confirm.
+                </div>
+                <group>
+                    <field name="inbound_id" invisible="1"/>
+                    <field name="password" password="True" required="1"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Regenerate token" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_s2s_outbound_edit_form" model="ir.ui.view">
+        <field name="name">s2s.outbound.edit.form</field>
+        <field name="model">s2s.outbound.edit</field>
+        <field name="arch" type="xml">
+            <form string="Edit outbound peer">
+                <div class="alert alert-warning" role="alert">
+                    Enter your password to confirm changes to this outbound peer.
+                </div>
+                <group>
+                    <field name="outbound_id" invisible="1"/>
+                    <field name="instance_id"/>
+                    <field name="token_input" password="True" placeholder="Leave empty to keep the current token"/>
+                    <field name="active"/>
+                    <field name="password" password="True" required="1"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Save" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_s2s_inbound_edit_form" model="ir.ui.view">
+        <field name="name">s2s.inbound.edit.form</field>
+        <field name="model">s2s.inbound.edit</field>
+        <field name="arch" type="xml">
+            <form string="Edit inbound peer">
+                <div class="alert alert-warning" role="alert">
+                    Enter your password to confirm changes to this inbound peer.
+                </div>
+                <group>
+                    <field name="inbound_id" invisible="1"/>
+                    <field name="instance_id"/>
+                    <field name="user_id"/>
+                    <field name="allowed_ips" placeholder="10.0.0.1, 10.0.0.2"/>
+                    <field name="active"/>
+                    <field name="password" password="True" required="1"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Save" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_company_form_s2s_peer" model="ir.ui.view">
+        <field name="name">res.company.form.s2s.peer</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <field name="currency_id" position="after">
+                <field name="s2s_instance_id"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="action_s2s_instance" model="ir.actions.act_window">
+        <field name="name">Instances</field>
+        <field name="res_model">s2s.instance</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_s2s_outbound" model="ir.actions.act_window">
+        <field name="name">Outbound Peers</field>
+        <field name="res_model">s2s.outbound</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_s2s_inbound" model="ir.actions.act_window">
+        <field name="name">Inbound Peers</field>
+        <field name="res_model">s2s.inbound</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_s2s_peer_root"
+              name="S2S Peer"
+              parent="base.menu_administration"
+              groups="group_s2s_peer_manager"
+              sequence="60"/>
+
+    <menuitem id="menu_s2s_instance"
+              name="Instances"
+              parent="menu_s2s_peer_root"
+              action="action_s2s_instance"
+              sequence="10"/>
+
+    <menuitem id="menu_s2s_outbound"
+              name="Outbound Peers"
+              parent="menu_s2s_peer_root"
+              action="action_s2s_outbound"
+              sequence="20"/>
+
+    <menuitem id="menu_s2s_inbound"
+              name="Inbound Peers"
+              parent="menu_s2s_peer_root"
+              action="action_s2s_inbound"
+              sequence="30"/>
+</odoo>

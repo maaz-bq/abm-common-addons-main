@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <report
+        id="report_sales_summary_report"
+        string="Sales Summary Report (MTD &amp; YTD)"
+        model="sales.summary.report.wizard"
+        report_type="qweb-pdf"
+        name="sale_reports.sales_summary_report_document"
+        file="sale_reports.sales_summary_report_document"
+        paperformat="base.paperformat_euro"
+    />
+</odoo>

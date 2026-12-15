@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Full form: step 1 (Select Standard) + step 2 (Enter Serials) - e.g. from New Assembly -->
+    <record id="slmo_assembly_touch_wizard_form" model="ir.ui.view">
+        <field name="name">slmo.assembly.touch.wizard.form</field>
+        <field name="model">slmo.assembly.touch.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Assembly" class="oe_touch_assembly">
+                <sheet>
+                    <field name="state" invisible="1" />
+
+                    <div attrs="{'invisible': [('state', '!=', 'enter_serials')]}"
+                        style="font-size: 1.3em; padding: 16px 0;">
+                        <div
+                            style="margin-bottom: 16px; font-size: 1.75em; font-weight: bold; line-height: 1.3; text-align: center; width: 100%;">
+                            <field name="std_head_id" id="std_head_id_display" readonly="1"
+                                nolabel="1" style="font-size: 1em; font-weight: bold;" />
+                        </div>
+                        <div style="margin-bottom: 40px; text-align: center;">
+                            <button name="action_done" type="object" string="Create Next"
+                                class="btn-success"
+                                style="width:40%;
+                                        font-size:40px;
+                                        height:140px;
+                                        line-height:140px;
+                                        border-radius:10px;
+                                        margin-right: 20px;" />
+                            <button name="action_end_session" type="object" string="End Session"
+                                class="btn-secondary"
+                                confirm="Do you want to stop this assembly?"
+                                style="width:40%;
+                                        font-size:40px;
+                                        height:140px;
+                                        line-height:140px;
+                                        border-radius:10px;" />
+                        </div>
+                        <div
+                            style="text-align: center; font-weight: bold; margin-bottom: 12px; font-size: 1.1em;"></div>
+                        <group string="">
+                            <group colspan="2">
+                                <div class="text-center" style="width: 100%;">
+
+                                    <!-- Serial Input -->
+                                    <field name="serial_input"
+                                        placeholder="Type or scan serial — matches are added below"
+                                        widget="assembly_serial_input"
+                                        class="text-center oe_assembly_serial_input_large"
+                                        style="width:70%;
+                                        font-size:40px;
+                                        height:140px;
+                                        line-height:140px;
+                                        border-radius:10px;" />
+
+                                    <!-- Add Button -->
+                                    <button name="action_add_serial"
+                                        type="object"
+                                        string="Add"
+                                        class="btn btn-primary btn-lg"
+                                        style="width:70%;
+                                        font-size:40px;
+                                        height:140px;
+                                        line-height:140px;
+                                        border-radius:10px;"
+                                        data-name="action_add_serial" />
+
+                                </div>
+                            </group>
+                        </group>
+
+                        <div string="Added serials"
+                            style="font-weight: bold; margin: 16px 0 8px 0; font-size: 1.1em;" />
+                        <field name="line_ids" nolabel="1" class="oe_assembly_serials_list">
+                            <tree string="Serials" create="0" delete="0" class="oe_assembly_serials_table">
+                                <field name="lot_id" string="Serial" options="{'no_create': True}" />
+                                <field name="product_id" string="Product"
+                                    options="{'no_create': True}" />
+                                <button name="action_remove" type="object" string="Delete"
+                                    class="btn btn-danger" />
+                            </tree>
+                        </field>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Serial-only form: used when opened from Create Assembly → Start Assembly (new window) -->
+
+    <record id="action_slmo_assembly_touch" model="ir.actions.act_window">
+        <field name="name">New Assembly</field>
+        <field name="res_model">slmo.assembly.touch.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="custom_manufacture_order.model_single_line_mo2_std_head" />
+    </record>
+
+</odoo>

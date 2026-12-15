@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_raw_material_inventory_report_wizard_form" model="ir.ui.view">
+            <field name="name">raw.material.inventory.report.wizard.form</field>
+            <field name="model">raw.material.inventory.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Raw Materials Consumption Report">
+                    <group>
+                        <group>
+                            <field name="report_type" required="1" widget="radio"/>
+                            <field name="start_date" required="1"/>
+                            <field name="end_date" required="1"/>
+                        </group>
+                        <group>
+                            <field name="location_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                            <field name="product_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}" attrs="{'required': [('report_type', '=', '01')]}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="raw_materials_inventory_report_pdf" string="Download (PDF)" type="object" class="btn-primary"/>
+                        <button name="raw_materials_inventory_report_excel" string="Download (Excel)" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_raw_material_inventory_report_wizard" model="ir.actions.act_window">
+            <field name="name">Raw Materials Consumption Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">raw.material.inventory.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_raw_material_inventory_report_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Raw Materials Consumption Report Menu: Manufacturing > Reporting > Raw Materials Consumption Report -->
+        <menuitem id="menu_raw_material_inventory_report_wizard"
+              name="Raw Materials Consumption Report"
+              sequence="15"
+              action="action_raw_material_inventory_report_wizard"
+              parent="mrp.menu_mrp_reporting"
+        />
+    </data>
+</odoo>

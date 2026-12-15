@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hrms_team_v4_config_manager,hrms.team.v4.config manager,model_hrms_team_v4_config,group_zi_team_bridge_manager,1,1,1,1
+access_hrms_team_v4_token_reveal_manager,hrms.team.v4.token.reveal manager,model_hrms_team_v4_token_reveal,group_zi_team_bridge_manager,1,1,1,1
+access_hrms_team_v4_token_regenerate_wizard_manager,hrms.team.v4.token.regenerate.wizard manager,model_hrms_team_v4_token_regenerate_wizard,group_zi_team_bridge_manager,1,1,1,1

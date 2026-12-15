@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+
+        <record id="single_line_mo2_form_view" model="ir.ui.view">
+            <field name="name">single.line.mo2.head.form.view</field>
+            <field name="model">single.line.mo2.head</field>
+            <field name="arch" type="xml">
+                <form string="SLM Form">
+                    <header>                    	
+						<button name="action_confirm" type="object"
+							string="Confirm"
+							attrs="{'invisible': [('state', 'not in', ['draft'])]}"
+							class="oe_highlight" confirm="Are you Sure you want to confirm?"/>
+                        <button name="action_back_to_draft" type="object"
+							string="Send To Draft"
+							attrs="{'invisible': [('state', 'not in', ['confirm'])]}"
+							class="oe_highlight" confirm="Are you Sure you want to Send To Draft?"/>
+						<button name="action_chk_availability" type="object"
+							string="Check Availability"
+							attrs="{'invisible': [('state', 'in', ['done','cancel'])]}"/>
+						<button name="action_distribute_fg_damage_amt" type="object"
+							string="Distribute FG damage"
+							/><!--attrs="{'invisible': [('state', 'in', ['done','cancel'])]}"-->
+
+                        <button name="action_done" type="object"
+							string="Done"
+							attrs="{'invisible': [('state', 'not in', ['confirm'])]}"
+							class="oe_highlight" confirm="Are you Sure you want to Send To Done?"/>
+                        <button name="action_cancel" type="object" string="Cancel"
+							attrs="{'invisible': [('state', 'not in', ['draft'])]}"
+							class="oe_highlight" confirm="Are you Sure you want to Cancel?"/>
+						<field name="state" widget="statusbar"
+							statusbar_visible="draft,confirm,done,cancel" />
+					</header>
+                    <sheet>
+                    	<div attrs="{'invisible': [('state', '!=', 'done')]}" class="oe_button_box" name="button_box">
+	                        <button name="action_account_move_journal"
+	                                class="oe_stat_button"
+	                                icon="fa-bars"
+	                                type="object"
+	                                string="Journal Entries">
+	                        </button>
+	                        <button name="action_stock_scrap_entry"
+	                                class="oe_stat_button"
+	                                icon="fa-bars"
+	                                type="object"
+	                                string="Damange Entries">
+	                        </button>
+							<button name="action_stock_moves"
+	                                class="oe_stat_button"
+	                                icon="fa-bars"
+	                                type="object"
+	                                string="Stock Entries"
+									groups="base.group_system">
+	                        </button>
+	                    </div>                    	
+                    	
+                        <group>
+                            <group>
+                            	<field name="code" readonly="1" attrs="{'invisible': [('code', '=', '')]}"/>
+                            	<field name="location_id" attrs="{'readonly': [('state', '!=', 'draft')]}" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                <field name="date" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                                <field name="output_account_id" attrs="{'readonly': [('state', '=', 'done')]}" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                <field name="scrap_location_id" readonly="1" force_save="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                
+                            </group>
+                            <group>
+                            	<field name="fg_line_total_qty" readonly="1" force_save="1" style="font-weight:bold;" />
+								<field name="production_consume_amt" readonly="1" force_save="1" style="font-weight:bold;" />
+								<field name="production_cost_amt" readonly="1" force_save="1" style="font-weight:bold;" />
+								<field name="production_diff_amt" readonly="1" />
+								<field name="total_damage_amt" readonly="1" />
+
+								<field name="is_distribute" invisible="1"/>
+								<field name="is_rm_calculate" invisible="1"/>
+								<!-- <button name="action_cost_distribute" type="object"
+								string="Cost Distribute"
+								attrs="{'invisible': [('is_distribute', '=', True)]}"
+								class="btn-danger"/> -->
+                            </group>
+                        </group>
+                        
+                        <group name="fg_line_id" string="Finish Product">
+                            <field name="fg_line_ids" nolabel="1" attrs="{'readonly': [('state', '!=', 'draft')]}">
+                                <tree class="slmo_std_product_custom" string="Finish Products" editable="bottom" default_order='product_id desc'>
+                                    <field name="product_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                    <field name="sale_order_line_id" options="{'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                    <field name="std_head_id" invisible="1"/>
+                                    <field name="product_uom_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                    <field name="stock_account_id" readonly="1" force_save="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                    <field name="qty" sum="Total"/>
+                                    <field name="cost_price"/>
+                                    <field name="cost_amt" readonly="1" force_save="1" sum="Total"/>
+									 <field name="damage_cost_amt" readonly="1" force_save="1" sum="Total"/>
+
+                                </tree>
+                                <form string="Finish Product">
+                                    <group>
+                                        <group>
+                                           <field name="product_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                            <field name="product_uom_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                             <field name="stock_account_id" readonly="1" force_save="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+		                                    <field name="qty" readonly="1"/>
+		                                    <field name="cost_price" readonly="1"/>
+		                                    <field name="cost_amt" readonly="1" />
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                         </group>
+                         <group>
+                         	<button name="action_rm_calculate" type="object"
+								string="RM Calculate"
+								attrs="{
+									'invisible': [
+										'|', '|',
+										('is_rm_calculate', '=', True),
+										('state', '=', 'done'),
+										('state', '=', 'cancel')
+									]
+								}"
+								class="btn-danger"/>
+                         </group>
+                        <group name="rm_line_id" string="Raw Materials">
+                            <field name="rm_line_ids" nolabel="1" attrs="{'readonly': [('state', '!=', 'draft')]}">
+                                <tree string="Raw Materials" editable="bottom" default_order='product_id desc' create="false" decoration-danger="qty &gt; available_stock">
+                                    <field name="product_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                    <field name="product_uom_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                    <field name="stock_account_id" readonly="1" force_save="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                    <field name="cost_price" readonly="1" force_save="1"/>
+									<field name="other_cost" readonly="1" force_save="1"/>
+									
+                                    <field name="available_stock" readonly="1" force_save="1"/>
+                                    <field name="qty" required="1" sum="Consume Total Qty"/>                                    
+                                    <field name="cost_amt" readonly="1" force_save="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"  sum="Total Consume Cost"/>
+                                    <field name="production_qty" readonly="1" force_save="1" sum="Total Production Qty"/>
+									<field name="production_cost_amt" readonly="1" force_save="1" style="font-weight:bold;"  sum="Total Production Amt"/>
+									
+                                    <field name="damage_qty"  readonly="1" force_save="1" sum="Total Damage Qty"/>
+									<field name="damage_cost_amt" readonly="1" force_save="1"  sum="Total Damage Amt"/>
+									
+                                </tree>
+                                <form string="Raw Materials">
+                                    <group>
+                                        <group>
+                                           <field name="product_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                            <field name="product_uom_id" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+                                            <field name="available_stock" readonly="1" force_save="1"/>
+		                                    <field name="stock_account_id" readonly="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+		                                    <field name="stock_out_account_id" readonly="1" options="{'no_open':True,'no_create':1,'no_create_edit':1, 'no_quick_create': True}"/>
+		                                    <field name="qty" readonly="1"/>
+		                                    <field name="cost_price" readonly="1"/>
+											<field name="other_cost" readonly="1"/>
+		                                    <field name="cost_amt" readonly="1" sum="Total Cost"/>
+		                                    <field name="damage_qty" readonly="1"/>
+											<field name="damage_cost_amt" readonly="1"/>
+											<field name="production_qty" readonly="1"/>
+											<field name="production_cost_amt" readonly="1"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                         </group>
+                         
+                        
+                    </sheet>
+                </form>
+            </field>
+        </record>
+         <record id="single_line_mo2_tree_view" model="ir.ui.view">
+			<field name="name">single.line.mo2.head.tree.view</field>
+			<field name="model">single.line.mo2.head</field>
+			<field name="arch" type="xml">
+				<tree string="Material Conversion Tree" >
+					<field name="code" />
+					<field name="location_id"/>
+                    <field name="date"/>
+                    <field name="fg_line_ids" widget="many2many_tags"/>
+					<field name="rm_line_ids" widget="many2many_tags"/>					
+					<field name="state" />
+				</tree>
+			</field>
+		</record>
+		<record id="single_line_mo2_search_view" model="ir.ui.view">
+			<field name="name">single.line.mo2.head.search.view</field>
+			<field name="model">single.line.mo2.head</field>
+			<field name="arch" type="xml">
+				<search string="Material Conversion Search" >
+					<field name="code" />
+					<field name="location_id"/>
+                    <field name="date"/>
+					<field name="rm_line_ids" widget="many2many_tags"/>
+					<field name="fg_line_ids" widget="many2many_tags"/>
+					<field name="state" />
+				</search>
+			</field>
+		</record>
+		
+        <record id="single_line_mo2_action"
+			model="ir.actions.act_window">
+			<field name="name">Material Conversion</field>
+			<field name="res_model">single.line.mo2.head</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help" type="html">
+				<p class="o_view_nocontent_smiling_face">
+					Create Single Line Manufacturing
+				</p>
+			</field>
+		</record>
+
+
+		<menuitem id="menu_mrp_manufacturing_slmo"
+            name="Material Conversion"
+            parent="mrp.menu_mrp_root"
+            sequence="11"/>
+            
+		<menuitem id="sub_menu_single_line_mo2" name="Material Conversion" parent="menu_mrp_manufacturing_slmo" sequence="1"
+                 action="single_line_mo2_action"/>
+    </data>
+</odoo>

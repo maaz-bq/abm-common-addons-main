@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_production_form_view_traceability" model="ir.ui.view">
+        <field name="name">mrp.production.form.traceability</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='open_produce_product'][1]" position="after">
+                <button name="action_assembly_serial_validation" string="Assembly with Serial Validation" type="object"
+                    attrs="{'invisible': ['|', '|', ('state', '=', 'to_close'), ('is_locked', '=', False), ('routing_id', '!=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

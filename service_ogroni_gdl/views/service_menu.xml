@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        
+        <!-- Service Order Menu -->
+        <record id="service_order_tree_view" model="ir.ui.view">
+            <field name="name">Pre Service Order</field>
+            <field name="model">sale.order</field>
+            <field name="arch" type="xml">
+                <tree string="Service Order List">
+                    <field name="message_unread" invisible="1"/>
+                    <field name="name" />
+                    <field name="date_order"/>
+                    <field name="partner_id"/>
+                    <field name="payment_type"/>
+                    <field name="technician_name"/>
+                    <field name="warehouse_id"/>
+                    <field name="shop_id"/>
+                    <field name="amount_total"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+        
+        <record id="service_order_action" model="ir.actions.act_window">
+            <field name="name">Pre Service Orders</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,kanban,form,pivot,graph,activity</field>
+            <field name="res_model">sale.order</field>
+            <field name="domain">[('so_for', 'in', ('service_order', 'complain', 'schedule')), ('brand_set', '=', False), ('state', '!=', 'sale')]</field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="service_order_tree_all">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="service_order_tree_view"/>
+            <field name="act_window_id" ref="service_order_action"/>
+        </record>
+
+        <!-- Complaints Menu -->
+        <record id="complaint_service_schedule_tree_view" model="ir.ui.view">
+            <field name="name">Service Schedule Complaints</field>
+            <field name="model">service.schedule</field>
+            <field name="arch" type="xml">
+                <tree string="Service Schedule Complaints List">
+                    <field name="name" readonly="1"/>
+                    <field name="service_date" />
+                    <field name="customer"/>
+                    <field name="payment_type" />
+                    <field name="technician_name" />
+                    <field name="gdl_zone" readonly="True"/>
+                    <field name="complain_from" readonly="True"/>
+                    <field name="state" readonly="True"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="complaint_service_schedule_action" model="ir.actions.act_window">
+            <field name="name">Complain</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,kanban,form,pivot,graph,activity</field>
+            <field name="res_model">service.schedule</field>
+            <field name="domain">[('service_type', '=', 'complain')]</field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="complaint_service_schedule_tree_all">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="complaint_service_schedule_tree_view"/>
+            <field name="act_window_id" ref="complaint_service_schedule_action"/>
+        </record>
+
+        <!-- sub menu of 1 -->
+        <record id="service_order_with_brand_action" model="ir.actions.act_window">
+            <field name="name">Service Orders with Brand</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,kanban,form,pivot,graph,activity</field>
+            <field name="res_model">sale.order</field>
+            <field name="domain">[('so_for', '=', 'service_order'), ('brand_set', '=', True), ('state', '!=', 'sale')]</field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="service_order_with_brand_tree_all">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="service_order_tree_view"/>
+            <field name="act_window_id" ref="service_order_with_brand_action"/>
+        </record>
+        
+        <!-- sub menu of 1 -->
+        <record id="confirm_service_order_action" model="ir.actions.act_window">
+            <field name="name">All Service Orders</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,kanban,form,pivot,graph,activity</field>
+            <field name="res_model">sale.order</field>
+            <!--<field name="domain">[('so_for', '=', 'service_order'), ('state', 'in', ('sale', 'done'))]</field>-->
+            <field name="domain">[('so_for', 'in', ('service_order', 'complain', 'schedule')), ('state', 'in', ('sale', 'done'))]</field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="confirm_service_order_tree_all">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="service_order_tree_view"/>
+            <field name="act_window_id" ref="confirm_service_order_action"/>
+        </record>
+
+    </data>
+</odoo>

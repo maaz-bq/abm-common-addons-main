@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend" inherit_id="web.assets_backend" name="vat_management assets">
+        <xpath expr="." position="inside">
+            <link rel="stylesheet" type="text/scss" href="/vat_management/static/src/scss/vat_api_stat_button.scss"/>
+            <script type="text/javascript" src="/vat_management/static/src/js/display_notification_next.js"/>
+        </xpath>
+    </template>
+</odoo>

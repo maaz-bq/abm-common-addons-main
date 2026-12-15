@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- receipt cheque added in multi payment form-->
+    <record id="inherited_multi_payment_form_view" model="ir.ui.view">
+        <field name="name">account.payment.register.line.from.view</field>
+        <field name="model">account.custom.payment.register</field>
+        <field name="inherit_id" ref="custom_multi_invoice_payment.view_account_custom_payment_form_multi" />
+          <field name="arch" type="xml">
+              <xpath expr="/form/group/group/field[@name='group_payment']" position="after">
+                   <field name="receipt_cheque_book_id" options="{'no_open': True,'no_create': True, 'no_create_edit': True}"
+                          domain="[('is_used', '=', False)]"
+                          attrs="{'invisible': [('is_bill_cheque', '=', True)]}"
+                    />
+                  <field name="is_bill_cheque" invisible="1" />
+                  <field name="cheque_amount" readonly="1" attrs="{'invisible': [('is_bill_cheque', '=', True)]}"/>
+                  <field name="register_cheque_number_id" options="{'no_open': True,'no_create': True, 'no_create_edit': True}"
+                         attrs="{'invisible': [('is_bill_cheque', '=', False)]}"/>
+                  <field name="honour_date" attrs="{'invisible': [('is_bill_cheque', '=', False)]}"/>
+              </xpath>
+          </field>
+    </record>
+
+</odoo>

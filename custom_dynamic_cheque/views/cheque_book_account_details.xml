@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Cheque book accounts details Form View -->
+	<record id="cheque_book_account_details_view_form" model="ir.ui.view">
+        <field name="name">cheque.book.account.details.form</field>
+        <field name="model">cheque.book.account.details</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false" string="Cheque Book Account Details Form">
+                <header>
+                   <button name="%(action_dynamic_cheque_register_report_from_payment)d"
+                           string="Print Dynamic Cheque" type="action" class="btn-primary"
+                           attrs="{'invisible': [('is_used', '=', False)]}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" invisible="1"/>
+                            <field name="bank_id" readonly="1"/>
+                            <field name="bank_branch_id" readonly="1"/>
+                            <field name="cheque_book_account_id" readonly="1"/>
+                            <field name="account_no" readonly="1"/>
+                            <field name="partner_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="prefix" readonly="1"/>
+                            <field name="cheque_number" readonly="1"/>
+                            <field name="is_bill" readonly="1"/>
+                            <field name="is_payment" readonly="1"/>
+                            <field name="is_journal" readonly="1"/>
+                            <field name="is_used" readonly="1"/>
+                            <field name="issue_date" readonly="1"/>
+                            <field name="cheque_date" readonly="1"/>
+                            <field name="honour_date" readonly="1"/>
+                            <field name="amount" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Cheque book accounts details Tree View -->
+	<record id="cheque_book_account_details_view_tree" model="ir.ui.view">
+         <field name="name">cheque.book.accounts.details.tree</field>
+         <field name="model">cheque.book.account.details</field>
+         <field name="arch" type="xml">
+             <tree  create="false" edit="false" delete="false" string="Cheque Book Account Details List">
+                 <field name="bank_id"/>
+                 <field name="bank_branch_id"/>
+                 <field name="account_type_id"/>
+                 <field name="cheque_book_account_id"/>
+                 <field name="account_no"/>
+                 <field name="cheque_number"/>
+                 <field name="partner_id"/>
+                 <field name="amount"/>
+                 <field name="is_bill"/>
+                 <field name="is_payment"/>
+                 <field name="is_journal"/>
+                 <field name="is_used"/>
+             </tree>
+         </field>
+     </record>
+
+    <!-- Cheque book accounts details search View -->
+    <record id="cheque_book_account_details_view_search" model="ir.ui.view">
+         <field name="name">cheque.book.account_details.search</field>
+         <field name="model">cheque.book.account.details</field>
+        <field name="arch" type="xml">
+            <search string="Search Cheque Book Bank">
+                <field name="bank_branch_id"/>
+                <field name="cheque_book_account_id"/>
+                <field name="account_no"/>
+                <field name="cheque_number"/>
+                <field name="account_type_id"/>
+                 <field name="partner_id"/>
+                <filter string="Used Cheque" name="is_used" domain="[('is_used','=',True)]"/>
+                <filter string="Unused Cheque" name="is_used" domain="[('is_used','=',False)]"/>
+                <filter string="Bill" name="is_bill" domain="[('is_bill','=',True)]"/>
+                <filter string="Payment" name="is_payment" domain="[('is_payment','=',True)]"/>
+                <filter string="Journal" name="is_journal" domain="[('is_journal','=',True)]"/>
+                <group expand="1" string="Group By">
+                    <filter string="Bank" name="bank_id" context="{'group_by':'bank_id'}"/>
+                </group>
+           </search>
+        </field>
+    </record>
+
+    <!-- Cheque book accounts details action window -->
+	<record id="cheque_book_account_details_action" model="ir.actions.act_window">
+        <field name="name">Cheque Book Account Details</field>
+        <field name="res_model">cheque.book.account.details</field>
+        <field name="context">{'search_default_bank_id': 1}</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Please Create Cheque Book Account Details
+            </p>
+        </field>
+    </record>
+
+<!--    <record id="res_partner_view_purchase_account_buttons_test" model="ir.ui.view">-->
+<!--            <field name="name">res.partner.view.purchase.account</field>-->
+<!--            <field name="model">res.partner</field>-->
+<!--            <field name="inherit_id" ref="base.view_partner_form" />-->
+<!--            <field name="priority" eval="15"/>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <div name="opportunity_count" position="after">-->
+<!--                    <button class="oe_stat_button" name="%(purchase.act_res_partner_2_supplier_invoices)d" type="action"-->
+<!--                        icon="fa-pencil-square-o" help="Vendor Bills">-->
+<!--                        <field string="Vendor JH" name="supplier_invoice_count" widget="statinfo"/>-->
+<!--                    </button>-->
+<!--                </div>-->
+<!--            </field>-->
+<!--        </record>-->
+
+    <!-- Cheque book accounts details menu -->
+    <menuitem id="cheque_book_menu" name="Cheque Book" action="cheque_book_account_details_action" sequence="1"
+                  parent="top_menu_cheque_book"/>
+
+</odoo>

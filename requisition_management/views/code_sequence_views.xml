@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+	<data noupdate="1">
+		<record id="requisition_code_sequence" model="ir.sequence">
+			<field name="name">Requisition Sequence</field>
+			<field name="code">requisition_code</field>
+			<field name="implementation">no_gap</field>
+			<field name="prefix">R</field>
+			<field name="padding">6</field>
+		</record>
+		<record id="requisition_merge_code_sequence" model="ir.sequence">
+			<field name="name">Requisition Merge Sequence</field>
+			<field name="code">requisition_merge_code</field>
+			<field name="implementation">no_gap</field>
+			<field name="prefix">M</field>
+			<field name="padding">6</field>
+		</record>
+		<record id="cash_requisition_code_sequence" model="ir.sequence">
+			<field name="name">Cash Requistion Sequence</field>
+			<field name="code">cash_requisition_code</field>
+			<field name="implementation">no_gap</field>
+			<field name="prefix">CR</field>
+			<field name="padding">6</field>
+		</record>
+		<record id="pr_code_sequence" model="ir.sequence">
+			<field name="name">Purchase Request Sequence</field>
+			<field name="code">pr_code</field>
+			<field name="implementation">no_gap</field>
+			<field name="prefix">PR</field>
+			<field name="padding">6</field>
+		</record>
+	</data>
+</odoo>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<record model="ir.ui.view" id="cost_distribution_form">
+	<field name="name">po.cost.distribution.wizard.form</field>
+	<field name="model">po.cost.distribution.wizard</field>
+    <field name="priority">10</field>
+	<field name="type">form</field>
+	<field name="arch" type="xml">
+		<form>
+			<sheet>
+				<group>
+					<field name="name"/>
+					<field name="po_id" invisible="1"/>
+                    <field name="is_editable" invisible="1" />
+					<!-- <field name="po_id" /> -->
+				</group>
+                 <field name="po_cost_ref_ids" >
+                    <tree editable="top" delete="0" create="0">
+                        <field name="po_cost_line_id" required="1" readonly="1" force_save="1"/>
+                        <field name="is_calculate"/>
+                        <field name="is_other_cost_apply"/>
+                        <field name="product_ids" attrs="{'readonly': [('is_other_cost_apply',  '=', True)]}"  widget="many2many_tags" options="{'no_create': True}"/>
+                        <field name="total_amount" readonly="1" force_save="1"/>
+                        <field name="actual_amount" invisible="1"/>
+                    </tree>
+                    <form>
+                        <group>
+                        	<field name="po_cost_line_id" readonly="1" />
+                        	<field name="is_calculate" readonly="1" />
+                        	<field name="is_other_cost_apply" readonly="1" />
+                            <field name="total_amount" readonly="1" />
+                        </group>
+                    </form>
+                 </field>
+
+                <field style="margin-bottom:30px;margin-top:0px;text-align:right;padding:3px;
+                font-weight:bold;float:right; background:#f4f3f3;width:100%" readonly="1" name="total_amount" />
+
+                <div style="float:right;margin-bottom:20px">
+                    <button attrs="{'invisible': [('is_editable',  '=', False)]}"
+                                  style="margin-right:10px" name = "action_disable_edit_fixed_cost" id="disable_editable" class="btn-secondary"
+                            type="object" string="Disable Fixed Cost"/>
+
+                    <button attrs="{'invisible': [('is_editable',  '=', True)]}"
+                                  style="margin-right:10px" name = "action_enable_edit_fixed_cost" id="is_editable" class="btn-danger"
+                             type="object" string="Edit Fixed Cost"/>
+
+                	<button context="{'button_name': 'demand_qty'}" style="margin-right:5px" id="distribute_cost_by_amount_demand_receive_qty"
+                            name="distribute_cost_by_amount_demand_receive_qty"
+                            type="object" string="Distribute (Demand Qty)"  class="btn-primary"/>
+                    <button context="{'button_name': 'receive_qty'}" style="margin-right:5px" id="distribute_cost_by_amount_demand_receive_qty"
+                            name="distribute_cost_by_amount_demand_receive_qty"
+                            type="object" string="Distribute (Received Qty)"  class="btn-primary"/>
+
+                    <button context="{'button_name': 'price'}" id="distribute_cost_by_amount_demand_receive_qty" name="distribute_cost_by_amount_demand_receive_qty"
+                            type="object" string="Distribute (Total Price)"  class="btn-primary"/>
+                </div>
+
+                <field name="po_ref_ids">
+                    <tree edit="false" create="false" delete="false" sum="true" >
+                    	<field name="is_editable" invisible="1"/>
+                    	<field name="po_id" invisible="1"/>
+                        <field name="head_id" invisible="1"/>
+                        <field name="po_line_id" style="pointer-events:none;"/>
+                        <field name="quantity" style="pointer-events:none;" sum="Total Demand"/>
+                        <field name="qty_received" style="pointer-events:none;" sum="Total Received"/>                
+                        <field name="total_price" style="pointer-events:none;" sum="Total Price"/>
+                        <field name="fixed_cost" style="pointer-events:none;" sum="Total Fixed"/>
+                        <field name="other_cost" style="pointer-events:none;" sum="Total cost" />
+                        <field name="latest_other_cost" style="pointer-events:none;" sum="Total cost" />
+                        <field name="line_detail_ids" widget="many2many_tags" invisible="1"/>
+                        <button name="action_split_cost" string="Fixed List" style="cursor:pointer;color:black"
+										type="object" icon="fa-list" attrs="{'invisible': [('is_editable', '=', False)]}"/>
+                    </tree>
+                 </field>
+			</sheet>
+			
+			<footer>
+				<button id="distribute_cost_amount_in_po_line" name="distribute_cost_amount_in_po_line" type="object" string="Confirm &amp; Save"  class="btn-primary"/>
+                <button string="Cancel" class="btn-secondary" special="cancel"/>
+			</footer>
+
+		</form>
+	</field>
+	</record>
+</odoo>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<record id="sms_mail_sender_view_form" model="ir.ui.view">
+        <field name="name">sms.mail.sender.form</field>
+        <field name="model">sms.mail.sender</field>
+        <field name="arch" type="xml">
+            <form  delete="false" string="SMS Template Form">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" required="1"/>
+                            <field name="is_active" required="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+	<record id="sms_mail_sender_view_tree" model="ir.ui.view">
+         <field name="name">sms.mail.sender.tree</field>
+         <field name="model">sms.mail.sender</field>
+         <field name="arch" type="xml">
+             <tree delete="false" string="SMS Template Tree">
+                 <field name="name" />
+                 <field name="is_active" />
+             </tree>
+         </field>
+     </record>
+
+    <record id="sms_mail_sender_view_search" model="ir.ui.view">
+         <field name="name">sms.mail.sender.search</field>
+         <field name="model">sms.mail.sender</field>
+        <field name="arch" type="xml">
+            <search string="Search Cheque Book Bank">
+                <field name="name"/>
+                <filter string="Active Format" name="active" domain="[('is_active','=',True)]"/>
+                <filter string="Inactive Format" name="active" domain="[('is_active','=',False)]"/>
+           </search>
+        </field>
+    </record>
+
+	<record id="sms_mail_sender_action" model="ir.actions.act_window">
+        <field name="name">SMS-Mail Sender</field>
+        <field name="res_model">sms.mail.sender</field>
+        <field name="context">{}</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Please Create SMS Mail Sender
+            </p>
+        </field>
+    </record>
+	
+    <menuitem id="sms_mail_sender_parent_menu" name="SMS-Mail Sender" action="sms_mail_sender_action" sequence="112"
+                  parent="custom_common_settings.menu_other_settings"/>
+
+</odoo>

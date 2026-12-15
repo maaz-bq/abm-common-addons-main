@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <data>
+        <record id='view_vat_sync_outbox_tree' model='ir.ui.view'>
+            <field name='name'>vat.sync.outbox.tree</field>
+            <field name='model'>vat.sync.outbox</field>
+            <field name='arch' type='xml'>
+                <tree string='Sync Outbox' create='false' edit='false' delete='false'
+                      decoration-danger="state == 'failed'"
+                      decoration-warning="state == 'blocked_dependency'"
+                      decoration-success="state == 'synced'">
+                    <field name='entity'/>
+                    <field name='record_name'/>
+                    <field name='company_id'/>
+                    <field name='state'/>
+                    <field name='last_error'/>
+                    <field name='last_synced_at'/>
+                    <field name='sync_operation_id'/>
+                </tree>
+            </field>
+        </record>
+
+        <record id='view_vat_sync_outbox_form' model='ir.ui.view'>
+            <field name='name'>vat.sync.outbox.form</field>
+            <field name='model'>vat.sync.outbox</field>
+            <field name='arch' type='xml'>
+                <form string='Sync Outbox' create='false' edit='false' delete='false'>
+                    <header>
+                        <button name='action_retry' type='object' string='Retry'
+                                attrs="{'invisible': [('state', '=', 'synced')]}"/>
+                        <button name='action_release_hold' type='object' string='Release Sync Hold'
+                                attrs="{'invisible': [('hold_active', '=', False)]}"
+                                confirm='Release the global sync hold and re-check the blocking row?'/>
+                        <field name='state' widget='statusbar' statusbar_visible='pending,synced'/>
+                    </header>
+                    <sheet>
+                        <div class='alert alert-warning' role='alert' attrs="{'invisible': [('hold_active', '=', False)]}">
+                            Sync is paused. No POST runs until the blocking row succeeds or a VAT Manager releases the hold.
+                        </div>
+                        <group>
+                            <group>
+                                <field name='hold_active' invisible='1'/>
+                                <field name='entity'/>
+                                <field name='res_id'/>
+                                <field name='record_name'/>
+                                <field name='company_id'/>
+                                <field name='blocked_by'/>
+                                <field name='attempt_count'/>
+                            </group>
+                            <group>
+                                <field name='sync_operation_id'/>
+                                <field name='last_job_uuid'/>
+                                <field name='queue_job_id' groups='queue_job.group_queue_job_manager'/>
+                                <field name='last_synced_at'/>
+                                <field name='hash_algorithm'/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name='payload_hash'/>
+                            <field name='last_synced_hash'/>
+                            <field name='last_error'/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id='view_vat_sync_outbox_search' model='ir.ui.view'>
+            <field name='name'>vat.sync.outbox.search</field>
+            <field name='model'>vat.sync.outbox</field>
+            <field name='arch' type='xml'>
+                <search string='Sync Outbox'>
+                    <field name='record_name'/>
+                    <field name='sync_operation_id'/>
+                    <filter name='filter_failed' string='Failed' domain="[('state', '=', 'failed')]"/>
+                    <filter name='filter_pending' string='Pending' domain="[('state', '=', 'pending')]"/>
+                    <filter name='filter_blocked' string='Blocked (dependency)' domain="[('state', '=', 'blocked_dependency')]"/>
+                    <filter name='filter_synced' string='Synced' domain="[('state', '=', 'synced')]"/>
+                    <group expand='0' string='Group By'>
+                        <filter name='group_entity' string='Entity' context="{'group_by': 'entity'}"/>
+                        <filter name='group_state' string='Status' context="{'group_by': 'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id='action_vat_sync_outbox' model='ir.actions.act_window'>
+            <field name='name'>Sync Outbox</field>
+            <field name='res_model'>vat.sync.outbox</field>
+            <field name='view_mode'>tree,form</field>
+        </record>
+
+        <menuitem id='menu_vat_sync_outbox'
+                  name='Sync Outbox'
+                  parent='menu_vat_management_root'
+                  action='action_vat_sync_outbox'
+                  groups='vat_management.group_vat_manager'
+                  sequence='17'/>
+    </data>
+</odoo>

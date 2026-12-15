@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Cheque book account details button in tree view -->
+    <template id="wizard_btn_render_js" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <script src="/custom_dynamic_cheque/static/src/js/wizard_action_call.js" type="text/javascript"/>
+        </xpath>
+    </template>
+</odoo>

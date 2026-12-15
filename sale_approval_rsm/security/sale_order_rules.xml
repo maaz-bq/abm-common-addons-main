@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_rule_rsm_zone" model="ir.rule">
+        <field name="name">Sale Order: RSM own region only</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="groups" eval="[(4, ref('sale_approval_core.group_sale_rsm'))]"/>
+        <field name="domain_force">[
+            ('sale_region_id.rsm_employee_id.user_id', '=', user.id)
+        ]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="sale_order_line_rule_rsm_zone" model="ir.rule">
+        <field name="name">Sale Order Line: RSM own region only</field>
+        <field name="model_id" ref="sale.model_sale_order_line"/>
+        <field name="groups" eval="[(4, ref('sale_approval_core.group_sale_rsm'))]"/>
+        <field name="domain_force">[
+            ('order_id.sale_region_id.rsm_employee_id.user_id', '=', user.id)
+        ]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+</odoo>

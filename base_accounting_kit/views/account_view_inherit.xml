@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="view_account_list_inh" model="ir.ui.view">
+            <field name="name">view.account.list.inherit</field>
+            <field name="model">account.account</field>
+            <field name="inherit_id" ref="account.view_account_list"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='company_id']" position="after">
+                    <field name="report_by" />
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_account_form_inh" model="ir.ui.view">
+            <field name="name">view.account.form.inherit</field>
+            <field name="model">account.account</field>
+            <field name="inherit_id" ref="account.view_account_form"/>
+            <field name="arch" type="xml">
+                <field name="user_type_id_type" invisible="1"/>
+                <xpath expr="//field[@name='deprecated']" position="after">
+                    <field name="report_by" attrs="{'invisible': [('user_type_id_type','=','view')]}"/>
+                </xpath>
+            </field>
+        </record>
+
+<!--        <record id="view_account_financial_report_form_inh" model="ir.ui.view">
+            <field name="name">view.account.financial.report.form.inherit</field>
+            <field name="model">account.financial.report</field>
+            <field name="inherit_id" ref="base_accounting_kit.view_account_financial_report_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="before">
+                    <group>
+                        <group>
+                            <field name="notes"/>
+                            <field name="remarks"/>
+                            <field name="z_view_rule"/>
+                            <field name="border_top"/>
+                            <field name="border_left"/>
+                            <field name="border_bottom"/>
+                            <field name="border_right"/>
+                            <field name="border_bottom_double"/>
+                            <field name="report_year_title"/>
+                            <field name="report_comment"/>
+                        </group>
+                        <group>
+                            <notebook>
+                                <page name="sum_reports" string="FR Sum Line">
+                                    <field name="sum_reports">
+                                        <tree string="FR Sum Line" editable="bottom" create="true">
+                                            <field name="report" readonly="False"/>
+                                        </tree>
+                                    </field>
+                                </page>
+                            </notebook>
+                        </group>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_account_financial_report_tree_inh" model="ir.ui.view">
+            <field name="name">account.financial.report.tree.inh</field>
+            <field name="model">account.financial.report</field>
+            <field name="inherit_id" ref="base_accounting_kit.view_account_financial_report_tree"/>
+            <field name="arch" type="xml">
+                <field name="parent_id" position="after">
+                    <field name="remarks"/>
+                </field>
+            </field>
+        </record>-->
+    </data>
+</odoo>

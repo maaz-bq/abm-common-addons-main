@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_bquick_employee_geo_root"
+              name="Bquick Geolocation"
+              parent="sale.sale_menu_root"
+              sequence="46"/>
+
+    <menuitem id="menu_bquick_sr_current_location"
+              name="SR Current Location"
+              parent="menu_bquick_employee_geo_root"
+              action="action_bquick_sr_current_location_dashboard"
+              sequence="10"/>
+
+    <menuitem id="menu_bquick_sr_movement"
+              name="SR Movement"
+              parent="menu_bquick_employee_geo_root"
+              action="action_bquick_sr_movement_dashboard"
+              sequence="20"/>
+
+    <menuitem id="menu_bquick_employee_location_track"
+              name="Employee Location Tracks"
+              parent="menu_bquick_employee_geo_root"
+              action="action_bquick_employee_location_track"
+              sequence="30"/>
+</odoo>

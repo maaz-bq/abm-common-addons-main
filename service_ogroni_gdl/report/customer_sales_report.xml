@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="customer_sales_report_form" model="ir.ui.view">
+            <field name="name">customer.sales.report.form</field>
+            <field name="model">customer.sales.report</field>
+            <field name="arch" type="xml">
+                <form string="Customer Sales Report">
+                    <group>
+                        <group>
+                            <field name="from_date" required="1"/>
+                            <field name="customer" required="0"/>
+                            <field name="sales_person" required="0"/>
+                        </group>
+                        <group>
+                            <field name="to_date" required="1"/>
+                            <field name="product" required="0"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="customer_sales_report_pdf" string="Download (PDF)" type="object" class="btn-primary" context="{'from_date': from_date, 'customer': customer, 'sales_person': sales_person, 'to_date': to_date, 'product': product}"/>
+                        <!--<button name="customer_sales_report_excel" string="Download (Excel)" type="object" class="btn-primary" context="{'customer': customer}"/>-->
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="customer_sales_report_action" model="ir.actions.act_window">
+            <field name="name">Customer Sales Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">customer.sales.report</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="customer_sales_report_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Customer Sales Report Menu: Reporting > Customer Sales Report -->
+        <menuitem action="customer_sales_report_action" id="menu_customer_sales_report"
+            parent="sale.menu_sale_report"
+            sequence="2"
+            name="Customer Sales Report"
+        />
+
+        <!-- Service Schedule List: Action > Customer Sales Report -->
+
+        <act_window
+            name="Customer Sales Report"
+            res_model="customer.sales.report"
+            binding_model="service.schedule"
+            binding_views="list"
+            view_mode="form"
+            target="new"
+            view_id="customer_sales_report_form"
+            id="action_customer_sales_report"
+        />
+
+        <report
+            id="customer_sales_report_tmpl"
+            string="Customer Sales Report"
+            model="service.schedule"
+            report_type="qweb-pdf"
+            name="service_ogroni_gdl.customer_sales_report"
+            file="service_ogroni_gdl.customer_sales_report"
+            />
+
+        <!-- Print Menu -->
+        <report
+            id="customer_sales_report_xlsx"
+            model="service.schedule"
+            string="Customer Sales Report to XLSX"
+            report_type="xlsx"
+            name="service_ogroni_gdl.report_print_customer_sales"
+            file="service_ogroni_gdl.report_print_customer_sales"
+            attachment_use="False"
+        />
+
+    </data>
+</odoo>
